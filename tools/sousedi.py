@@ -4,8 +4,10 @@
   * Buildings: RÚIAN footprints (ČÚZK), heights from DMP 1G − DMR 5G (1 m grid), roof colour from the ČÚZK orthophoto.
     Each footprint gets a gable roof along the long side of its smallest enclosing rectangle; the eave and ridge heights come
     from the surface model across that rectangle, a roof that does not rise across it is flat.
-  * Vegetation: DMP 1G − DMR 5G on the 1 m grid, the highest point of every 4 × 4 m cell from 1.5 m up (so canopies, hedges and
-    bushes come out continuous), away from the buildings and the plot.
+  * Vegetation: DMP OK − DMR 5G on the 1 m grid, the highest point of every 4 × 4 m cell from 1.5 m up (so canopies, hedges and
+    bushes come out continuous), away from the buildings and the plot. DMP OK is the newer surface model from aerial photos
+    (0.5 m) and matches the 2025 orthophoto; the laser DMP 1G (2009–2013) still had trees cut down since, such as the row along
+    the lane north-west of the plot, and lacked younger ones.
   * Hills: a polar grid around the house up to 16 km, DMR 5G up to 390 m and Terrain Tiles beyond (AWS open data, Mapzen
     terrarium, built from SRTM, EU-DEM and others; one source on both sides of the Polish border), shifted per direction to meet
     DMR 5G at 390 m.
@@ -131,7 +133,9 @@ def main():
                      'hu': round(float(hu), 2), 'hv': round(float(hv), 2), 'r': [int(x) for x in rgb], 'a': round(float(area), 1), **({'new': 1} if new else {})})
     print(f'  {len(blds)} buildings')
 
-    print('vegetation (DMP 1G − DMR 5G, 1 m)')
+    print('vegetation (DMP OK − DMR 5G, 1 m)')
+    dok = export('dmp', CE, CN, BH, BS)
+    nveg = np.where((dok > 0) & (dtm > 0), dok - dtm, 0)
     bm = Image.new('L', (BS, BS), 0); dm = ImageDraw.Draw(bm)
     for f in so:
         g = f.get('geometry')
@@ -139,7 +143,7 @@ def main():
     pm = Image.new('L', (BS, BS), 0); ImageDraw.Draw(pm).polygon([px(e, n) for e, n in meta['parcel']], fill=1)
     sw = np.lib.stride_tricks.sliding_window_view
     nb = sw(np.pad(np.array(bm, bool), 2), (5, 5)).max((2, 3)) | np.array(pm, bool)
-    sm = sw(np.pad(ndsm, 1, mode='edge'), (3, 3)).mean((2, 3))
+    sm = sw(np.pad(nveg, 1, mode='edge'), (3, 3)).mean((2, 3))
     veg = []                                   # the highest point of every 4 × 4 m cell with vegetation: continuous canopies and hedges
     for r0 in range(0, BS, 4):
         for c0 in range(0, BS, 4):
@@ -206,7 +210,7 @@ def main():
     sou = {'about': 'Sousední budovy a vzdálený terén pro index.html, vytvořené skriptem tools/sousedi.py. Souřadnice jako v okoli.json.',
            'buildings': blds, 'veg': veg, 'detail': {'half': DH, 'n': DN, 'flown': flown},
            'far': {'r0': R0, 'r1': R1, 'nr': NR, 'na': NA, 'unit': .1, 'what': 'uint16 decimetry n. m., řádky = směry od severu po směru hodinových ručiček, sloupce = kruhy od r0 po r1 geometricky'},
-           'credits': 'Budovy RÚIAN, výškopis DMR 5G a DMP 1G, ortofoto © ČÚZK; vzdálený terén Terrain Tiles (AWS Open Data, Mapzen; SRTM, EU-DEM)'}
+           'credits': 'Budovy RÚIAN, výškopis DMR 5G, DMP 1G a DMP OK, ortofoto © ČÚZK; vzdálený terén Terrain Tiles (AWS Open Data, Mapzen; SRTM, EU-DEM)'}
     with open(os.path.join(TER, 'sousedi.json'), 'w', encoding='utf-8') as f:
         json.dump(sou, f, separators=(',', ':'), ensure_ascii=False)
 
