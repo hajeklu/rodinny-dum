@@ -62,6 +62,19 @@ const eye={p:[0,0,0],yaw:0,pitch:0};
 // Driveway top: with the level entrance ('level') it rises 1.9 % from the plot edge (z −7) to the passage level +0.215 at z 9.0 and runs on
 // flat into the passage, so there is no ramp at the passage; otherwise it stays at P0.
 const DRV_Z=9;function driveY(z){return siteMode!=='level'?P0:z<=-7?P0:z>=DRV_Z?.215:P0+(.215-P0)*(z+7)/(DRV_Z+7);}
+// Widened end for turning (3. 12. 2026): the paving edge runs at x −5.2 up to z 6, then obliquely out to −7.7 at z 11 and straight on to
+// the end at z 18.8, so the last 7.8 m are 7 m wide up to the eaves kerb: a three-point turn works there even with a car in the passage,
+// reversing into the passage takes one move and a second car can stand there. About 26 m² more setts.
+function driveEdge(z){return z<=6?-5.2:z>=11?-7.7:-5.2-2.5*(z-6)/5;}
+function driveWiden(yAt,yBot){const q=[[-5.2,6],[-6.7,9],[-7.7,11],[-7.7,18.8],[-5.2,18.8],[-5.2,9]];   // z 9: where the rise ends
+ mesh('Cobble_driveway','site',C.granite,[...q.map(([x,z])=>[x,yAt(z),z]),...q.map(([x,z])=>[x,yBot,z])],
+  [[0,1,5],[5,1,2,3,4],[6,7,8,9,10,11],[0,1,7,6],[1,2,8,7],[2,3,9,8],[3,4,10,9],[4,5,11,10],[5,0,6,11]]);}
+// Concrete kerb 12 cm wide along the whole outer edge and across the end, mitred at the bends.
+function driveKerb(yAt,yBot){const t=.12,m=.2361,c=[.62,.63,.62],inn=[[-5.2,-7],[-5.2,6],[-6.7,9],[-7.7,11],[-7.7,18.8],[-.2,18.8]],
+  out=[[-5.2-t,-7],[-5.2-t,6-m*t],[-6.7-.8944*t,9-.4472*t],[-7.7-t,11-m*t],[-7.7-t,18.8+t],[-.2,18.8+t]];
+ for(let i=0;i+1<inn.length;i++){const a=inn[i],b=inn[i+1],o=out[i],q=out[i+1],ya=yAt(a[1]),yb=yAt(b[1]);
+  mesh(i===4?'Driveway_kerb_end':'Driveway_kerb','site',c,[[a[0],ya,a[1]],[b[0],yb,b[1]],[q[0],yb,q[1]],[o[0],ya,o[1]],[a[0],yBot,a[1]],[b[0],yBot,b[1]],[q[0],yBot,q[1]],[o[0],yBot,o[1]]],
+   [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);}}
 // Plan point of the final (mirrored) model to E, N metres from the centre of the building (S-JTSK axes, teren/okoli.json) and back: the
 // house axis runs at 73.06°, the HS facade looks to 163.06° (as in experiment-stodola.html, where x = 8.3 − x of this model).
 const GEO={SA:Math.sin(163.06*Math.PI/180),CA:Math.cos(163.06*Math.PI/180),SB:Math.sin(73.06*Math.PI/180),CB:Math.cos(73.06*Math.PI/180)};
@@ -396,7 +409,7 @@ function hrvSlot(G,kind,x0,z0,x1,z1,y){const hi=$('hrv').checked,w=hi?.12:.02,al
 // Dashed line on the terrain along a plan polyline [[x, z]...]: a pipe or cable in a trench. Follows the surface it crosses (passage,
 // driveway, terrace deck or lawn), so it reads from above in every view.
 function trench(name,col,pl,w,yOff=0){const full=terraceMode==='full',
-  ySurf=(x,z)=>x>-.2&&x<8.2&&z>12.2&&z<16?(siteMode==='level'?.215:P0):x>-5.2&&x<-.2?driveY(z):x>8.2&&x<11.5&&z>-.25&&z<(full?18.8:6.75)?.2:G0;
+  ySurf=(x,z)=>x>-.2&&x<8.2&&z>12.2&&z<16?(siteMode==='level'?.215:P0):x>driveEdge(z)&&x<-.2?driveY(z):x>8.2&&x<11.5&&z>-.25&&z<(full?18.8:6.75)?.2:G0;
  for(let i=1;i<pl.length;i++){const a=pl[i-1],b=pl[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
   for(let s=0;s<L-.01;s+=.45){const q=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],p0=q(s/L),p1=q(Math.min(1,(s+.3)/L));groundStrip(name,'ground',col,p0,p1,w,ySurf((p0[0]+p1[0])/2,(p0[1]+p1[1])/2)+.004+yOff);}}}
 // Electrical installation from elektro.js (page elektro.html), shown with the "Elektro" toggle like the MVHR highlight: grey bundles in
@@ -1535,16 +1548,61 @@ function shellPartitions(){const boxes=[];
 // Surroundings as in the barn study (experiment-stodola.html): DMR 5G terrain ±300 m with the ČÚZK orthophoto (finish 20 samples it by
 // world position, softened), graded to the lawn level within 18 m of the modelled plot, and the boundary of parcel 49/5. Open surface, so the faces are pushed as parts directly (mesh() would turn them by the centre); they face up, and the tiles
 // keep the bounding boxes small. Built in final model coordinates.
+// Round planter svahovka ("nočník", 3. 12. 2026; assumed Ø 40 cm, 20 cm high, light concrete) centred at (x,z) with its top at y; (ux,uz) is
+// the unit direction out of the slope, top marks the top course with its pocket fully open. The soil fill behind the pot runs from yb up to
+// just under the soil, over v0..v1 along the course (a corner pot only fills the quarter towards the kerb). The inner wall faces outwards
+// after mesh()'s centroid rule, which only shades the 3 cm strip above the soil.
+function slopePot(group,x,z,y,ux,uz,top,i,yb,v0=-.2,v1=.2){const n0=parts.length,R=.2,RI=.15,N=20,green=[[.34,.47,.27],[.4,.53,.3],[.3,.43,.25]],soil=[.26,.21,.16];
+ const ring=(r,yy)=>Array.from({length:N},(_,k)=>{const a=k*2*Math.PI/N;return [x+r*Math.cos(a),yy,z+r*Math.sin(a)];}),
+  vs=[...ring(R,y-.2),...ring(R,y),...ring(RI,y),...ring(RI,y-.03)],f=[Array.from({length:N},(_,k)=>N-1-k),Array.from({length:N},(_,k)=>3*N+k)];
+ for(let k=0;k<N;k++){const j=(k+1)%N;f.push([k,j,N+j,N+k],[N+k,N+j,2*N+j,2*N+k],[2*N+k,2*N+j,3*N+j,3*N+k]);}   // outer wall, rim, inner wall
+ mesh('Slope_block',group,[.86,.85,.82],vs,f);parts[parts.length-1].fin=14;
+ pipe('Slope_block_soil',group,soil,[x,y-.03,z],[x,y-.026,z],RI-.003,N);
+ const vx=-uz,vz=ux,q=[[-R,v0],[0,v0],[0,v1],[-R,v1]].map(([u,v])=>[x+ux*u+vx*v,z+uz*u+vz*v]);
+ mesh('Slope_block_soil',group,soil,[...q.map(([a,b])=>[a,yb,b]),...q.map(([a,b])=>[a,y-.032,b])],[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);
+ const o=top?0:.075,pr=top?.1:.065;   // the plant sits in the visible front crescent, in the top course in the middle
+ pipe('Slope_block_plant',group,green[i%3],[x+ux*o,y-.026,z+uz*o],[x+ux*o,y+.03+.025*(i%3),z+uz*o],pr,7);
+ // On the site (before asBuilt) the pot moves whole with the as-built shift of its centre: point by point the band z 9.6–9.7 would squash it.
+ if(group==='site'){const dx=abX(x)-x,dz=abZ(z)-z;for(let k=n0;k<parts.length;k++){const p=parts[k];p.vertices=p.vertices.map(([a,b,c])=>[a+dx,b,c+dz]);p.ab=1;}}}
 function terrainParts(){if(!TERRAIN)return;const {meta,H}=TERRAIN,n=meta.near.n,half=meta.near.half,st=2*half/n,FL=meta.floor;
  const hAt=(e,q)=>{let c=(e+half)/st-.5,r=(half-q)/st-.5;c=Math.min(n-1.001,Math.max(0,c));r=Math.min(n-1.001,Math.max(0,r));const c0=c|0,r0=r|0,fc=c-c0,fr=r-r0,g=(i,j)=>meta.near.base+H[i*n+j]*meta.near.unit;
   return g(r0,c0)*(1-fc)*(1-fr)+g(r0,c0+1)*fc*(1-fr)+g(r0+1,c0)*(1-fc)*fr+g(r0+1,c0+1)*fc*fr;};
  const B=[-8,16.3,-7,26.9],dist=(x,z)=>Math.hypot(Math.max(B[0]-x,0,x-B[1]),Math.max(B[2]-z,0,z-B[3])),sm=v=>{const k=Math.min(1,Math.max(0,(v-1)/17));return k*k*(3-2*k);},
-  yAt=(x,z)=>{const [e,q]=geoEN(x,z);return G0-.004+(hAt(e,q)-FL-G0)*sm(dist(x,z));};
- const Rt=300,S=3,T=12,N=Math.round(2*Rt/S);
+  yAt0=(x,z)=>{const [e,q]=geoEN(x,z);return G0-.004+(hAt(e,q)-FL-G0)*sm(dist(x,z));};
+ // Svahovky by the south lane (3. 12. 2026). After DMR 5G the lane along the south edge of the plot lies at +1.0 to +1.3 and the ground
+ // falls from its edge by 0.35–0.6 m over the first 6 m (6–10 %, about 15 % behind the house), then 4–5 % towards the house. A wall of
+ // round svahovky runs along the lane, its back line 1.55 m from the OSM axis of the lane (just past the drawn asphalt; in reality on the
+ // own plot along the surveyed boundary, which lies 0.9–2.4 m from that axis), the top course 10 cm over the ground at the edge of the
+ // lane, three courses 0.6 m high. Behind it the garden is cut down 0.5 m and runs back into the original ground over 6 m, so a nearly
+ // flat strip lies along the lane. The wall grows out of the ground over 6 m at both ends: from z about −4 by the corner with the lane to
+ // the gate (so the cut stays clear of that lane) to 1.5 m before the east corner of the plot.
+ const WA=[-27.618,-6.918],WT=[-.21152,.97738],WN=[.97738,.21152],WO=1.55,S0=2.6,S1=43.3,LT=6,HW=.5,LR=6,
+  ss=v=>{const k=Math.min(1,Math.max(0,v));return k*k*(3-2*k);},
+  so=(x,z)=>{const dx=x-WA[0],dz=z-WA[1];return [dx*WT[0]+dz*WT[1],dx*WN[0]+dz*WN[1]-WO];},   // along the wall, out from its back line
+  wp=(s,o)=>[WA[0]+WT[0]*s+WN[0]*(o+WO),WA[1]+WT[1]*s+WN[1]*(o+WO)],
+  wCut=s=>s<=S0||s>=S1?0:HW*ss((s-S0)/LT)*ss((S1-s)/LT),
+  wTop=s=>{let a=0;for(let d=-2;d<=2;d++)a+=yAt0(...wp(s+d,0));return a/5;},   // ground at the edge of the lane, smoothed over 4 m
+  wN=c=>Math.floor((c+.06)/.2)+1,   // courses standing at least 4 cm out of the cut
+  yAt=(x,z)=>{const y0=yAt0(x,z),[s,o]=so(x,z),c=o>0?wCut(s):0;if(c<.005)return y0;
+   const yF=wTop(s)-c,of=.4+.2*(wN(c)-1);   // the foot of the wall and its footprint; under the pots the cut hides in their soil fill
+   return o<.05?y0:o<.3?y0+(yF-y0)*(o-.05)/.25:o<of?yF:o<of+LR?yF+(y0-yF)*ss((o-of)/LR):y0;},
+  wCell=(x0,z0)=>{let s0=1e9,s1=-1e9,o0=1e9,o1=-1e9;for(const [x,z] of [[x0,z0],[x0+3,z0],[x0,z0+3],[x0+3,z0+3]]){const [s,o]=so(x,z);
+    s0=Math.min(s0,s);s1=Math.max(s1,s);o0=Math.min(o0,o);o1=Math.max(o1,o);}return s1>S0-1&&s0<S1+1&&o1>-1&&o0<.8+LR+1;};
+ const Rt=300,S=3,T=12,N=Math.round(2*Rt/S),wSkip=new Set();
  for(let ti=0;ti<N;ti+=T)for(let tj=0;tj<N;tj+=T){const vs=[],fs=[],idx=new Map(),vi=(i,j)=>{const k=i*4096+j;if(!idx.has(k)){const x=4.15-Rt+j*S,z=9.25-Rt+i*S;idx.set(k,vs.length);vs.push([x,yAt(x,z),z]);}return idx.get(k);};
-  for(let i=ti;i<Math.min(N,ti+T);i++)for(let j=tj;j<Math.min(N,tj+T);j++){const x0=4.15-Rt+j*S,z0=9.25-Rt+i*S;if(x0>=B[0]&&x0+S<=B[1]&&z0>=B[2]&&z0+S<=B[3])continue;
+  for(let i=ti;i<Math.min(N,ti+T);i++)for(let j=tj;j<Math.min(N,tj+T);j++){const x0=4.15-Rt+j*S,z0=9.25-Rt+i*S;if(x0>=B[0]&&x0+S<=B[1]&&z0>=B[2]&&z0+S<=B[3])continue;if(wCell(x0,z0)){wSkip.add(i*4096+j);continue;}
    fs.push([vi(i,j),vi(i+1,j),vi(i+1,j+1),vi(i,j+1)]);}
   if(fs.length)parts.push({name:'Terrain',group:'terrain',color:C.grass,vertices:vs,faces:fs,fin:20});}
+ // The cells along the wall come 12× finer (25 cm), so the cut keeps its edge at the wall; where they meet the coarse cells the heights
+ // follow the coarse edges, so no crack opens. Then the svahovky, each course 20 cm further out and half a pot along.
+ if(wSkip.size){const K=12,FS=S/K,X0=4.15-Rt,Z0=9.25-Rt,vs=[],fs=[],idx=new Map(),sk=(i,j)=>wSkip.has(i*4096+j),cy=(i,j)=>yAt(X0+j*S,Z0+i*S),
+   vf=(I,J)=>{const key=I*65536+J;if(idx.has(key))return idx.get(key);const i=Math.floor(I/K),j=Math.floor(J/K),a=I-i*K,b=J-j*K,x=X0+J*FS,z=Z0+I*FS,
+    y=!a&&!b?cy(i,j):!b&&(!sk(i,j-1)||!sk(i,j))?cy(i,j)+(cy(i+1,j)-cy(i,j))*a/K:!a&&(!sk(i-1,j)||!sk(i,j))?cy(i,j)+(cy(i,j+1)-cy(i,j))*b/K:yAt(x,z);
+    idx.set(key,vs.length);vs.push([x,y,z]);return vs.length-1;};
+  for(const key of wSkip){const i=Math.floor(key/4096),j=key%4096;for(let a=0;a<K;a++)for(let b=0;b<K;b++){const I=i*K+a,J=j*K+b;fs.push([vf(I,J),vf(I+1,J),vf(I+1,J+1),vf(I,J+1)]);}}
+  parts.push({name:'Terrain',group:'terrain',color:C.grass,vertices:vs,faces:fs,fin:20});
+  for(let k=0;k<3;k++){let i=k;for(let s=S0+.2+(k%2?.2:0);s+.2<=S1;s+=.4,i++){const c=wCut(s);if(c<.02||k>=wN(c))continue;
+    const yT=wTop(s),[x,z]=wp(s,.2*k+.2);slopePot('terrain',x,z,yT+.1-.2*k,WN[0],WN[1],!k,i,yT-c-.02);}}}
  const P=meta.parcel||[],dash=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<.01)return;const ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,ox=-uz*.09,oz=ux*.09,y=(x,z)=>yAt(x,z)+.02;
   const vs=[[a[0]-ox,y(a[0],a[1]),a[1]-oz],[a[0]+ox,y(a[0],a[1]),a[1]+oz],[b[0]+ox,y(b[0],b[1]),b[1]+oz],[b[0]-ox,y(b[0],b[1]),b[1]-oz]],n=CROSS(SUB(vs[1],vs[0]),SUB(vs[2],vs[0]));
   parts.push({name:'Parcel_boundary',group:'parcel',color:[.93,.84,.55],vertices:vs,faces:[n[1]>=0?[0,1,2,3]:[3,2,1,0]]});};
@@ -1663,21 +1721,41 @@ box('Ground','site',C.grass,-8,G0-.08,-7,24,.08,34);if(TERRAIN)parts[parts.lengt
 // Dark granite setts (10 × 10 cm, drawn by the shader): driveway along the side opposite the terrace,
 // continuing through the passage only up to the terrace line (the HS-side facade plane).
 const pz0=12.233,pz1=15.974,PP=.215;
-// Level entrance: the driveway (driveY) rises gently to the passage level and runs flat into the passage, no ramp; its kerb follows it and a
-// grass bank takes the raised edge down to the lawn, also behind its end at the technical gable.
+// Level entrance: the driveway (driveY) rises gently to the passage level and runs flat into the passage, no ramp; its kerb follows it, a
+// short grass bank by the gate and round svahovky further on take the raised edge down to the lawn, also behind its end at the technical gable.
 if(siteMode==='level'){const prof=d=>[[-7,G0-.06],[18.8,G0-.06],[18.8,PP+d],[DRV_Z,PP+d],[-7,P0+d]],ortho=()=>{if(TERRAIN)parts[parts.length-1].fin=20;};
- prism('Cobble_driveway','site',C.granite,prof(0),'x',-5.2,4.5);box('Cobble_driveway_passage','site',C.granite,-.7,PP-.46,12.2,.5,.46,3.8);
+ prism('Cobble_driveway','site',C.granite,prof(0),'x',-5.2,4.5);driveWiden(driveY,G0-.06);box('Cobble_driveway_passage','site',C.granite,-.7,PP-.46,12.2,.5,.46,3.8);
  // Gravel eaves strip on the driveway side as well: 0.5 m between the facade and the setts, 2 cm under the rising driveway, with a concrete
  // kerb to the setts; in front of the passage the setts run up to the facade line.
  {const gp=(z0,z1,d)=>[[z0,G0-.06],[z1,G0-.06],[z1,driveY(z1)+d],...(z0<DRV_Z&&z1>DRV_Z?[[DRV_Z,PP+d]]:[]),[z0,driveY(z0)+d]];
   for(const [z0,z1] of [[-.1,12.2],[16,18.8]]){prism('Gravel_eaves','site',[.66,.65,.62],gp(z0,z1,-.02),'x',-.7,.5);parts[parts.length-1].fin=25;
    prism('Kerb_eaves','site',[.62,.62,.6],gp(z0,z1,.005),'x',-.712,.05);parts[parts.length-1].fin=14;}   // concrete kerb flush with the setts
   for(const z of [12.15,16])box('Kerb_eaves','site',[.62,.62,.6],-.662,G0-.06,z,.462,PP+.005-G0+.06,.05),parts[parts.length-1].fin=14;
-  box('Kerb_eaves','site',[.62,.62,.6],-.712,G0-.06,-.6,.05,driveY(-.1)+.005-G0+.06,.5);parts[parts.length-1].fin=14;}prism('Driveway_kerb','site',[.62,.63,.62],prof(.01),'x',-5.32,.12);
- box('Driveway_kerb_end','site',[.62,.63,.62],-5.32,G0-.06,18.8,5.12,PP+.01-G0+.06,.12);
- for(const [za,zb] of [[-7,DRV_Z],[DRV_Z,18.92]]){const ya=driveY(za)+.01,yb=driveY(Math.min(zb,18.8))+.01;
+  box('Kerb_eaves','site',[.62,.62,.6],-.712,G0-.06,-.6,.05,driveY(-.1)+.005-G0+.06,.5);parts[parts.length-1].fin=14;}driveKerb(z=>driveY(z)+.01,G0-.06);
+ // Near the gate the raised edge is low and a short grass bank takes it down to the lawn; from SV_Z0 on svahovky hold it.
+ const SV_D=.4,SV_ZE=18.92,SV_L=SV_ZE+.2-(11-.2361*.12)+Math.hypot(2.5,5),   // top course: from the corner pot to the lower bend of the edge
+  SV_Z0=(z0=>z0-(Math.floor((SV_L+z0+3.8)/SV_D)*SV_D-SV_L)-.2)(6-.2361*.12);   // about −3.7 m: the lower edge of the last whole pot by the gate
+ {const za=-7,zb=SV_Z0,ya=driveY(za)+.01,yb=driveY(zb)+.01;
   mesh('Grass_bank','site',C.grass,[[-5.32,ya,za],[-6.4,G0,za],[-5.32,G0-.02,za],[-5.32,yb,zb],[-6.4,G0,zb],[-5.32,G0-.02,zb]],[[0,1,2],[3,5,4],[0,3,4,1],[1,4,5,2],[2,5,3,0]]);ortho();}
- prism('Grass_bank_end','site',C.grass,[[18.92,G0-.02],[19.9,G0],[18.92,PP+.01]],'x',-6.4,6.2);ortho();
+ // Svahovky (3. 12. 2026, instead of the grass bank): classic round white concrete planter pots ("nočníky") along the outer edge of the
+ // driveway from about z −4 and round its end behind the technical gable to the house corner. Original ground after DMR 5G (ČÚZK,
+ // teren/vysky.bin, surveyed before the build, about ±0.2 m; read at the mirrored x = 8.3 − x, as the driveway lies on the north side):
+ // the road at the gate at about −0.55, at the outer edge of the driveway −0.6 by the gate, −0.65 at z −4, −0.7 to −0.9 along the house
+ // and about −0.8 behind the end, while the driveway rises to +0.215; the edge so stands 0.5 m over the original ground by the gate,
+ // 0.9–1.1 m along the house and 1.0 m behind the end. The project (C2) fills the ground round the house up to −0.025. Pots Ø 40 cm, 20 cm high (assumed, the exact product is not chosen yet), touching in a course; each course sits 20 cm
+ // further out and half a pot along, so an upper pot rests over the gap between two lower ones and leaves a planted crescent of the lower
+ // pots in front of it; soil fills the gaps behind the pots, the top course is flush with the kerb. Drawn down to the lawn G0 (the lowest
+ // course partly buried); the original ground at the foot lies 0.45–0.75 m under G0, so the lawn is filled up as the project has it, or
+ // 2–4 more courses go in.
+ {const D=SV_D,R=D/2,BH=.2,SB=.2,XH=-.2,m=.2361;
+  for(let k=0;k<3;k++){const t=.12+k*SB,T=t+R,zs=SV_ZE+k*SB,yE=driveY(18.8)+.01-k*BH;let i=k;
+   // centre line of the course along the widened edge (T from the paving, mitred at both bends), walked from the corner pot back towards
+   // the gate with the outward normal of each piece; stepping along the centre line keeps neighbours touching at both bends
+   const pl=[[-7.7-T,zs+R],[-7.7-T,11-m*T],[-5.2-T,6-m*T],[-5.2-T,-7]],nr=[[-1,0],[-.8944,-.4472],[-1,0]],
+    at=L=>{for(let j=0;j<3;j++){const a=pl[j],b=pl[j+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<=l||j===2)return [a[0]+(b[0]-a[0])*L/l,a[1]+(b[1]-a[1])*L/l,j];L-=l;}};
+   for(let L=0,n=0;;L+=D,n++){const [x,z,j]=at(L),[ux,uz]=nr[j];if(z<SV_Z0+R-.001)break;
+    const y=driveY(Math.min(z,18.8))+.01-k*BH;if(y>G0+.04)slopePot('site',x,z,y,ux,uz,!k,i,y-BH,n?-R:0,R);i++;}   // the corner pot fills only towards the kerb
+   if(yE>G0+.04)for(let x=-7.7-t+R;x<=XH-R+.001;x+=D,i++)slopePot('site',x,zs+R,yE,0,1,!k,i,yE-BH);}}   // end run to the house corner
  box('Cobble_passage','site',C.granite,-.2,PP-.06-.4,pz0,8.4,.4+.06,pz1-pz0);
  // Garden end: three 12.5 cm rises as floating light concrete slabs over the full width of the passage (the same light concrete as the
  // stepping stones), recessed dark base with a shadow gap and LED under each nose, like the terrace step; stones lead on into the garden.
@@ -1689,7 +1767,7 @@ if(siteMode==='level'){const prof=d=>[[-7,G0-.06],[18.8,G0-.06],[18.8,PP+d],[DRV
   for(const [x,z] of [[9.45,13.75],[10.5,14.15],[11.6,13.85]])box('Garden_stepping_stone','site',[.62,.62,.6],x,G0-.005,z-.4,.45,.02,.8);}
 }
 else{box('Cobble_driveway','site',C.granite,-5.2,P0-.06,-7,5,.06,25.8);box('Cobble_passage','site',C.granite,-.2,P0-.06,pz0,8.4,.06,pz1-pz0);
- box('Driveway_kerb','site',[.62,.63,.62],-5.32,P0-.075,-7,.12,.1,25.8);box('Driveway_kerb_end','site',[.62,.63,.62],-5.32,P0-.075,18.8,5.12,.1,.12);}
+ driveWiden(()=>P0,P0-.06);driveKerb(()=>P0+.025,P0-.075);}
 // Level entrance: slot drains right in front of the entrance and technical doors (to the soakaway), paving falls 2 % away from the doors.
 if(siteMode==='level')for(const [x0,x1,z0,z1] of [[3.1,5.1,12.25,12.39],[5.7,6.9,15.82,15.96]]){box('Passage_drain','site',[.11,.11,.12],x0,PP-.002,z0,x1-x0,.0035,z1-z0);
  for(let x=x0+.02;x<x1-.015;x+=.03)box('Passage_drain_bar','site',[.45,.46,.47],x,PP+.0016,z0+.018,.012,.0008,z1-z0-.036);}
@@ -1904,7 +1982,7 @@ if($('drain').checked)drainLayer('o');
 // Eye-level views only: lawn on to the horizon around the modelled plot (just under the plot surface, so it never shows through).
 if(!TERRAIN)box('Horizon','horizon',C.grass,-300,G0-.03,-300,600,.01,600);   // with teren/ the terrain runs to the horizon
 // Heat pump noise after C2: the 25 dB sound pressure contour, a circle of about 10 m around the unit, as an orange dashed line on the surface.
-if($('tcNoise').checked){const cx=1.77,cz=19.3,R=10,n=80,full=terraceMode==='full',yAt=(x,z)=>x<-.2&&x>-5.2&&z<18.8?driveY(z)+.004:full&&x>8.2&&x<11.5&&z>-.25&&z<18.8?.204:G0+.004;
+if($('tcNoise').checked){const cx=1.77,cz=19.3,R=10,n=80,full=terraceMode==='full',yAt=(x,z)=>x<-.2&&x>driveEdge(z)&&z<18.8?driveY(z)+.004:full&&x>8.2&&x<11.5&&z>-.25&&z<18.8?.204:G0+.004;
  for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+.6)/n*2*Math.PI,p0=[cx+R*Math.cos(a0),cz+R*Math.sin(a0)],p1=[cx+R*Math.cos(a1),cz+R*Math.sin(a1)];
   if([p0,p1].some(([x,z])=>x<-7.95||x>15.95||z<-6.95||z>26.95))continue;groundStrip('TC_noise_25dB','site',[.93,.58,.12],p0,p1,.09,yAt((p0[0]+p1[0])/2,(p0[1]+p1[1])/2));}}
 // Raw shell: of the interior only the partitions (re-laid in blocks by shellLayer), without its lights; no attic fit-out.
@@ -2029,7 +2107,7 @@ $('slab').onchange=()=>{build();if($('slab').checked&&!eyeMode)camera('slab');sl
 document.querySelectorAll('[data-elf]').forEach(b=>b.onclick=()=>{elekFilter=b.dataset.elf;document.querySelectorAll('[data-elf]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});$('elek').checked=true;build();if(!interiorView&&!eyeMode)camera('interior');$('status').textContent='Elektro: '+b.textContent;});
 {const E=Elektro;$('elekLegend').innerHTML=['light','night','sock','appl','blind','tech','out','ctl','feed','trunk','done'].map(k=>`<span><i style="background:${E.CAT[k].c}"></i>${E.CAT[k].t}</span>`).join('');}
 $('cornerCurtains').onchange=()=>{setCorner(cornerMode);build();if(!eyeMode)setEye('corner');$('status').textContent='Záclony v rohu: '+($('cornerCurtains').checked?'zapnuto':'vypnuto');};
-const siteText={level:'Okolo domu zůstává terén nízko a tmavý sokl je vidět jako dřív. Zvednutý je jen průjezd: u dveří je dlažba na −0,025 (jako v situaci C2 a řezu D1.6), tedy jen 2,5 cm pod podlahou, a do domu i do technické místnosti se jde rovně. Od příjezdovky vede v průjezdu nájezd asi 3 m dlouhý se sklonem 10 %, ke kterému je dlažba spádovaná. Před vstupními i technickými dveřmi je liniový žlab s roštem do vsaku. Na straně zahrady vedou z průjezdu dva široké plovoucí stupně (3 × 12,5 cm) přes celou šířku průjezdu: desky ze světlého betonu jako nášlapné kameny v zahradě, pod nimi tmavá stínová spára a LED pod hranou, stejně jako u schodu terasy. Na ně navazují nášlapné kameny do zahrady. Při terase přes celou stranu domu navazuje průjezd rovnou na palubu.',low:'Dřívější stav modelu: dvůr asi 0,35 m pod podlahou. Před dveřmi by musela být podesta a dva až tři stupně, které by zabraly víc než polovinu hloubky průjezdu (3,7 m) a překážely autu.'};
+const siteText={level:'Okolo domu zůstává terén nízko a tmavý sokl je vidět jako dřív. Zvednutý je jen průjezd: u dveří je dlažba na −0,025 (jako v situaci C2 a řezu D1.6), tedy jen 2,5 cm pod podlahou, a do domu i do technické místnosti se jde rovně. Od příjezdovky vede v průjezdu nájezd asi 3 m dlouhý se sklonem 10 %, ke kterému je dlažba spádovaná. Před vstupními i technickými dveřmi je liniový žlab s roštem do vsaku. Příjezdovka vede po severní straně domu, kde původní terén leží nejníž (podle DMR 5G −0,6 u brány a −0,7 až −0,9 podél domu), takže její vnější okraj stojí 0,5–1,1 m nad původním terénem; projekt kolem domu počítá s navážkou na −0,025. Kvůli otáčení se u technické části šikmo rozšiřuje z 4,5 na 7 m (od 13 m za bránou, plná šířka od 18 m po konec), takže se auto otočí bez najíždění do průjezdu. Od 4 m za bránou ho drží klasické kulaté bílé svahovky („nočníky“) osázené nízkými rostlinami a za technickým štítem zahýbají k rohu domu. Podél jižní cesty, která leží o 1,0–1,3 m výš než podlaha, drží svah stěna ze stejných svahovek (tři řady, 0,6 m) a zahrada je za ní o 0,5 m snížená, takže u cesty vznikne skoro rovný pruh. Na straně zahrady vedou z průjezdu dva široké plovoucí stupně (3 × 12,5 cm) přes celou šířku průjezdu: desky ze světlého betonu jako nášlapné kameny v zahradě, pod nimi tmavá stínová spára a LED pod hranou, stejně jako u schodu terasy. Na ně navazují nášlapné kameny do zahrady. Při terase přes celou stranu domu navazuje průjezd rovnou na palubu.',low:'Dřívější stav modelu: dvůr asi 0,35 m pod podlahou. Před dveřmi by musela být podesta a dva až tři stupně, které by zabraly víc než polovinu hloubky průjezdu (3,7 m) a překážely autu.'};
 const setSite=m=>{siteMode=m;document.querySelectorAll('[data-site]').forEach(x=>{x.classList.toggle('active',x.dataset.site===m);x.setAttribute('aria-pressed',String(x.dataset.site===m));});$('siteDescription').textContent=siteText[m];};setSite(siteMode);
 document.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{setSite(b.dataset.site);build();$('status').textContent='Terén: '+b.textContent;});
 // Panel groups: which ones are open is remembered in this browser only.

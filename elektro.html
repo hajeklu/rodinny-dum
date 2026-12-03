@@ -367,7 +367,8 @@ function drawOut(){const s=$('out');s.replaceChildren();Dum.defs(s);const K=25,X
  el(s,'text',{x:24,y:57,'font-size':12,fill:A.sub},'Pohled shora · nahoře příjezdovka, dole terasa, vlevo silnice a brána · měřítko asi 1 : 200');
  el(s,'rect',{x:804,y:18,width:76,height:30,rx:6,fill:A.ink});el(s,'text',{x:842,y:38,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#fff'},'E-03');
  // ground, driveway, passage, house, terrace
- R(-7,12.7,-7.6,24.6,{fill:'#eef2ec'});R(-5.2,-.2,-7.0,18.7,{fill:'#dcdedf',stroke:'#c3c7c9'});R(-.2,8.5,12.1,15.9,{fill:'#e9e7e2',stroke:'#c9c4b8','stroke-dasharray':'5 4'});
+ R(-8,12.7,-7.6,24.6,{fill:'#eef2ec'});el(s,'polygon',{points:P([[-7,-5.2],[6,-5.2],[11,-7.7],[18.8,-7.7],[18.8,-.2],[-7,-.2]]),fill:'#dcdedf',stroke:'#c3c7c9'});   // driveway widened at its end (3. 12. 2026)
+ R(-.2,8.5,12.1,15.9,{fill:'#e9e7e2',stroke:'#c9c4b8','stroke-dasharray':'5 4'});
  R(8.5,11.8,-.25,6.75,{fill:'#e7d6bd',stroke:'#c99a5b'});for(const [x0,x1,z0,z1] of [[-.2,8.5,-.2,12.1],[-.2,8.5,15.9,18.7]])R(x0,x1,z0,z1,{fill:'#fbfcfa',stroke:A.wallEdge,'stroke-width':1.4});
  R(1.37,2.47,19.0,19.4,{fill:'#e3e7e4',stroke:'#7d8b83'});T(19.2,1.1,'TČ',{'font-size':10,'font-weight':700});
  el(s,'circle',{cx:X(22.9),cy:Y(9.9),r:.9*K,fill:'#fff',stroke:'#7d8b83'});T(22.9,9.95,'ČOV',{'font-size':10,'font-weight':700});
