@@ -334,7 +334,7 @@ function slatsOn(){return wallDecor==='slats'&&woodPlan()==='orig';}
 function passWall(){const b=document.querySelector('[data-passwall].active');return b?b.dataset.passwall:'plaster';}   // default since 30. 11. 2026: white house wall in the passage ('tech')
 function frontGable(){const b=document.querySelector('[data-frontgable].active');return b?b.dataset.frontgable:'boards';}   // look of the front gable timber
 function soffitMode(){const b=document.querySelector('[data-soffit].active');return b?b.dataset.soffit:'timber';}   // anthracite tried on 3. 12. 2026, timber kept
-// Soffit and verge boards: the cladding boards, or the same boards painted anthracite (matte, slight tone shift per board) so the roof
+// Soffit, verge and eave boards (the verge board's upper half is clad in flashing): the cladding boards, or the same boards painted anthracite (matte, slight tone shift per board) so the roof
 // with its underside reads as one dark shape over the white house.
 function soffitColor(i){if(soffitMode()!=='dark')return timber(i);const v=[-.006,.004,0,.006,-.002][i%5];return [.15+v,.16+v,.17+v];}
 function soffitBacking(){return soffitMode()==='dark'?[.07,.07,.08]:[.20,.16,.12];}
@@ -607,7 +607,9 @@ if(side===1){const top=xx,bot=xx+w,ac=[.2,.21,.22];roofBox('Roof_window_awning_b
   for(const [a,b] of [[z-.008,z+.012],[z+d-.012,z+d+.008]])roofBox('Roof_window_awning_rail',top+.035,bot-.015,a,b,.125+up,.142+up,ac);
   roofBox('Roof_window_awning_bar',bot-.04,bot-.015,z-.008,z+d+.008,.13+up,.15+up,ac);}}
 }
-// Thin charcoal verge flashing; the rest of the roof edge is timber like the soffit, so the edge reads slimmer.
+// Verge: the charcoal krajovka over the tile edge and, since 3. 12. 2026, a second sheet of the same anthracite tucked under it that clads
+// the upper half of the verge board and ends in a drip, so the top of the board in the gable stays out of rain and sun; the lower half of
+// the board stays timber like the soffit (earlier all of it showed under a thin krajovka; a sheet down past the soffit was tried the same day).
 const flash=[.16,.18,.19];
 // Fireplace chimney (D1.5 'krbový komín', D1.7 KO: plastered brick, white) over the flue on the HS slope, about 1.1 m from the ridge:
 // from the attic ceiling through the roof up to about ridge level as in D1.7, with a concrete cap, the liner tip and a flashing collar.
@@ -632,7 +634,11 @@ if(side===1){const cx0=5.27,cx1=5.65,cz0=5.2,cz1=5.6,top=RIDGE+.15+.38;
  // Brackets: a slim leg from the tile to the front of the tread and a strut from the support tile behind it, every ~0.65 m.
  for(const z of [pz0+.05,(pz0+pz1)/2,pz1-.05]){const xf=px0+pd-.035;pipe('Roof_platform_bracket','roof',pc,[xf,h(xf)+.012+up,z],[xf,py,z],.009,6);
   pipe('Roof_platform_bracket','roof',pc,[px0+.01,h(px0+.01)+.012+up,z],[xf,py-.01,z],.009,6);pipe('Roof_platform_bracket','roof',pc,[px0+.01,py-.004,z],[xf,py-.004,z],.009,6);}}
-for(const [za,zb,lipA,lipB] of [[z0-.022,z0,z0,z0+.06],[z1,z1+.022,z1-.06,z1]]){roofBox('Verge_flashing',x0,x1,za,zb,-.12,.04+up,flash);roofBox('Verge_flashing_lip',x0,x1,lipA,lipB,.026+up,.04+up,flash);roofBox('Verge_timber_fascia',x0,x1,za+.004,zb-.004,-.32,-.12,soffitColor(2));}
+for(const [za,zb,lipA,lipB,s] of [[z0-.022,z0,z0,z0+.06,-1],[z1,z1+.022,z1-.06,z1,1]]){const o=s<0?za:zb,Z=(p,q)=>[Math.min(p,q),Math.max(p,q)];   // o: outer face of the krajovka, s: outwards
+ roofBox('Verge_flashing',x0,x1,za,zb,-.12,.04+up,flash);roofBox('Verge_flashing_lip',x0,x1,lipA,lipB,.026+up,.04+up,flash);
+ roofBox('Verge_timber_fascia',x0,x1,...Z(o-s*.005,o-s*.019),-.32,-.12,soffitColor(2));   // the verge board; its lower half stays timber under the sheet
+ roofBox('Verge_flashing_fascia',x0,x1,...Z(o-s*.003,o-s*.005),-.22,-.08,flash);   // the sheet under the krajovka: tucked 4 cm behind it, 3 mm back from its face, down over the upper half of the board
+ roofBox('Verge_flashing_drip',x0,x1,...Z(o+s*.012,o-s*.005),-.226,-.22,flash);}   // drip kicked 15 mm out past the sheet, so the water falls clear of the board below
 roofBox('Ridge_cap',side===0?A-.16:A,side===0?A:A+.16,z0-.022,z1+.022,.026+up,.05+up,flash);
 // Half-round 150 mm gutter hung in front of the eave: rolled front bead, raised back edge, drip flashing
 // from the tiles, hooks about every 0.9 m, end caps and an outlet over every downpipe.
