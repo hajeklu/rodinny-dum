@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Průvodce zděním · Dům Hájek</title>
+<meta name="description" content="Průvodce svépomocným zděním hrubé stavby domu Hájek z tvárnic SOLBET 300 na lepidlo: pořadí prací, nejzávažnější chyby, postup od zaměření desky po štíty a příčky, tolerance, drážky, počasí a denní checklist.">
+<meta name="robots" content="noindex,nofollow">
+<script src="./nav.js" defer></script>
+<style>
+:root{font:15.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26352f;background:#f1f4f0;
+  --ink:#26352f;--muted:#66756b;--green:#264b39;--green2:#24533d;--line:#d8dfd9;--soft:#eef3ef;
+  --warn-bg:#fff1eb;--warn-line:#e6b9a8;--warn-ink:#6d3a2b;--warn-dot:#c0532f;
+  --note-bg:#fbf6ea;--note-line:#e2d4b7;--note-ink:#5a4a26;--ok-bg:#e6f1e8}
+*{box-sizing:border-box}body{margin:0;background:#f1f4f0}a{color:var(--green2)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px clamp(16px,4vw,46px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#64766b}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.13;margin:7px 0;color:#1f332a}
+header p{color:#69776f;margin:0;font-size:13px}
+.shell{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px);display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:16px;font-size:13.5px}
+.toc b{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#64766b;margin:0 0 8px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:t}
+.toc a{display:block;text-decoration:none;color:#34483d;padding:6px 10px;border-radius:7px;border-left:2px solid transparent}
+.toc a:hover{background:#e4ece5}.toc a.on{background:#fff;border-left-color:var(--green);color:var(--green);font-weight:650}
+.toc .tools{margin-top:14px;display:grid;gap:6px}
+.btn{font:inherit;font-size:13px;cursor:pointer;border:1px solid #cad6cc;background:#fff;color:#284638;border-radius:8px;padding:8px 12px;text-align:left}
+.btn:hover{background:var(--soft)}
+main{min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:#64766b;text-transform:uppercase;font-weight:700}
+.lead{font-size:16.5px;max-width:820px;margin:6px 0 16px;color:#3f5047}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.chip{border-radius:999px;background:#e4ece5;color:#375443;padding:6px 11px;font-size:12.5px}
+section{scroll-margin-top:16px}
+.card{background:#fff;border:1px solid #dce4dd;border-radius:14px;padding:clamp(16px,2.4vw,28px);margin:20px 0;box-shadow:0 5px 20px #1b352309}
+h2{font-size:clamp(20px,2.6vw,26px);line-height:1.2;margin:0 0 6px;color:#23382d}
+h3{font-size:16.5px;margin:20px 0 8px;color:#294636}
+.desc{margin:0 0 16px;color:var(--muted);font-size:14px;max-width:820px}
+p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:22px}li{margin:4px 0}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 4px}
+.rule div{background:var(--green);color:#fff;border-radius:12px;padding:14px 16px}
+.rule b{display:block;font-size:15px;margin-bottom:3px}.rule span{font-size:13px;opacity:.9}
+/* stop cards */
+.stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:s}
+.stop{position:relative;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:13px 15px 13px 54px;color:var(--warn-ink);font-size:14px}
+.stop::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--warn-dot);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.stop b{display:block;color:#4f2416;font-size:15px;margin-bottom:2px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:#cfdcd2}
+.tl li{position:relative;padding:4px 0 12px 42px;margin:0}
+.tl li::before{content:"";position:absolute;left:6px;top:9px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--green)}
+.tl li.gate::before{background:var(--warn-dot);border-color:var(--warn-dot)}
+.tl b{color:#23382d}.tl .when{font-size:12.5px;color:var(--muted)}
+.gatetag{display:inline-block;font-size:11.5px;font-weight:650;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+/* checklists */
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+.checks h3{grid-column:1/-1;margin:14px 0 2px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.checks label:hover{background:var(--soft)}
+.checks input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.checks input:checked+span{color:#7c8a81;text-decoration:line-through;text-decoration-color:#9fb0a4}
+.progress{font-size:13px;color:var(--muted);margin:4px 0 0}
+/* tables */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e4e9e5;vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#526359;background:#f6f8f5}
+td:first-child{font-weight:650;color:#2f4539}
+.num td:not(:first-child){font-variant-numeric:tabular-nums}
+/* steps */
+.step{border-top:1px solid #e4e9e5;padding-top:20px;margin-top:22px}
+.step:first-of-type{border-top:0;padding-top:4px;margin-top:8px}
+.sh{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
+.sn{flex:none;width:38px;height:38px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.sh h3{margin:2px 0 0;font-size:18px}.sh .when{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:1px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.box{border-radius:10px;padding:11px 14px;margin:10px 0;font-size:14px}
+.box b:first-child{display:block;margin-bottom:2px}
+.pozor{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}.pozor b{color:#4f2416}
+.kontrola{background:var(--ok-bg);border:1px solid #c6dccb;color:#24533d}.kontrola b{color:#1e4632}
+.tip{background:var(--note-bg);border:1px solid var(--note-line);color:var(--note-ink)}.tip b{color:#42351d}
+.box ul{margin:4px 0 0;padding-left:18px}.box li{margin:2px 0}
+figure{margin:6px 0 0;max-width:760px}figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid #e2e8e2;border-radius:10px}
+svg text{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#2f4539}
+svg .h{font-weight:700;font-size:13px}svg .s{font-size:11px;fill:#5d6c62}svg .w{fill:#7a2f1a;font-weight:650}
+svg .halo{paint-order:stroke;stroke:#fbfcfa;stroke-width:3.5px;stroke-linejoin:round}
+svg .blk{fill:#f4f6f2;stroke:#6f8576;stroke-width:1.2}svg .blk2{fill:#dfeadf;stroke:#4f6d59;stroke-width:1.6}
+svg .slab{fill:#dfe2de;stroke:#8d978f}svg .hi{fill:none;stroke:#1f2622;stroke-width:3}
+svg .mortar{fill:#e9d7ad;stroke:#b39553}svg .laser{stroke:#c0392b;stroke-width:1.6;stroke-dasharray:7 5}
+svg .lead{stroke:#6f7d74;stroke-width:1;fill:none}svg .bad{stroke:#c0392b;stroke-width:2.4;stroke-dasharray:6 4}
+svg .steel{fill:#8b97a1;stroke:#4c5862;stroke-width:1.2}svg .conc{fill:#cfc9bc;stroke:#8a8270}
+svg .void{fill:#e8f3f6;stroke:#3d8aa0;stroke-dasharray:5 4}svg .soft{fill:#f7e08a;stroke:#b99a2a}
+svg .panel{fill:#c9ced2;stroke:#7d868c}svg .tie{stroke:#26323a;stroke-width:3;fill:none;stroke-linecap:round}
+.figscroll{overflow-x:auto}.figscroll svg{min-width:560px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:14px}
+.gloss div{padding:8px 0;border-bottom:1px solid #edf0ed}.gloss b{color:#23382d}
+footer{margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line);color:#738078;font-size:12.5px}
+.daily{columns:3 220px;column-gap:24px}
+.daily h3{margin-top:0;break-after:avoid}.daily .grp{break-inside:avoid;margin-bottom:14px}
+.daily label{display:flex;gap:9px;align-items:flex-start;font-size:14px;padding:4px 0}
+.daily input{width:17px;height:17px;margin:3px 0 0;flex:none;accent-color:var(--green)}
+.daily input:checked+span{color:#7c8a81;text-decoration:line-through;text-decoration-color:#9fb0a4}
+@media(max-width:980px){.shell{grid-template-columns:minmax(0,1fr)}.toc{position:static;background:#fff;border:1px solid #dce4dd;border-radius:12px;padding:12px}.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.toc .tools{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.stops,.checks,.cols,.two,.gloss,.rule{grid-template-columns:minmax(0,1fr)}.toc ol{grid-template-columns:minmax(0,1fr)}}
+@media print{body,:root{background:#fff}.toc,nav{display:none!important}.shell{display:block;padding:0;max-width:none}.card{box-shadow:none;border:0;padding:6mm 0;margin:0;break-inside:auto}.step,.stop,.box,figure,.grp,tr{break-inside:avoid}h2{break-after:avoid}svg,.stop,.rule div,.sn,.box{print-color-adjust:exact;-webkit-print-color-adjust:exact}.figscroll svg{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">Krásný Les · rodinný dům Hájek</div>
+    <h1>Průvodce zděním hrubé stavby</h1>
+    <p>Svépomocné zdění z tvárnic SOLBET 300 na lepidlo: pořadí prací, postup a chyby, kterým se vyhnout</p>
+  </div>
+  <nav data-nav="zdeni"></nav>
+</header>
+
+<div class="shell">
+<aside class="toc" aria-label="Obsah">
+  <b>Obsah</b>
+  <ol>
+    <li><a href="#uvod">Úvod a hlavní pravidla</a></li>
+    <li><a href="#chyby">Deset závažných chyb</a></li>
+    <li><a href="#poradi">Pořadí prací</a></li>
+    <li><a href="#pripravy">Než se začne</a></li>
+    <li><a href="#naradi">Nářadí a pomůcky</a></li>
+    <li><a href="#postup">Postup krok za krokem</a></li>
+    <li><a href="#lat">Výšky řad</a></li>
+    <li><a href="#tolerance">Kontroly a tolerance</a></li>
+    <li><a href="#drazky">Drážky a prostupy</a></li>
+    <li><a href="#pocasi">Počasí a ochrana</a></li>
+    <li><a href="#bezpecnost">Bezpečnost</a></li>
+    <li><a href="#statik">Pro statika a dozor</a></li>
+    <li><a href="#denne">Denní checklist</a></li>
+    <li><a href="#slovnicek">Slovníček</a></li>
+  </ol>
+  <div class="tools">
+    <button class="btn" type="button" id="printBtn">Vytisknout</button>
+    <button class="btn" type="button" id="resetBtn">Zrušit zaškrtnutí</button>
+  </div>
+</aside>
+
+<main>
+<section id="uvod">
+  <div class="eyebrow">Hrubá stavba · zdění od jara 2027</div>
+  <p class="lead">Tohle není učebnice zednictví. Je to postup pro náš dům: obvodové zdi z tvárnic SOLBET 590 × 240 × 300 s perem a drážkou (třída 500, v DSP P4-500), celoplošně na tenkovrstvé lepidlo, 11 řad a místo 12. řady železobetonový věnec. Na věnci jsou stropní panely, v podkroví nadezdívka o 4 řadách s věncem a štíty. Přesné polohy kusů, otvorů a překladů jsou v ostatních podkladech. Tady je, jak a v jakém pořadí to udělat.</p>
+  <div class="chips">
+    <span class="chip">řada 240 + 2 mm lepidla = 242 mm</span>
+    <span class="chip">první řada 255 mm na vyrovnávací maltě</span>
+    <span class="chip">výšková nula = vršek hrubé desky</span>
+    <span class="chip">podlaha 240 mm nad deskou</span>
+    <span class="chip">zdivo na hraně desky 8,3 × 11,9 m</span>
+  </div>
+  <div class="rule">
+    <div><b>1 · Rovná první řada</b><span>Je to jediné místo, kde se dá vyrovnat deska. Lepidlo nad ní už nic nevyrovná.</span></div>
+    <div><b>2 · Lepidlo celoplošně a převazba</b><span>Lepidlo po celé šířce zdi, spáry posunuté aspoň o 10 cm, rohy provázané.</span></div>
+    <div><b>3 · Nic nezakrýt bez kontroly</b><span>Výztuž, kotvy, polštáře a překlady zkontrolovat a vyfotit dřív, než zmizí v betonu.</span></div>
+  </div>
+</section>
+
+<section id="chyby" class="card">
+  <h2>Deset chyb, které se později těžko opravují</h2>
+  <p class="desc">Většina drobností se dá opravit omítkou nebo broušením. Těchhle deset ne, nebo jen bouráním. Když si u některé nebudete jistí, zastavte a zeptejte se dozoru nebo statika.</p>
+  <div class="stops">
+    <div class="stop"><b>Křivá první řada</b>Lepidlo má 1 až 3 mm a nerovnost nevyrovná. Co uteče v první řadě, táhne se až pod věnec a panely.</div>
+    <div class="stop"><b>Zeď bez hydroizolace pod sebou</b>Asfaltový pás proti vodě a radonu musí ležet pod zdí dřív, než se začne zdít. Dodatečně se pod zeď nedostane.</div>
+    <div class="stop"><b>Chybí převazba</b>Svislé spáry nad sebou a neprovázané rohy rozdělí zeď na samostatné sloupky, které praskají. Posun musí být aspoň 10 cm, ideálně půl tvárnice.</div>
+    <div class="stop"><b>Špatné lepidlo nebo zdění v mrazu</b>Lepidlo jen v pruzích, zatuhlé lepidlo ředěné vodou, zdění na zmrzlé nebo mokré tvárnice. Spoj pak nedrží.</div>
+    <div class="stop"><b>Špatně uložený překlad</b>Obráceně uložený (nápis SOLBET patří ven), s krátkým uložením nebo podložený kousky tvárnic. Konce IPE 240 patří na betonové polštáře, ne na tvárnice.</div>
+    <div class="stop"><b>Výška otvorů bez podlahy</b>Okna a dveře se měří od hotové podlahy, která je 240 mm nad hrubou deskou. Kdo měří od desky, má dveře o 24 cm nižší.</div>
+    <div class="stop"><b>Věnec bez kontroly výztuže</b>Před betonáží musí výztuž zkontrolovat dozor a zapsat ji do deníku: průměry, přesahy v rozích, krytí, kotvy a chráničky.</div>
+    <div class="stop"><b>Příčky natěsno pod stropem</b>Strop se prohne a příčka praskne, nebo začne nést strop. Příčky se zdí až po stropu a nahoře mají 10–20 mm pružnou spáru.</div>
+    <div class="stop"><b>Sekání do nosných prvků</b>Hluboké vodorovné drážky v nosné zdi, vrtání do překladů, věnců a předpjatých panelů. Prostupy se plánují předem.</div>
+    <div class="stop"><b>Štít ve větru a nezakryté zdivo</b>Vysoký štít bez krovu je jako plachta, zdí se těsně před krovem a rozepře se. Koruny zdí se každý večer a přes zimu zakrývají.</div>
+  </div>
+</section>
+
+<section id="poradi" class="card">
+  <h2>Pořadí prací</h2>
+  <p class="desc">Červené body jsou kontroly. Za ně se nepokračuje, dokud nejsou hotové a zapsané ve stavebním deníku (nejlépe i s fotkami).</p>
+  <ol class="tl">
+    <li class="gate"><b>Připraveno ke zdění</b><span class="gatetag">kontrola</span><br><span class="when">Statik odpověděl na otevřené body, je výkres výztuže věnců, materiál je na stavbě, deska je zaměřená a hydroizolace leží.</span></li>
+    <li><b>První řada obvodu a nosných stěn P7, P9</b><br><span class="when">Na vyrovnávací maltě podle nivelace. Do druhého dne nechat zatuhnout.</span></li>
+    <li class="gate"><b>Kontrola první řady</b><span class="gatetag">kontrola</span><br><span class="when">Výška po obvodu, rozměry, úhlopříčky, polohy otvorů. Teď je poslední levná příležitost něco posunout.</span></li>
+    <li><b>Řady 2 až 8</b><br><span class="when">Obvod, P7 a P9 současně, rohy o 2–3 řady napřed. ZB roh u FIX a HS betonovat postupně.</span></li>
+    <li><b>9. řada: O2 a O3</b><br><span class="when">Betonové polštáře pod konce IPE, dvojice IPE 240 nad okny (výška podle zvoleného rámu, viz Překlady a věnec).</span></li>
+    <li><b>10. řada</b><br><span class="when">Na jejím vršku končí hrubé otvory malých oken a dveří.</span></li>
+    <li><b>11. řada: překlady SOLBET NS</b><br><span class="when">NS 140 nad malými okny a dveřmi, nad vchodem D1 železobetonový překlad (NS 230 je na jeho otvor krátký). Polštáře pod IPE nad HS, FIX a průjezdem.</span></li>
+    <li class="gate"><b>Věnec místo 12. řady</b><span class="gatetag">kontrola výztuže</span><br><span class="when">Bednění, výztuž, IPE nad HS, FIX a průjezdem, chráničky. Betonovat až po kontrole dozoru.</span></li>
+    <li><b>Zrání věnce, pak stropní panely</b><br><span class="when">Panely klade výrobce jeřábem podle kladečského plánu, až věnec dosáhne pevnosti (termín určí výrobce panelů). Potom ucpávky, výztuž spár, horní věnce a ztužidla v jedné betonáži.</span></li>
+    <li class="gate"><b>Nadezdívka a věnec nadezdívky</b><span class="gatetag">kontrola výztuže a kotev</span><br><span class="when">4 řady po obvodu, věnec obchází rohy. Kotvy pozednice osadit před betonáží.</span></li>
+    <li><b>Štíty</b><br><span class="when">Až těsně před krovem, seříznout do sklonu 45°, dočasně rozepřít. Balkonové dveře mají překlad NS 140 v 11. řadě štítu.</span></li>
+    <li><b>Krov a střecha</b><br><span class="when">Teprve s krovem jsou štíty stabilní.</span></li>
+    <li><b>Příčky</b><br><span class="when">Přízemí po stropu, s pružnou spárou nahoře. Podkroví až po parozábraně na stropě podkroví (studená půda).</span></li>
+  </ol>
+  <div class="box tip"><b>Kolik to zabere (hrubý odhad)</b>Obvod přízemí má asi 123 m² zdi, tedy asi 860 tvárnic. Dva lidé bez praxe zvládnou zhruba 8–12 m² za den, takže počítejte se 2–3 týdny včetně první řady. Věnec s bedněním a výztuží zabere asi týden a pak zraje, nadezdívka a štíty další 1–2 týdny. Na první řadu si vyhraďte celý klidný den.</div>
+</section>
+
+<section id="pripravy" class="card">
+  <h2>Než se začne</h2>
+  <p class="desc">Zaškrtávání se pamatuje v tomhle prohlížeči. Co tady chybí, to se uprostřed zdění špatně dohání.</p>
+  <div class="checks" data-group="prep">
+    <h3>Podklady a lidé</h3>
+    <label><input type="checkbox" data-k="p1"><span>Statik potvrdil otevřené body ze sekce <a href="#statik">Pro statika a dozor</a>.</span></label>
+    <label><input type="checkbox" data-k="p2"><span>Je výkres výztuže věnců (dolní, horní, nadezdívka), ztužidel a ZB rohu a podle něj seznam oceli.</span></label>
+    <label><input type="checkbox" data-k="p3"><span>Stavební dozor zná harmonogram a ví, kdy přijít na kontrolu výztuže. Stavební deník je na stavbě.</span></label>
+    <label><input type="checkbox" data-k="p4"><span>Okna a vstupní dveře jsou vybrané: rozměr rámu, montážní systém (podkladní profil, PUR profil) a vůle. Hrubé otvory se dělají podle nich.</span></label>
+    <label><input type="checkbox" data-k="p5"><span>Vnitřní dveře mají známé polohy, šířky a výšky (DSP to chce před zděním příček).</span></label>
+    <label><input type="checkbox" data-k="p6"><span>Elektro, voda, kanalizace a rekuperace: víme, kudy půjdou věncem a zdmi, a chráničky jsou připravené.</span></label>
+    <h3>Deska a izolace</h3>
+    <label><input type="checkbox" data-k="d1"><span>Deska je změřená nivelací v rozích a po obvodu po 1–2 m. Známe nejvyšší bod.</span></label>
+    <label><input type="checkbox" data-k="d2"><span>Rozměry a úhlopříčky odpovídají desce 8,3 × 11,9 m a líc zdí je vytyčený.</span></label>
+    <label><input type="checkbox" data-k="d3"><span>Hydroizolační pás (SBS s protiradonovou ochranou) leží, spoje jsou svařené, prostupy mají manžety a pás má přesahy na napojení.</span></label>
+    <label><input type="checkbox" data-k="d4"><span>Vývody v desce (kanalizace, chráničky) nevycházejí pod zdí ani v otvoru.</span></label>
+    <h3>Materiál a stavba</h3>
+    <label><input type="checkbox" data-k="m1"><span>Tvárnice jsou zkontrolované: třída 500 (P4-500), 590 × 240 × 300, počet palet sedí, nejsou poškozené.</span></label>
+    <label><input type="checkbox" data-k="m2"><span>Palety stojí na rovném a pevném podkladu a jsou zakryté. Lepidlo a malta leží v suchu na paletě.</span></label>
+    <label><input type="checkbox" data-k="m3"><span>Překlady leží naplocho na podkladcích a značení horní strany je vidět.</span></label>
+    <label><input type="checkbox" data-k="m4"><span>Pro P7 a P9 jsou tvárnice 240 (SOLBET 500 se ve 250 ani 200 nedělá).</span></label>
+    <label><input type="checkbox" data-k="m5"><span>Nákladní auto s HDS a později jeřáb na panely mají kudy přijet a kde stát. V březnu bývá rozbahněno.</span></label>
+    <label><input type="checkbox" data-k="m6"><span>Je lešení s podlahami a zábradlím, elektřina, voda a fólie na zakrývání.</span></label>
+  </div>
+  <p class="progress" data-progress="prep"></p>
+</section>
+
+<section id="naradi" class="card">
+  <h2>Nářadí a pomůcky</h2>
+  <p class="desc">Drahé přístroje (laser, nivelační přístroj, elektrická pila na pórobeton) se vyplatí půjčit. Zbytek se hodí i na další stavbu.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Nářadí</th><th>K čemu</th><th>Tip</th></tr></thead>
+    <tbody>
+      <tr><td>Rotační laser nebo nivelační přístroj s latí</td><td>výšky první řady, kontrola řad a věnce</td><td>půjčit; ověřit, že měří na ±1–2 mm</td></tr>
+      <tr><td>Vodováha 2 m a krátká 40–60 cm</td><td>vodorovnost a svislost každé tvárnice, řady i ostění</td><td>dlouhou na řadu, krátkou na tvárnici</td></tr>
+      <tr><td>Zednická šňůra, rohové profily nebo háčky</td><td>líc a výška řady mezi rohy</td><td>šňůru napnout na horní hraně každé řady</td></tr>
+      <tr><td>Gumová palice (bílá)</td><td>dosazení tvárnice do lepidla</td><td>ocelové kladivo tvárnici rozbije, černá guma špiní</td></tr>
+      <tr><td>Zubová lžíce SOLBET 300 mm</td><td>lepidlo v celé šířce zdi</td><td>šířka lžíce = šířka zdi; na 150 a 240 vlastní lžíce</td></tr>
+      <tr><td>Brusné hladítko SOLBET</td><td>přebroušení každé řady do roviny</td><td>prach potom smést</td></tr>
+      <tr><td>Pila na pórobeton</td><td>dořezy a šikmé řezy štítů</td><td>elektrickou půjčit, ruční na drobnosti; řezat podle úhelníku</td></tr>
+      <tr><td>Velký úhelník, metr, tužka</td><td>pravé úhly řezů a rohů</td><td></td></tr>
+      <tr><td>Míchadlo s vrtačkou, kbelíky, odměrka</td><td>lepidlo a malta</td><td>vodu vždy odměřit podle pytle</td></tr>
+      <tr><td>Zednická lžíce a hliníková lať 2 m</td><td>vyrovnávací malta první řady</td><td></td></tr>
+      <tr><td>Smetáček, rozprašovač s vodou</td><td>prach z tvárnic, vlhčení v teple</td><td></td></tr>
+      <tr><td>Zednická lať s řadami</td><td>výška každé řady</td><td>vyrobit z latě podle tabulky <a href="#lat">Výšky řad</a></td></tr>
+      <tr><td>Ochranné pomůcky</td><td>brýle, respirátor FFP2/FFP3, rukavice, helma, pevná obuv</td><td>prach z pórobetonu obsahuje křemen, lepidlo je cementové</td></tr>
+      <tr><td>Lešení, kolečko, rudl, plachty</td><td>práce ve výšce, doprava materiálu, zakrytí</td><td>lešení nepřetěžovat celou paletou</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="postup" class="card">
+  <h2>Postup krok za krokem</h2>
+  <p class="desc">Ke každému kroku je napsáno, na co si dát pozor a jak poznat, že je hotový dobře. Postup se drží pokynů výrobce SOLBET. Kde SOLBET nic neuvádí (převazba, tolerance, drážky), jsou to běžná pravidla pro pórobeton. Přesné rozměry a polohy jsou v odkazovaných stránkách.</p>
+
+  <div class="step">
+    <div class="sh"><div class="sn">1</div><h3>Zaměřit desku a vytyčit zdi<span class="when">den nebo dva před zděním</span></h3></div>
+    <ul>
+      <li>Nivelací změřte výšku desky v rozích, u otvorů a po obvodu po 1–2 m a zapište ji do náčrtu. Najděte nejvyšší bod.</li>
+      <li>Zkontrolujte rozměry a úhlopříčky. Obvodové zdi lícují s hranou desky 8,3 × 11,9 m.</li>
+      <li>Na desku si šňůrou nebo křídou vyznačte líc zdí, hrany hrubých otvorů (FIX, HS, D1, D2, průjezd) a nosné stěny P7 a P9. Kusy první řady a dořezy jsou rozkreslené na stránce <a href="zalozeni-zdiva.html">První řada zdiva</a>.</li>
+      <li>Ověřte, že vývody v desce nejsou pod zdí ani v otvoru.</li>
+    </ul>
+    <div class="box pozor"><b>Pozor</b>Když je mezi nejvyšším a nejnižším bodem desky víc než asi 30 mm, poraďte se před zděním. Vyrovnávací malta má omezenou tloušťku (údaj na pytli).</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">2</div><h3>Hydroizolace pod zdí<span class="when">před první tvárnicí</span></h3></div>
+    <ul>
+      <li>Podle DSP je spodní hydroizolace asfaltový pás modifikovaný SBS s protiradonovou ochranou. Zeď stojí na něm a SOLBET chce vodorovnou hydroizolaci položenou dřív, než začne první řada.</li>
+      <li>Spoje se svařují, přesahy podle výrobce pásu (obvykle aspoň 100 mm). Na hraně desky nechte pás přečnívat ven (napojení na sokl) a dovnitř (napojení na pás pod podlahou).</li>
+      <li>Pokud se teď pás klade jen pod zdi, musí mít z obou stran dost široké přesahy na pozdější svaření.</li>
+    </ul>
+    <div class="box pozor"><b>Pozor</b>Pás pod zdí se nesmí propíchnout kotvou ani hřebíkem. Pokud izolace na desce ještě není nebo si nejste jistí skladbou, ověřte ji s projektantem dřív, než položíte první tvárnici.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">3</div><h3>První řada: nejdůležitější den stavby<span class="when">celý den, za dobrého počasí, bez spěchu</span></h3></div>
+    <div class="cols">
+      <div>
+        <ul>
+          <li><b>Výška:</b> v nejvyšším bodě desky musí být pod tvárnicí aspoň asi 10 mm malty. Od toho bodu se určí výška vršku první řady pro celý obvod. Podklady počítají s 255 mm (240 tvárnice + 15 malty). Když vyjde jinak, přepočítejte výšky ve <a href="rez-vyska.html">Výškovém řezu</a>.</li>
+          <li><b>Malta:</b> SOLBET předepisuje pro první řadu tradiční cementovou maltu, ne lepidlo. Vyrovná nerovnosti desky a chrání hydroizolaci pod ní. Tloušťka podle pytle malty, obvykle 10 až 30 mm.</li>
+          <li><b>Rohy jako první:</b> rohové tvárnice do malty perem směrem od rohu (tak to uvádí SOLBET), stejně tvárnice u velkých otvorů. Srovnat vodováhou v obou směrech a laserem na výšku.</li>
+          <li><b>Mezi rohy podle šňůry:</b> šňůra na líci a horní hraně, tvárnice pero do drážky. Svislé spáry s perem a drážkou se nelepí, lepí se čela dořezů a styky v rozích.</li>
+          <li><b>Kontrola a broušení:</b> celou řadu přeměřit laserem po asi 1 m, přebrousit brusným hladítkem SOLBET a prach smést smetáčkem.</li>
+          <li><b>Pauza:</b> malta musí zatuhnout, další řady obvykle až druhý den.</li>
+          <li>Ve stejný den založit i P7 a P9 a první kus ZB rohu (výztuž zakotvená do desky podle statika).</li>
+        </ul>
+        <div class="box kontrola"><b>Hotovo dobře, když</b><ul><li>vršek je všude ±1–2 mm proti značce,</li><li>žádná tvárnice se nehoupe,</li><li>rohy mají pravý úhel a vzdálenosti ostění sedí.</li></ul></div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 680 250" role="img" aria-labelledby="f1t">
+          <title id="f1t">Založení první řady na vyrovnávací maltě podle nejvyššího bodu desky</title>
+          <path class="slab" d="M20 160 L160 156 L300 148 L420 136 L540 144 L660 154 L660 236 L20 236 Z"/>
+          <path class="mortar" d="M20 130 L660 130 L660 154 L540 144 L420 136 L300 148 L160 156 L20 160 Z"/>
+          <path class="hi" d="M20 160 L160 156 L300 148 L420 136 L540 144 L660 154"/>
+          <rect class="blk" x="20" y="70" width="146" height="60"/><rect class="blk" x="167" y="70" width="146" height="60"/>
+          <rect class="blk" x="314" y="70" width="146" height="60"/><rect class="blk" x="461" y="70" width="146" height="60"/>
+          <rect class="blk" x="608" y="70" width="52" height="60"/>
+          <text x="93" y="104" text-anchor="middle" class="h">1. řada</text>
+          <line class="laser" x1="8" y1="70" x2="672" y2="70"/>
+          <text x="20" y="58" class="w halo">laser: vršek první řady všude stejně vysoko (výchozí +255)</text>
+          <path class="lead" d="M420 135 L420 186"/><circle cx="420" cy="133" r="3" fill="#c0392b"/>
+          <text x="428" y="186" class="h halo">nejvyšší bod desky</text>
+          <text x="428" y="202" class="s halo">malty aspoň ~10 mm</text>
+          <path class="lead" d="M48 146 L48 196"/>
+          <text x="56" y="196" class="h halo">nižší místa</text>
+          <text x="56" y="212" class="s halo">víc malty, nejvýš podle pytle</text>
+          <text x="236" y="228" class="s halo">černá čára = hydroizolační pás na desce</text>
+        </svg>
+        <figcaption>Schéma, výšky nejsou v měřítku. Řada se zakládá od nejvyššího bodu desky, aby nikde nebyla malta příliš tenká.</figcaption>
+      </figure>
+    </div>
+    <div class="box pozor"><b>Pozor</b>Co se tady nepovede, už nic nevyrovná. Křivou první řadu raději hned rozeberte, dokud malta nezatuhla.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">4</div><h3>Další řady na lepidlo<span class="when">řady 2 až 11</span></h3></div>
+    <div class="cols">
+      <div>
+        <ul>
+          <li><b>Lepidlo:</b> systémové je tenkovrstvé lepidlo SOLBET, v nabídce je místo něj Den Braven QUARTZ PORO. Řiďte se pytlem toho, které se opravdu koupí. Suchou směs sypat do odměřené vody, rozmíchat míchadlem, nechat odstát a znovu promíchat podle pytle. Rozmíchat jen tolik, kolik se zpracuje během doby uvedené na pytli. Zatuhlé lepidlo se znovu neředí vodou.</li>
+          <li><b>Podklad:</b> řadu pod sebou přebrousit a smést prach. Nad +25 °C a ve větru tvárnice navlhčit, jinak lepidlo zatuhne dřív, než se tvárnice položí (SOLBET).</li>
+          <li><b>Nanášení:</b> zubovou lžící SOLBET přes celou šířku zdi, jen na jednu až dvě tvárnice dopředu. SOLBET uvádí spáru nejvýš 3 mm, se systémovou lžící vychází asi 1 mm. Nerovnost se nikdy nevyrovnává silnější vrstvou lepidla, ale broušením.</li>
+          <li><b>Kladení:</b> tvárnici přiložit k sousední pero do drážky, dosadit gumovou palicí dolů a k sousedce. Nesunout ji po lepidle daleko. Vytlačené lepidlo hned stáhnout. Svislé spáry s perem a drážkou se nelepí. Lepí se svislé spáry bez pera a drážky, rohy a řezaná čela, lžící v šířce tvárnice.</li>
+          <li><b>Převazba:</b> spáry posunout proti řadě pod sebou aspoň o 100 mm, ideálně o půl tvárnice (295 mm). V rozích se v každé řadě střídá, která zeď jde přes roh.</li>
+          <li><b>Kontrola:</b> každá tvárnice vodováhou vodorovně i svisle, každá řada podle šňůry, každé asi 3 řady svislost rohů a ostění dlouhou vodováhou a výška podle zednické latě.</li>
+          <li><b>Dořezy:</b> řezat kolmo podle úhelníku a čelo dořezu lepit. Kus kratší než asi 150 mm nedávat do rohu ani k ostění.</li>
+        </ul>
+        <div class="box tip"><b>Kontrola spotřeby lepidla</b>Na 1 560 tvárnic 300 se počítá se 42 pytli lepidla, tedy zhruba pytel na 35–40 tvárnic. Když lepidla ubývá výrazně méně, je spára moc tenká nebo není celoplošná.</div>
+      </div>
+      <figure>
+        <div class="figscroll"><svg viewBox="0 0 680 400" role="img" aria-labelledby="f2t">
+          <title id="f2t">Převazba spár a vazba v rohu</title>
+          <text x="20" y="26" class="h">Správně</text><text x="360" y="26" class="h w">Špatně</text>
+          <rect class="blk" x="20" y="40" width="99" height="40"/><rect class="blk" x="120" y="40" width="99" height="40"/><rect class="blk" x="220" y="40" width="99" height="40"/>
+          <rect class="blk" x="20" y="80" width="49" height="40"/><rect class="blk" x="70" y="80" width="99" height="40"/><rect class="blk" x="170" y="80" width="99" height="40"/><rect class="blk" x="270" y="80" width="49" height="40"/>
+          <rect class="blk" x="20" y="120" width="99" height="40"/><rect class="blk" x="120" y="120" width="99" height="40"/><rect class="blk" x="220" y="120" width="99" height="40"/>
+          <path class="lead" d="M120 166 L120 176 M170 166 L170 176 M120 171 L170 171"/>
+          <text x="20" y="196" class="s">posun aspoň 100 mm,</text><text x="20" y="211" class="s">ideálně půl tvárnice (295 mm)</text>
+          <rect class="blk" x="360" y="40" width="99" height="40"/><rect class="blk" x="460" y="40" width="99" height="40"/><rect class="blk" x="560" y="40" width="99" height="40"/>
+          <rect class="blk" x="360" y="80" width="104" height="40"/><rect class="blk" x="465" y="80" width="99" height="40"/><rect class="blk" x="565" y="80" width="94" height="40"/>
+          <rect class="blk" x="360" y="120" width="99" height="40"/><rect class="blk" x="460" y="120" width="99" height="40"/><rect class="blk" x="560" y="120" width="99" height="40"/>
+          <line class="bad" x1="462" y1="36" x2="462" y2="164"/><line class="bad" x1="562" y1="36" x2="562" y2="164"/>
+          <text x="360" y="196" class="s w">spáry skoro nad sebou: zeď se chová</text><text x="360" y="211" class="s w">jako samostatné sloupky a praská</text>
+          <text x="20" y="246" class="h">Lichá řada: přes roh jde přední zeď</text>
+          <rect class="blk2" x="40" y="260" width="58" height="30"/><rect class="blk" x="99" y="260" width="58" height="30"/><rect class="blk" x="158" y="260" width="58" height="30"/><rect class="blk" x="217" y="260" width="58" height="30"/>
+          <rect class="blk" x="40" y="291" width="30" height="58"/><rect class="blk" x="40" y="350" width="30" height="40"/>
+          <text x="360" y="246" class="h">Sudá řada: přes roh jde boční zeď</text>
+          <rect class="blk2" x="380" y="260" width="30" height="58"/><rect class="blk" x="380" y="319" width="30" height="58"/>
+          <rect class="blk" x="411" y="260" width="58" height="30"/><rect class="blk" x="470" y="260" width="58" height="30"/><rect class="blk" x="529" y="260" width="58" height="30"/><rect class="blk" x="588" y="260" width="58" height="30"/>
+          <text x="90" y="318" class="s">styk s rohovou</text><text x="90" y="332" class="s">tvárnicí lepit</text>
+          <text x="430" y="318" class="s">půdorys, tmavší =</text><text x="430" y="332" class="s">tvárnice přes roh</text>
+        </svg></div>
+        <figcaption>Nahoře pohled na zeď, dole půdorys rohu ve dvou po sobě jdoucích řadách. Schéma, ne v měřítku.</figcaption>
+      </figure>
+    </div>
+    <div class="box pozor"><b>Pozor</b>Lepidlo jen v pruzích nebo v bodech nestačí, DSP předepisuje celoplošné lepení. Lepicí pěnu na nosné zdi nepoužívejte, projekt s ní nepočítá.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">5</div><h3>Rohy, nosné vnitřní stěny a ZB roh<span class="when">souběžně s řadami 1 až 11</span></h3></div>
+    <ul>
+      <li><b>Rohy domu</b> zdít vždy o 2–3 řady napřed a mezi nimi doplňovat podle šňůry. V každé řadě se střídá, která zeď prochází rohem.</li>
+      <li><b>P7 a P9 jsou nosné.</b> Nesou ocelové výměny VM1 a VM2 u schodiště, takže musí stát a být hotové dřív, než přijedou panely. Zdí se současně s obvodem z tvárnic 240 (P9 případně 180). S obvodovou zdí je spojit vazbou nebo kotvami podle statika, pod výměny patří betonový polštář. Viz <a href="stropni-panely.html">Stropní panely</a>.</li>
+      <li><b>ZB roh u FIX a HS</b> je sloup z tvarovek ztraceného bednění, který nese konce IPE nad oběma okny. Svislá výztuž se kotví do desky (vrty a chemická kotva) podle statika. Betonovat postupně po několika řadách a beton propíchat nebo zhutnit, aby v něm nezůstaly dutiny.</li>
+    </ul>
+    <div class="box pozor"><b>Pozor</b>Nosnou vnitřní stěnu nepřizdívat k obvodové jen natupo bez kotev. Na ZB roh nepokládat IPE, dokud beton nevyzrál.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">6</div><h3>Hrubé otvory a parapety<span class="when">průběžně</span></h3></div>
+    <ul>
+      <li><b>Šířka:</b> hrubý otvor = rám okna + montážní vůle (pracovně 20 mm z každé strany, nahoře i dole). Ověřit podle skutečně objednaných oken a montážního systému.</li>
+      <li><b>Výška od hotové podlahy</b>, tedy od desky + 240 mm. Hrubé otvory malých oken a dveří končí na vršku 10. řady a překlad leží v 11. řadě (<a href="preklady.html">Překlady a věnec</a>).</li>
+      <li><b>Ostění svisle:</b> vodováha v každé řadě, šířka nahoře stejná jako dole, úhlopříčky otvoru stejné.</li>
+      <li><b>Parapet:</b> vršek řady pod oknem srovnat řezem nebo broušením na přesnou výšku.</li>
+      <li><b>Široká okna O2 a O3:</b> u pórobetonu se pod parapet širokých oken obvykle vkládá výztuž do vodorovné spáry, která přesahuje ostění. Rohy otvorů jsou místa, kde vznikají trhliny. Ověřit se statikem nebo výrobcem.</li>
+      <li>Okna objednat až podle zaměření hotových otvorů (dodavatel si je zaměří), ne podle výkresu.</li>
+    </ul>
+    <div class="box kontrola"><b>Hotovo dobře, když</b>šířka a výška sedí na +5 / −0 mm (raději o pár milimetrů větší než menší) a úhlopříčky se liší nejvýš asi o 5 mm.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">7</div><h3>Překlady SOLBET NS a ocelové IPE<span class="when">9. a 11. řada, věnec</span></h3></div>
+    <div class="cols">
+      <div>
+        <ul>
+          <li><b>Překlady SOLBET NS</b> jsou vysoké 240 mm jako řada, dlouhé 1 400, 1 600, 2 000 nebo 2 300 mm a široké 120 nebo 180 mm. Do zdi 300 se kladou dva vedle sebe (120 + 180) a spojí se tenkovrstvým lepidlem ve vodorovné i svislé spáře. Ukládají se do lepidla přímo na vršek 10. řady a nic se pod ně nepodkládá. Jsou lehké a osadí se ručně.</li>
+          <li><b>Uložení podle SOLBET:</b> NS 140 a 160 aspoň 200 mm na každé straně, NS 200 a 230 aspoň 250 mm, na obou stranách stejně. Minimální uložení je na překladu vyznačené barevnou značkou.</li>
+          <li><b>Největší otvor:</b> NS 140 na 1 000 mm, NS 160 na 1 200, NS 200 na 1 500 a NS 230 na 1 800. Širší otvor potřebuje železobetonový překlad (do U-tvárnic nebo do bednění).</li>
+          <li><b>Orientace:</b> nápis SOLBET musí být čitelný zvenku. Překlad se neřeže, nevrtá ani nedrážkuje.</li>
+          <li><b>U nás:</b> okna a dveře 1 000 mm mají hrubý otvor 1 040, takže NS 140 leží 180 mm na každé straně a barevná značka zajede asi 20 mm do otvoru. NS 140 zůstává, protože hned nad ním je věnec. SOLBET uvádí, že věnec těsně nad překladem zvyšuje jeho únosnost o 50 %, když je nejvýš o polovinu rozpětí výš, má průřez aspoň 0,025 m², beton aspoň C16/20 a nahoře aspoň 2× Ø 10.</li>
+          <li><b>2× IPE 240</b> jsou nad HS, FIX a průjezdem ve věnci a nad O2 a O3 v úrovni 9. řady. Uložení je jen asi 165 mm na každé straně (u průjezdu 400 mm), proto konce leží na betonových polštářích. Pracovně má polštář výšku 2 řad, délku 600 mm a jde přes celou šířku zdi. Rozměr a výztuž potvrdí statik.</li>
+          <li><b>Před osazením</b> nosníky odmastit a natřít antikorozní barvou, dvojici spojit svorníky nebo rozpěrkami podle statika. Osadit do maltového lože a srovnat vodováhou.</li>
+          <li><b>Tepelný most:</b> venku před IPE pás XPS nebo PIR 50–60 mm (detail ve <a href="rez-vyska.html">Výškovém řezu</a>).</li>
+          <li><b>Váha:</b> IPE 240 má asi 31 kg/m, takže jeden nosník 3,5 m váží asi 108 kg a 5 m asi 154 kg. Zvedat ve 3–4 lidech nebo hydraulickou rukou (HDS).</li>
+          <li><b>Vchod D1:</b> hrubý otvor má 1 840 mm, víc než 1 800, na které SOLBET dovoluje NS 230. Systémový překlad tu nestačí, platí železobetonový překlad 300 × 480 ze stránky Stropní panely (stránka Překlady má zatím NS 230). Výztuž určí statik.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="figscroll"><svg viewBox="0 0 680 300" role="img" aria-labelledby="f3t">
+          <title id="f3t">Konec dvojice IPE 240 na betonovém polštáři u ostění</title>
+          <rect class="blk" x="20" y="8" width="640" height="38" fill-opacity=".6"/>
+          <text x="30" y="32" class="s">zdivo nebo věnec nad překladem</text>
+          <rect class="blk" x="20" y="50" width="147" height="60"/><rect class="blk" x="168" y="50" width="147" height="60"/><rect class="blk" x="316" y="50" width="72" height="60"/>
+          <rect class="steel" x="389" y="50" width="281" height="60"/>
+          <line x1="389" y1="57" x2="670" y2="57" stroke="#4c5862"/><line x1="389" y1="103" x2="670" y2="103" stroke="#4c5862"/>
+          <text x="470" y="84" fill="#fff" style="fill:#fff;font-weight:650">2× IPE 240</text>
+          <rect x="280" y="110" width="150" height="3" fill="#7a6a45"/>
+          <rect class="conc" x="280" y="113" width="150" height="117"/>
+          <text x="294" y="160" class="h">betonový</text><text x="294" y="176" class="h">polštář</text>
+          <text x="294" y="194" class="s">2 řady × 600 mm</text><text x="294" y="208" class="s">přes celou šířku zdi</text>
+          <rect class="blk" x="20" y="113" width="147" height="57"/><rect class="blk" x="168" y="113" width="111" height="57"/>
+          <rect class="blk" x="20" y="171" width="73" height="59"/><rect class="blk" x="94" y="171" width="147" height="59"/><rect class="blk" x="242" y="171" width="37" height="59"/>
+          <rect class="blk" x="20" y="231" width="147" height="60"/><rect class="blk" x="168" y="231" width="147" height="60"/><rect class="blk" x="316" y="231" width="114" height="60"/>
+          <rect class="void" x="431" y="113" width="239" height="178"/>
+          <text x="470" y="250" class="s">hrubý otvor</text>
+          <path class="lead" d="M409 108 L452 140"/>
+          <text x="456" y="146" class="h halo">uložení jen ~165 mm</text>
+          <text x="456" y="162" class="s halo">na samotné tvárnice nestačí</text>
+          <text x="456" y="190" class="s halo">maltové lože pod IPE</text>
+          <path class="lead" d="M452 186 L404 112"/>
+        </svg></div>
+        <figcaption>Schéma uložení IPE nad O2 a O3 (nad HS, FIX a průjezdem je IPE ve věnci a polštář v 11. řadě). Rozměry polštáře potvrdí statik.</figcaption>
+      </figure>
+    </div>
+    <div class="box pozor"><b>Pozor</b>Pod překlad ani pod IPE se nikdy nepodkládají kousky tvárnic nebo klínky. Když výška nesedí, srovná se lože nebo polštář.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">8</div><h3>Věnec místo 12. řady<span class="when">po 11. řadě, pak zrání</span></h3></div>
+    <ul>
+      <li><b>Bednění:</b> venku věncovka (tenká pórobetonová deska) s izolací podle detailu, uvnitř prkna nebo deska. Vršek bednění přesně na výšku, protože na vršku věnce leží panely. Cíl je ±5 mm a rovina.</li>
+      <li><b>Výztuž podle výkresu statika:</b> počet a průměr prutů, třmínky, krytí (distanční podložky, obvykle 25–30 mm). V rozích rohové pruty a přesahy podle výkresu (obvykle zhruba 50 průměrů prutu), napojení na IPE a ZB roh.</li>
+      <li><b>Před betonáží</b> osadit chráničky prostupů a vše, co má být zabetonované (podle elektra, rekuperace a statika).</li>
+      <li><b>Kontrola výztuže dozorem</b> se zápisem do deníku. Výztuž vyfotit s metrem v záběru.</li>
+      <li><b>Betonáž:</b> beton třídy podle statika z autodomíchávače, tvárnice pod věncem předem navlhčit (pórobeton vysaje z betonu vodu). Hutnit ponorným vibrátorem, povrch stáhnout latí do roviny.</li>
+      <li><b>Ošetřování:</b> několik dní kropit a zakrývat, chránit před mrazem a sluncem. Panely až po dosažení pevnosti, kterou určí výrobce panelů.</li>
+    </ul>
+    <div class="box pozor"><b>Pozor</b>Co jednou zmizí v betonu, už se nekontroluje. Bez zápisu dozoru o kontrole výztuže se nebetonuje.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">9</div><h3>Stropní panely<span class="when">výrobce s jeřábem, svépomocí příprava a zálivky</span></h3></div>
+    <ul>
+      <li>Panely klade četa výrobce jeřábem podle kladečského plánu, celý strop asi za den.</li>
+      <li>Připravit: příjezd a stanoviště jeřábu, rovný vršek věnce s maltovým ložem, hotové P7 a P9 s polštáři, výměny VM1 a VM2.</li>
+      <li>Po montáži: ucpávky dutin, výztuž spár, horní věnce, ztužidla a zálivky v jedné betonáži. Podrobný postup je na stránce <a href="stropni-panely.html">Stropní panely</a>.</li>
+    </ul>
+    <div class="box pozor"><b>Pozor</b>Do předpjatých panelů se dodatečně nevrtají otvory mimo plán. Přeseknutý předpjatý drát panel oslabí.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">10</div><h3>Nadezdívka a věnec nadezdívky<span class="when">na hotový strop</span></h3></div>
+    <ul>
+      <li>Po obvodu 4 řady SOLBET 300. První řada opět na vyrovnávací maltě podle nivelace.</li>
+      <li>Věnec nadezdívky obchází rohy a ve štítech pokračuje až k balkonovým dveřím.</li>
+      <li>Kotvy pozednice (závitové tyče) osadit do výztuže podle statika a tesaře <b>před betonáží</b>, aby nevyšly do krokví.</li>
+      <li>Kontrola výztuže a kotev dozorem, betonáž, ošetřování jako u dolního věnce.</li>
+    </ul>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">11</div><h3>Štíty<span class="when">až těsně před krovem</span></h3></div>
+    <ul>
+      <li>Řady štítu začínají na panelech (+3 175). Hrubé otvory balkonových dveří O9 až O12 končí na vršku 10. řady štítu a překlad NS 140 leží v 11. řadě.</li>
+      <li>Štít se seřízne do sklonu střechy 45°. Jako vodítko poslouží šňůra nebo lať ve sklonu.</li>
+      <li>Vrcholová vaznice prochází štíty, takže je potřeba nechat otvor nebo uložení podle stránky <a href="krov.html">Krov</a>.</li>
+    </ul>
+    <div class="box pozor"><b>Pozor</b>Vysoký štít bez krovu může vítr převrátit. Zdít ho až těsně před krovem, dočasně rozepřít fošnami ukotvenými do stropu a ztužení (šikmý věnec, kotvení do krovu) ověřit u statika.</div>
+  </div>
+
+  <div class="step">
+    <div class="sh"><div class="sn">12</div><h3>Příčky<span class="when">přízemí po stropu, podkroví po parozábraně</span></h3></div>
+    <div class="cols">
+      <div>
+        <ul>
+          <li>Přízemí: příčkovky SOLBET 150 od hrubé desky až pod panely (asi 2,9 m, 12 řad). Zdí se až po montáži stropu, aby strop neležel na příčkách.</li>
+          <li>První řada na zakládací maltě, srovnaná stejně pečlivě jako u obvodu.</li>
+          <li>Napojení na obvodovou a nosnou zeď: nerezové ploché spony v každé druhé vodorovné spáře, přibité do líce zdi.</li>
+          <li>Nahoře nechat mezeru 10–20 mm pod stropem a vyplnit ji pružně (minerální vlna, PUR pěna). Nikdy natěsno a nikdy klínky.</li>
+          <li>Dveře: zárubně a jejich výšky musí být vybrané předem. Výšky se měří od hotové podlahy, tedy deska + 240. Nad dveřmi je překlad pro příčky.</li>
+          <li>Podkroví: strop podkroví je studený, proto se příčky zdí až po parozábraně a končí 10–20 mm pod ní s pružnou spárou.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="figscroll"><svg viewBox="0 0 680 320" role="img" aria-labelledby="f4t">
+          <title id="f4t">Příčka: spony do obvodové zdi a pružná spára pod stropem</title>
+          <rect class="panel" x="20" y="16" width="640" height="44"/>
+          <text x="300" y="43" class="h">stropní panel</text>
+          <rect class="blk" x="20" y="60" width="75" height="246" fill="#e6ebe5"/>
+          <text transform="rotate(-90 62 200)" x="62" y="200" text-anchor="middle" class="s">obvodová zeď</text>
+          <rect class="soft" x="100" y="60" width="560" height="16"/>
+          <rect class="blk" x="100" y="76" width="140" height="24"/><rect class="blk" x="241" y="76" width="140" height="24"/><rect class="blk" x="382" y="76" width="140" height="24"/><rect class="blk" x="523" y="76" width="137" height="24"/>
+          <rect class="blk" x="100" y="100" width="70" height="40"/><rect class="blk" x="171" y="100" width="140" height="40"/><rect class="blk" x="312" y="100" width="140" height="40"/><rect class="blk" x="453" y="100" width="140" height="40"/><rect class="blk" x="594" y="100" width="66" height="40"/>
+          <rect class="blk" x="100" y="140" width="140" height="40"/><rect class="blk" x="241" y="140" width="140" height="40"/><rect class="blk" x="382" y="140" width="140" height="40"/><rect class="blk" x="523" y="140" width="137" height="40"/>
+          <rect class="blk" x="100" y="180" width="70" height="40"/><rect class="blk" x="171" y="180" width="140" height="40"/><rect class="blk" x="312" y="180" width="140" height="40"/><rect class="blk" x="453" y="180" width="140" height="40"/><rect class="blk" x="594" y="180" width="66" height="40"/>
+          <rect class="blk" x="100" y="220" width="140" height="40"/><rect class="blk" x="241" y="220" width="140" height="40"/><rect class="blk" x="382" y="220" width="140" height="40"/><rect class="blk" x="523" y="220" width="137" height="40"/>
+          <rect class="blk" x="100" y="260" width="70" height="40"/><rect class="blk" x="171" y="260" width="140" height="40"/><rect class="blk" x="312" y="260" width="140" height="40"/><rect class="blk" x="453" y="260" width="140" height="40"/><rect class="blk" x="594" y="260" width="66" height="40"/>
+          <rect class="mortar" x="100" y="300" width="560" height="6"/>
+          <rect class="slab" x="20" y="306" width="640" height="12"/>
+          <path class="tie" d="M95 248 L95 260 L150 260"/><circle cx="95" cy="252" r="2.5" fill="#fff"/>
+          <path class="tie" d="M95 168 L95 180 L150 180"/><circle cx="95" cy="172" r="2.5" fill="#fff"/>
+          <path class="tie" d="M95 88 L95 100 L150 100"/><circle cx="95" cy="92" r="2.5" fill="#fff"/>
+          <path class="lead" d="M150 180 L250 202"/>
+          <text x="254" y="206" class="h halo">spona v každé 2. spáře</text>
+          <text x="254" y="221" class="s halo">přibitá do líce obvodové zdi</text>
+          <text x="400" y="92" class="s halo" style="font-weight:650">spára 10–20 mm, pružná výplň</text>
+          <text x="420" y="166" class="h halo">příčka SOLBET 150</text>
+          <text x="420" y="294" class="s halo">1. řada na zakládací maltě</text>
+        </svg></div>
+        <figcaption>Pohled na příčku v místě napojení na obvodovou zeď. Schéma, ne v měřítku.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="lat" class="card">
+  <h2>Výšky řad pro zednickou lať</h2>
+  <p class="desc">Výchozí hodnoty podle Výškového řezu a stránky Překlady a věnec: první řada 255 mm, každá další 242 mm (tvárnice 240 + lepidlo 2). Měří se od vršku hrubé desky v nejvyšším bodě. Po vyzdění první řady čísla přepočítejte podle skutečnosti a na lať si je vyznačte.</p>
+  <div class="tscroll"><table class="num">
+    <thead><tr><th>Řada</th><th>Vršek řady od desky</th><th>Od hotové podlahy</th><th>Co se v ní děje</th></tr></thead>
+    <tbody id="courseRows"></tbody>
+  </table></div>
+</section>
+
+<section id="tolerance" class="card">
+  <h2>Kontroly a tolerance</h2>
+  <p class="desc">Praktické cíle pro zdění na tenkou spáru. Normy dovolují víc, jenže lepidlo nevyrovná nic a každý milimetr navíc znamená silnější omítku.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Co</th><th>Čím</th><th>Cíl</th></tr></thead>
+    <tbody>
+      <tr><td>Vršek první řady</td><td>laser nebo nivelace po asi 1 m</td><td>±1–2 mm proti značce</td></tr>
+      <tr><td>Vodorovnost řady</td><td>vodováha 2 m, šňůra</td><td>do 2 mm na 2 m</td></tr>
+      <tr><td>Svislost zdi, rohů a ostění</td><td>vodováha 2 m, laser nebo olovnice</td><td>do 3 mm na 2 m, do asi 5 mm na výšku podlaží</td></tr>
+      <tr><td>Rovinnost líce</td><td>lať 2 m přiložená ke zdi</td><td>mezera do 3–5 mm</td></tr>
+      <tr><td>Spára lepidla</td><td>pohledem při dosednutí</td><td>1–3 mm, celoplošně po celé šířce</td></tr>
+      <tr><td>Převazba</td><td>metr</td><td>aspoň 100 mm, ideálně 295 mm</td></tr>
+      <tr><td>Hrubé otvory</td><td>metr, úhlopříčky</td><td>+5 / −0 mm, úhlopříčky ±5 mm</td></tr>
+      <tr><td>Výška vršku po 11. řadě</td><td>laser</td><td>±5 mm proti tabulce, jinak srovnat ve věnci</td></tr>
+      <tr><td>Vršek věnce pod panely</td><td>laser</td><td>±5 mm, rovina</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box tip"><b>Fotodokumentace</b>Vyfoťte všechno, co se zakryje: hydroizolaci, výztuž, kotvy, chráničky, polštáře a uložení překladů, vždy s metrem v záběru. Hodí se pro dozor, pro kolaudaci i za deset let.</div>
+</section>
+
+<section id="drazky" class="card">
+  <h2>Drážky a prostupy</h2>
+  <p class="desc">Nejlevnější drážka je ta, která není potřeba. Chráničky přes věnce a stropy se osazují před betonáží.</p>
+  <div class="two">
+    <div>
+      <h3>Do nosné zdi 300 mm bez výpočtu (orientačně podle Eurokódu 6)</h3>
+      <ul>
+        <li>Svislé drážky do hloubky asi 30 mm.</li>
+        <li>Vodorovné drážky do hloubky asi 15 mm (krátké do 1,25 m asi 25 mm), a to jen v pásu u podlahy nebo u stropu, nejvýš 1/8 výšky podlaží.</li>
+        <li>Nikdy ne těsně pod překladem a u jeho uložení, ani v pilíři mezi O2 a O3.</li>
+        <li>Drážkovat frézou nebo ruční drážkovačkou, ne sekáčem.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Kam se nesahá vůbec</h3>
+      <ul>
+        <li>Překlady SOLBET NS a IPE.</li>
+        <li>Věnce, polštáře a ZB roh.</li>
+        <li>Předpjaté stropní panely mimo otvory domluvené s výrobcem.</li>
+        <li>Hydroizolace pod zdí.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pocasi" class="card">
+  <h2>Počasí a ochrana zdiva</h2>
+  <ul>
+    <li>Lepidlo i malta se obvykle zpracovávají od +5 °C, a to platí pro vzduch, tvárnice i podklad. Přesné meze a případné zimní varianty jsou na pytli.</li>
+    <li>Nezdít na zmrzlé, mokré nebo zasněžené tvárnice. Když v prvních dnech po zdění hrozí noční mráz, zakrýt čerstvé zdivo fólií a izolací.</li>
+    <li>V teple nad asi 25 °C a ve větru tvárnice navlhčit a lepidlo nanášet na kratší úsek.</li>
+    <li>Každý večer a přes zimu zakrýt koruny zdí fólií, která přesahuje dolů a je zatížená. Mokrý pórobeton schne dlouho a voda ve spárách v mrazu škodí.</li>
+    <li>Palety zakryté, lepidlo v suchu, kolem domu odvést vodu.</li>
+  </ul>
+</section>
+
+<section id="bezpecnost" class="card">
+  <h2>Bezpečnost</h2>
+  <ul>
+    <li>Od výšky asi 1,5 m pracovat z lešení s podlahami a zábradlím, ne z palet nebo žebříku.</li>
+    <li>Tvárnice 300 váží kolem 20–25 kg. Zvedat z kolen a na lešení dávat jen tolik, kolik unese.</li>
+    <li>Při řezání a broušení nosit respirátor FFP2 nebo FFP3 a brýle, protože prach obsahuje křemen.</li>
+    <li>Lepidlo a malta jsou cementové a dráždí kůži i oči. Pracovat v rukavicích a brýlích a při zasažení oka vyplachovat vodou.</li>
+    <li>Při zvedání IPE a montáži panelů nikdo nestojí pod břemenem a jeden člověk dává pokyny jeřábníkovi.</li>
+    <li>Pomocníci na svépomocné stavbě: ověřit pojištění odpovědnosti a úrazové pojištění.</li>
+  </ul>
+</section>
+
+<section id="statik" class="card">
+  <h2>Co vyřešit se statikem a dozorem</h2>
+  <p class="desc">Body, které se z podkladů nedají rozhodnout a přijdou na řadu během zdění. Je dobré mít je uzavřené ještě před první řadou.</p>
+  <div class="checks" data-group="statik">
+    <label><input type="checkbox" data-k="s1"><span>Polštáře pod konci IPE 240 nad HS, FIX, O2, O3 a průjezdem: rozměr, beton, výztuž.</span></label>
+    <label><input type="checkbox" data-k="s2"><span>Pilíř mezi O2 a O3 (asi 1,6 m): s tvárnicemi třídy 500 vychází těsně nad únosností. Pevnější tvárnice, nebo železobetonový pilíř?</span></label>
+    <label><input type="checkbox" data-k="s3"><span>ZB roh u FIX a HS: výztuž, kotvení do desky, napojení na věnec.</span></label>
+    <label><input type="checkbox" data-k="s4"><span>Výztuž dolního věnce, horních věnců, ztužidel a věnce nadezdívky, přesahy v rozích.</span></label>
+    <label><input type="checkbox" data-k="s5"><span>Vchod D1: hrubý otvor 1 840 je širší než 1 800, na které SOLBET dovoluje NS 230. Výztuž železobetonového překladu 300 × 480 a věnce nad ním.</span></label>
+    <label><input type="checkbox" data-k="s6"><span>Nosné stěny P7 a P9 z tvárnic 240 (180) místo 250 a 200, napojení na obvod, polštáře pod VM1 a VM2.</span></label>
+    <label><input type="checkbox" data-k="s7"><span>Výztuž pod parapety širokých oken O2 a O3.</span></label>
+    <label><input type="checkbox" data-k="s8"><span>Ztužení štítů a kotvení pozednice (průměr, rozteč, poloha kotev).</span></label>
+    <label><input type="checkbox" data-k="s9"><span>Termíny kontrol dozoru: první řada, výztuž každého věnce před betonáží, hotová hrubá stavba (projektant doporučuje dvě prohlídky, první po hrubé stavbě).</span></label>
+  </div>
+  <p class="progress" data-progress="statik"></p>
+</section>
+
+<section id="denne" class="card">
+  <h2>Denní checklist na stavbu</h2>
+  <p class="desc">Vytiskněte si ho, nebo ho mějte v telefonu. Zaškrtnutí se samo smaže další den.</p>
+  <div class="daily" data-group="daily">
+    <div class="grp"><h3>Ráno</h3>
+      <label><input type="checkbox" data-k="r1"><span>Celý den i noc nad +5 °C, bez deště? Fólie po ruce.</span></label>
+      <label><input type="checkbox" data-k="r2"><span>Výška a šňůra od včerejška sedí.</span></label>
+      <label><input type="checkbox" data-k="r3"><span>Odměřená voda, čisté míchadlo, lepidlo jen na 1–2 hodiny práce.</span></label>
+    </div>
+    <div class="grp"><h3>Při práci</h3>
+      <label><input type="checkbox" data-k="w1"><span>Každá řada: přebrousit, smést, lepidlo celoplošně, převazba aspoň 100 mm.</span></label>
+      <label><input type="checkbox" data-k="w2"><span>Každá tvárnice: vodováha vodorovně i svisle.</span></label>
+      <label><input type="checkbox" data-k="w3"><span>Každé 3 řady: svislost rohů a ostění, výška podle latě.</span></label>
+      <label><input type="checkbox" data-k="w4"><span>Otvory: šířka, výška od podlahy (deska + 240), úhlopříčky.</span></label>
+    </div>
+    <div class="grp"><h3>Večer</h3>
+      <label><input type="checkbox" data-k="e1"><span>Vytlačené lepidlo stažené, nářadí umyté.</span></label>
+      <label><input type="checkbox" data-k="e2"><span>Koruny zdí a palety zakryté a zatížené.</span></label>
+      <label><input type="checkbox" data-k="e3"><span>Zápis do deníku a fotky s metrem.</span></label>
+    </div>
+  </div>
+</section>
+
+<section id="slovnicek" class="card">
+  <h2>Slovníček</h2>
+  <div class="gloss">
+    <div><b>Ložná spára</b>: vodorovná spára mezi řadami.</div>
+    <div><b>Styčná spára</b>: svislá spára mezi tvárnicemi v řadě.</div>
+    <div><b>Převazba</b>: posun styčných spár proti řadě pod nimi.</div>
+    <div><b>Pero a drážka (PD)</b>: tvarovaná čela tvárnic, svislé spáry se nelepí.</div>
+    <div><b>Ostění</b>: boční stěna otvoru pro okno nebo dveře.</div>
+    <div><b>Hrubý otvor</b>: otvor ve zdivu, do kterého se montuje rám s vůlí.</div>
+    <div><b>Překlad</b>: nosník nad otvorem, nese zdivo a strop nad ním.</div>
+    <div><b>Věnec</b>: železobetonový pás po obvodu, spojuje zdi a nese strop.</div>
+    <div><b>Věncovka</b>: tenká pórobetonová deska jako vnější bednění věnce.</div>
+    <div><b>Polštář</b>: betonový blok pod koncem nosníku, rozloží tlak do zdiva.</div>
+    <div><b>ZB (ztracené bednění)</b>: tvarovky, které se vyplní výztuží a betonem a zůstanou ve zdi.</div>
+    <div><b>Nadezdívka</b>: nízká obvodová zeď v podkroví nad stropem, na ní pozednice.</div>
+    <div><b>Pozednice</b>: trám na nadezdívce, na kterém leží krokve.</div>
+    <div><b>Dozor</b>: stavební dozor, kontroluje stavbu a zapisuje do stavebního deníku.</div>
+  </div>
+</section>
+
+<footer>Pracovní průvodce pro svépomocné zdění podle DSP, statiky Ing. Khol (04/2024) a podkladů na tomto webu. Nenahrazuje pokyny výrobců (SOLBET, lepidlo, panely), výkres statika ani rozhodnutí stavebního dozoru. Hodnoty označené jako orientační ověřit. Pokyny SOLBET: <a href="https://www.solbet.pl/murowanie-na-cienka-spoine-scian-jednowarstwowych-solbet/">zdění na tenkou spáru</a>, <a href="https://www.solbet.pl/produkt/nadproza/">překlady NS</a>, <a href="https://www.solbet.pl/nadproze-w-scianie-z-betonu-komorkowego/">překlad ve zdi</a>. Aktualizace 3. 12. 2026.</footer>
+</main>
+</div>
+
+<script>
+'use strict';
+// Course heights: first course 255 mm on levelling mortar, every next one 242 mm (block 240 + 2 mm glue); same constants as preklady.html.
+(function(){
+  const T1=255,M=242,FLOOR=240;
+  const what={1:'vyrovnávací malta, rohy a ostění; začátek ZB rohu, P7 a P9',9:'O2 a O3: polštáře a 2× IPE 240 (podle rámu)',10:'vršek = hrubý otvor malých oken a dveří',11:'překlady SOLBET NS; polštáře pod IPE nad HS, FIX a průjezdem'};
+  const fmt=n=>n.toLocaleString('cs-CZ').replace(/ /g,' ');
+  const tb=document.getElementById('courseRows');let html='';
+  for(let c=1;c<=11;c++){const top=T1+(c-1)*M;html+=`<tr><td>${c}.</td><td>${fmt(top)} mm</td><td>${fmt(top-FLOOR)} mm</td><td>${what[c]||''}</td></tr>`}
+  const ring=T1+10*M;
+  html+=`<tr><td>věnec</td><td>${fmt(ring+240)} mm</td><td>${fmt(ring+240-FLOOR)} mm</td><td>věnec 240 mm na vršku 11. řady</td></tr>`;
+  html+=`<tr><td>panely</td><td>${fmt(ring+250)} mm</td><td>${fmt(ring+250-FLOOR)} mm</td><td>spodek panelů na maltovém loži 10 mm</td></tr>`;
+  tb.innerHTML=html;
+})();
+
+// Checkboxes remember their state per browser; the daily list resets on a new day.
+(function(){
+  const KEY='hajek-zdeni-v1',today=new Date().toISOString().slice(0,10);
+  let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
+  if(st._day!==today){for(const k of Object.keys(st))if(/^[rwe]\d$/.test(k))delete st[k];st._day=today}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const boxes=[...document.querySelectorAll('input[data-k]')];
+  const progress=()=>document.querySelectorAll('[data-progress]').forEach(p=>{
+    const g=document.querySelectorAll(`[data-group="${p.dataset.progress}"] input[data-k]`);
+    const n=[...g].filter(i=>i.checked).length;p.textContent=`Hotovo ${n} z ${g.length}`});
+  boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;save();progress()})});
+  progress();save();
+  document.getElementById('resetBtn').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);st={_day:today};save();progress()});
+  document.getElementById('printBtn').addEventListener('click',()=>window.print());
+})();
+
+// Highlight the section in view in the table of contents.
+(function(){
+  const links=[...document.querySelectorAll('.toc a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(e.target.id);if(a)a.classList.add('on')}})},{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
+})();
+</script>
+</body>
+</html>
