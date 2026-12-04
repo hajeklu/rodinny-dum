@@ -10,7 +10,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1f1c}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
 #c:active{cursor:grabbing}
-#src{position:fixed;left:-3000px;top:0;width:900px;height:600px;border:0;visibility:hidden}
+#src{position:fixed;left:0;top:0;width:480px;height:320px;border:0;opacity:0;pointer-events:none;z-index:-1}
 .card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 6px 24px #0004}
 .title{position:fixed;left:16px;top:14px;padding:10px 14px;z-index:2;max-width:calc(100vw - 32px)}
 .brand{font:700 10.5px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -79,15 +79,18 @@ const setLoad=(t,s='')=>{$('load').innerHTML=t+(s?`<small>${s}</small>`:'');};
 // ------------------------------------------------------------------------------------------------------------------------------
 // 1. Geometry source
 // ------------------------------------------------------------------------------------------------------------------------------
+// The studio answers over postMessage (see the bridge at the end of index.html): that works over http and also when both pages
+// are opened straight from disk, where a file:// frame cannot be scripted directly.
+function ask(fr,msg,timeout){return new Promise((res,rej)=>{const id=Math.random().toString(36).slice(2);
+ const on=e=>{const d=e.data;if(e.source!==fr.contentWindow||!d||d.obyvak!==msg.obyvak||d.id!==id)return;removeEventListener('message',on);clearTimeout(t);res(d);};
+ const t=setTimeout(()=>{removeEventListener('message',on);rej(new Error('3D studie neodpověděla (index.html ve stejné složce?).'));},timeout);
+ addEventListener('message',on);fr.contentWindow.postMessage(Object.assign({id},msg),'*');});}
 async function loadSource(){
  const fr=$('src');fr.src='index.html';
  await new Promise(r=>{fr.onload=r;});
- const get=s=>{try{return fr.contentWindow.eval(s);}catch(e){return null;}};
- const t0=performance.now();
- while(performance.now()-t0<90000){if(get('typeof parts!=="undefined"&&parts.length')>0)break;await sleep(200);}
- let n=-1;for(let i=0;i<30;i++){const m=get('parts.length');if(m===n&&m>0)break;n=m;await sleep(350);}
- const parts=get('parts');if(!parts||!parts.length)throw new Error('Model domu se nenačetl.');
- return {parts,sunAt:get('sunAt'),azDir:get('azDir')};
+ const {parts}=await ask(fr,{obyvak:'parts'},120000);
+ if(!parts||!parts.length)throw new Error('Model domu se nenačetl.');
+ return {parts,sun:(day,min)=>ask(fr,{obyvak:'sun',day,min},15000)};
 }
 
 // ------------------------------------------------------------------------------------------------------------------------------
@@ -320,8 +323,9 @@ function buildSkyEnv(dir){
  indoorEnv();}
 let SRC=null,sunDay=80,sunMin=900;const RASTER_FILL=.55,PT_EXP=3.6;
 function hm(m){return Math.floor(m/60)+':'+String(Math.round(m%60)).padStart(2,'0');}
-function updateSun(){
- const s=SRC.sunAt(sunDay,sunMin),alt=s.alt*Math.PI/180,h=SRC.azDir(s.az),dir=new THREE.Vector3(h[0]*Math.cos(alt),Math.sin(alt),h[2]*Math.cos(alt)).normalize();
+let sunSeq=0;
+async function updateSun(){
+ const seq=++sunSeq,s=await SRC.sun(sunDay,sunMin);if(seq!==sunSeq)return;const alt=s.alt*Math.PI/180,h=s.h,dir=new THREE.Vector3(h[0]*Math.cos(alt),Math.sin(alt),h[2]*Math.cos(alt)).normalize();
  const up=Math.max(dir.y,.035);buildSkyEnv(new THREE.Vector3(dir.x,up,dir.z).normalize());
  sun.position.copy(sun.target.position).addScaledVector(dir,60);sun.visible=s.alt>0;
  // Direct normal irradiance ≈ 6 × diffuse horizontal (π × mean sky radiance) in clear air, warmer and weaker near the horizon.
@@ -428,7 +432,7 @@ function initUI(){
   setLoad('Skládám scénu…');await sleep(30);
   meshes=buildScene(SRC.parts,scene);
   if(q.has('den'))sunDay=+q.get('den');if(q.has('cas'))sunMin=+q.get('cas');$('time').value=sunMin;
-  initUI();makeComposer();resize();updateSun();
+  initUI();makeComposer();resize();await updateSun();
   const v=q.get('pohled');setView(VIEWS[v]?v:'roh',true);
   if(q.get('parapet')==='bily'){document.querySelector('#sill [data-v=white]').click();}
   if(q.get('dub')&&OAK[q.get('dub')]){document.querySelector(`#tone [data-v=${q.get('dub')}]`).click();}

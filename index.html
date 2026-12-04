@@ -2376,5 +2376,13 @@ if(gl){const O=window.OKOLI,b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).b
 new ResizeObserver(draw).observe(canvas);build();let previous=0;function animate(t){const dt=Math.min(100,t-previous);previous=t;
  if(sunPlaying){sunMin=Math.min(1320,sunMin+dt*.06);if(sunMin>=1320){sunPlaying=false;$('sunPlay').textContent='▶ Celý den';}$('sunTime').value=sunMin;updateSun();draw();}
  if($('spin').checked){if(eyeMode)eye.yaw+=dt*.00012;else az+=dt*.00012;draw();}requestAnimationFrame(animate);}requestAnimationFrame(animate);
+// Bridge for obyvak.html, which loads this page in a hidden frame and takes the model from it. postMessage also works when both
+// pages are opened from disk (file://), where the frame cannot be scripted directly. 'parts' answers once the surroundings are in
+// (or after 6 s without them) and the part count has settled; 'sun' returns this page's sun position and compass direction.
+if(window.parent!==window){const t0=performance.now();addEventListener('message',e=>{const q=e.data;if(e.source!==window.parent||!q||typeof q.obyvak!=='string')return;
+ const reply=d=>e.source.postMessage(Object.assign({obyvak:q.obyvak,id:q.id},d),'*');
+ if(q.obyvak==='parts'){let last=-1;const send=()=>{const ready=parts.length&&(TERRAIN||performance.now()-t0>6000);if(!ready||parts.length!==last){last=ready?parts.length:-1;setTimeout(send,350);return;}
+   reply({parts:parts.map(p=>({name:p.name,group:p.group,color:p.color,vertices:p.vertices,faces:p.faces}))});};send();}
+ else if(q.obyvak==='sun'){const s=sunAt(q.day,q.min);reply({az:s.az,alt:s.alt,dst:s.dst,h:azDir(s.az)});}});}
 window.modelStats=()=>({parts:parts.length,vertices:parts.reduce((s,p)=>s+p.vertices.length,0),openings:parts.filter(p=>p.name.endsWith('_glass')).length,roofWindows:parts.filter(p=>p.name==='Roof_window_glass').length,flatTileCourses:parts.filter(p=>p.name.startsWith('Flat_tile_course_')).length,waveTileCourses:parts.filter(p=>p.name.startsWith('Wave_tile_course_')).length,roofProfile,horizontalTimberCourses:parts.filter(p=>p.name.includes('_course_')&&p.name.includes('timber')).length,roofFinish,terraceMode,terraceLength:Math.max(...parts.find(p=>p.name==='Terrace').vertices.map(v=>v[2]))-Math.min(...parts.find(p=>p.name==='Terrace').vertices.map(v=>v[2])),webglError:gl?gl.getError():-1});
 </script></body></html>
