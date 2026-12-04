@@ -262,6 +262,8 @@ function colorMat(kind,col){const key=kind+'|'+col.map(v=>v.toFixed(3)).join(','
   default:m=texMat(TX.fine,c,{rough:.72,ns:.2});
  }
  cache.set(key,m);return m;}
+// RAKO Betonico DAKV9792 black on the fireplace casing (119/117/119 in RAKO's swatch): one material for the casing and its service door.
+let tileCasing=null;const TILE_CASING=()=>tileCasing||(tileCasing=texMat(TX.concrete,srgb(.467,.459,.467),{ns:.5}));
 
 // Part → material class. Returns {mat, grain:'z'|'long', tu, tv, cast, key}. Order matters: specific names first, colours last.
 const RX={
@@ -280,6 +282,12 @@ function classify(p,i){
  if(n==='Floor_oak')return L(MAT.oakFloor,'z',4.4,1.1,{rand:false});
  if(n==='Living_window_sill')return L(MAT.oakTop,'long',2.4,.6,{key:'sillO2'});
  if(n==='Downlight_lens')return L(MAT.downLens,'long',1,1,{cast:false});
+ // Chimney cleaning door (painted steel, flush with the plaster) and the tile-faced service door of the casing behind the logs.
+ if(n==='Chimney_clean_door')return L(colorMat('generic',[.92,.92,.91]));
+ if(/^(Chimney_clean_frame|Fireplace_service_joint)$/.test(n))return L(colorMat('dark',c),'long',1,1,{cast:false});
+ if(n==='Chimney_clean_knob')return L(colorMat('alu',[.55,.55,.55]));
+ if(n==='Fireplace_service_door')return L(TILE_CASING(),'long',1.2,1.2,{rand:false});
+ if(/^Fire_air_grille/.test(n))return L(colorMat('generic',c));
  if(/^(Kitchen_worktop|Kitchen_worktop_sill|Kitchen_island_top)$/.test(n)&&oakish)return L(MAT.oakTop,'long',2.4,.6);
  if(n==='TV_wall_slat')return L(MAT.oakSlats,'long',2,.5);
  if(n==='TV_wall_backing')return L(colorMat('dark',[.17,.17,.165]),'long',.5,.5);   // black felt behind the slats, 43/43/42
@@ -431,7 +439,7 @@ function fireTextures(){const W=256,H=512,cv=document.createElement('canvas');cv
 // the casing corner (x1, z0).
 function buildFireplace(b,c){
  const G=new THREE.Group(),X1=b.x1,Z0=b.z0,FY=b.y0,TT=b.y1,GH=.05,PG=.08,RS=.03,CY=c?c.y1:TT+.31,DW=.578,DD=.308,DH=.407,DY=FY+.46,DT=DY+DH,fr=.018,pz=.008;
- const tile=texMat(TX.concrete,srgb(.467,.459,.467),{ns:.5}),joint=colorMat('dark',[.28,.28,.28]),   // RAKO Betonico DAKV9792 black: 119/117/119 in RAKO's swatch
+ const tile=TILE_CASING(),joint=colorMat('dark',[.28,.28,.28]),
   void_=colorMat('dark',[.012,.012,.012]);
  const steel=new THREE.MeshStandardMaterial({color:srgb(.03,.03,.032),roughness:.5,metalness:.35,side:THREE.DoubleSide}),print=new THREE.MeshStandardMaterial({color:srgb(.012,.012,.012),roughness:.3,side:THREE.DoubleSide});
  const ign=texMat(TX.stone,srgb(.028,.027,.026),{rough:1,ns:.8}),bark=texMat(TX.stone,srgb(.19,.16,.13),{ns:1.1}),iron=colorMat('dark',[.035,.035,.035]);
@@ -835,7 +843,7 @@ function initUI(){
 const ROMOTOP='https://www.romotop.cz/krbove-vlozky/heat/rohove-s-oteviranim-dvirek-do-strany-a-delenym-sklem#share-1142',
  DESKA='https://www.schody-sparovky.cz/kuchynske-pracovni-desky-z-masivu',BLUM_TIP='https://www.blum.com/cz/cs/products/motion-technologies/tip-on-blumotion/overview/';
 const SPOTS=[
- {id:'krb',k:'Krb',n:'ROMOTOP HEAT L 4G S 60.44.33.26',t:'Rohová krbová vložka, levé provedení, černý Igniton (kód HL4SY 26), 3,4–8,8 kW, přívod vzduchu zvenku. Obklad končí ve výšce podhledu, teplý vzduch odchází skrytou spárou pod bílým límcem, studený přichází spárou nad soklem, takže na krbu nejsou žádné mřížky.',p:'44 331 Kč',l:[['romotop.cz',ROMOTOP]]},
+ {id:'krb',k:'Krb',n:'ROMOTOP HEAT L 4G S 60.44.33.26',t:'Rohová krbová vložka, levé provedení, černý Igniton (kód HL4SY 26), 3,4–8,8 kW, přívod vzduchu zvenku. Obklad končí ve výšce podhledu, teplý vzduch odchází skrytou spárou pod bílým límcem, studený přichází spárou nad soklem, takže na krbu nejsou žádné mřížky. Čisticí dvířka komína jsou dole na jeho bílé straně k jídelně, revizní dvířka obkladu na straně k nice na dřevo.',p:'44 331 Kč',l:[['romotop.cz',ROMOTOP]]},
  {id:'stul',k:'Jídelna',n:'TON Stelvio 4M5716',t:'Jídelní stůl z masivního dubu, 220 × 90 cm, výška 76 cm, nohy rozkročené ke koncům.',l:[['ton.eu','https://www.ton.eu/stul-stelvio-italske-stolovani']]},
  {id:'zidle',k:'Jídelna',n:'TON Merano 311401',t:'Šest jídelních židlí z dubu, výška sedu 45 cm, ohýbané opěradlo.',l:[['ton.eu','https://www.ton.eu/zidle-merano-moderni-klasika']]},
  {id:'sedacka',k:'Obývák',n:'JECH TIFFANY',t:'Rohová sedačka s lenoškou (lenoška „levá“ při pohledu zepředu), rozkládací s úložným prostorem, 290 × 157 × 85 cm, sed 47 cm na dubových nohách Od 120, snímatelné potahy. Vyrábí se v Dobrušce.',p:'od 62 020 Kč podle látky',l:[['konfigurátor JECH','https://konfigurator.jech.cz/cz/app/preset/114']]},
