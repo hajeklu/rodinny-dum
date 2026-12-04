@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obývák · fotorealisticky</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Obývák s jídelnou a kuchyní v textuře: dubová podlaha, parapet a deska, omítka, látky, krb. Geometrie je ze 3D studie, slunce podle data a času, fotka path tracingem.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2016L16%205l12%2011v12H4z%22%20fill%3D%22%23264b39%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#23332e;--muted:#64766b;--accent:#264b39;--line:#cad6cc;--card:#fffffff0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1f1c}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+#c:active{cursor:grabbing}
+#src{position:fixed;left:-3000px;top:0;width:900px;height:600px;border:0;visibility:hidden}
+.card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 6px 24px #0004}
+.title{position:fixed;left:16px;top:14px;padding:10px 14px;z-index:2;max-width:calc(100vw - 32px)}
+.brand{font:700 10.5px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:3px 0 4px;font-size:18px;line-height:1.2}
+.title a{color:var(--accent);font-size:12.5px}
+.panel{position:fixed;right:16px;top:14px;bottom:14px;width:300px;overflow:auto;padding:4px 14px 12px;z-index:2}
+.panel h2{font-size:13px;margin:12px 0 6px;letter-spacing:.02em}
+.panel section+section{border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button,.btn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;color:#23332e;border-radius:999px;padding:5px 10px;cursor:pointer}
+.chips button.on,.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{border-radius:8px;padding:7px 10px;width:100%;margin-top:6px;text-align:left}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
+.row output{font-variant-numeric:tabular-nums;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.note,.info{font-size:12px;line-height:1.45;color:var(--muted);margin:6px 0}
+.hint{position:fixed;left:16px;bottom:14px;padding:7px 11px;font-size:12px;z-index:2;max-width:calc(100vw - 32px)}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:#1a1f1c;color:#e9efe9;font-size:14px;text-align:center;padding:16px}
+#load small{display:block;color:#9fb0a5;margin-top:6px}
+@media (max-width:760px){.panel{top:auto;left:16px;right:16px;width:auto;max-height:42vh}.hint{display:none}}
+</style>
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.18/src/index.js",
+ "three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.28/src/index.js"
+}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="Obývák ve 3D"></canvas>
+<iframe id="src" title="Zdroj geometrie" aria-hidden="true" tabindex="-1"></iframe>
+<header class="card title"><div class="brand">Krásný Les · rodinný dům</div><h1>Obývák s jídelnou a kuchyní</h1><a href="index.html">← zpět do 3D studie</a></header>
+<aside class="card panel" aria-label="Nastavení">
+ <section><h2>Pohled</h2><div class="chips" id="views"></div></section>
+ <section><h2>Slunce</h2><div class="chips" id="days"><button data-d="80">21. 3.</button><button data-d="172">21. 6.</button><button data-d="264">21. 9.</button><button data-d="355">21. 12.</button></div>
+  <div class="row"><label for="time">Čas</label><output id="tval">–</output></div><input id="time" type="range" min="360" max="1290" step="5" value="900">
+  <p class="info" id="sunInfo"></p></section>
+ <section><h2>Materiály</h2>
+  <div class="row"><span>Parapet okna obýváku</span><div class="chips" id="sill"><button data-v="oak" class="on">Dub</button><button data-v="white">Bílý</button></div></div>
+  <div class="row"><span>Odstín dubu</span><div class="chips" id="tone"><button data-v="natural" class="on">Přírodní</button><button data-v="light">Světlý</button><button data-v="smoked">Tmavší</button></div></div>
+  <p class="note">Dub má podlaha, parapet, pracovní deska, stůl i lamely. Textury jsou kreslené (procedurální), odstín ber jako orientační, ne jako vzorník.</p></section>
+ <section><h2>Fotka</h2>
+  <button class="btn" id="pt" aria-pressed="false">Spočítat fotku (path tracing)</button>
+  <button class="btn" id="save">Uložit obrázek</button>
+  <p class="info" id="ptInfo">Fotka počítá odrazy světla po místnosti. Nech obraz stát, šum během pár desítek vzorků zmizí.</p>
+  <div class="row"><label for="exp">Expozice</label><output id="expv">0</output></div><input id="exp" type="range" min="-2" max="2" step=".1" value="0">
+ </section>
+</aside>
+<div class="card hint">Tažením se rozhlížíš, kolečkem nebo W/S jdeš, A/D úkrok.</div>
+<div id="load">Načítám model domu…<small>Geometrie se bere z 3D studie, chvíli to trvá.</small></div>
+<script type="module">
+import * as THREE from 'three';
+import {Sky} from 'three/addons/objects/Sky.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+// The living room, dining room and kitchen (1.11, 1.10, 1.07) of the 3D studio rendered with physically based materials.
+// The geometry is the studio's own `parts` list (final, mirrored, as-built coordinates, metres, y up), read from index.html in a
+// hidden same-origin iframe, so this page never drifts from the model. Materials are assigned by part name and colour; the wood,
+// plaster, tile, stone and fabric textures are drawn procedurally at load (tileable noise), so nothing is downloaded but three.js.
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const setLoad=(t,s='')=>{$('load').innerHTML=t+(s?`<small>${s}</small>`:'');};
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 1. Geometry source
+// ------------------------------------------------------------------------------------------------------------------------------
+async function loadSource(){
+ const fr=$('src');fr.src='index.html';
+ await new Promise(r=>{fr.onload=r;});
+ const get=s=>{try{return fr.contentWindow.eval(s);}catch(e){return null;}};
+ const t0=performance.now();
+ while(performance.now()-t0<90000){if(get('typeof parts!=="undefined"&&parts.length')>0)break;await sleep(200);}
+ let n=-1;for(let i=0;i<30;i++){const m=get('parts.length');if(m===n&&m>0)break;n=m;await sleep(350);}
+ const parts=get('parts');if(!parts||!parts.length)throw new Error('Model domu se nenačetl.');
+ return {parts,sunAt:get('sunAt'),azDir:get('azDir')};
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 2. Procedural textures (tileable value noise; albedo is neutral detail, the colour comes from the material)
+// ------------------------------------------------------------------------------------------------------------------------------
+const H32=(i,j,s)=>{let n=(Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(s,1442695041))|0;n=Math.imul(n^(n>>>13),1274126177);n^=n>>>16;return (n>>>0)/4294967296;};
+function vn(x,y,px,py,s){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ const i0=((xi%px)+px)%px,i1=(i0+1)%px,j0=((yi%py)+py)%py,j1=(j0+1)%py,a=H32(i0,j0,s),b=H32(i1,j0,s),c=H32(i0,j1,s),d=H32(i1,j1,s);
+ return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+function fbm(x,y,px,py,s,oct=4){let t=0,a=.5,f=1,n=0;for(let o=0;o<oct;o++){t+=a*vn(x*f,y*f,px*f,py*f,s+o*31);n+=a;a*=.5;f*=2;}return t/n;}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=t+Math.imul(t^(t>>>7),61|t)^t;return((t^(t>>>14))>>>0)/4294967296;};}
+let maxAniso=8;
+function canvasTex(data,W,H,srgb){const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').putImageData(new ImageData(data,W,H),0,0);
+ const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=maxAniso;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;return t;}
+// fn(s,t,o) fills o=[r,g,b,height,rough] for tile coordinates s (along the grain), t (across), both 0..1.
+function makeTex(W,H,fn,normalStrength){
+ const alb=new Uint8ClampedArray(W*H*4),rgh=new Uint8ClampedArray(W*H*4),hg=new Float32Array(W*H),o=[0,0,0,0,0];
+ for(let y=0;y<H;y++){const t=(y+.5)/H;for(let x=0;x<W;x++){fn((x+.5)/W,t,o);const i=y*W+x,k=i*4;
+  alb[k]=o[0]*255;alb[k+1]=o[1]*255;alb[k+2]=o[2]*255;alb[k+3]=255;hg[i]=o[3];rgh[k]=rgh[k+1]=rgh[k+2]=o[4]*255;rgh[k+3]=255;}}
+ const nrm=new Uint8ClampedArray(W*H*4);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const xl=(x+W-1)%W,xr=(x+1)%W,yu=(y+H-1)%H,yd=(y+1)%H;
+  const dx=(hg[y*W+xr]-hg[y*W+xl])*normalStrength,dy=(hg[yd*W+x]-hg[yu*W+x])*normalStrength,l=Math.hypot(dx,dy,1),k=(y*W+x)*4;
+  nrm[k]=(-dx/l*.5+.5)*255;nrm[k+1]=(dy/l*.5+.5)*255;nrm[k+2]=(1/l*.5+.5)*255;nrm[k+3]=255;}
+ return {map:canvasTex(alb,W,H,true),normal:canvasTex(nrm,W,H,false),rough:canvasTex(rgh,W,H,false)};
+}
+const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+// Oak growth-ring figure: thin dark latewood lines along the grain, open pores as short streaks.
+function oakFigure(a,b,seed,spacing,wobble,px){
+ const w=b/spacing+wobble*fbm(a*px,b*7+seed*3.1,px,997,seed|0,4)+.35*fbm(a*px*6,b*40,px*6,99991,(seed|0)+7,2);
+ const ring=.5+.5*Math.sin(w*6.2832),dark=Math.pow(ring,7);
+ const pore=vn(a*px*260,b*900,px*260,1<<20,(seed|0)+13),pd=pore>.74?(pore-.74)*3.8:0;
+ return [dark,pd];}
+
+// Floor: 220 mm wide oiled oak planks, 1.3–2.4 m long, staggered, micro-bevel on all edges. Tile = 4.4 m along × 1.1 m across.
+function genFloor(){
+ const LU=4.4,LV=1.1,N=5,PW=LV/N,R=rng(11),rows=[];
+ for(let r=0;r<N;r++){const n=2+(r%2),w=[...Array(n)].map(()=>.75+R()*.6),sw=w.reduce((x,y)=>x+y,0);let c=0;const cum=[0];for(const x of w){c+=x/sw;cum.push(c);}
+  rows.push({off:R(),cum,segs:w.map(()=>({tone:.86+R()*.13,hue:(R()-.5)*.06,seed:1+Math.floor(R()*9000),knot:R()<.45?{a:R(),b:.03+R()*.16,r:.006+R()*.008}:null}))});}
+ return makeTex(2048,1024,(s,t,o)=>{
+  const r=Math.min(N-1,Math.floor(t*N)),row=rows[r],b=t*LV-r*PW,d=(s-row.off+1)%1;let k=0;while(k<row.segs.length-1&&d>=row.cum[k+1])k++;
+  const sg=row.segs[k],segLen=(row.cum[k+1]-row.cum[k])*LU,la=(d-row.cum[k])*LU,endD=Math.min(la,segLen-la),edge=Math.min(b,PW-b);
+  let [dark,pd]=oakFigure(s,b,sg.seed,.0052,9,6);let lum=sg.tone*(1-.2*dark-.13*pd)*(.95+.1*fbm(s*3,b*5+sg.seed,3,997,sg.seed+3,3));
+  if(sg.knot){const kn=sg.knot,dd=Math.hypot((la/segLen-kn.a)*segLen/(kn.r*1.7),(b-kn.b)/kn.r);if(dd<2.2){lum*=dd<1?.42+.3*dd:1-.18*(2.2-dd)/1.2;dark=Math.max(dark,dd<1?.6:0);}}
+  let h=.62-.22*dark-.16*pd,ro=.5+.14*dark+.1*pd;
+  if(edge<.0011||endD<.0009){lum*=.5;h=0;ro=.8;}else if(edge<.0022||endD<.0018){lum*=.82;h=.35;}
+  o[0]=Math.min(1,lum*(1+sg.hue));o[1]=Math.min(1,lum);o[2]=Math.min(1,lum*(1-sg.hue*1.4));o[3]=h;o[4]=ro;},14);
+}
+// Solid oak worktop / sill: continuous 40 mm lamellas (průběžná lamela), each its own tone and cut. Tile = 2.4 m × 0.6 m.
+function genSolid(){
+ const LU=2.4,LV=.6,LW=.04,N=15,R=rng(23),lam=[...Array(N)].map(()=>({tone:.84+R()*.15,hue:(R()-.5)*.05,seed:1+Math.floor(R()*9000),rift:R()<.55}));
+ return makeTex(2048,512,(s,t,o)=>{
+  const k=Math.min(N-1,Math.floor(t*N)),L=lam[k],b=t*LV-k*LW,edge=Math.min(b,LW-b);
+  const [dark,pd]=L.rift?oakFigure(s,b,L.seed,.0024,2.5,5):oakFigure(s,b,L.seed,.0042,10,4);
+  let lum=L.tone*(1-.17*dark-.12*pd)*(.96+.08*fbm(s*4,b*9+L.seed,4,997,L.seed+5,3));if(edge<.0004)lum*=.86;
+  o[0]=Math.min(1,lum*(1+L.hue));o[1]=Math.min(1,lum);o[2]=Math.min(1,lum*(1-L.hue*1.4));o[3]=.6-.2*dark-.15*pd;o[4]=.42+.12*dark+.08*pd;},10);
+}
+// Oak veneer (slats, tables, stair): flat-cut cathedral figure, 2.0 m × 0.5 m, tileable both ways.
+function genVeneer(){
+ return makeTex(1024,512,(s,t,o)=>{
+  const b=t*.5,w=t*46+7*fbm(s*3,t*2,3,2,41,4)+.6*fbm(s*18,t*30,18,30,43,2),ring=.5+.5*Math.sin(w*6.2832),dark=Math.pow(ring,6);
+  const pore=vn(s*520,t*400,520,400,47),pd=pore>.75?(pore-.75)*3.6:0,lum=(.93-.16*dark-.11*pd)*(.96+.08*fbm(s*2,t*2,2,2,49,3));
+  o[0]=Math.min(1,lum*1.01);o[1]=lum;o[2]=lum*.985;o[3]=.6-.2*dark-.15*pd;o[4]=.5+.12*dark+.08*pd;},8);
+}
+// Fine lime plaster, painted: barely visible trowel clouds. 1 m tile.
+function genPlaster(){return makeTex(512,512,(s,t,o)=>{const a=fbm(s*6,t*6,6,6,61,4),c=fbm(s*48,t*48,48,48,63,3);const l=1-.022*a-.012*c;o[0]=o[1]=o[2]=l;o[3]=.5*a+.5*c;o[4]=.86+.08*c;},2.2);}
+// Large-format 60 × 120 tile in a warm concrete look with a 2 mm joint; one tile per texture (1.2 m × 0.6 m).
+function genTile(){return makeTex(1024,512,(s,t,o)=>{const a=fbm(s*5,t*3,5,3,71,5),c=fbm(s*60,t*30,60,30,73,3),sp=vn(s*700,t*350,700,350,75);
+ let l=.985-.09*(a-.5)-.05*c-(sp>.93?.08:0),h=.6-.1*c,ro=.5+.12*c;if(s*1.2<.001||s*1.2>1.199||t*.6<.001||t*.6>.599){l*=.62;h=0;ro=.85;}o[0]=l;o[1]=l*.995;o[2]=l*.985;o[3]=h;o[4]=ro;},6);}
+// Dark large-format stone ceramic for the fireplace (1.2 m tile, faint veins, honed).
+function genStone(){return makeTex(1024,1024,(s,t,o)=>{const a=fbm(s*4,t*4,4,4,81,5),v=Math.abs(fbm(s*3+a,t*3,3,3,83,5)*2-1),c=fbm(s*50,t*50,50,50,85,3);
+ let l=.9+.12*(a-.5)+.35*sstep(.035,0,v)-.04*c,h=.5+.1*c,ro=.42+.1*c;if(s<.001||s>.999||t<.001||t>.999){l*=.6;h=0;ro=.8;}o[0]=o[1]=o[2]=Math.min(1,l);o[3]=h;o[4]=ro;},5);}
+// Woven upholstery: 2 mm basket weave with slub noise, 0.2 m tile.
+function genFabric(){return makeTex(512,512,(s,t,o)=>{const wx=Math.sin(s*100*Math.PI),wy=Math.sin(t*100*Math.PI),cell=((Math.floor(s*100)+Math.floor(t*100))&1);
+ const th=cell?Math.abs(wx):Math.abs(wy),sl=fbm(s*20,t*20,20,20,91,3),l=.88+.1*th+.06*(sl-.5);o[0]=o[1]=o[2]=Math.min(1,l);o[3]=th*.7+sl*.3;o[4]=.92;},9);}
+function genWool(){return makeTex(512,512,(s,t,o)=>{const a=fbm(s*90,t*90,90,90,95,3),b=fbm(s*8,t*8,8,8,97,3),l=.86+.14*a+.04*(b-.5);o[0]=o[1]=o[2]=Math.min(1,l);o[3]=a;o[4]=1;},10);}
+function genGrass(){return makeTex(512,512,(s,t,o)=>{const a=fbm(s*24,t*24,24,24,101,4),b=vn(s*300,t*300,300,300,103),l=.7+.4*a+.12*(b-.5);o[0]=l*.95;o[1]=Math.min(1,l*1.05);o[2]=l*.85;o[3]=a;o[4]=.95;},4);}
+function genFine(){return makeTex(256,256,(s,t,o)=>{const a=fbm(s*8,t*8,8,8,111,4),c=vn(s*90,t*90,90,90,113);const l=1-.03*a-.015*c;o[0]=o[1]=o[2]=l;o[3]=.6*a+.4*c;o[4]=.88+.12*a;},1.2);}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 3. Materials
+// ------------------------------------------------------------------------------------------------------------------------------
+const srgb=(r,g,b)=>new THREE.Color().setRGB(r,g,b,THREE.SRGBColorSpace);
+const OAK={natural:[.80,.62,.41],light:[.87,.77,.62],smoked:[.55,.40,.27]};   // oiled natural, white-oiled, smoked
+let TX=null;const MAT={},oakMats=[];
+function texMat(set,color,o={}){const m=new (o.physical?THREE.MeshPhysicalMaterial:THREE.MeshStandardMaterial)({color,map:set.map,normalMap:set.normal,roughnessMap:set.rough,roughness:o.rough??1,metalness:o.metal??0,side:THREE.DoubleSide,...(o.extra||{})});
+ if(o.ns)m.normalScale.set(o.ns,o.ns);return m;}
+function baseMats(){
+ MAT.oakFloor=texMat(TX.floor,srgb(...OAK.natural),{ns:.55});
+ MAT.oakSolid=texMat(TX.solid,srgb(...OAK.natural),{ns:.45});
+ MAT.oakVeneer=texMat(TX.veneer,srgb(...OAK.natural),{ns:.45});
+ oakMats.push(MAT.oakFloor,MAT.oakSolid,MAT.oakVeneer);
+ MAT.whiteSill=new THREE.MeshStandardMaterial({color:srgb(.93,.93,.91),roughness:.32,side:THREE.DoubleSide});
+ MAT.glass=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:0,ior:1.5,side:THREE.DoubleSide});
+ MAT.mirror=new THREE.MeshStandardMaterial({color:srgb(.9,.9,.9),metalness:1,roughness:.02,side:THREE.DoubleSide});
+ MAT.glossBlack=new THREE.MeshStandardMaterial({color:srgb(.03,.03,.035),roughness:.08,metalness:0,side:THREE.DoubleSide});
+}
+const cache=new Map();
+function colorMat(kind,col){const key=kind+'|'+col.map(v=>v.toFixed(3)).join(',');if(cache.has(key))return cache.get(key);
+ const c=srgb(...col);let m;
+ switch(kind){
+  case 'plaster':m=texMat(TX.plaster,c,{ns:.35});break;
+  case 'tile':m=texMat(TX.tile,c,{ns:.5});break;
+  case 'stone':m=texMat(TX.stone,c,{ns:.4});break;
+  case 'fabric':m=texMat(TX.fabric,c,{ns:.7,physical:true,extra:{sheen:.6,sheenRoughness:.7,sheenColor:new THREE.Color(1,1,1)}});break;
+  case 'wool':m=texMat(TX.wool,c,{ns:.9});break;
+  case 'grass':m=texMat(TX.grass,c,{ns:.6});break;
+  case 'deck':m=texMat(TX.veneer,c,{ns:.6});break;
+  case 'paving':m=texMat(TX.tile,c,{ns:.6});break;
+  case 'dark':m=texMat(TX.fine,c,{rough:.62,ns:.15});break;
+  case 'alu':m=texMat(TX.fine,c,{rough:.42,metal:.45,ns:.1});break;
+  case 'metal':m=texMat(TX.fine,c,{rough:.32,metal:1,ns:.05});break;
+  case 'leaf':m=texMat(TX.fine,c,{rough:.55,ns:.2});break;
+  case 'led':m=new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:0,roughness:.4,side:THREE.DoubleSide});break;
+  default:m=texMat(TX.fine,c,{rough:.72,ns:.2});
+ }
+ cache.set(key,m);return m;}
+
+// Part → material class. Returns {mat, grain:'z'|'long', tu, tv, cast, key}. Order matters: specific names first, colours last.
+const RX={
+ leds:/(_led|_glow)$|^(Podhled_led|Pod_ceiling_led|Ring_lamp_led|Hood_light_strip|Step_light|Globe_bulb|Screen_rail_led|Amber_.*|TV_wall_glow|Fireplace_glow.*)$/,
+ glass:/(_glass|_sidelight)$|^(Fireplace_glass_.*|Globe_glass|Glass_bowl|Glass_stem|Bath_screen|Ensuite_shower_glass|Bottle)$/,
+ leaf:/(leaf|_mass|fern|pothos|vine|flower|tuft|Herb|Grass_blade|crown|Crown|foliage|Foliage)/,
+ fabric:/^(Sofa.*|Swing_cushion|Swing_back_cushion|Swing_pillow|Bath_seat_cushion|Chair_seat_pad)$/,
+ metal:/(mixer|spout|handle|lever|_hook|Towel_rail.*|Pendant_cord|Globe_cord|Swing_ring|Swing_rope|Downpipe.*|Curtain_track.*|Screen_rail|Spot_reflector|Planter_steel)/,
+ frame:/(_left|_right|_top|_bottom|_mullion|_edge|_sash_.*|_box_.*|_sill|_sill_end|_sill_drip|_sill_cap|_reveal_.*|Blind_rail|Dark_plinth.*|_threshold)$/,
+ walls:/^(Left_ground|Right_ground|Front_ground|Entrance_ground|Technical_|Upper_left|Upper_right|Front_gable|Back_gable|Partition|Partition_lintel|Stair_core_wall|Stair_wall_.*|Chimney_.*|Pier_casing.*|Reveal_lining|Sterka_ceiling|Podhled_ceiling|Wet_dropped_ceiling|Upper_slab|Hood_ceiling|Door_lining|Door_architrave)/,
+};
+function classify(p,i){
+ const n=p.name,g=p.group,c=p.color||[.7,.7,.7],[r,gg,b]=c,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),sat=mx?(mx-mn)/mx:0;
+ const oakish=r>gg&&gg>b&&sat>.25&&sat<.66&&mx>.4&&mx<.88&&r-b>.12,white=mn>.8&&sat<.08,dark=mx<.33;
+ const L=(mat,grain='long',tu=1,tv=1,o={})=>({mat,grain,tu,tv,cast:o.cast??true,key:o.key||mat.uuid,rand:o.rand??true});
+ if(n==='Floor_oak')return L(MAT.oakFloor,'z',4.4,1.1,{rand:false});
+ if(n==='Living_window_sill')return L(MAT.oakSolid,'long',2.4,.6,{key:'sillO2'});
+ if(/^(Kitchen_worktop|Kitchen_worktop_sill|Kitchen_island_top)$/.test(n)&&oakish)return L(MAT.oakSolid,'long',2.4,.6);
+ if(n==='Window_sill_white')return L(MAT.whiteSill);
+ if(RX.glass.test(n))return L(MAT.glass,'long',1,1,{cast:false});
+ if(/^(Mirror|WC_mirror)$/.test(n))return L(MAT.mirror);
+ if(/^(TV|Kitchen_hob)$/.test(n))return L(MAT.glossBlack);
+ if(/^Fireplace_glow/.test(n))return L(colorMat('dark',[.06,.055,.05]));   // firebox, not burning by day
+ if(RX.leds.test(n))return L(colorMat('led',c));
+ if(/^(Floor_tile_large|Floor_tile|Wall_tile|Window_sill_tile|Window_reveal_tile|Terrace)$/.test(n))return L(colorMat('tile',c),'long',1.2,.6,{rand:false});
+ if(/^Fireplace_(surround|hearth|hearth_cut)$/.test(n))return L(colorMat('stone',c),'long',1.2,1.2,{rand:false});
+ if(RX.fabric.test(n))return L(colorMat('fabric',c),'long',.2,.2);
+ if(/^(Rug|Pod_rug)$/.test(n))return L(colorMat('wool',c),'long',.4,.4);
+ if(RX.leaf.test(n))return L(colorMat('leaf',c));
+ if(/^(Ground|Terrain|Grass.*|Lawn.*)$/.test(n))return L(colorMat('grass',c),'long',2,2,{rand:false});
+ if(/^(Deck_board|Deck_fascia|Deck.*)$/.test(n))return L(colorMat('deck',c),'long',2,.5);
+ if(/^(Cobble.*|Kerb.*|Gravel.*|Paving.*)$/.test(n))return L(colorMat('paving',c),'long',1.2,.6,{rand:false});
+ if(RX.metal.test(n))return L(colorMat('metal',c));
+ if(RX.frame.test(n)&&(dark||g==='glass'))return L(colorMat('alu',c));
+ if(RX.walls.test(n)||white)return L(colorMat('plaster',c),'long',1,1,{rand:false});
+ if(oakish&&g!=='site'&&g!=='terrain')return L(MAT.oakVeneer,'long',2,.5);
+ if(dark)return L(colorMat('dark',c),'long',.5,.5);
+ return L(colorMat('generic',c),'long',.5,.5);
+}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 4. Scene from the parts
+// ------------------------------------------------------------------------------------------------------------------------------
+const BOX={x0:-36,x1:44,z0:-36,z1:52};   // what is kept around the house (garden seen through the glass)
+function keep(p){
+ if(!p.vertices||p.vertices.length<3||!p.faces||!p.faces.length)return false;
+ const n=p.name,g=p.group;if(n==='Sky'||n==='Far_terrain'||n==='Road'||g==='upperint'||g==='upperglass')return false;
+ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(const v of p.vertices){if(v[0]<x0)x0=v[0];if(v[0]>x1)x1=v[0];if(v[2]<z0)z0=v[2];if(v[2]>z1)z1=v[2];if(v[1]<y0)y0=v[1];}
+ if(n!=='Terrain'&&(x1-x0>120||z1-z0>120))return false;
+ if(x1<BOX.x0||x0>BOX.x1||z1<BOX.z0||z0>BOX.z1)return false;
+ // Inside the house only the ground floor and the slab over it (the attic rooms are left out).
+ if(x0>-.6&&x1<8.9&&z0>-.6&&z1<19.2&&y0>3.45&&g!=='roof')return false;
+ return true;}
+function buildScene(parts,scene){
+ const buckets=new Map(),R=rng(5);
+ for(let i=0;i<parts.length;i++){const p=parts[i];if(!keep(p))continue;const cl=classify(p,i);
+  let bk=buckets.get(cl.key);if(!bk){bk={mat:cl.mat,cast:cl.cast,pos:[],nor:[],uv:[],key:cl.key};buckets.set(cl.key,bk);}
+  const V=p.vertices;let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];for(const v of V)for(let k=0;k<3;k++){if(v[k]<mn[k])mn[k]=v[k];if(v[k]>mx[k])mx[k]=v[k];}
+  const dims=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],off=cl.rand?[R()*7,R()*7]:[0,0];
+  for(const f of p.faces){if(f.length<3)continue;const a=V[f[0]],b=V[f[1]],c=V[f[2]];
+   let nx=(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),ny=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),nz=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+   const l=Math.hypot(nx,ny,nz);if(l<1e-12)continue;nx/=l;ny/=l;nz/=l;
+   const ax=Math.abs(ny)>=Math.abs(nx)&&Math.abs(ny)>=Math.abs(nz)?1:Math.abs(nx)>=Math.abs(nz)?0:2;
+   let A=ax===1?0:ax===0?2:0,B=ax===1?2:1;   // in-plane axes
+   if(cl.grain==='z'&&ax===1){A=2;B=0;}else if(dims[B]>dims[A]){const t=A;A=B;B=t;}
+   const uv=v=>[v[A]/cl.tu+off[0],v[B]/cl.tv+off[1]];
+   for(let k=1;k<f.length-1;k++)for(const vi of [f[0],f[k],f[k+1]]){const v=V[vi];bk.pos.push(v[0],v[1],v[2]);bk.nor.push(nx,ny,nz);const q=uv(v);bk.uv.push(q[0],q[1]);}}}
+ const meshes={};
+ for(const bk of buckets.values()){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(bk.pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(bk.nor,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(bk.uv,2));
+  g.computeBoundingSphere();const m=new THREE.Mesh(g,bk.mat);m.castShadow=bk.cast;m.receiveShadow=true;scene.add(m);meshes[bk.key]=m;}
+ return meshes;}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 5. Renderer, sky, sun
+// ------------------------------------------------------------------------------------------------------------------------------
+const canvas=$('c'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+maxAniso=renderer.capabilities.getMaxAnisotropy();
+renderer.toneMapping=THREE.AgXToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(62,1,.05,600);
+const sun=new THREE.DirectionalLight(0xffffff,3);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0003;sun.shadow.normalBias=.015;sun.shadow.radius=3;
+Object.assign(sun.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:120});sun.target.position.set(4.2,1,5.5);scene.add(sun,sun.target);
+const sky=new Sky();sky.scale.setScalar(1000);const skyScene=new THREE.Scene();skyScene.add(sky);
+Object.assign(sky.material.uniforms.turbidity,{value:3.2});sky.material.uniforms.rayleigh.value=1.1;sky.material.uniforms.mieCoefficient.value=.004;sky.material.uniforms.mieDirectionalG.value=.8;
+const pmrem=new THREE.PMREMGenerator(renderer);let eqTex=null,skyL=1,expBase=1,expEV=0,indoorRT=null;
+// Raster fill light: the screen-space pass has no bounce light, so instead of the blue sky the rooms get a soft warm indoor
+// environment (white ceiling above, oak-coloured floor bounce below), scaled to the sky. The path tracer uses the real sky.
+function indoorEnv(){const W=64,H=32,b=new Float32Array(W*H*4);
+ for(let y=0;y<H;y++){const e=((y+.5)/H-.5)*Math.PI,s=Math.sin(e);let c;
+  if(s>0)c=[1,.97,.93].map(v=>v*(.75+.25*s));else c=[.86,.72,.58].map(v=>v*(.75-.35*s*-1+.35));
+  for(let x=0;x<W;x++){const k=(y*W+x)*4;b[k]=c[0]*skyL;b[k+1]=c[1]*skyL;b[k+2]=c[2]*skyL;b[k+3]=1;}}
+ const t=new THREE.DataTexture(b,W,H,THREE.RGBAFormat,THREE.FloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;
+ if(indoorRT)indoorRT.dispose();indoorRT=pmrem.fromEquirectangular(t);t.dispose();}
+// The sky as an equirectangular float image: cube capture of the Sky shader, unwrapped, ground below the horizon, the sun disc
+// clamped away (the sun is the directional light). Used as the raster environment (through PMREM) and by the path tracer.
+function buildSkyEnv(dir){
+ sky.material.uniforms.sunPosition.value.copy(dir);
+ const cubeRT=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType}),cc=new THREE.CubeCamera(.1,2000,cubeRT);skyScene.add(cc);cc.update(renderer,skyScene);skyScene.remove(cc);
+ const W=1024,H=512,rt=new THREE.WebGLRenderTarget(W,H,{type:THREE.FloatType,depthBuffer:false});
+ const mat=new THREE.ShaderMaterial({uniforms:{env:{value:cubeRT.texture}},depthTest:false,depthWrite:false,
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`uniform samplerCube env;varying vec2 vUv;void main(){float ph=(vUv.x-.5)*6.28318530718,th=(vUv.y-.5)*3.14159265359;
+   vec3 d=vec3(cos(th)*cos(ph),sin(th),cos(th)*sin(ph));vec3 h=textureCube(env,normalize(vec3(d.x,max(d.y,.02),d.z))).rgb;
+   vec3 g=textureCube(env,vec3(0.,1.,0.)).rgb*vec3(.32,.33,.26);gl_FragColor=vec4(d.y>0.?h:mix(h,g,smoothstep(0.,-.06,d.y)),1.);}`});
+ const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat),sc=new THREE.Scene();sc.add(q);const prev=renderer.getRenderTarget();
+ renderer.setRenderTarget(rt);renderer.render(sc,new THREE.OrthographicCamera(-1,1,1,-1,0,1));const buf=new Float32Array(W*H*4);renderer.readRenderTargetPixels(rt,0,0,W,H,buf);renderer.setRenderTarget(prev);
+ rt.dispose();cubeRT.dispose();q.geometry.dispose();mat.dispose();
+ // Clamp the sun disc: anything brighter than 4× the 99th percentile of the upper half.
+ const lum=[];for(let y=H/2;y<H;y+=2)for(let x=0;x<W;x+=4){const k=(y*W+x)*4;lum.push(.2126*buf[k]+.7152*buf[k+1]+.0722*buf[k+2]);}
+ lum.sort((a,b)=>a-b);const cap=4*lum[Math.floor(lum.length*.99)];let sum=0,cnt=0;
+ for(let y=0;y<H;y++){const up=y>=H/2,w=Math.cos((y+.5)/H*Math.PI-Math.PI/2);for(let x=0;x<W;x++){const k=(y*W+x)*4,l=.2126*buf[k]+.7152*buf[k+1]+.0722*buf[k+2];if(l>cap){const f=cap/l;buf[k]*=f;buf[k+1]*=f;buf[k+2]*=f;}
+  if(up){sum+=Math.min(l,cap)*w;cnt+=w;}}}
+ skyL=sum/cnt;
+ if(eqTex)eqTex.dispose();eqTex=new THREE.DataTexture(buf,W,H,THREE.RGBAFormat,THREE.FloatType);eqTex.mapping=THREE.EquirectangularReflectionMapping;eqTex.magFilter=eqTex.minFilter=THREE.LinearFilter;eqTex.needsUpdate=true;
+ indoorEnv();}
+let SRC=null,sunDay=80,sunMin=900;const RASTER_FILL=.55,PT_EXP=3.6;
+function hm(m){return Math.floor(m/60)+':'+String(Math.round(m%60)).padStart(2,'0');}
+function updateSun(){
+ const s=SRC.sunAt(sunDay,sunMin),alt=s.alt*Math.PI/180,h=SRC.azDir(s.az),dir=new THREE.Vector3(h[0]*Math.cos(alt),Math.sin(alt),h[2]*Math.cos(alt)).normalize();
+ const up=Math.max(dir.y,.035);buildSkyEnv(new THREE.Vector3(dir.x,up,dir.z).normalize());
+ sun.position.copy(sun.target.position).addScaledVector(dir,60);sun.visible=s.alt>0;
+ // Direct normal irradiance ≈ 6 × diffuse horizontal (π × mean sky radiance) in clear air, warmer and weaker near the horizon.
+ const k=sstep(-.5,12,s.alt);sun.intensity=6*Math.PI*skyL*k;sun.color.setRGB(1,.78+.2*sstep(4,35,s.alt),.6+.33*sstep(4,40,s.alt));
+ expBase=(ptOn?PT_EXP:1.1)/(Math.PI*skyL);applyExposure();
+ scene.background=eqTex;scene.environment=ptOn?eqTex:indoorRT.texture;scene.environmentIntensity=ptOn?1:RASTER_FILL;scene.backgroundIntensity=1;
+ $('tval').textContent=hm(sunMin)+(s.dst?' SELČ':' SEČ');
+ $('sunInfo').textContent=s.alt<=0?'Slunce je pod obzorem.':`Azimut ${Math.round(s.az)}°, výška ${Math.round(s.alt)}° nad obzorem.`;
+ renderer.shadowMap.needsUpdate=true;if(pt){pt.updateLights&&pt.updateLights();pt.updateEnvironment&&pt.updateEnvironment();pt.reset&&pt.reset();}invalidate();}
+function applyExposure(){renderer.toneMappingExposure=expBase*Math.pow(2,expEV);$('expv').textContent=(expEV>0?'+':'')+expEV.toFixed(1);invalidate();}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 6. Camera: look around from eye height, walk with the wheel / keys, named views
+// ------------------------------------------------------------------------------------------------------------------------------
+const VIEWS={
+ roh:{n:'Přes obývák k HS',p:[7.35,1.74,1.0],t:[.6,1.3,1.6],fov:64},
+ fix:{n:'Roh FIX a HS',p:[5.2,1.7,2.3],t:[.8,1.3,.4],fov:62},
+ prehled:{n:'Od jídelního stolu',p:[3.95,1.84,6.0],t:[4.05,1.15,.3],fov:66},
+ tv:{n:'K TV stěně',p:[5.75,1.84,3.3],t:[5.75,1.2,.3],fov:62},
+ sedacka:{n:'Ze sedačky',p:[5.6,1.3,3.15],t:[1.0,1.25,.8],fov:64},
+ okno:{n:'Okno a parapet',p:[5.95,1.6,1.25],t:[8.1,1.12,2.9],fov:56},
+ krb:{n:'Krb a schodiště',p:[5.2,1.7,2.4],t:[2.3,1.3,4.9],fov:62},
+ kuchyne:{n:'Z kuchyně',p:[6.85,1.84,8.1],t:[3.0,1.2,.8],fov:64},
+ chodba:{n:'Z chodby',p:[4.2,1.84,9.0],t:[3.4,1.2,.3],fov:62},
+};
+const cam={p:new THREE.Vector3(),yaw:0,pitch:0};let tween=null,viewName='roh';
+function lookFrom(p,t){const d=new THREE.Vector3(t[0]-p[0],t[1]-p[1],t[2]-p[2]).normalize();return {p:new THREE.Vector3(...p),yaw:Math.atan2(d.x,-d.z),pitch:Math.asin(d.y)};}
+function camDir(){return new THREE.Vector3(Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),-Math.cos(cam.yaw)*Math.cos(cam.pitch));}
+function applyCam(){camera.position.copy(cam.p);camera.lookAt(cam.p.clone().add(camDir()));camera.updateMatrixWorld();}
+function setView(k,instant){const v=VIEWS[k],to=lookFrom(v.p,v.t);viewName=k;
+ document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));
+ if(instant){cam.p.copy(to.p);cam.yaw=to.yaw;cam.pitch=to.pitch;camera.fov=v.fov;camera.updateProjectionMatrix();applyCam();invalidate();return;}
+ let dy=to.yaw-cam.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+ tween={t0:performance.now(),dur:900,from:{p:cam.p.clone(),yaw:cam.yaw,pitch:cam.pitch,fov:camera.fov},to:{p:to.p,yaw:cam.yaw+dy,pitch:to.pitch,fov:v.fov}};}
+function clampCam(){cam.p.x=Math.min(7.85,Math.max(.45,cam.p.x));cam.p.z=Math.min(11.3,Math.max(.45,cam.p.z));cam.pitch=Math.max(-1.3,Math.min(1.3,cam.pitch));}
+let drag=null;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;cam.yaw-=(e.clientX-drag.x)*.0042;cam.pitch+=(e.clientY-drag.y)*.0042;drag={x:e.clientX,y:e.clientY};clampCam();tween=null;moved();});
+canvas.addEventListener('pointerup',()=>{drag=null;});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const d=camDir();d.y=0;d.normalize();cam.p.addScaledVector(d,-e.deltaY*.0025);clampCam();tween=null;moved();},{passive:false});
+const keys=new Set();addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys.add(e.key.toLowerCase());});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+function walk(){if(!keys.size)return;const d=camDir();d.y=0;d.normalize();const r=new THREE.Vector3(-d.z,0,d.x);let m=false;
+ if(keys.has('w')||keys.has('arrowup')){cam.p.addScaledVector(d,.045);m=true;}if(keys.has('s')||keys.has('arrowdown')){cam.p.addScaledVector(d,-.045);m=true;}
+ if(keys.has('a')){cam.p.addScaledVector(r,-.04);m=true;}if(keys.has('d')){cam.p.addScaledVector(r,.04);m=true;}
+ if(keys.has('arrowleft')){cam.yaw-=.025;m=true;}if(keys.has('arrowright')){cam.yaw+=.025;m=true;}if(m){clampCam();tween=null;moved();}}
+function moved(){applyCam();invalidate();if(pt)ptCamDirty=true;}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 7. Raster pipeline and path tracer
+// ------------------------------------------------------------------------------------------------------------------------------
+let composer=null,gtao=null,needs=true,ptOn=false,pt=null,PT=null,ptCamDirty=false,ptSceneDirty=true,meshes=null;
+function invalidate(){needs=true;}
+function makeComposer(){composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+ gtao=new GTAOPass(scene,camera,innerWidth,innerHeight);gtao.updateGtaoMaterial({radius:.35,distanceExponent:1.3,thickness:1,scale:1,samples:16});gtao.blendIntensity=.9;composer.addPass(gtao);composer.addPass(new OutputPass());}
+function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,ptOn?1.25:1.5);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);
+ if(composer){composer.setPixelRatio(pr);composer.setSize(w,h);}camera.aspect=w/h;camera.updateProjectionMatrix();invalidate();if(pt)ptCamDirty=true;}
+async function setPT(on){
+ ptOn=on;$('pt').classList.toggle('on',on);$('pt').setAttribute('aria-pressed',on);$('pt').textContent=on?'Zpět na rychlý náhled':'Spočítat fotku (path tracing)';
+ scene.environment=on?eqTex:indoorRT.texture;scene.environmentIntensity=on?1:RASTER_FILL;expBase=(on?PT_EXP:1.1)/(Math.PI*skyL);applyExposure();
+ if(!on){$('ptInfo').textContent='Fotka počítá odrazy světla po místnosti. Nech obraz stát, šum během pár desítek vzorků zmizí.';resize();return;}
+ try{if(!PT){$('ptInfo').textContent='Načítám path tracer…';PT=await import('three-gpu-pathtracer');}
+  if(!pt){pt=new PT.WebGLPathTracer(renderer);pt.bounces=6;pt.transmissiveBounces=6;pt.filterGlossyFactor=.5;pt.minSamples=1;pt.tiles.set(2,2);pt.dynamicLowRes=true;pt.lowResScale=.3;pt.renderScale=1;}
+  ptSceneDirty=true;resize();}
+ catch(e){console.error(e);$('ptInfo').textContent='Path tracer se nepodařilo spustit: '+(e&&e.message||e);ptOn=false;$('pt').classList.remove('on');}}
+let ptShown=-1,ptPrep=0;
+function ptFrame(){
+ if(ptSceneDirty){if(ptPrep===0){ptPrep=1;$('ptInfo').textContent='Připravuji scénu (pár sekund)…';return;}
+  ptPrep=0;pt.setScene(scene,camera);ptSceneDirty=false;ptCamDirty=false;ptShown=-1;}
+ else if(ptCamDirty){pt.updateCamera();ptCamDirty=false;}
+ pt.renderSample();const n=Math.floor(pt.samples);if(n!==ptShown){ptShown=n;$('ptInfo').textContent=`Fotka: ${n} vzorků. Čím déle obraz stojí, tím méně šumu.`;}}
+function loop(now){requestAnimationFrame(loop);walk();
+ if(tween){const k=Math.min(1,(now-tween.t0)/tween.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,a=tween.from,b=tween.to;
+  cam.p.lerpVectors(a.p,b.p,e);cam.yaw=a.yaw+(b.yaw-a.yaw)*e;cam.pitch=a.pitch+(b.pitch-a.pitch)*e;camera.fov=a.fov+(b.fov-a.fov)*e;camera.updateProjectionMatrix();if(k>=1)tween=null;moved();}
+ if(ptOn&&pt){ptFrame();return;}
+ if(!needs||!composer)return;needs=false;composer.render();}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 8. UI
+// ------------------------------------------------------------------------------------------------------------------------------
+function chipGroup(id,fn){document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} button`).forEach(x=>x.classList.toggle('on',x===b));fn(b);});}
+function setTone(v){for(const m of oakMats)m.color.copy(srgb(...OAK[v]));if(pt)pt.updateMaterials();invalidate();}
+function setSill(v){if(!meshes||!meshes.sillO2)return;meshes.sillO2.material=v==='white'?MAT.whiteSill:MAT.oakSolid;if(pt){ptSceneDirty=true;}invalidate();}
+function initUI(){
+ $('views').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('');
+ document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+ chipGroup('days',b=>{sunDay=+b.dataset.d;updateSun();});document.querySelector(`#days button[data-d="${sunDay}"]`).classList.add('on');
+ let tm=null;$('time').oninput=()=>{sunMin=+$('time').value;clearTimeout(tm);tm=setTimeout(updateSun,40);};
+ chipGroup('sill',b=>setSill(b.dataset.v));chipGroup('tone',b=>setTone(b.dataset.v));
+ $('exp').oninput=()=>{expEV=+$('exp').value;applyExposure();};
+ $('pt').onclick=()=>setPT(!ptOn);
+ $('save').onclick=()=>{if(!(ptOn&&pt)&&composer)composer.render();canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`obyvak-${viewName}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);},'image/png');};
+ addEventListener('resize',resize);}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 9. Start
+// ------------------------------------------------------------------------------------------------------------------------------
+(async()=>{
+ try{
+  const q=new URLSearchParams(location.search);
+  SRC=await loadSource();
+  setLoad('Kreslím textury…','dub, omítka, dlažba, kámen, látky');await sleep(30);
+  TX={floor:genFloor(),solid:genSolid(),veneer:genVeneer(),plaster:genPlaster(),tile:genTile(),stone:genStone(),fabric:genFabric(),wool:genWool(),grass:genGrass(),fine:genFine()};
+  baseMats();
+  setLoad('Skládám scénu…');await sleep(30);
+  meshes=buildScene(SRC.parts,scene);
+  if(q.has('den'))sunDay=+q.get('den');if(q.has('cas'))sunMin=+q.get('cas');$('time').value=sunMin;
+  initUI();makeComposer();resize();updateSun();
+  const v=q.get('pohled');setView(VIEWS[v]?v:'roh',true);
+  if(q.get('parapet')==='bily'){document.querySelector('#sill [data-v=white]').click();}
+  if(q.get('dub')&&OAK[q.get('dub')]){document.querySelector(`#tone [data-v=${q.get('dub')}]`).click();}
+  $('load').remove();requestAnimationFrame(loop);
+  window.__obyvak={scene,camera,renderer,meshes,setView,setPT,updateSun,ready:true};
+ }catch(e){console.error(e);setLoad('Obývák se nepodařilo načíst.',String(e&&e.message||e));}
+})();
+</script>
+</body></html>
