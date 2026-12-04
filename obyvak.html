@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Obývák · fotorealisticky</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Obývák s jídelnou a kuchyní v textuře: dubová podlaha, parapet a deska, omítka, látky, krb. Geometrie je ze 3D studie, slunce podle data a času, fotka path tracingem.">
+<meta name="description" content="Obývák s jídelnou a kuchyní v textuře: dubová podlaha, parapet a deska, omítka, látky, krbová vložka ROMOTOP, stůl a židle TON, barové židle Normann Copenhagen, sedačka JECH, kuchyň s dřezem BLANCO a spotřebiči Bosch. Geometrie je ze 3D studie, slunce podle data a času, fotka path tracingem.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2016L16%205l12%2011v12H4z%22%20fill%3D%22%23264b39%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#23332e;--muted:#64766b;--accent:#264b39;--line:#cad6cc;--card:#fffffff0}
@@ -26,11 +26,24 @@ h1{margin:3px 0 4px;font-size:18px;line-height:1.2}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}
 .row output{font-variant-numeric:tabular-nums;color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--accent)}
+.prod{margin:4px 0 8px;padding-left:16px;font-size:12px;line-height:1.45;color:var(--muted)}.prod li+li{margin-top:5px}.prod a{color:var(--accent);font-weight:600}
 .note,.info{font-size:12px;line-height:1.45;color:var(--muted);margin:6px 0}
 .hint{position:fixed;left:16px;bottom:14px;padding:7px 11px;font-size:12px;z-index:2;max-width:calc(100vw - 32px)}
 #load{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:#1a1f1c;color:#e9efe9;font-size:14px;text-align:center;padding:16px}
 #load small{display:block;color:#9fb0a5;margin-top:6px}
-@media (max-width:760px){.panel{top:auto;left:16px;right:16px;width:auto;max-height:42vh}.hint{display:none}}
+#hs{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}#hs.off{display:none}
+.hs{position:absolute;left:-99px;top:-99px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #fff;background:var(--accent);box-shadow:0 1px 6px #0008;cursor:pointer;pointer-events:auto;padding:0;transition:opacity .2s,transform .15s}
+.hs::after{content:'';position:absolute;inset:5px;border-radius:50%;background:#fff}
+.hs span{position:absolute;left:28px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--card);color:#23332e;font:600 12px/1.2 system-ui,sans-serif;padding:4px 9px;border-radius:999px;box-shadow:0 2px 10px #0004;opacity:0;pointer-events:none;transition:opacity .15s}
+.hs:hover,.hs:focus-visible,.hs.open{transform:scale(1.2)}.hs:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hs:hover span,.hs:focus-visible span{opacity:1}.hs.hid{opacity:0;pointer-events:none}
+.hscard{position:fixed;z-index:3;width:300px;max-width:calc(100vw - 32px);padding:11px 14px 13px;font-size:12.5px;line-height:1.45;display:none}.hscard.show{display:block}
+.hscard .k{font:700 10.5px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hscard h3{margin:4px 24px 6px 0;font-size:15px;line-height:1.25}.hscard p{margin:0 0 6px;color:#3b4a44}.hscard .pr{font-weight:700;color:#23332e}
+.hscard .ln{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.hscard .ln a{font-size:12.5px;font-weight:600;color:#fff;background:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:6px 10px;text-decoration:none}
+.hscard .ln a+a{background:#fff;color:var(--accent);border-color:var(--line)}
+.hscard .x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px}
+@media (max-width:760px){.panel{top:auto;left:16px;right:16px;width:auto;max-height:42vh}.hint{display:none}.hscard{left:16px!important;right:16px;top:auto!important;bottom:calc(42vh + 24px);width:auto}}
 </style>
 <script type="importmap">{"imports":{
  "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
@@ -42,6 +55,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 </head><body>
 <canvas id="c" tabindex="0" aria-label="Obývák ve 3D"></canvas>
 <iframe id="src" title="Zdroj geometrie" aria-hidden="true" tabindex="-1"></iframe>
+<div id="hs" aria-label="Produkty v modelu"></div>
+<div class="card hscard" id="hscard" role="dialog" aria-label="Produkt"><button class="x" type="button" aria-label="Zavřít">×</button><div class="k"></div><h3></h3><p class="t"></p><p class="pr"></p><div class="ln"></div></div>
 <header class="card title"><div class="brand">Krásný Les · rodinný dům</div><h1>Obývák s jídelnou a kuchyní</h1><a href="index.html">← zpět do 3D studie</a></header>
 <aside class="card panel" aria-label="Nastavení">
  <section><h2>Pohled</h2><div class="chips" id="views"></div></section>
@@ -51,7 +66,33 @@ input[type=range]{width:100%;accent-color:var(--accent)}
  <section><h2>Materiály</h2>
   <div class="row"><span>Parapet okna obýváku</span><div class="chips" id="sill"><button data-v="oak" class="on">Dub</button><button data-v="white">Bílý</button></div></div>
   <div class="row"><span>Odstín dubu</span><div class="chips" id="tone"><button data-v="natural" class="on">Přírodní</button><button data-v="light">Světlý</button><button data-v="smoked">Tmavší</button></div></div>
-  <p class="note">Dub má podlaha, parapet, pracovní deska, stůl i lamely. Textury jsou kreslené (procedurální), odstín ber jako orientační, ne jako vzorník.</p></section>
+  <div class="row"><span>Oheň v krbu</span><div class="chips" id="fire"><button data-v="on" class="on">Hoří</button><button data-v="off">Nehoří</button></div></div>
+  <p class="note">Dub má podlaha, parapet, pracovní deska, stůl, židle, nohy barových židlí, stolek i lamely. Textury jsou kreslené (procedurální), odstín ber jako orientační, ne jako vzorník.</p></section>
+ <section><h2>Značky v modelu</h2>
+  <div class="row"><span>Puntíky na produktech</span><div class="chips" id="spots"><button data-v="on" class="on">Zobrazit</button><button data-v="off">Skrýt</button></div></div>
+  <p class="note">Klikni na puntík v obraze a ukáže se, co to je, za kolik a kde to koupit. Puntíky schované za nábytkem nebo zdí se nezobrazují.</p></section>
+ <section><h2>Produkty: obývák a jídelna</h2><ul class="prod">
+  <li><a href="https://www.romotop.cz/krbove-vlozky/heat/rohove-s-oteviranim-dvirek-do-strany-a-delenym-sklem#share-1142" target="_blank" rel="noopener">ROMOTOP HEAT L 4G S 60.44.33.26</a>: rohová krbová vložka, levé provedení, černý Igniton (kód HL4SY 26), 3,4–8,8 kW, přívod vzduchu zvenku, 44 331 Kč.</li>
+  <li><a href="https://www.ton.eu/stul-stelvio-italske-stolovani" target="_blank" rel="noopener">TON Stelvio 4M5716</a>: jídelní stůl, masivní dub, 220 × 90 cm, výška 76 cm.</li>
+  <li><a href="https://www.ton.eu/zidle-merano-moderni-klasika" target="_blank" rel="noopener">TON Merano 311401</a>: 6 židlí, dub, výška sedu 45 cm.</li>
+  <li><a href="https://konfigurator.jech.cz/cz/app/preset/114" target="_blank" rel="noopener">JECH TIFFANY</a>: rohová sedačka s lenoškou (lenoška „levá“ při pohledu zepředu), rozkládací s úložným prostorem, 290 × 157 × 85 cm, sed 47 cm na dubových nohách Od 120, snímatelné potahy, vyrábí se v Dobrušce, od 62 020 Kč podle látky.</li>
+  <li><a href="https://www.ton.eu/stul-p-o-v-474-mistr-modularity" target="_blank" rel="noopener">TON P.O.V. 474</a>: konferenční stolek Ø 80 cm, výška 42 cm, dub olej, 31 790 Kč.</li></ul></section>
+ <section><h2>Produkty: povrchy a světla</h2><ul class="prod">
+  <li><a href="https://parador.de/en/engineered-wood-flooring-oak-1518262" target="_blank" rel="noopener">Parador Basic 11-5 dub, přírodní olej</a>: dřevěná podlaha 2200 × 185 × 11,5 mm, nášlap 2,5 mm, na podlahové topení i chlazení, lepená; <a href="https://www.hornbach.cz/p/drevena-podlaha-11-5-dub-rustik/5937476/" target="_blank" rel="noopener">Hornbach</a> 1 350 Kč/m² na objednávku.</li>
+  <li><a href="https://www.rako.cz/en/dakv9793" target="_blank" rel="noopener">RAKO Betonico DAKV9793</a>: světle béžová dlažba 60 × 120 cm v kuchyni a chodbě, mat, R10/B, 1 070 Kč/m².</li>
+  <li><a href="https://www.rako.cz/en/dakv9792" target="_blank" rel="noopener">RAKO Betonico DAKV9792</a>: černý obklad krbu 60 × 120 cm ze stejné řady, 1 070 Kč/m²; lepidlo a desku na 85 °C určí kamnář.</li>
+  <li><a href="https://lameo.cz/dyhovane-akusticke-panely/220-843-dyhovany-akusticky-panel-dub-5905567302350.html#/43-rozmery_cm-60_x_240/46-vyrobek_vzorek-vyrobek" target="_blank" rel="noopener">Lameo dýhovaný akustický panel dub</a>: lamely TV stěny na černém filcu, 5 panelů 60 × 240 cm po 2 415 Kč.</li>
+  <li><a href="https://www.lampenwelt.de/p/lindby-hangeleuchte-sofian-amber-glas-100-cm-3-flg-9624692.html" target="_blank" rel="noopener">Lindby Sofian 9624692</a>: tři jantarové koule nad stolem, lišta 100 cm, mosaz, 84,90 €; nad ostrůvkem 2× <a href="https://www.lampenwelt.de/p/lindby-hangeleuchte-doroteo-25-cm-1-flg-amber-glas-10030654.html" target="_blank" rel="noopener">Lindby Doroteo</a> Ø 25 cm po 54,90 € (Lampenwelt, český prodejce nenalezen).</li></ul></section>
+ <section><h2>Produkty: kuchyň</h2><ul class="prod">
+  <li><a href="https://www.finnishdesignshop.com/en-cz/product/hyg-bar-stool-65-cm-oak-synergy-16" target="_blank" rel="noopener">Normann Copenhagen Hyg Barstool 65</a>: 3 barové židle k ostrůvku, čalouněná skořepina (Camira Synergy 16, světle šedá vlna) na dubových nohách, sed 65 cm, výška 84 cm, takže zajede pod desku; Finnish Design Shop 15 450 Kč za kus (v akci, běžně 18 180 Kč).</li>
+  <li><a href="https://www.egger.com/en/furniture-interior-design/decors/U961_PM" target="_blank" rel="noopener">Egger U961 PM Graphite Grey</a>: dvířka bez úchytek od truhláře (antiotisková supermat), otevírání na dotyk <a href="https://www.blum.com/cz/cs/products/motion-technologies/tip-on-blumotion/overview/" target="_blank" rel="noopener">Blum TIP-ON BLUMOTION</a>, lednice a myčka <a href="https://www.blum.com/cz/cs/products/motion-technologies/servo-drive/servo-drive-flex/programme/" target="_blank" rel="noopener">SERVO-DRIVE flex</a>.</li>
+  <li><a href="https://www.schody-sparovky.cz/kuchynske-pracovni-desky-z-masivu" target="_blank" rel="noopener">Pracovní deska dub průběžný</a> (MARTE MORAVIA): masiv 40 × 650 mm s průběžnou lamelou, i na parapet O2.</li>
+  <li><a href="https://www.blanco.cz/d%C5%99ezy/pleon/blancopleon6_60.079/521678" target="_blank" rel="noopener">BLANCO PLEON 6 antracit 521678</a>: granitový dřez na desku 615 × 510 mm, hloubka 220 mm, asi 9 100 Kč; baterie <a href="https://www.blanco.cz/sm%C4%9B%C5%A1ovac%C3%AD-baterie/avona/blancoavona-s_59.175/521278" target="_blank" rel="noopener">BLANCO AVONA-S antracit 521278</a> s vytahovací sprškou, asi 10 500 Kč.</li>
+  <li><a href="https://www.bosch-home.com/cz/cs/mkt-product/vareni-a-peceni/indukcni-elektricke-varne-desky/indukcni-varne-desky/PIF631HB1E" target="_blank" rel="noopener">Bosch PIF631HB1E</a>: indukční deska 60 cm se zkoseným předním okrajem, v obchodech od 12 500 Kč.</li>
+  <li><a href="https://www.bosch-home.com/cz/cs/mkt-product/HBA534EB3" target="_blank" rel="noopener">Bosch HBA534EB3</a>: trouba pod indukcí, černé sklo, hydrolýza, od 8 900 Kč.</li>
+  <li><a href="https://www.bosch-home.com/cz/cs/mkt-product/chlazeni-a-mrazeni/fridgefreezers/vestavne-kombinace-s-mrazakem-dole/KIN86ADD0" target="_blank" rel="noopener">Bosch KIN86ADD0</a>: vestavná lednice s mrazákem do niky 177,5 cm, NoFrost, asi 22 000 Kč.</li>
+  <li><a href="https://www.bosch-home.com/cz/cs/mkt-product/myti-nadobi/vestavne-mycky-nadobi/plne-integrovane-mycky-siroke-60-cm/SMV4HVX11E" target="_blank" rel="noopener">Bosch SMV4HVX11E</a>: plně vestavná myčka 60 cm, doporučená cena 17 490 Kč.</li>
+  <li><a href="https://airforcespa.it/en/cappa/silhouette-easy-up-flat-2/" target="_blank" rel="noopener">Airforce Silhouette FL Easy Up 100 Flat</a>: bílý stropní odsavač (CCSIL100002), 100 × 50 × 19 cm do podhledu nad ostrůvkem, filtry uvnitř (pachový AFFCAF153), na <a href="https://www.datart.cz/odsavac-par-airforce-silhouette-tlc-flat-100-wh-bily.html" target="_blank" rel="noopener">Datartu</a> 23 751 Kč. Vyčištěný vzduch jde do podhledu, box potřebuje spáru zpět do místnosti.</li></ul></section>
  <section><h2>Fotka</h2>
   <button class="btn" id="pt" aria-pressed="false">Spočítat fotku (path tracing)</button>
   <button class="btn" id="save">Uložit obrázek</button>
@@ -68,6 +109,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // The living room, dining room and kitchen (1.11, 1.10, 1.07) of the 3D studio rendered with physically based materials.
 // The geometry is the studio's own `parts` list (final, mirrored, as-built coordinates, metres, y up), read from index.html in a
@@ -186,6 +228,7 @@ function baseMats(){
  MAT.glass=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:0,ior:1.5,side:THREE.DoubleSide});
  MAT.mirror=new THREE.MeshStandardMaterial({color:srgb(.9,.9,.9),metalness:1,roughness:.02,side:THREE.DoubleSide});
  MAT.glossBlack=new THREE.MeshStandardMaterial({color:srgb(.03,.03,.035),roughness:.08,metalness:0,side:THREE.DoubleSide});
+ MAT.front=texMat(TX.fine,srgb(...KIT.frontCol),{rough:KIT.frontRough,ns:.06});   // kitchen fronts and the pantry cladding
 }
 const cache=new Map();
 function colorMat(kind,col){const key=kind+'|'+col.map(v=>v.toFixed(3)).join(',');if(cache.has(key))return cache.get(key);
@@ -226,6 +269,7 @@ function classify(p,i){
  if(n==='Living_window_sill')return L(MAT.oakSolid,'long',2.4,.6,{key:'sillO2'});
  if(/^(Kitchen_worktop|Kitchen_worktop_sill|Kitchen_island_top)$/.test(n)&&oakish)return L(MAT.oakSolid,'long',2.4,.6);
  if(n==='Window_sill_white')return L(MAT.whiteSill);
+ if(n==='Pantry_cladding')return L(MAT.front);
  if(RX.glass.test(n))return L(MAT.glass,'long',1,1,{cast:false});
  if(/^(Mirror|WC_mirror)$/.test(n))return L(MAT.mirror);
  if(/^(TV|Kitchen_hob)$/.test(n))return L(MAT.glossBlack);
@@ -253,7 +297,7 @@ function classify(p,i){
 const BOX={x0:-36,x1:44,z0:-36,z1:52};   // what is kept around the house (garden seen through the glass)
 function keep(p){
  if(!p.vertices||p.vertices.length<3||!p.faces||!p.faces.length)return false;
- const n=p.name,g=p.group;if(n==='Sky'||n==='Far_terrain'||n==='Road'||g==='upperint'||g==='upperglass')return false;
+ const n=p.name,g=p.group;if(REPLACED.test(n))return false;if(n==='Sky'||n==='Far_terrain'||n==='Road'||g==='upperint'||g==='upperglass')return false;
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(const v of p.vertices){if(v[0]<x0)x0=v[0];if(v[0]>x1)x1=v[0];if(v[2]<z0)z0=v[2];if(v[2]>z1)z1=v[2];if(v[1]<y0)y0=v[1];}
  if(n!=='Terrain'&&(x1-x0>120||z1-z0>120))return false;
  if(x1<BOX.x0||x0>BOX.x1||z1<BOX.z0||z0>BOX.z1)return false;
@@ -280,11 +324,332 @@ function buildScene(parts,scene){
  return meshes;}
 
 // ------------------------------------------------------------------------------------------------------------------------------
+// 4b. Real products in the dining corner (they replace the studio's placeholders)
+// ------------------------------------------------------------------------------------------------------------------------------
+// The studio has blocks here (a 1 × 1 m casing with two dark panes, slab chairs without legs), so these are built to the makers'
+// published dimensions instead; the studio parts only give the position.
+//  · ROMOTOP HEAT L 4G S 60.44.33.26 (order code HL4SY 26): corner insert, side glass on the left seen from the front, split corner
+//    glass with a printed black border, door 578 × 308 × 407 mm (W × D × H), body 644 × 419 × 1086 mm, black IGNITON lining,
+//    3.4–8.8 kW, combustion air from outside (CPV Ø 150), made for low-energy houses. Front glass toward the living room (−z face
+//    of the casing), side glass toward the dining table (+x face), door bottom 46 cm above the floor. The casing keeps the dark
+//    large-format tiles (600 × 1200 upright), laid out from the door edges, up to the underside of the dropped band; convection air comes in
+//    through a recessed plinth gap and leaves through a recessed shadow gap under the white plaster collar (no grilles).
+//  · TON Stelvio 4M5716 (Alexander Gufler): solid oak top 2200 × 900, height 760, solid legs splayed toward the ends.
+//  · TON Merano 311401 (Alexander Gufler): oak, bent veneer back, solid seat; 490 × 525 × 790, seat height 450, seat 436 × 420.
+const REPLACED=/^(Fireplace_(surround|glass_.*|glow_.*|tile_joint|outlet|collar)|Dining_table|Dining_leg|Chair_(seat|back|leg)|Kitchen_(run|worktop|sink|fridge|filler|tall_joint|upper|upper_joint|island|island_top|hob|oven|oven_handle)|Stool_.*|Sofa.*|Coffee_table.*|Hood_(ceiling|filter|filter_joint|light_strip))$/;
+const FIRE_E=10,FIRE_L=.4;   // flame radiance and fire light, both × the sky luminance like the sun, so they read the same at any exposure
+let PROD=null,fireOn=true;
+function bboxOf(parts,re){const b={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9};let n=0;
+ for(const p of parts)if(re.test(p.name))for(const v of p.vertices){n++;b.x0=Math.min(b.x0,v[0]);b.x1=Math.max(b.x1,v[0]);b.y0=Math.min(b.y0,v[1]);b.y1=Math.max(b.y1,v[1]);b.z0=Math.min(b.z0,v[2]);b.z1=Math.max(b.z1,v[2]);}
+ return n?b:null;}
+// UVs in metres like the studio parts: u runs along the grain axis (0 x, 1 y, 2 z of the geometry), offset so the pieces differ.
+function worldUV(g,tu,tv,grain,off=[0,0]){const P=g.attributes.position,N=g.attributes.normal,uv=new Float32Array(P.count*2);
+ for(let i=0;i<P.count;i++){const n=[Math.abs(N.getX(i)),Math.abs(N.getY(i)),Math.abs(N.getZ(i))],ax=n[1]>=n[0]&&n[1]>=n[2]?1:n[0]>=n[2]?0:2,
+   ip=[0,1,2].filter(k=>k!==ax),A=ip.includes(grain)?grain:ip[0],B=ip[0]===A?ip[1]:ip[0],p=[P.getX(i),P.getY(i),P.getZ(i)];
+  uv[2*i]=p[A]/tu+off[0];uv[2*i+1]=p[B]/tv+off[1];}
+ g.setAttribute('uv',new THREE.BufferAttribute(uv,2));return g;}
+function taper(g,kb,kt=1){g.computeBoundingBox();const P=g.attributes.position,y0=g.boundingBox.min.y,y1=g.boundingBox.max.y;
+ for(let i=0;i<P.count;i++){const k=kb+(kt-kb)*(P.getY(i)-y0)/(y1-y0);P.setX(i,P.getX(i)*k);P.setZ(i,P.getZ(i)*k);}P.needsUpdate=true;g.computeVertexNormals();return g;}
+function rrect(w,d,r){const s=new THREE.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);
+ s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s;}
+// Board w (x) × d (z) × t (y, from 0 up) with rounded corners in plan and softened edges.
+function slab(w,d,t,r,bv){const g=new THREE.ExtrudeGeometry(rrect(w-2*bv,d-2*bv,Math.max(.002,r-bv)),{depth:t-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:8});
+ g.rotateX(-Math.PI/2);g.translate(0,bv,0);return g;}
+function piece(parent,g,mat,pos,rot,o={}){if(o.tu)worldUV(g,o.tu,o.tv,o.grain??0,o.off);const m=new THREE.Mesh(g,mat);m.position.set(...pos);if(rot)m.rotation.set(...rot);
+ m.castShadow=o.cast??true;m.receiveShadow=o.recv??true;parent.add(m);return m;}
+
+// TON Merano chair, origin on the floor under the seat centre, the sitter facing +z. Rear legs lean back 7° and carry the back band.
+function meranoChair(R){const G=new THREE.Group(),S=MAT.oakSolid,V=MAT.oakVeneer,phi=7*Math.PI/180,tn=Math.tan(phi),zf=-.175,off=()=>[R()*6,R()*6];
+ piece(G,slab(.436,.42,.018,.03,.004),S,[0,.432,.012],null,{tu:1.2,tv:.4,grain:0,off:off()});
+ for(const s of [-1,1]){
+  piece(G,taper(new THREE.BoxGeometry(.034,.432,.034),.8),S,[s*.192,.216,.188],null,{tu:1.2,tv:.3,grain:1,off:off()});
+  piece(G,taper(new THREE.BoxGeometry(.034,.78/Math.cos(phi),.034),.82,.9),S,[s*.205,.39,zf-.39*tn],[-phi,0,0],{tu:1.2,tv:.3,grain:1,off:off()});
+  piece(G,new THREE.BoxGeometry(.018,.045,.40),S,[s*.19,.4095,-.02],null,{tu:1.2,tv:.3,grain:2,off:off()});}
+ for(const [z,w] of [[.188,.35],[-.225,.37]])piece(G,new THREE.BoxGeometry(w,.045,.018),S,[0,.4095,z],null,{tu:1.2,tv:.3,grain:0,off:off()});
+ // Back band: bent veneer arc (chord 470, 40 mm deep, 12 mm thick, 135 high) on the back of the rear legs, leaning with them.
+ const c=.47,sg=.04,t=.012,Rr=(c*c/4+sg*sg)/(2*sg),a0=Math.asin(c/2/Rr),sh=new THREE.Shape(),N=18;
+ for(let i=0;i<=N;i++){const a=-a0+2*a0*i/N;i?sh.lineTo(Rr*Math.sin(a),-(Rr-Rr*Math.cos(a))):sh.moveTo(Rr*Math.sin(a),-(Rr-Rr*Math.cos(a)));}
+ for(let i=N;i>=0;i--){const a=-a0+2*a0*i/N;sh.lineTo((Rr+t)*Math.sin(a),-(Rr-(Rr+t)*Math.cos(a)));}
+ const bg=new THREE.ExtrudeGeometry(sh,{depth:.131,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:2,curveSegments:4});bg.rotateX(-Math.PI/2);bg.translate(0,.002,0);
+ piece(G,bg,V,[0,.655,zf-.72*tn-.017-(Rr-Rr*Math.cos(Math.asin(.205/Rr)))],[-phi,0,0],{tu:.8,tv:.3,grain:0,off:off()});
+ return G;}
+
+// TON Stelvio table 2200 × 900 × 760, origin on the floor under the centre, long side along x. Legs 75 × 45 mm, splayed toward the
+// ends (foot 140 mm from the end, top 320 mm), oak rails under the top.
+function stelvioTable(R){const G=new THREE.Group(),S=MAT.oakSolid,T=.03,h=.76-T,ps=Math.atan(.18/h),off=()=>[R()*6,R()*6];
+ piece(G,slab(2.2,.9,T,.035,.007),S,[0,h,0],null,{tu:2.4,tv:.6,grain:0,off:off()});
+ for(const sx of [-1,1]){
+  for(const sz of [-1,1]){const g=worldUV(new THREE.BoxGeometry(.075,h,.045),1.2,.3,1,off());g.applyMatrix4(new THREE.Matrix4().makeShear(0,0,-sx*Math.tan(ps),0,0,0));piece(G,g,S,[sx*.87,h/2,sz*.3675]);}
+  piece(G,new THREE.BoxGeometry(1.62,.07,.022),S,[0,h-.035,sx*.334],null,{tu:2.4,tv:.3,grain:0,off:off()});
+  piece(G,new THREE.BoxGeometry(.022,.07,.646),S,[sx*.78,h-.035,0],null,{tu:1.2,tv:.3,grain:2,off:off()});}
+ return G;}
+
+// Flame and ember images for the fire (emissive, the flame planes blend additively in the quick view).
+function fireTextures(){const W=256,H=512,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),R=rng(77);
+ g.fillStyle='#000';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';g.filter='blur(5px)';
+ for(let i=0;i<12;i++){const cx=W*(.24+.52*R()),w=W*(.14+.16*R()),h=H*(.32+.58*R()),y0=H*.97,lean=(R()-.5)*W*.22,gr=g.createLinearGradient(0,y0,0,y0-h);
+  gr.addColorStop(0,'rgba(255,238,196,.9)');gr.addColorStop(.18,'rgba(255,186,72,.8)');gr.addColorStop(.55,'rgba(236,96,20,.5)');gr.addColorStop(1,'rgba(120,20,0,0)');
+  g.fillStyle=gr;g.beginPath();g.moveTo(cx-w/2,y0);g.bezierCurveTo(cx-w*.55,y0-h*.45,cx+lean-w*.12,y0-h*.75,cx+lean,y0-h);g.bezierCurveTo(cx+lean+w*.12,y0-h*.75,cx+w*.55,y0-h*.45,cx+w/2,y0);g.fill();}
+ g.filter='none';g.globalCompositeOperation='multiply';
+ const fx=g.createLinearGradient(0,0,W,0);fx.addColorStop(0,'#000');fx.addColorStop(.2,'#fff');fx.addColorStop(.8,'#fff');fx.addColorStop(1,'#000');g.fillStyle=fx;g.fillRect(0,0,W,H);
+ const fy=g.createLinearGradient(0,H,0,0);fy.addColorStop(0,'#000');fy.addColorStop(.05,'#fff');fy.addColorStop(1,'#fff');g.fillStyle=fy;g.fillRect(0,0,W,H);
+ const img=g.getImageData(0,0,W,H),a=new Uint8ClampedArray(img.data.length);
+ for(let i=0;i<a.length;i+=4){const v=Math.min(255,1.4*Math.max(img.data[i],img.data[i+1],img.data[i+2]));a[i]=a[i+1]=a[i+2]=v;a[i+3]=255;}
+ const flame=new THREE.CanvasTexture(cv);flame.colorSpace=THREE.SRGBColorSpace;const alpha=canvasTex(a,W,H,false);
+ const E=128,ec=document.createElement('canvas');ec.width=ec.height=E;const eg=ec.getContext('2d');eg.fillStyle='#120400';eg.fillRect(0,0,E,E);eg.globalCompositeOperation='lighter';
+ for(let i=0;i<150;i++){const x=R()*E,y=R()*E,r=2+R()*7,gr=eg.createRadialGradient(x,y,0,x,y,r),hot=R();gr.addColorStop(0,hot>.7?'rgba(255,200,90,.9)':'rgba(255,90,20,.7)');gr.addColorStop(1,'rgba(120,10,0,0)');eg.fillStyle=gr;eg.fillRect(x-r,y-r,2*r,2*r);}
+ const ember=new THREE.CanvasTexture(ec);ember.colorSpace=THREE.SRGBColorSpace;return {flame,alpha,ember};}
+
+// The insert in its tiled casing. b is the studio's casing box (x0..x1, z0..z1, floor y0 to ceiling y1); the corner of the glass is
+// the casing corner (x1, z0).
+function buildFireplace(b,c){
+ const G=new THREE.Group(),X1=b.x1,Z0=b.z0,FY=b.y0,TT=b.y1,GH=.05,PG=.08,RS=.03,CY=c?c.y1:TT+.31,DW=.578,DD=.308,DH=.407,DY=FY+.46,DT=DY+DH,fr=.018,pz=.008;
+ const tile=colorMat('stone',[.27,.27,.26]),joint=colorMat('dark',[.11,.11,.11]),void_=colorMat('dark',[.012,.012,.012]);
+ const steel=new THREE.MeshStandardMaterial({color:srgb(.03,.03,.032),roughness:.5,metalness:.35,side:THREE.DoubleSide}),print=new THREE.MeshStandardMaterial({color:srgb(.012,.012,.012),roughness:.3,side:THREE.DoubleSide});
+ const ign=texMat(TX.stone,srgb(.028,.027,.026),{rough:1,ns:.8}),bark=texMat(TX.stone,srgb(.19,.16,.13),{ns:1.1}),iron=colorMat('dark',[.035,.035,.035]);
+ const W=(x0,x1,y0,y1,z0,z1)=>{const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return g;};
+ const at=(g,m,o={})=>piece(G,g,m,[0,0,0],null,o);
+ // Casing around the door opening, in world coordinates so the tile texture runs on across the pieces.
+ for(const g of [W(b.x0,X1,FY+PG,DY,Z0,b.z1),W(b.x0,X1,DT,TT,Z0,b.z1),W(b.x0,X1-DW,DY,DT,Z0,b.z1),W(X1-DW,X1,DY,DT,Z0+DD,b.z1)])at(g,tile,{tu:1.2,tv:1.2,grain:0});
+ const jt=.003,jp=.001;
+ for(const y of [DY,DY+1.2]){at(W(b.x0,X1,y-jt/2,y+jt/2,Z0-jp,Z0),joint,{cast:false});at(W(X1,X1+jp,y-jt/2,y+jt/2,Z0,b.z1),joint,{cast:false});}
+ at(W(X1-DW-jt/2,X1-DW+jt/2,FY+PG,TT,Z0-jp,Z0),joint,{cast:false});at(W(X1,X1+jp,FY+PG,TT,Z0+DD-jt/2,Z0+DD+jt/2),joint,{cast:false});
+ // No grilles: cold air in through a plinth gap recessed 3 cm (5 cm visible above the hearth plate), warm air out through a 5 cm shadow gap at
+ // the underside of the dropped band, also recessed 3 cm; above it a white plaster collar flush with the tiles runs to the ceiling.
+ at(W(b.x0,X1-RS,FY,FY+PG,Z0+RS,b.z1),void_,{cast:false});at(W(b.x0,X1-RS,TT,TT+GH,Z0+RS,b.z1),void_,{cast:false});
+ at(W(b.x0,X1,TT+GH,CY,Z0,b.z1),colorMat('plaster',[.95,.95,.94]),{tu:1,tv:1,grain:0});
+ // Door frame (black steel, proud of the tiles), corner post, handle on the right of the front.
+ at(W(X1-DW,X1,DT-fr,DT,Z0-pz,Z0+.012),steel);at(W(X1-DW,X1,DY,DY+fr,Z0-pz,Z0+.012),steel);at(W(X1-DW,X1-DW+fr,DY,DT,Z0-pz,Z0+.012),steel);
+ at(W(X1-.011,X1+pz,DY,DT,Z0-pz,Z0+.011),steel);
+ at(W(X1-.012,X1+pz,DT-fr,DT,Z0,Z0+DD),steel);at(W(X1-.012,X1+pz,DY,DY+fr,Z0,Z0+DD),steel);at(W(X1-.012,X1+pz,DY,DT,Z0+DD-fr,Z0+DD),steel);
+ const grip=new THREE.MeshStandardMaterial({color:srgb(.025,.025,.025),roughness:.7,metalness:.1});
+ at(W(X1-DW+.003,X1-DW+.015,DY+DH*.32,DY+DH*.68,Z0-.034,Z0-.022),grip);for(const y of [DY+DH*.36,DY+DH*.64])at(W(X1-DW+.005,X1-DW+.013,y-.006,y+.006,Z0-.024,Z0-pz),grip);
+ // Glass (plain alpha glass in the quick view so the flames show through it; the path tracer gets real transmission) and its print.
+ const glR=new THREE.MeshPhysicalMaterial({color:srgb(.6,.6,.6),roughness:.03,metalness:0,transparent:true,opacity:.05,side:THREE.DoubleSide,depthWrite:false});
+ const gF=at(W(X1-DW+fr,X1-.011,DY+fr,DT-fr,Z0-.002,Z0+.002),glR,{cast:false}),gS=at(W(X1-.002,X1+.002,DY+fr,DT-fr,Z0+.011,Z0+DD-fr),glR,{cast:false});
+ gF.renderOrder=gS.renderOrder=3;const pw=.03,pd=[.003,.004];
+ for(const g of [W(X1-DW+fr,X1-.011,DT-fr-pw,DT-fr,Z0+pd[0],Z0+pd[1]),W(X1-DW+fr,X1-.011,DY+fr,DY+fr+pw,Z0+pd[0],Z0+pd[1]),W(X1-DW+fr,X1-DW+fr+pw,DY+fr,DT-fr,Z0+pd[0],Z0+pd[1]),W(X1-.011-pw*.5,X1-.011,DY+fr,DT-fr,Z0+pd[0],Z0+pd[1]),
+   W(X1-pd[1],X1-pd[0],DT-fr-pw,DT-fr,Z0+.011,Z0+DD-fr),W(X1-pd[1],X1-pd[0],DY+fr,DY+fr+pw,Z0+.011,Z0+DD-fr),W(X1-pd[1],X1-pd[0],DY+fr,DT-fr,Z0+DD-fr-pw,Z0+DD-fr),W(X1-pd[1],X1-pd[0],DY+fr,DT-fr,Z0+.011,Z0+.011+pw*.5)])at(g,print,{cast:false});
+ // Firebox: black IGNITON walls and floor, steel baffle, cast-iron grate, three beech logs, embers and flames.
+ const fx0=X1-DW+fr,fz1=Z0+DD-.003,fy=DY+fr,cx=(fx0+X1)/2,cz=(Z0+fz1)/2;
+ at(W(fx0-.01,fx0,DY,DT,Z0+.004,fz1),ign,{tu:.6,tv:.6});at(W(fx0,X1-.004,DY,DT,fz1-.01,fz1),ign,{tu:.6,tv:.6});at(W(fx0,X1-.004,fy-.006,fy,Z0+.004,fz1),ign,{tu:.6,tv:.6});
+ at(W(fx0,X1-.004,DT-fr-.012,DT-fr-.002,Z0+.004,fz1),steel);at(W(cx-.105,cx+.105,fy,fy+.004,cz-.07,cz+.07),iron);
+ for(const [dx,y,dz,len,r,ry] of [[-.01,.04,-.065,.30,.04,.08],[.01,.038,.06,.30,.038,-.06],[0,.105,0,.28,.034,.9]])
+  piece(G,new THREE.CylinderGeometry(r,r*.94,len,14,1),bark,[cx+dx,fy+y,cz+dz],[0,ry,Math.PI/2],{tu:.25,tv:.25,grain:1});
+ const tx=fireTextures();
+ const emberMat=new THREE.MeshStandardMaterial({color:srgb(.05,.03,.02),emissive:0xffffff,emissiveMap:tx.ember,roughness:1});
+ const embers=new THREE.Mesh(new THREE.PlaneGeometry(.30,.2),emberMat);embers.rotation.x=-Math.PI/2;embers.position.set(cx,fy+.005,cz);G.add(embers);
+ const flameMat=new THREE.MeshStandardMaterial({color:0x000000,emissive:0xffffff,emissiveMap:tx.flame,alphaMap:tx.alpha,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,roughness:1});
+ const flames=[];
+ for(const [dx,dz,w,h,ry] of [[-.07,-.03,.13,.22,.2],[.06,.025,.14,.26,-.45],[0,0,.17,.3,1.3],[-.02,.05,.12,.2,2.4],[.09,-.04,.1,.18,.9],[-.1,.04,.1,.16,-1.1]]){
+  const g=new THREE.PlaneGeometry(w,h);g.translate(0,h/2,0);const m=new THREE.Mesh(g,flameMat);m.position.set(cx+dx,fy+.05,cz+dz);m.rotation.y=ry;m.renderOrder=2;G.add(m);flames.push(m);}
+ const light=new THREE.PointLight(0xff8a3c,1,3.5,2);light.position.set(cx,fy+.16,cz);light.castShadow=true;light.shadow.mapSize.set(512,512);light.shadow.camera.near=.02;light.shadow.bias=-.002;light.shadow.radius=4;G.add(light);
+ return {group:G,flames,embers,light,flameMat,emberMat,glass:[gF,gS],glassRaster:glR};}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 4c. Kitchen, counter stools and sofa (the studio's blocks give the positions, the pieces are built here)
+// ------------------------------------------------------------------------------------------------------------------------------
+const KIT={
+ frontCol:[.215,.22,.225],frontRough:.8,  // Egger U961 PM Graphite Grey (PerfectSense Premium Matt, NCS S 7500-N), 19 mm, Blum TIP-ON 2.5 mm joints
+ plinth:.1,                                // toe kick, set back 50 mm
+ sink:{W:.615,D:.51,bw:.545,bd:.4,depth:.22,rimF:.04,r:.03,col:[.19,.19,.185]},   // BLANCO PLEON 6 Silgranit antracit: outer W along the run (z) × D (x), bowl
+ hob:{W:.592,D:.522,t:.005},               // Bosch PIF631HB1E, 592 × 522, bevelled front edge
+ hood:{W:1.0,D:.5},                        // Airforce Silhouette FL Easy Up 100 Flat, white, 100 × 50 × 19 cm, flush in the island canopy
+ colRows:[.722,1.022],                     // fridge column above the toe kick: freezer front, fridge front (Bosch KIN86ADD0, niche 1775), door to the ceiling
+};
+// JECH TIFFANY corner sofa with the chaise (preset 114, chaise "levá" seen from the front), 290 × 157 × 85, seat 47 on 12 cm oak legs.
+const SOFA={W:2.9,D:.98,H:.85,sh:.47,bk:.2,aw:.17,ah:.63,L:1.57,cw:.84,lh:.12,base:.19,ns:3,nb:3,armR:true,col:[.6,.56,.5]};
+const WB=(x0,x1,y0,y1,z0,z1)=>{const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return g;};
+const RB=(x0,x1,y0,y1,z0,z1,r=.0015,s=2)=>{const g=new RoundedBoxGeometry(x1-x0,y1-y0,z1-z0,s,Math.min(r,(x1-x0)/2.05,(y1-y0)/2.05,(z1-z0)/2.05));g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return g;};
+// Hob glass print: canvas u runs along x (depth, the cook stands at +x), v along z (the hob's width; canvas top = low z).
+function hobTexture(W,D){const k=1024/W,cw=Math.round(D*k),cv=document.createElement('canvas');cv.width=cw;cv.height=1024;const g=cv.getContext('2d');
+ const X=x=>(x+D/2)*k,Z=z=>(z+W/2)*k;g.fillStyle='#0b0b0c';g.fillRect(0,0,cw,1024);g.strokeStyle='#4b4b4e';g.fillStyle='#4b4b4e';g.lineWidth=2.5;
+ const ring=(x,z,r)=>{for(const f of [1,.82]){g.beginPath();g.arc(X(x),Z(z),r*f*k,0,2*Math.PI);g.stroke();}};
+ // Flex zone on the low-z half (two 19 × 23 cm fields marked by corner ticks), two round zones on the other half, slider at the front edge.
+ for(const [x0,x1] of [[-.21,-.02],[.0,.19]]){const z0=-.26,z1=-.03,t=.025;
+  for(const [x,z,sx,sz] of [[x0,z0,1,1],[x1,z0,-1,1],[x0,z1,1,-1],[x1,z1,-1,-1]]){g.beginPath();g.moveTo(X(x+sx*t),Z(z));g.lineTo(X(x),Z(z));g.lineTo(X(x),Z(z+sz*t));g.stroke();}}
+ ring(-.125,.15,.085);ring(.09,.15,.105);
+ g.lineWidth=2;g.beginPath();g.moveTo(X(.232),Z(-.17));g.lineTo(X(.232),Z(.17));g.stroke();
+ for(let i=0;i<5;i++){g.beginPath();g.arc(X(.232),Z(-.22+i*.11),4,0,2*Math.PI);g.fill();}
+ const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t;}
+// BLANCO AVONA-S kitchen faucet (pull-out spray): total height 275, outlet 248, reach 193; base at the origin, spout toward +x.
+function faucet(mat){const G=new THREE.Group(),r=.0135;
+ const pts=[[0,.02],[0,.15],[.006,.205],[.035,.245],[.085,.262],[.15,.262],[.185,.262]].map(([x,y])=>new THREE.Vector3(x,y,0));
+ piece(G,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'centripetal'),48,r,16,false),mat,[0,0,0]);
+ piece(G,new THREE.CylinderGeometry(.025,.027,.035,24),mat,[0,.0175,0]);piece(G,new THREE.CylinderGeometry(.018,.0165,.03,20),mat,[.193,.263,0]);
+ piece(G,new THREE.CylinderGeometry(.0165,.0165,.04,16),mat,[0,.11,.016],[Math.PI/2,0,0]);
+ const lv=new THREE.CylinderGeometry(.006,.0065,.07,12);lv.rotateZ(Math.PI/2);lv.translate(-.03,0,0);const lever=new THREE.Mesh(lv,mat);lever.position.set(0,.112,.038);lever.rotation.set(0,-Math.PI/2,.12);lever.castShadow=true;G.add(lever);
+ return G;}
+// Rounded rectangle centred at (cx, cy), into a new Shape or the given Path.
+function rr(cx,cy,w,d,r,P=new THREE.Shape()){const a=w/2,b=d/2;P.moveTo(cx-a+r,cy-b);P.lineTo(cx+a-r,cy-b);P.quadraticCurveTo(cx+a,cy-b,cx+a,cy-b+r);P.lineTo(cx+a,cy+b-r);
+ P.quadraticCurveTo(cx+a,cy+b,cx+a-r,cy+b);P.lineTo(cx-a+r,cy+b);P.quadraticCurveTo(cx-a,cy+b,cx-a,cy+b-r);P.lineTo(cx-a,cy-b+r);P.quadraticCurveTo(cx-a,cy-b,cx-a+r,cy-b);return P;}
+// Plan shape (x, −z) extruded upward by `depth` from y 0.
+function extUp(sh,depth,bev=0){const g=new THREE.ExtrudeGeometry(sh,{depth,bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:2,curveSegments:10});g.rotateX(-Math.PI/2);if(bev)g.translate(0,bev,0);return g;}
+// Soft cushion: rounded box w (x) × h (y) × d (z), origin at the bottom centre, top crowned by `crown` and the sides bellied by `belly`.
+function cushion(w,h,d,r,crown=0,belly=0,seg=5){const g=new RoundedBoxGeometry(w,h,d,seg,Math.min(r,w/2.05,h/2.05,d/2.05)),P=g.attributes.position;
+ for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),u=Math.min(1,Math.abs(x)/(w/2)),v=Math.min(1,Math.abs(z)/(d/2)),t=Math.min(1,Math.max(0,(y+h/2)/h)),
+   c=(1-u*u)*(1-v*v),b=belly*Math.sin(Math.PI*t);
+  P.setXYZ(i,x+Math.sign(x)*b*(1-v*v*.6),y+(y>0?crown*c*(y/(h/2)):0),z+Math.sign(z)*b*(1-u*u*.6));}
+ g.computeVertexNormals();g.translate(0,h/2,0);return g;}
+// Corner sofa, the chaise on the sitter's right (+x, toward the window), the sitter facing −z (the TV). Built in world coordinates from
+// the right end X1 and the back face ZB. S: W overall width, D depth of the main part, H back height, sh seat height, bk back frame
+// depth, aw / ah left arm width / height, L / cw chaise length (from the back) / width, lh leg height, base upholstered base height,
+// ns / nb seat / back cushions on the main part, armR true if the chaise has an arm on its outer side.
+function sofaModel(S,fab,legMat,X1,ZB,R){const G=new THREE.Group(),X0=X1-S.W,ZF=ZB-S.D,ZC=ZB-S.L,y0=S.lh,yb=S.lh+S.base,cr=.035;
+ const box=(x0,x1,ya,yb_,z0,z1,r=cr,crown=0,belly=0)=>{const g=cushion(x1-x0,yb_-ya,z1-z0,r,crown,belly);g.translate((x0+x1)/2,ya,(z0+z1)/2);return piece(G,g,fab,[0,0,0],null,{tu:.2,tv:.2,off:[R()*4,R()*4]});};
+ const xa=X0+S.aw,xr=S.armR?X1-S.aw:X1,xc=xr-S.cw,zs=ZB-S.bk;   // inside of the left arm, inside of the right arm, chaise / main seam, front of the back frame
+ box(X0,X1,y0,S.H-.04,zs,ZB,.03);                                       // back frame (the back cushions lean on it)
+ box(X0,xa,y0,S.ah,ZF,zs+.01,.04,0,.004);                               // left arm
+ if(S.armR)box(xr,X1,y0,S.ah,ZC,zs+.01,.04,0,.004);
+ box(xa,xc,y0,yb,ZF+.01,zs,.02);box(xc,xr,y0,yb,ZC+.01,zs,.02);       // upholstered base, main part and chaise
+ const ct=S.sh-yb+.01,n=S.ns,w=(xc-xa)/n;
+ for(let i=0;i<n;i++)box(xa+i*w+.004,xa+(i+1)*w-.004,yb-.01,yb-.01+ct,ZF,zs-.005,.05,.022,.006);
+ box(xc+.004,xr-.004,yb-.01,yb-.01+ct,ZC,zs-.005,.05,.022,.006);
+ // Back cushions leaning back ~12° on the back frame, one more over the chaise.
+ const bh=S.H-S.sh+.03,bd=.2,tilt=.21,nb=S.nb,bw=(xc-xa)/nb;
+ const back=(x0,x1)=>{const g=cushion(x1-x0,bh,bd,.07,0,.018);g.translate(0,0,-bd/2);return piece(G,g,fab,[(x0+x1)/2,S.sh-.012,zs-bh*Math.sin(tilt)+.004],[tilt,0,0],{tu:.2,tv:.2,off:[R()*4,R()*4]});};
+ for(let i=0;i<nb;i++)back(xa+i*bw+.006,xa+(i+1)*bw-.006);back(xc+.006,xr-.006);
+ // Legs under the base corners.
+ const lg=(x,z)=>piece(G,taper(new THREE.BoxGeometry(.042,S.lh,.042),.72),legMat,[x,S.lh/2,z],null,{tu:1.2,tv:.3,grain:1,off:[R()*4,R()*4]});
+ for(const [x,z] of [[X0+.06,ZF+.06],[X0+.06,ZB-.06],[X1-.06,ZB-.06],[X1-.06,ZC+.06],[xc+.04,ZF+.06],[xc-.04,ZF+.06]])lg(x,z);
+ return G;}
+// Normann Copenhagen Hyg Barstool 65, oak base, upholstered in Camira Synergy 16 (light grey wool): 46.5 × 44 × 84 cm, seat 65 cm.
+// One soft shell: a crowned seat cushion and a low back (19 cm above the seat) that wraps round the rear and slopes down to the front
+// corners; four nearly vertical lacquered-oak legs of rounded-square section with rails at three heights. Origin on the floor, sitter facing +z.
+function hygStool(R){const G=new THREE.Group(),S=MAT.oakSolid,F=colorMat('wool',[.62,.62,.6]),off=()=>[R()*6,R()*6],SY=.65,CB=.575;
+ // Seat cushion, its top a little under 65 cm at the front edge where the seat height is measured.
+ const cu=cushion(.44,.072,.42,.05,.008,.004,6);piece(G,cu,F,[0,CB,0],null,{tu:1.1,tv:1.1,grain:0,off:off()});
+ // Back: a band swept along the rear outline of the seat (rounded rectangle, corner radius 13 cm), stadium section 45 mm thick.
+ const a=.22,b=.21,rc=.13,ze=.07,t=.045,ring=14,pts=[];
+ const seg=(x0,z0,x1,z1,n)=>{for(let i=0;i<n;i++){const k=i/n;pts.push([x0+(x1-x0)*k,z0+(z1-z0)*k]);}};
+ const arc=(cx,cz,a0,a1,n)=>{for(let i=0;i<n;i++){const k=a0+(a1-a0)*i/n;pts.push([cx+rc*Math.cos(k),cz+rc*Math.sin(k)]);}};
+ seg(-a,ze,-a,-b+rc,10);arc(-a+rc,-b+rc,Math.PI,1.5*Math.PI,14);seg(-a+rc,-b,a-rc,-b,12);arc(a-rc,-b+rc,1.5*Math.PI,2*Math.PI,14);seg(a,-b+rc,a,ze,10);pts.push([a,ze]);
+ let L=0;const acc=[0];for(let i=1;i<pts.length;i++){L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);acc.push(L);}
+ const yb=CB+.04,hmax=SY+.19-yb,hmin=.035,pos=[],idx=[];
+ for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)];let tx=q[0]-o[0],tz=q[1]-o[1];const tl=Math.hypot(tx,tz);tx/=tl;tz/=tl;
+  const nx=tz,nz=-tx,u=2*acc[i]/L-1,h=hmin+(hmax-hmin)*Math.pow(Math.cos(Math.min(1,Math.abs(u)/.92)*Math.PI/2),.7),cx=p[0]-nx*(t/2-.004),cz=p[1]-nz*(t/2-.004);
+  // Section: rounded top (radius t/2), straight sides, slightly rounded bottom inside the cushion.
+  for(let j=0;j<ring;j++){const k=j/ring*2*Math.PI;let dn=Math.cos(k)*t/2,dy;const sn=Math.sin(k);
+   dy=sn>=0?(h-t/2)+sn*t/2:Math.max(-.01,sn*.03);if(sn<0&&Math.abs(Math.cos(k))>.5)dn=Math.sign(Math.cos(k))*t/2;
+   pos.push(cx+nx*dn,yb+dy,cz+nz*dn);}}
+ const n=pts.length;for(let i=0;i<n-1;i++)for(let j=0;j<ring;j++){const A=i*ring+j,B=i*ring+(j+1)%ring,C=A+ring,D=B+ring;idx.push(A,C,B,B,C,D);}
+ for(const [i0,flip] of [[0,true],[n-1,false]]){const c0=pos.length/3;let sx=0,sy=0,sz=0;for(let j=0;j<ring;j++){sx+=pos[3*(i0*ring+j)];sy+=pos[3*(i0*ring+j)+1];sz+=pos[3*(i0*ring+j)+2];}
+  pos.push(sx/ring,sy/ring,sz/ring);for(let j=0;j<ring;j++){const A=i0*ring+j,B=i0*ring+(j+1)%ring;flip?idx.push(c0,A,B):idx.push(c0,B,A);}}
+ const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setIndex(idx);bg.computeVertexNormals();
+ piece(G,bg,F,[0,0,0],null,{tu:1.1,tv:1.1,grain:0,off:off()});
+ // Thin dark mounting plate under the shell, then the oak base.
+ piece(G,new THREE.BoxGeometry(.3,.012,.28),colorMat('dark',[.05,.05,.05]),[0,CB-.006,0],null,{cast:false});
+ const lx=.19,lz=.175,ly=CB-.012;
+ for(const sx of [-1,1])for(const sz of [-1,1]){const g=new RoundedBoxGeometry(.03,ly,.03,2,.008);taper(g,.82,1);
+  piece(G,g,S,[sx*lx,ly/2,sz*lz],[sz*.03,0,-sx*.03],{tu:1.2,tv:.3,grain:1,off:off()});}
+ for(const [y,z] of [[.2,lz],[.27,-lz]])piece(G,new RoundedBoxGeometry(2*lx,.024,.022,2,.006),S,[0,y,z],null,{tu:1.2,tv:.3,grain:0,off:off()});
+ for(const sx of [-1,1])piece(G,new RoundedBoxGeometry(.022,.024,2*lz,2,.006),S,[sx*lx,.235,0],null,{tu:1.2,tv:.3,grain:2,off:off()});
+ return G;}
+// TON P.O.V. 474 coffee table Ø 80, height 42: solid oak top with a bevelled edge on a wide round pedestal and a dark base disc.
+function povTable(R){const G=new THREE.Group(),h=.42;
+ const prof=[[0,0],[.384,0],[.4,.01],[.4,.022],[.392,.03],[0,.03]].map(([x,y])=>new THREE.Vector2(x,y));
+ piece(G,worldUV(new THREE.LatheGeometry(prof,96),1.2,.4,0,[R()*4,R()*4]),MAT.oakSolid,[0,h-.03,0]);
+ piece(G,worldUV(new THREE.CylinderGeometry(.17,.155,h-.042,64,1,true),.9,.3,1,[R()*4,R()*4]),MAT.oakVeneer,[0,.012+(h-.042)/2,0]);
+ piece(G,new THREE.CylinderGeometry(.168,.168,.004,64),MAT.oakVeneer,[0,h-.032,0]);
+ piece(G,new THREE.CylinderGeometry(.2,.205,.012,64),colorMat('dark',[.06,.06,.06]),[0,.006,0]);
+ return G;}
+function buildKitchen(parts,G){
+ const B=re=>bboxOf(parts,re),run=B(/^Kitchen_run$/),top=B(/^Kitchen_worktop$/),sk=B(/^Kitchen_sink$/),col=B(/^Kitchen_fridge$/),fill=B(/^Kitchen_filler$/),
+  up=B(/^Kitchen_upper$/),isl=B(/^Kitchen_island$/),itop=B(/^Kitchen_island_top$/),hb=B(/^Kitchen_hob$/);
+ if(!run||!top||!isl||!itop)return null;
+ const front=MAT.front,body=colorMat('dark',[.03,.03,.032]),toe=colorMat('dark',[.045,.045,.047]);
+ const steel=new THREE.MeshStandardMaterial({color:srgb(.62,.62,.6),metalness:1,roughness:.28,side:THREE.DoubleSide}),oak=MAT.oakSolid;
+ const at=(g,m,o={})=>piece(G,g,m,[0,0,0],null,o),A={},V=(x,y,z)=>new THREE.Vector3(x,y,z);   // A: anchors of the product markers
+ const gp=.0025,ft=.019,FY=run.y0,PH=KIT.plinth,CT=run.y1,TT=top.y1,D3=[2,1,1];   // joint, front thickness, floor, toe kick, carcass top, worktop top
+ // Fronts on a face normal to x: fx is the outer face, dir −1 faces −x; mods = [[z0,z1,[heights bottom up, relative]]] between y0 and y1.
+ const facade=(fx,dir,mods,y0,y1)=>{for(const [z0,z1,rows] of mods){const tot=rows.reduce((s,h)=>s+h,0);let y=y0;
+  for(const h of rows){const yy=y+(y1-y0)*h/tot;at(RB(dir<0?fx:fx-ft,dir<0?fx+ft:fx,y+gp/2,yy-gp/2,z0+gp/2,z1-gp/2),front);y=yy;}}};
+ // Base run under the window: two drawer units, sink cabinet, dishwasher on its right (toward the fridge), drawers.
+ const sc=(sk.z0+sk.z1)/2,S=KIT.sink,sx=top.x0+.07+S.D/2;
+ at(WB(run.x0+ft,run.x1,FY+PH,CT,run.z0,run.z1),body);at(WB(run.x0+.05,run.x0+.068,FY,FY+PH,run.z0,run.z1),toe);
+ facade(run.x0,-1,[[run.z0,run.z0+.6,D3],[run.z0+.6,sc-.3,D3],[sc-.3,sc+.3,[1]],[sc+.3,sc+.9,[1]],[sc+.9,run.z1,D3]],FY+PH,CT);
+ // Worktop in four pieces round the sink cut-out (grain along the run, continuous across the pieces).
+ const ox0=sx-S.D/2,ox1=sx+S.D/2,oz0=sc-S.W/2,oz1=sc+S.W/2,cx0=ox0+.01,cx1=ox1-.01,cz0=oz0+.01,cz1=oz1-.01;   // cut-out 595 × 490
+ const wt=(x0,x1,z0,z1)=>at(WB(x0,x1,top.y0,TT,z0,z1),oak,{tu:2.4,tv:.6,grain:2});
+ wt(top.x0,cx0,top.z0,top.z1);wt(cx1,top.x1,top.z0,top.z1);wt(cx0,cx1,top.z0,cz0);wt(cx0,cx1,cz1,top.z1);
+ // BLANCO PLEON 6: Silgranit rim on the worktop, bowl 545 × 400 × 220 with rounded corners, InFino waste cover at the back of the bowl,
+ // AVONA-S faucet on the rear ledge.
+ const sm=texMat(TX.fine,srgb(...S.col),{rough:.55,ns:.3}),bo=-S.D/2+S.rimF+S.bd/2,bt=TT-S.depth;
+ {const sh=rr(0,0,S.D,S.W,.035);sh.holes.push(rr(bo,0,S.bd,S.bw,S.r,new THREE.Path()));const g=extUp(sh,.004,.002);g.translate(sx,TT,sc);at(g,sm);}
+ {const sh=rr(bo,0,S.bd+.016,S.bw+.016,S.r+.008);sh.holes.push(rr(bo,0,S.bd,S.bw,S.r,new THREE.Path()));const g=extUp(sh,S.depth+.004);g.translate(sx,bt,sc);at(g,sm,{cast:false});}
+ {const g=new THREE.ShapeGeometry(rr(bo,0,S.bd,S.bw,S.r),10);g.rotateX(-Math.PI/2);g.translate(sx,bt+.001,sc);at(g,sm,{cast:false});}
+ at(RB(sx+bo+S.bd/2-.12,sx+bo+S.bd/2-.03,bt+.001,bt+.005,sc-.045,sc+.045,.01),steel,{cast:false});
+ const anth=new THREE.MeshStandardMaterial({color:srgb(.17,.17,.165),roughness:.42,metalness:.25});
+ const tap=faucet(anth);tap.position.set(sx+(bo+S.bd/2+S.D/2)/2,TT+.008,sc);tap.rotation.y=Math.PI;G.add(tap);
+ A.sink=V(sx-.08,TT+.006,sc);A.faucet=V(tap.position.x-.09,TT+.28,sc);A.worktop=V(top.x0+.2,TT+.003,oz0-.3);
+ A.fronts=up?V(up.x0-.004,(up.y0+up.y1)/2,(up.z0+up.z1)/2-.6):V(run.x0-.004,FY+PH+.36,run.z0+.3);A.dishwasher=V(run.x0-.004,FY+PH+.42,sc+.6);
+ // Tall column with the integrated fridge-freezer, 60 cm, filler to the pantry wall.
+ const fz0=col.z0,fz1=fz0+.6,wall=fill?fill.z1:fz1+.07,rows=[...KIT.colRows];rows.push(col.y1-FY-PH-rows.reduce((s,h)=>s+h,0));
+ at(WB(run.x0+ft,run.x1,FY+PH,col.y1,fz0,fz1),body);at(WB(run.x0+.05,run.x0+.068,FY,FY+PH,fz0,wall),toe);facade(run.x0,-1,[[fz0,fz1,rows]],FY+PH,col.y1);A.fridge=V(run.x0-.004,FY+PH+1.15,(fz0+fz1)/2);
+ if(wall>fz1+.005)at(RB(run.x0,run.x1,FY,col.y1,fz1,wall),front);
+ // Wall cabinets over the strip window, five doors split at 66 cm.
+ if(up){at(WB(up.x0+ft,up.x1,up.y0,up.y1,up.z0,up.z1),body);const n=5,w=(up.z1-up.z0)/n,r=[.66,up.y1-up.y0-.66];
+  facade(up.x0,-1,[...Array(n)].map((_,i)=>[up.z0+i*w,up.z0+(i+1)*w,r]),up.y0,up.y1);}
+ // Island: drawers either side of the oven toward the run, closed panels toward the stools, end panels to the floor, oak top.
+ const hc=hb?(hb.z0+hb.z1)/2:(isl.z0+isl.z1)/2,hx=hb?(hb.x0+hb.x1)/2:(isl.x0+isl.x1)/2,oy0=FY+PH+.118,oy1=oy0+.595,X1=isl.x1;
+ at(WB(isl.x0+ft,isl.x1-ft,FY+PH,CT,isl.z0+ft,isl.z1-ft),body);at(WB(isl.x0+.05,isl.x1-.05,FY,FY+PH,isl.z0+.05,isl.z1-.05),toe);
+ for(const z of [isl.z0,isl.z1-ft])at(RB(isl.x0,isl.x1,FY,CT-gp/2,z,z+ft),front);
+ facade(X1,1,[[isl.z0+ft,hc-.3,D3],[hc+.3,isl.z1-ft,D3]],FY+PH,CT);facade(X1,1,[[hc-.3,hc+.3,[1]]],FY+PH,oy0);facade(X1,1,[[hc-.3,hc+.3,[1]]],oy1,CT);
+ const zm=(isl.z0+isl.z1)/2;facade(isl.x0,-1,[[isl.z0+ft,zm,[1]],[zm,isl.z1-ft,[1]]],FY+PH,CT);
+ at(RB(itop.x0,itop.x1,itop.y0,itop.y1,itop.z0,itop.z1,.003),oak,{tu:2.4,tv:.6,grain:2});
+ // Built-in oven under the hob, black glass, door toward the run, steel bar handle.
+ const gl=MAT.glossBlack,disp=new THREE.MeshStandardMaterial({color:srgb(.02,.02,.022),emissive:srgb(1,.55,.25),emissiveIntensity:.0,roughness:.2});
+ at(WB(X1-.6,X1-.03,oy0,oy1,hc-.28,hc+.28),body);
+ at(RB(X1-.024,X1,oy0+.002,oy0+.47,hc-.2975,hc+.2975,.003),gl);at(RB(X1-.024,X1,oy0+.473,oy1-.002,hc-.2975,hc+.2975,.003),gl);
+ at(WB(X1,X1+.0006,oy0+.505,oy0+.56,hc-.07,hc+.07),disp,{cast:false});
+ for(const dz of [-.2,.2]){const k=new THREE.CylinderGeometry(.021,.021,.004,32);k.rotateZ(Math.PI/2);k.translate(X1+.002,oy0+.533,hc+dz);at(k,steel,{cast:false});}   // retracted knobs
+ {const h=new THREE.CylinderGeometry(.009,.009,.5,16);h.rotateX(Math.PI/2);h.translate(X1+.036,oy0+.44,hc);at(h,steel);
+  for(const dz of [-.21,.21]){const s=new THREE.CylinderGeometry(.006,.006,.036,10);s.rotateZ(Math.PI/2);s.translate(X1+.018,oy0+.44,hc+dz);at(s,steel);}}
+ // Induction hob, frameless black glass on the top, controls at the edge toward the cook (+x).
+ const H=KIT.hob,hm=new THREE.MeshStandardMaterial({map:hobTexture(H.W,H.D),roughness:.06,metalness:0,side:THREE.DoubleSide});
+ at(RB(hx-H.D/2,hx+H.D/2,itop.y1,itop.y1+H.t,hc-H.W/2,hc+H.W/2,.0025),gl);
+ {const p=new THREE.PlaneGeometry(H.D-.004,H.W-.004);p.rotateX(-Math.PI/2);p.translate(hx,itop.y1+H.t+.0003,hc);at(p,hm,{cast:false});}
+ // Ceiling hood flush in the canopy over the island (Airforce Silhouette Flat 100, white): flat glass panel framed by the perimeter
+ // suction slot, LED lines along the long sides. Filters inside the body, the cleaned air goes up into the canopy, which needs a
+ // return gap into the room.
+ const hd=B(/^Hood_ceiling$/);
+ if(hd){const K=KIT.hood,cx=(hd.x0+hd.x1)/2,cz=(hd.z0+hd.z1)/2,y=hd.y1,x0=cx-K.D/2,x1=cx+K.D/2,z0=cz-K.W/2,z1=cz+K.W/2,sl=.012;
+  const glw=new THREE.MeshStandardMaterial({color:srgb(.9,.9,.89),roughness:.18,side:THREE.DoubleSide}),slot=colorMat('dark',[.03,.03,.03]),led=colorMat('led',[1,.93,.8]);
+  at(WB(x0,x1,y-.0015,y,z0,z1),slot,{cast:false});at(RB(x0+sl,x1-sl,y-.006,y-.001,z0+sl,z1-sl,.002),glw,{cast:false});
+  for(const x of [x0+sl+.02,x1-sl-.032])at(WB(x,x+.012,y-.0063,y-.0059,z0+.06,z1-.06),led,{cast:false});A.hood=V(cx,y-.008,cz-.25);}
+ A.oven=V(X1+.035,oy0+.3,hc);A.hob=V(hx,itop.y1+.009,hc);
+ return {G,A};}
+
+function buildProducts(parts,scene){const R=rng(31),out={};
+ {const G=new THREE.Group();scene.add(G);out.kitchen=buildKitchen(parts,G);}
+ const sb=bboxOf(parts,/^Sofa_back$/);
+ if(sb){const fab=colorMat('fabric',SOFA.col),leg=MAT.oakSolid;
+  out.sofa=sofaModel(SOFA,fab,leg,sb.x1,sb.z1,rng(41));out.sofa.position.y=sb.y0;scene.add(out.sofa);
+  // Coffee table in front of the main seat, 40 cm clear of the cushions.
+  const ct=povTable(rng(43));ct.position.set(sb.x1-SOFA.W+SOFA.aw+(SOFA.W-SOFA.aw*2-SOFA.cw)/2,sb.y0,sb.z1-SOFA.D-.4-.4);scene.add(ct);out.coffee=ct;}
+ // Three Hyg counter stools at the island, as they stand: one tucked in, two pulled out a little, one turned.
+ const ib=bboxOf(parts,/^Kitchen_island$/),seats=parts.filter(p=>p.name==='Stool_seat').map(p=>bboxOf([p],/./));
+ if(ib&&seats.length){out.stools=[];seats.sort((a,b)=>a.z0-b.z0).forEach((b,i)=>{const [pull,turn]=[[.1,.05],[.02,0],[.16,-.12]][i%3],st=hygStool(rng(51+i));
+  st.position.set(ib.x0-.18-.04-pull,ib.y0,(b.z0+b.z1)/2);st.rotation.y=Math.PI/2+turn;scene.add(st);out.stools.push(st);});}
+ const fb=bboxOf(parts,/^Fireplace_surround$/);if(fb){out.fire=buildFireplace(fb,bboxOf(parts,/^Fireplace_collar$/));scene.add(out.fire.group);}
+ const tb=bboxOf(parts,/^Dining_table$/),lb=bboxOf(parts,/^Dining_leg$/);
+ if(tb){const G=new THREE.Group();G.add(stelvioTable(R));
+  // Three chairs a side between the splayed legs; two of them pulled out a little and one turned, as they stand after a meal.
+  for(const [dx,side,pull,turn] of [[-.58,-1,0,0],[0,-1,.02,0],[.58,-1,.07,-.06],[-.58,1,.03,.04],[0,1,.2,.13],[.58,1,0,0]]){
+   const c=meranoChair(R);c.position.set(dx,0,side*(.56+pull));c.rotation.y=(side>0?Math.PI:0)+turn;G.add(c);}
+  G.position.set((tb.x0+tb.x1)/2,lb?lb.y0:.24,(tb.z0+tb.z1)/2);scene.add(G);out.dining=G;}
+ return out;}
+function fireLevel(){const F=PROD&&PROD.fire;if(!F)return;for(const m of F.flames)m.visible=fireOn;F.embers.visible=fireOn;F.light.visible=fireOn;
+ F.flameMat.emissiveIntensity=FIRE_E*skyL;F.emberMat.emissiveIntensity=FIRE_E*.5*skyL;F.light.intensity=FIRE_L*skyL;}
+function setFire(on){fireOn=on;fireLevel();renderer.shadowMap.needsUpdate=true;if(pt)ptSceneDirty=true;invalidate();}
+
+// ------------------------------------------------------------------------------------------------------------------------------
 // 5. Renderer, sky, sun
 // ------------------------------------------------------------------------------------------------------------------------------
 const canvas=$('c'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
 maxAniso=renderer.capabilities.getMaxAnisotropy();
-renderer.toneMapping=THREE.AgXToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.toneMapping=THREE.AgXToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;   // static scene: shadows redraw on sun or fire changes only
+renderer.shadowMap.type=THREE.PCFShadowMap;
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(62,1,.05,600);
 const sun=new THREE.DirectionalLight(0xffffff,3);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0003;sun.shadow.normalBias=.015;sun.shadow.radius=3;
 Object.assign(sun.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:120});sun.target.position.set(4.2,1,5.5);scene.add(sun,sun.target);
@@ -334,7 +699,7 @@ async function updateSun(){
  scene.background=eqTex;scene.environment=ptOn?eqTex:indoorRT.texture;scene.environmentIntensity=ptOn?1:RASTER_FILL;scene.backgroundIntensity=1;
  $('tval').textContent=hm(sunMin)+(s.dst?' SELČ':' SEČ');
  $('sunInfo').textContent=s.alt<=0?'Slunce je pod obzorem.':`Azimut ${Math.round(s.az)}°, výška ${Math.round(s.alt)}° nad obzorem.`;
- renderer.shadowMap.needsUpdate=true;if(pt){pt.updateLights&&pt.updateLights();pt.updateEnvironment&&pt.updateEnvironment();pt.reset&&pt.reset();}invalidate();}
+ fireLevel();renderer.shadowMap.needsUpdate=true;if(pt){pt.updateMaterials&&pt.updateMaterials();pt.updateLights&&pt.updateLights();pt.updateEnvironment&&pt.updateEnvironment();pt.reset&&pt.reset();}invalidate();}
 function applyExposure(){renderer.toneMappingExposure=expBase*Math.pow(2,expEV);$('expv').textContent=(expEV>0?'+':'')+expEV.toFixed(1);invalidate();}
 
 // ------------------------------------------------------------------------------------------------------------------------------
@@ -348,6 +713,11 @@ const VIEWS={
  sedacka:{n:'Ze sedačky',p:[5.6,1.3,3.15],t:[1.0,1.25,.8],fov:64},
  okno:{n:'Okno a parapet',p:[5.95,1.6,1.25],t:[8.1,1.12,2.9],fov:56},
  krb:{n:'Krb a schodiště',p:[5.2,1.7,2.4],t:[2.3,1.3,4.9],fov:62},
+ vlozka:{n:'Krbová vložka',p:[4.05,1.22,3.2],t:[2.8,.92,4.4],fov:50},
+ jidelna:{n:'Stůl a krb',p:[7.2,1.6,6.5],t:[3.3,.85,4.5],fov:62},
+ kuchyn:{n:'Kuchyň',p:[3.9,1.62,5.4],t:[7.2,1.0,8.4],fov:60},
+ zidle:{n:'Ostrůvek a židle',p:[4.0,1.3,9.1],t:[5.6,.75,7.3],fov:55},
+ gauc:{n:'Gauč a stolek',p:[4.2,1.5,.6],t:[5.8,.75,3.0],fov:62},
  kuchyne:{n:'Z kuchyně',p:[6.85,1.84,8.1],t:[3.0,1.2,.8],fov:64},
  chodba:{n:'Z chodby',p:[4.2,1.84,9.0],t:[3.4,1.2,.3],fov:62},
 };
@@ -362,11 +732,12 @@ function setView(k,instant){const v=VIEWS[k],to=lookFrom(v.p,v.t);viewName=k;
  tween={t0:performance.now(),dur:900,from:{p:cam.p.clone(),yaw:cam.yaw,pitch:cam.pitch,fov:camera.fov},to:{p:to.p,yaw:cam.yaw+dy,pitch:to.pitch,fov:v.fov}};}
 function clampCam(){cam.p.x=Math.min(7.85,Math.max(.45,cam.p.x));cam.p.z=Math.min(11.3,Math.max(.45,cam.p.z));cam.pitch=Math.max(-1.3,Math.min(1.3,cam.pitch));}
 let drag=null;
-canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
+let down=null;
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};down={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;cam.yaw-=(e.clientX-drag.x)*.0042;cam.pitch+=(e.clientY-drag.y)*.0042;drag={x:e.clientX,y:e.clientY};clampCam();tween=null;moved();});
-canvas.addEventListener('pointerup',()=>{drag=null;});
+canvas.addEventListener('pointerup',e=>{drag=null;if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5&&hsOpen)closeSpot();down=null;});
 canvas.addEventListener('wheel',e=>{e.preventDefault();const d=camDir();d.y=0;d.normalize();cam.p.addScaledVector(d,-e.deltaY*.0025);clampCam();tween=null;moved();},{passive:false});
-const keys=new Set();addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys.add(e.key.toLowerCase());});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+const keys=new Set();addEventListener('keydown',e=>{if(e.key==='Escape'&&hsOpen){closeSpot();return;}if(e.target.tagName==='INPUT')return;keys.add(e.key.toLowerCase());});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 function walk(){if(!keys.size)return;const d=camDir();d.y=0;d.normalize();const r=new THREE.Vector3(-d.z,0,d.x);let m=false;
  if(keys.has('w')||keys.has('arrowup')){cam.p.addScaledVector(d,.045);m=true;}if(keys.has('s')||keys.has('arrowdown')){cam.p.addScaledVector(d,-.045);m=true;}
  if(keys.has('a')){cam.p.addScaledVector(r,-.04);m=true;}if(keys.has('d')){cam.p.addScaledVector(r,.04);m=true;}
@@ -385,6 +756,7 @@ function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio|
 async function setPT(on){
  ptOn=on;$('pt').classList.toggle('on',on);$('pt').setAttribute('aria-pressed',on);$('pt').textContent=on?'Zpět na rychlý náhled':'Spočítat fotku (path tracing)';
  scene.environment=on?eqTex:indoorRT.texture;scene.environmentIntensity=on?1:RASTER_FILL;expBase=(on?PT_EXP:1.1)/(Math.PI*skyL);applyExposure();
+ if(PROD&&PROD.fire)for(const m of PROD.fire.glass)m.material=on?MAT.glass:PROD.fire.glassRaster;
  if(!on){$('ptInfo').textContent='Fotka počítá odrazy světla po místnosti. Nech obraz stát, šum během pár desítek vzorků zmizí.';resize();return;}
  try{if(!PT){$('ptInfo').textContent='Načítám path tracer…';PT=await import('three-gpu-pathtracer');}
   if(!pt){pt=new PT.WebGLPathTracer(renderer);pt.bounces=6;pt.transmissiveBounces=6;pt.filterGlossyFactor=.5;pt.minSamples=1;pt.tiles.set(2,2);pt.dynamicLowRes=true;pt.lowResScale=.3;pt.renderScale=1;}
@@ -399,6 +771,7 @@ function ptFrame(){
 function loop(now){requestAnimationFrame(loop);walk();
  if(tween){const k=Math.min(1,(now-tween.t0)/tween.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,a=tween.from,b=tween.to;
   cam.p.lerpVectors(a.p,b.p,e);cam.yaw=a.yaw+(b.yaw-a.yaw)*e;cam.pitch=a.pitch+(b.pitch-a.pitch)*e;camera.fov=a.fov+(b.fov-a.fov)*e;camera.updateProjectionMatrix();if(k>=1)tween=null;moved();}
+ spotsFrame();
  if(ptOn&&pt){ptFrame();return;}
  if(!needs||!composer)return;needs=false;composer.render();}
 
@@ -413,11 +786,87 @@ function initUI(){
  document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
  chipGroup('days',b=>{sunDay=+b.dataset.d;updateSun();});document.querySelector(`#days button[data-d="${sunDay}"]`).classList.add('on');
  let tm=null;$('time').oninput=()=>{sunMin=+$('time').value;clearTimeout(tm);tm=setTimeout(updateSun,40);};
- chipGroup('sill',b=>setSill(b.dataset.v));chipGroup('tone',b=>setTone(b.dataset.v));
+ chipGroup('sill',b=>setSill(b.dataset.v));chipGroup('tone',b=>setTone(b.dataset.v));chipGroup('fire',b=>setFire(b.dataset.v==='on'));
  $('exp').oninput=()=>{expEV=+$('exp').value;applyExposure();};
+ chipGroup('spots',b=>setSpots(b.dataset.v==='on'));
  $('pt').onclick=()=>setPT(!ptOn);
  $('save').onclick=()=>{if(!(ptOn&&pt)&&composer)composer.render();canvas.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`obyvak-${viewName}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);},'image/png');};
  addEventListener('resize',resize);}
+
+// ------------------------------------------------------------------------------------------------------------------------------
+// 8b. Product markers: a dot on every product and finish in the picture; a click opens its card (what it is, price, where to buy).
+// Dots are HTML over the canvas, re-projected when the camera moves; once it stops, a ray from the eye (three-mesh-bvh) hides the
+// ones behind furniture or walls. Glass and other see-through materials do not hide them.
+// ------------------------------------------------------------------------------------------------------------------------------
+const ROMOTOP='https://www.romotop.cz/krbove-vlozky/heat/rohove-s-oteviranim-dvirek-do-strany-a-delenym-sklem#share-1142',
+ DESKA='https://www.schody-sparovky.cz/kuchynske-pracovni-desky-z-masivu',BLUM_TIP='https://www.blum.com/cz/cs/products/motion-technologies/tip-on-blumotion/overview/';
+const SPOTS=[
+ {id:'krb',k:'Krb',n:'ROMOTOP HEAT L 4G S 60.44.33.26',t:'Rohová krbová vložka, levé provedení, černý Igniton (kód HL4SY 26), 3,4–8,8 kW, přívod vzduchu zvenku. Obklad končí ve výšce podhledu, teplý vzduch odchází skrytou spárou pod bílým límcem, studený přichází spárou nad soklem, takže na krbu nejsou žádné mřížky.',p:'44 331 Kč',l:[['romotop.cz',ROMOTOP]]},
+ {id:'stul',k:'Jídelna',n:'TON Stelvio 4M5716',t:'Jídelní stůl z masivního dubu, 220 × 90 cm, výška 76 cm, nohy rozkročené ke koncům.',l:[['ton.eu','https://www.ton.eu/stul-stelvio-italske-stolovani']]},
+ {id:'zidle',k:'Jídelna',n:'TON Merano 311401',t:'Šest jídelních židlí z dubu, výška sedu 45 cm, ohýbané opěradlo.',l:[['ton.eu','https://www.ton.eu/zidle-merano-moderni-klasika']]},
+ {id:'sedacka',k:'Obývák',n:'JECH TIFFANY',t:'Rohová sedačka s lenoškou (lenoška „levá“ při pohledu zepředu), rozkládací s úložným prostorem, 290 × 157 × 85 cm, sed 47 cm na dubových nohách Od 120, snímatelné potahy. Vyrábí se v Dobrušce.',p:'od 62 020 Kč podle látky',l:[['konfigurátor JECH','https://konfigurator.jech.cz/cz/app/preset/114']]},
+ {id:'stolek',k:'Obývák',n:'TON P.O.V. 474',t:'Konferenční stolek Ø 80 cm, výška 42 cm, dub olej.',p:'31 790 Kč',l:[['ton.eu','https://www.ton.eu/stul-p-o-v-474-mistr-modularity']]},
+ {id:'barove',k:'Kuchyň',n:'Normann Copenhagen Hyg Barstool 65',t:'Tři barové židle k ostrůvku: čalouněná skořepina (Camira Synergy 16, světle šedá vlna) na nohách z lakovaného dubu, sed 65 cm, celková výška 84 cm, takže zajede pod desku.',p:'15 450 Kč za kus (v akci, běžně 18 180 Kč)',l:[['Finnish Design Shop','https://www.finnishdesignshop.com/en-cz/product/hyg-bar-stool-65-cm-oak-synergy-16']]},
+ {id:'fronts',k:'Kuchyň · dekor',n:'Egger U961 PM Graphite Grey',t:'Dvířka a čela bez úchytek od truhláře, antiotisková supermat (PerfectSense Premium Matt), 19 mm, spáry 2,5 mm. Otevírání na dotyk Blum TIP-ON BLUMOTION, lednice a myčka SERVO-DRIVE flex.',p:'cena podle nabídky truhláře',l:[['dekor Egger','https://www.egger.com/en/furniture-interior-design/decors/U961_PM'],['Blum TIP-ON',BLUM_TIP],['SERVO-DRIVE flex','https://www.blum.com/cz/cs/products/motion-technologies/servo-drive/servo-drive-flex/programme/']]},
+ {id:'worktop',k:'Kuchyň · deska',n:'Pracovní deska dub průběžný (MARTE MORAVIA)',t:'Masivní dub 40 × 650 mm s průběžnou lamelou, na lince i na ostrůvku. Stejná deska je i parapetem okna obýváku.',l:[['schody-sparovky.cz',DESKA]]},
+ {id:'parapet',k:'Obývák · parapet',n:'Parapet z dubové pracovní desky',t:'Okno obýváku má parapet ze stejné desky jako kuchyň (40 mm, 2 cm před omítku), takže obě okna mají jednu dubovou linku ve výšce 90 cm. V panelu se dá přepnout na bílý.',l:[['schody-sparovky.cz',DESKA]]},
+ {id:'sink',k:'Kuchyň',n:'BLANCO PLEON 6 antracit 521678',t:'Granitový dřez (Silgranit) na desku, 615 × 510 mm, vana 545 × 400 × 220 mm, krytka odpadu InFino.',p:'asi 9 100 Kč',l:[['blanco.cz','https://www.blanco.cz/d%C5%99ezy/pleon/blancopleon6_60.079/521678']]},
+ {id:'faucet',k:'Kuchyň',n:'BLANCO AVONA-S antracit 521278',t:'Dřezová baterie s vytahovací sprškou, výška 275 mm, výtok 193 mm.',p:'asi 10 500 Kč',l:[['blanco.cz','https://www.blanco.cz/sm%C4%9B%C5%A1ovac%C3%AD-baterie/avona/blancoavona-s_59.175/521278']]},
+ {id:'hob',k:'Kuchyň · spotřebič',n:'Bosch PIF631HB1E',t:'Indukční varná deska 60 cm se zkoseným předním okrajem, flexibilní zóna.',p:'v obchodech od 12 500 Kč',l:[['bosch-home.com','https://www.bosch-home.com/cz/cs/mkt-product/vareni-a-peceni/indukcni-elektricke-varne-desky/indukcni-varne-desky/PIF631HB1E']]},
+ {id:'oven',k:'Kuchyň · spotřebič',n:'Bosch HBA534EB3',t:'Vestavná trouba pod indukcí v ostrůvku, černé sklo, čištění hydrolýzou.',p:'od 8 900 Kč',l:[['bosch-home.com','https://www.bosch-home.com/cz/cs/mkt-product/HBA534EB3']]},
+ {id:'fridge',k:'Kuchyň · spotřebič',n:'Bosch KIN86ADD0',t:'Vestavná lednice s mrazákem dole do niky 177,5 cm, NoFrost, za dvířky v dekoru linky.',p:'asi 22 000 Kč',l:[['bosch-home.com','https://www.bosch-home.com/cz/cs/mkt-product/chlazeni-a-mrazeni/fridgefreezers/vestavne-kombinace-s-mrazakem-dole/KIN86ADD0']]},
+ {id:'dishwasher',k:'Kuchyň · spotřebič',n:'Bosch SMV4HVX11E',t:'Plně vestavná myčka 60 cm vedle dřezu, za dvířky v dekoru linky.',p:'doporučená cena 17 490 Kč',l:[['bosch-home.com','https://www.bosch-home.com/cz/cs/mkt-product/myti-nadobi/vestavne-mycky-nadobi/plne-integrovane-mycky-siroke-60-cm/SMV4HVX11E']]},
+ {id:'hood',k:'Kuchyň · spotřebič',n:'Airforce Silhouette FL Easy Up 100 Flat',t:'Bílý stropní odsavač (CCSIL100002), 100 × 50 × 19 cm, zapuštěný do podhledu nad ostrůvkem, filtry uvnitř (pachový AFFCAF153). Vyčištěný vzduch jde do podhledu, ten potřebuje spáru zpět do místnosti.',p:'23 751 Kč (Datart)',l:[['airforcespa.it','https://airforcespa.it/en/cappa/silhouette-easy-up-flat-2/'],['Datart','https://www.datart.cz/odsavac-par-airforce-silhouette-tlc-flat-100-wh-bily.html']]},
+ {id:'podlaha',k:'Povrch · podlaha',n:'Parador Basic 11-5 dub, přírodní olej',t:'Dřevěná třívrstvá podlaha 2200 × 185 × 11,5 mm, nášlapná vrstva 2,5 mm, mikrofáze na všech hranách, schválená pro podlahové topení i chlazení, celoplošně lepená. Natur (1518262) má suky do 30 mm, Rustikal do 80 mm. Tenčí prkno (10 mm) v této šířce a délce jsem nenašel.',p:'Hornbach 1 350 Kč/m² (Dub Rustik, jen na objednávku, vzorek 100 Kč)',l:[['parador.de','https://parador.de/en/engineered-wood-flooring-oak-1518262'],['Hornbach','https://www.hornbach.cz/p/drevena-podlaha-11-5-dub-rustik/5937476/']]},
+ {id:'dlazba',k:'Povrch · dlažba',n:'RAKO Betonico DAKV9793 světle béžová',t:'Dlažba 60 × 120 cm v kuchyni a chodbě, vzhled teplého betonu, 9 mm, mat, rektifikovaná, R10/B, PEI 5. Teplejší béžová je DAKV9797.',p:'1 070 Kč/m² (Koupelny Ptáček)',l:[['rako.cz','https://www.rako.cz/en/dakv9793'],['Koupelny Ptáček','https://www.koupelny-ptacek.cz/rako-betonico-dlazba-60x120-cm-svetle-bezova/c-278015668000001906/']]},
+ {id:'obklad',k:'Krb · obklad',n:'RAKO Betonico DAKV9792 černá',t:'Obklad krbu 60 × 120 cm na výšku, stejná řada jako dlažba, 9 mm, mat, rektifikovaný. Keramika je nehořlavá (A1), limitem je lepidlo a deska pod ním: flexibilní nebo kamnářské lepidlo na trvalých 85 °C a dilatace podle kamnáře.',p:'1 070 Kč/m² (Senesi)',l:[['rako.cz','https://www.rako.cz/en/dakv9792'],['Senesi','https://www.senesi.cz/rako-betonico-dakv9792-dlazba-60x120-cerna-rekt-9mm']]},
+ {id:'lamely',k:'Obývák · TV stěna',n:'Lameo dýhovaný akustický panel dub',t:'Lamely z MDF s pravou dubovou dýhou (12 mm, mezery 13 mm) na černém filcu 7 mm, nenaolejované, takže se dají naolejovat do tónu desky. Na stěnu 2,6 × 2,4 m je potřeba 5 panelů 60 × 240 cm, vyrábí se na zakázku 10–14 pracovních dní.',p:'2 415 Kč za panel 60 × 240 cm, 5 kusů asi 12 100 Kč',l:[['lameo.cz','https://lameo.cz/dyhovane-akusticke-panely/220-843-dyhovany-akusticky-panel-dub-5905567302350.html#/43-rozmery_cm-60_x_240/46-vyrobek_vzorek-vyrobek']]},
+ {id:'sofian',k:'Jídelna · světlo',n:'Lindby Sofian 9624692',t:'Závěsné svítidlo nad stůl: tři jantarové skleněné koule na liště 100 cm, baldachýn 90 × 6 cm, starožitná mosaz, 3× E27, stmívatelné, zavěšení až 150 cm. Český obchod jsem nenašel, jestli Lampenwelt posílá do Česka, jsem neověřil.',p:'84,90 € (Lampenwelt, běžně 129,90 €)',l:[['lampenwelt.de','https://www.lampenwelt.de/p/lindby-hangeleuchte-sofian-amber-glas-100-cm-3-flg-9624692.html']]},
+ {id:'doroteo',k:'Kuchyň · světlo',n:'Lindby Doroteo 10030654',t:'Dvě závěsná svítidla nad ostrůvkem: jantarová skleněná koule Ø 25 cm, výška 20,5 cm, E27. Barva kovu není uvedená.',p:'54,90 € za kus (Lampenwelt)',l:[['lampenwelt.de','https://www.lampenwelt.de/p/lindby-hangeleuchte-doroteo-25-cm-1-flg-amber-glas-10030654.html']]},
+];
+let hsOn=true,hsList=[],hsOcc=[],hsSig='',hsTimer=0,hsOpen=null;const hsRay=new THREE.Raycaster();hsRay.firstHitOnly=true;
+function spotAnchors(parts,P){const B=re=>bboxOf(parts,re),V=(x,y,z)=>new THREE.Vector3(x,y,z),A={...(P.kitchen&&P.kitchen.A||{})};
+ const fb=B(/^Fireplace_surround$/);if(fb){A.krb=V(fb.x1-.29,fb.y0+.66,fb.z0-.03);A.obklad=V(fb.x0+.22,fb.y0+1.7,fb.z0-.006);}
+ const tb=B(/^Dining_table$/);if(tb)A.stul=V(tb.x0+.4,tb.y1+.006,(tb.z0+tb.z1)/2-.12);
+ const ch=P.dining&&P.dining.children[6];if(ch){ch.updateWorldMatrix(true,false);A.zidle=ch.localToWorld(V(0,.8,-.2));}
+ const st=P.stools&&P.stools[1];if(st){st.updateWorldMatrix(true,false);A.barove=st.localToWorld(V(0,.86,-.2));}
+ const sb=B(/^Sofa_back$/);if(sb)A.sedacka=V(sb.x0+1.0,sb.y0+.5,sb.z0-.38);
+ if(P.coffee){const b=new THREE.Box3().setFromObject(P.coffee);A.stolek=V((b.min.x+b.max.x)/2+.12,b.max.y+.004,(b.min.z+b.max.z)/2+.1);}
+ A.podlaha=V(3.7,.245,2.4);A.dlazba=V(4.2,.245,8.0);
+ const sl=B(/^TV_wall_slat$/);if(sl)A.lamely=V(sl.x0+.28,1.6,sl.z1+.004);
+ const gl=parts.filter(p=>p.name==='Globe_glass').map(p=>bboxOf([p],/./)),mid=b=>V((b.x0+b.x1)/2,(b.y0+b.y1)/2,(b.z0+b.z1)/2);
+ const gd=gl.filter(b=>b.z1<6.5).sort((a,b)=>a.x0-b.x0),gi=gl.filter(b=>b.z0>6.5).sort((a,b)=>a.z0-b.z0);if(gd.length)A.sofian=mid(gd[gd.length>>1]);if(gi.length)A.doroteo=mid(gi[0]);
+ const ws=B(/^Living_window_sill$/);if(ws)A.parapet=V((ws.x0+ws.x1)/2-.04,ws.y1+.004,ws.z0+.8);
+ return A;}
+function initSpots(parts){const A=spotAnchors(parts,PROD),box=$('hs');
+ hsList=SPOTS.filter(s=>A[s.id]).map(s=>{const b=document.createElement('button');b.type='button';b.className='hs';b.setAttribute('aria-label',s.n);
+  const lab=document.createElement('span');lab.textContent=s.n;b.appendChild(lab);const h={s,b,p:A[s.id],occ:false,x:-99,y:-99};
+  b.onclick=e=>{e.stopPropagation();hsOpen===h?closeSpot():openSpot(h);};box.appendChild(b);return h;});
+ scene.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(Array.isArray(m)||m.isShaderMaterial||(m.transparent&&m.opacity<.6)||m.transmission>0||m.blending===THREE.AdditiveBlending)return;hsOcc.push(o);});
+ const c=$('hscard');c.querySelector('.x').onclick=closeSpot;
+ // Fast ray tests: a BVH over every larger mesh, in a separate buffer so the geometry itself stays as it is for the path tracer.
+ import('three-mesh-bvh').then(M=>{THREE.Mesh.prototype.raycast=M.acceleratedRaycast;const done=new Set();
+  for(const o of hsOcc){const g=o.geometry;if(done.has(g)||g.boundsTree)continue;done.add(g);const n=(g.index?g.index.count:g.attributes.position.count)/3;if(n>200)g.boundsTree=new M.MeshBVH(g,{indirect:true});}
+  hsSig='';}).catch(e=>console.warn('three-mesh-bvh',e));}
+function spotsPlace(){const w=innerWidth,h=innerHeight,v=new THREE.Vector3();
+ for(const s of hsList){v.copy(s.p).project(camera);const x=(v.x+1)/2*w,y=(1-v.y)/2*h,off=v.z>1||v.z<-1||x<-12||x>w+12||y<-12||y>h+12;
+  s.x=x;s.y=y;s.b.style.left=x.toFixed(1)+'px';s.b.style.top=y.toFixed(1)+'px';s.b.classList.toggle('hid',off||s.occ);}
+ if(hsOpen)placeCard();}
+function spotsOcclusion(){if(!hsOn)return;const o=camera.position,d=new THREE.Vector3();scene.updateMatrixWorld();
+ for(const s of hsList){d.subVectors(s.p,o);const L=d.length();hsRay.set(o,d.divideScalar(L));hsRay.near=.02;hsRay.far=Math.max(.03,L-.12);s.occ=hsRay.intersectObjects(hsOcc,false).length>0;}
+ spotsPlace();}
+function spotsFrame(){if(!hsOn||!hsList.length)return;const e=camera.matrixWorld.elements,sig=[e[12],e[13],e[14],e[8],e[9],e[10],camera.fov].map(v=>v.toFixed(4)).join()+innerWidth+'x'+innerHeight;
+ if(sig===hsSig)return;hsSig=sig;spotsPlace();clearTimeout(hsTimer);hsTimer=setTimeout(spotsOcclusion,150);}
+function openSpot(h){const c=$('hscard'),s=h.s,ln=c.querySelector('.ln');hsOpen=h;
+ c.querySelector('.k').textContent=s.k;c.querySelector('h3').textContent=s.n;c.querySelector('.t').textContent=s.t;
+ const pr=c.querySelector('.pr');pr.textContent=s.p?'Cena: '+s.p:'';pr.hidden=!s.p;ln.textContent='';
+ for(const [lab,url] of s.l){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=lab+' ↗';ln.appendChild(a);}
+ hsList.forEach(x=>x.b.classList.toggle('open',x===h));c.classList.add('show');placeCard();}
+function closeSpot(){hsOpen=null;$('hscard').classList.remove('show');hsList.forEach(x=>x.b.classList.remove('open'));}
+function placeCard(){const c=$('hscard'),h=hsOpen;if(!h)return;if(innerWidth<=760){c.style.left=c.style.top='';return;}
+ const W=c.offsetWidth,H=c.offsetHeight,maxX=Math.max(16,innerWidth-332-W);let x=h.x+22,y=h.y-26;if(x>maxX)x=h.x-22-W;
+ c.style.left=Math.max(16,Math.min(x,maxX))+'px';c.style.top=Math.max(14,Math.min(y,innerHeight-14-H))+'px';}
+function setSpots(on){hsOn=on;$('hs').classList.toggle('off',!on);if(!on)closeSpot();hsSig='';}
 
 // ------------------------------------------------------------------------------------------------------------------------------
 // 9. Start
@@ -430,14 +879,17 @@ function initUI(){
   TX={floor:genFloor(),solid:genSolid(),veneer:genVeneer(),plaster:genPlaster(),tile:genTile(),stone:genStone(),fabric:genFabric(),wool:genWool(),grass:genGrass(),fine:genFine()};
   baseMats();
   setLoad('Skládám scénu…');await sleep(30);
-  meshes=buildScene(SRC.parts,scene);
+  meshes=buildScene(SRC.parts,scene);PROD=buildProducts(SRC.parts,scene);
   if(q.has('den'))sunDay=+q.get('den');if(q.has('cas'))sunMin=+q.get('cas');$('time').value=sunMin;
-  initUI();makeComposer();resize();await updateSun();
+  initUI();initSpots(SRC.parts);makeComposer();resize();await updateSun();
   const v=q.get('pohled');setView(VIEWS[v]?v:'roh',true);
   if(q.get('parapet')==='bily'){document.querySelector('#sill [data-v=white]').click();}
   if(q.get('dub')&&OAK[q.get('dub')]){document.querySelector(`#tone [data-v=${q.get('dub')}]`).click();}
+  if(q.get('krb')==='nehori')document.querySelector('#fire [data-v=off]').click();
+  if(q.get('znacky')==='ne')document.querySelector('#spots [data-v=off]').click();
   $('load').remove();requestAnimationFrame(loop);
-  window.__obyvak={scene,camera,renderer,meshes,setView,setPT,updateSun,ready:true};
+  window.__obyvak={scene,camera,renderer,meshes,PROD,setView,setPT,updateSun,setFire,setSpots,spots:()=>hsList.map(h=>({id:h.s.id,x:Math.round(h.x),y:Math.round(h.y),occ:h.occ,hid:h.b.classList.contains('hid')})),openSpot:id=>{const h=hsList.find(x=>x.s.id===id);if(h)openSpot(h);return !!h;},ready:true,
+   look:(p,t,fov)=>{const v=lookFrom(p,t);cam.p.copy(v.p);cam.yaw=v.yaw;cam.pitch=v.pitch;if(fov){camera.fov=fov;camera.updateProjectionMatrix();}tween=null;moved();}};   // for screenshots from any spot
  }catch(e){console.error(e);setLoad('Obývák se nepodařilo načíst.',String(e&&e.message||e));}
 })();
 </script>
