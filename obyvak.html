@@ -282,10 +282,8 @@ function classify(p,i){
  if(n==='Floor_oak')return L(MAT.oakFloor,'z',4.4,1.1,{rand:false});
  if(n==='Living_window_sill')return L(MAT.oakTop,'long',2.4,.6,{key:'sillO2'});
  if(n==='Downlight_lens')return L(MAT.downLens,'long',1,1,{cast:false});
- // Chimney cleaning door (painted steel, flush with the plaster) and the tile-faced service door of the casing behind the logs.
- if(n==='Chimney_clean_door')return L(colorMat('generic',[.92,.92,.91]));
- if(/^(Chimney_clean_frame|Fireplace_service_joint)$/.test(n))return L(colorMat('dark',c),'long',1,1,{cast:false});
- if(n==='Chimney_clean_knob')return L(colorMat('alu',[.55,.55,.55]));
+ // Tile-faced service door of the casing behind the logs (the chimney cleaning panel is just a tile, drawn by the casing's joints).
+ if(n==='Fireplace_service_joint')return L(colorMat('dark',c),'long',1,1,{cast:false});
  if(n==='Fireplace_service_door')return L(TILE_CASING(),'long',1.2,1.2,{rand:false});
  if(/^Fire_air_grille/.test(n))return L(colorMat('generic',c));
  if(/^(Kitchen_worktop|Kitchen_worktop_sill|Kitchen_island_top)$/.test(n)&&oakish)return L(MAT.oakTop,'long',2.4,.6);
@@ -366,7 +364,7 @@ function buildScene(parts,scene){
 //    through a recessed plinth gap and leaves through a recessed shadow gap under the white plaster collar (no grilles).
 //  · TON Stelvio 4M5716 (Alexander Gufler): solid oak top 2200 × 900, height 760, solid legs splayed toward the ends.
 //  · TON Merano 311401 (Alexander Gufler): oak, bent veneer back, solid seat; 490 × 525 × 790, seat height 450, seat 436 × 420.
-const REPLACED=/^(Fireplace_(surround|glass_.*|glow_.*|tile_joint|outlet|collar)|Dining_table|Dining_leg|Chair_(seat|back|leg)|Kitchen_(run|worktop|sink|fridge|filler|tall_joint|upper|upper_joint|island|island_top|hob|oven|oven_handle)|Stool_.*|Sofa.*|Coffee_table.*|Hood_(ceiling|filter|filter_joint|light_strip))$/;
+const REPLACED=/^(Fireplace_(surround|surround_back|glass_.*|glow_.*|tile_joint|outlet|collar)|Dining_table|Dining_leg|Chair_(seat|back|leg)|Kitchen_(run|worktop|sink|fridge|filler|tall_joint|upper|upper_joint|island|island_top|hob|oven|oven_handle)|Stool_.*|Sofa.*|Coffee_table.*|Hood_(ceiling|filter|filter_joint|light_strip))$/;
 const FIRE_E=10,FIRE_L=.4;
 // Ceiling downlights in the kitchen walkway, corridor and hall (about 1000 lm, 45° beam ≈ 2500 cd, 2700 K). The sun is 6π × the sky
 // luminance for roughly 100 klx, so 2500 cd is about 0.5 × the sky luminance in scene units; the lens glows like a bright LED.
@@ -436,8 +434,8 @@ function fireTextures(){const W=256,H=512,cv=document.createElement('canvas');cv
  const ember=new THREE.CanvasTexture(ec);ember.colorSpace=THREE.SRGBColorSpace;return {flame,alpha,ember};}
 
 // The insert in its tiled casing. b is the studio's casing box (x0..x1, z0..z1, floor y0 to ceiling y1); the corner of the glass is
-// the casing corner (x1, z0).
-function buildFireplace(b,c){
+// the casing corner (x1, z0). k is the casing's back part round the chimney (same dining face x1, from b.z1 on to P7).
+function buildFireplace(b,c,k){
  const G=new THREE.Group(),X1=b.x1,Z0=b.z0,FY=b.y0,TT=b.y1,GH=.05,PG=.08,RS=.03,CY=c?c.y1:TT+.31,DW=.578,DD=.308,DH=.407,DY=FY+.46,DT=DY+DH,fr=.018,pz=.008;
  const tile=TILE_CASING(),joint=colorMat('dark',[.28,.28,.28]),
   void_=colorMat('dark',[.012,.012,.012]);
@@ -447,13 +445,18 @@ function buildFireplace(b,c){
  const at=(g,m,o={})=>piece(G,g,m,[0,0,0],null,o);
  // Casing around the door opening, in world coordinates so the tile texture runs on across the pieces.
  for(const g of [W(b.x0,X1,FY+PG,DY,Z0,b.z1),W(b.x0,X1,DT,TT,Z0,b.z1),W(b.x0,X1-DW,DY,DT,Z0,b.z1),W(X1-DW,X1,DY,DT,Z0+DD,b.z1)])at(g,tile,{tu:1.2,tv:1.2,grain:0});
- const jt=.003,jp=.001;
- for(const y of [DY,DY+1.2]){at(W(b.x0,X1,y-jt/2,y+jt/2,Z0-jp,Z0),joint,{cast:false});at(W(X1,X1+jp,y-jt/2,y+jt/2,Z0,b.z1),joint,{cast:false});}
- at(W(X1-DW-jt/2,X1-DW+jt/2,FY+PG,TT,Z0-jp,Z0),joint,{cast:false});at(W(X1,X1+jp,FY+PG,TT,Z0+DD-jt/2,Z0+DD+jt/2),joint,{cast:false});
+ if(k)at(W(k.x0,X1,FY+PG,TT,k.z0,k.z1),tile,{tu:1.2,tv:1.2,grain:0});
+ // Joints: on the dining face the 60 cm tiles run on from the glass edge round the chimney; the bottom tile between z0+DD+0.6 and
+ // z0+DD+1.2 is the removable chimney cleaning panel, outlined by these joints only.
+ const jt=.003,jp=.001,ZE=k?k.z1:b.z1;
+ for(const y of [DY,DY+1.2]){at(W(b.x0,X1,y-jt/2,y+jt/2,Z0-jp,Z0),joint,{cast:false});at(W(X1,X1+jp,y-jt/2,y+jt/2,Z0,ZE),joint,{cast:false});}
+ at(W(X1-DW-jt/2,X1-DW+jt/2,FY+PG,TT,Z0-jp,Z0),joint,{cast:false});for(let z=Z0+DD;z<ZE-.05;z+=.6)at(W(X1,X1+jp,FY+PG,TT,z-jt/2,z+jt/2),joint,{cast:false});
  // No grilles: cold air in through a plinth gap recessed 3 cm (5 cm visible above the hearth plate), warm air out through a 5 cm shadow gap at
  // the underside of the dropped band, also recessed 3 cm; above it a white plaster collar flush with the tiles runs to the ceiling.
  at(W(b.x0,X1-RS,FY,FY+PG,Z0+RS,b.z1),void_,{cast:false});at(W(b.x0,X1-RS,TT,TT+GH,Z0+RS,b.z1),void_,{cast:false});
  at(W(b.x0,X1,TT+GH,CY,Z0,b.z1),colorMat('plaster',[.95,.95,.94]),{tu:1,tv:1,grain:0});
+ if(k){at(W(k.x0,X1-RS,FY,FY+PG,k.z0,k.z1),void_,{cast:false});at(W(k.x0,X1-RS,TT,TT+GH,k.z0,k.z1),void_,{cast:false});
+  at(W(k.x0,X1,TT+GH,CY,k.z0,k.z1),colorMat('plaster',[.95,.95,.94]),{tu:1,tv:1,grain:0});}
  // Door frame (black steel, proud of the tiles), corner post, handle on the right of the front.
  at(W(X1-DW,X1,DT-fr,DT,Z0-pz,Z0+.012),steel);at(W(X1-DW,X1,DY,DY+fr,Z0-pz,Z0+.012),steel);at(W(X1-DW,X1-DW+fr,DY,DT,Z0-pz,Z0+.012),steel);
  at(W(X1-.011,X1+pz,DY,DT,Z0-pz,Z0+.011),steel);
@@ -670,7 +673,7 @@ function buildProducts(parts,scene){const R=rng(31),out={};
  // Downlights: a spot light under every lens, no shadows (the cone is narrow and the ceiling is clear around them).
  downLights=parts.filter(p=>p.name==='Downlight_lens').map(p=>{const b=bboxOf([p],/./),cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,L=new THREE.SpotLight(new THREE.Color().setRGB(1,.86,.68,THREE.SRGBColorSpace),0,0,.4,.65,2);
   L.position.set(cx,b.y0-.003,cz);L.target.position.set(cx,b.y0-1,cz);scene.add(L,L.target);return L;});
- const fb=bboxOf(parts,/^Fireplace_surround$/);if(fb){out.fire=buildFireplace(fb,bboxOf(parts,/^Fireplace_collar$/));scene.add(out.fire.group);}
+ const fb=bboxOf(parts,/^Fireplace_surround$/);if(fb){out.fire=buildFireplace(fb,bboxOf(parts,/^Fireplace_collar$/),bboxOf(parts,/^Fireplace_surround_back$/));scene.add(out.fire.group);}
  const tb=bboxOf(parts,/^Dining_table$/),lb=bboxOf(parts,/^Dining_leg$/);
  if(tb){const G=new THREE.Group();G.add(stelvioTable(R));
   // Three chairs a side between the splayed legs; two of them pulled out a little and one turned, as they stand after a meal.
@@ -843,7 +846,7 @@ function initUI(){
 const ROMOTOP='https://www.romotop.cz/krbove-vlozky/heat/rohove-s-oteviranim-dvirek-do-strany-a-delenym-sklem#share-1142',
  DESKA='https://www.schody-sparovky.cz/kuchynske-pracovni-desky-z-masivu',BLUM_TIP='https://www.blum.com/cz/cs/products/motion-technologies/tip-on-blumotion/overview/';
 const SPOTS=[
- {id:'krb',k:'Krb',n:'ROMOTOP HEAT L 4G S 60.44.33.26',t:'Rohová krbová vložka, levé provedení, černý Igniton (kód HL4SY 26), 3,4–8,8 kW, přívod vzduchu zvenku. Obklad končí ve výšce podhledu, teplý vzduch odchází skrytou spárou pod bílým límcem, studený přichází spárou nad soklem, takže na krbu nejsou žádné mřížky. Čisticí dvířka komína jsou dole na jeho bílé straně k jídelně, revizní dvířka obkladu na straně k nice na dřevo.',p:'44 331 Kč',l:[['romotop.cz',ROMOTOP]]},
+ {id:'krb',k:'Krb',n:'ROMOTOP HEAT L 4G S 60.44.33.26',t:'Rohová krbová vložka, levé provedení, černý Igniton (kód HL4SY 26), 3,4–8,8 kW, přívod vzduchu zvenku. Obklad končí ve výšce podhledu, teplý vzduch odchází skrytou spárou pod bílým límcem, studený přichází spárou nad soklem, takže na krbu nejsou žádné mřížky. Obklad obchází i komín až ke stěně schodiště, takže krb s komínem je jeden blok do stropu. Čisticí dvířka komína jsou za spodní odnímatelnou dlaždicí na straně k jídelně, revizní dvířka obkladu na straně k nice na dřevo.',p:'44 331 Kč',l:[['romotop.cz',ROMOTOP]]},
  {id:'stul',k:'Jídelna',n:'TON Stelvio 4M5716',t:'Jídelní stůl z masivního dubu, 220 × 90 cm, výška 76 cm, nohy rozkročené ke koncům.',l:[['ton.eu','https://www.ton.eu/stul-stelvio-italske-stolovani']]},
  {id:'zidle',k:'Jídelna',n:'TON Merano 311401',t:'Šest jídelních židlí z dubu, výška sedu 45 cm, ohýbané opěradlo.',l:[['ton.eu','https://www.ton.eu/zidle-merano-moderni-klasika']]},
  {id:'sedacka',k:'Obývák',n:'JECH TIFFANY',t:'Rohová sedačka s lenoškou (lenoška „levá“ při pohledu zepředu), rozkládací s úložným prostorem, 290 × 157 × 85 cm, sed 47 cm na dubových nohách Od 120, snímatelné potahy. Vyrábí se v Dobrušce.',p:'od 62 020 Kč podle látky',l:[['konfigurátor JECH','https://konfigurator.jech.cz/cz/app/preset/114']]},
