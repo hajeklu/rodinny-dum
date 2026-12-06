@@ -86,10 +86,10 @@ const PARTS=[{x0:0,x1:8300,s0:0,s1:11900},{x0:0,x1:8300,s0:16100,s1:18500}];
 // away from the corner (variant agreed 12. 11.).
 const OPEN=[
  {id:'FIX',side:'front',a:5715,b:7715,w:2000,h:2400,sill:0,head:2400,kind:'fix',hidden:true,cover:65,where:'přední štít u rohu, 1.11',lintel:'2× IPE 240, L ≈ 2 770 (300 + 2 170 + 300), uložení na ZB rohu potvrdit statikem',note:'pevné zasklení bez rámu'},
- {id:'HS',side:'right',a:385,b:3385,w:3000,h:2400,sill:0,head:2400,kind:'hs',hiddenFix:true,cover:65,where:'boční stěna k terase, 1.11',lintel:'2× IPE 240, L 3 770 (300 na ZB rohu + 3 170 + 300)',note:'zvedací posuvné, práh ±0'},
+ {id:'HS',side:'right',a:385,b:3385,w:3000,h:2400,sill:0,head:2400,kind:'hs',hiddenFix:true,cover:65,where:'boční stěna k terase, 1.11',lintel:'2× IPE 240, L 3 500 (165 na ZB rohu + 3 170 + 165 na patce 1 200 v 11. řadě), ve věnci',note:'zvedací posuvné, práh ±0'},
  {id:'O1',side:'right',a:8000,b:9000,w:1000,h:700,sill:1500,head:2200,kind:'win',where:'koupelna 1.05',lintel:'SOLBET NS 140 (120 + 180)'},
- {id:'O2',side:'left',a:1400,b:4400,w:3000,h:600,sill:900,head:1500,kind:'win',hidden:true,cover:65,where:'obývák 1.11',lintel:'2× IPE 240, L 3 770 (300 + 3 170 + 300)',note:'pevné zasklení bez rámu, jedno sklo'},
- {id:'O3',side:'left',a:6200,b:9200,w:3000,h:600,sill:900,head:1500,kind:'win',hidden:true,cover:65,where:'kuchyně 1.07',lintel:'2× IPE 240, L 3 770 (300 + 3 170 + 300)',note:'bez rámu, jedno sklo; deska linky jako parapet'},
+ {id:'O2',side:'left',a:1485,b:4315,w:2830,h:547,sill:900,head:1447,kind:'win',hidden:true,cover:65,where:'obývák 1.11',lintel:'2× IPE 240, L 3 500 (250 + 3 000 + 250) v 8. řadě, konce na patkách v 7. řadě; okno kotvené přímo do IPE, pod oknem místo 5. řady XPS 139',note:'pevné zasklení bez rámu, jedno sklo'},
+ {id:'O3',side:'left',a:6285,b:9115,w:2830,h:547,sill:900,head:1447,kind:'win',hidden:true,cover:65,where:'kuchyně 1.07',lintel:'2× IPE 240, L 3 500 (250 + 3 000 + 250) v 8. řadě, konce na patkách v 7. řadě; okno kotvené přímo do IPE, pod oknem místo 5. řady XPS 139',note:'bez rámu, jedno sklo; deska linky jako parapet'},
  {id:'O4',side:'entry',a:1150,b:2150,w:1000,h:700,sill:1500,head:2200,kind:'win',where:'komora 1.08',lintel:'SOLBET NS 140 (120 + 180)'},
  {id:'D1',side:'entry',a:3350,b:5150,w:1800,h:2200,sill:0,head:2200,kind:'entry',where:'vstup do předsíně 1.03',lintel:'SOLBET NS 230 (120 + 180)',note:'křídlo 1 200 + světlík 600 na straně WC, panty u světlíku'},
  {id:'O5',side:'entry',a:6150,b:7150,w:1000,h:700,sill:1500,head:2200,kind:'win',where:'WC 1.04',lintel:'SOLBET NS 140 (120 + 180)'},
@@ -362,7 +362,7 @@ dimH(Y(18700)-14,env,{ext:exT});
 dimH(Y(18700)-20,[-200,8500],{ext:exT});
 // Left side (driveway).
 const lenStruct=[-200,0,300,11600,11900,12100,15900,16100,16400,18200,18500,18700];
-dimV(X(-200)-8,[-200,0,1315,4485,6115,9285,11900,12100,15900,16100,18500,18700],{ext:exL});
+dimV(X(-200)-8,[-200,0,1400,4400,6200,9200,11900,12100,15900,16100,18500,18700],{ext:exL});
 dimV(X(-200)-14,lenStruct,{ext:exL});
 dimV(X(-200)-20,[-200,12100,15900,18700],{ext:exL});
 // Right side (terrace).
@@ -390,7 +390,9 @@ dimV(X(7400),[16400,18200],{size:1.35});
 dimV(X(820),[4400,6200],{size:1.2});
 
 // ---------------- Detail of the FIX–HS corner, 1 : 20 ----------------
-{const DX0=7050,DX1=8750,DS0=-420,DS1=800,M=5,px0=262,py0=262;   // detail window in plan mm, enlargement, paper position of (DX0,DS0)
+// Placed in the lower right of the left text column, its notes under the material legend (6. 12.: the longer O2/O3 lintel texts pushed
+ // the column down into the old position).
+{const DX0=7050,DX1=8750,DS0=-420,DS1=620,M=5,px0=196,py0=262;   // detail window in plan mm, enlargement, paper position of (DX0,DS0)
  const XD=x=>px0+(x-DX0)*K*M,YD=s=>py0-(s-DS0)*K*M,gD=g({id:'detail'});
  const RD=(x0,x1,s0,s1,a)=>el('rect',{x:XD(x0),y:YD(s1),width:(x1-x0)*K*M,height:(s1-s0)*K*M,...a},gD);
  const LD=(pts,a)=>el('polyline',{points:pts.map(([x,s])=>XD(x)+','+YD(s)).join(' '),fill:'none',...a},gD);
@@ -409,12 +411,12 @@ dimV(X(820),[4400,6200],{size:1.2});
  // Room-side faces: 200 mm of the corner pier between the FIX jamb and the HS jamb; dashed lines of the reveals.
  LD([[DX0,300],[7800,300]],{stroke:'#999','stroke-width':.1,'stroke-dasharray':'1 .6'});LD([[8000,300],[8000,DS1]],{stroke:'#999','stroke-width':.1,'stroke-dasharray':'1 .6'});
  const lab=(x,sv,t,a={})=>TP(XD(x),YD(sv),t,{'font-size':1.6,...a},gD);
- lab(8050,140,'ZB',{'font-weight':700});lab(8150,-120,'EPS 200');lab(7400,160,'FIX · hrubý otvor do 7 800');lab(7700,600,'HS · hrubý otvor od 300',{'text-anchor':'end'});
- lab(7400,560,'interiér');lab(7400,-300,'exteriér');
+ lab(8050,140,'ZB',{'font-weight':700});lab(8150,-120,'EPS 200');lab(7400,160,'FIX · hrubý otvor do 7 800');lab(7700,540,'HS · hrubý otvor od 300',{'text-anchor':'end'});
+ lab(7400,440,'interiér');lab(7400,-300,'exteriér');
  dimH(YD(DS0)+5,[7715,7800,8300,8500],{X:XD,parent:gD,size:1.6});
  dimV(XD(DX1)+5,[-200,0,300,385],{Y:YD,parent:gD,size:1.6,right:true});
  const note=(x,y,lines)=>lines.forEach((l,i)=>TP(x,y+i*2.3,l,{'font-size':1.6,'text-anchor':'start'},gD));
- note(XD(DX0)-48,YD(DS1)+2,['ZB roh 300 × 500 (ztracené bednění, beton):','x 7 800–8 300, s 0–300. Mezi FIX a HS není tvárnice.',
+ note(293,224,['ZB roh 300 × 500 (ztracené bednění, beton):','x 7 800–8 300, s 0–300. Mezi FIX a HS není tvárnice.',
   'ZB beze změny. Rám (čárkovaně) zvenku pod EPS','ostění, zevnitř deska XPS/PIR 65 + stěrka (šedě).',
   'Sklo začíná 85 od ZB (x 7 715, s 385), FIX a HS','jsou rozšířené na straně od rohu (výpis otvorů).',
   'Nahoře je hned věnec: horní rám schová jen podhled','u oken 2 315 místo 2 400, nebo bude sklo o 85 nižší.',
@@ -479,7 +481,7 @@ side.innerHTML=`<style>
   <li>Bez garáže 1.01. Technická místnost 1.02 zůstává za otevřeným průjezdem (8 300 × 2 400).</li>
   <li><b>HS 3 000 × 2 400</b> hned u předního rohu (D1.2: HS 2 000 × 2 200 ve vzdálenosti 1 420 od rohu a dveře 1 000 × 2 200 u schodiště, ty jsou zrušené).</li>
   <li><b>FIX 2 000 × 2 400 bez rámu</b> v předním štítu u stejného rohu, roh ze ZB 300 × 500 (D1.2: tři francouzská okna 1 000 × 2 200 ve štítu).</li>
-  <li>Okna O2, O3 <b>3 000 × 600, P 900</b> (D1.2: 3 000 × 900, P 900). Poloha beze změny. Obě <b>pevně zasklená bez rámu, jedno sklo</b>.</li>
+  <li>Okna O2, O3 <b>2 830 × 547, P 900</b> v hrubém otvoru <b>3 000</b> (D1.2: 3 000 × 900, P 900). Vršek okna 1 447 od podlahy, hned pod IPE v 8. řadě. Středy beze změny, pilíř mezi nimi 1 800 jako v D1.2. Obě <b>pevně zasklená bez rámu, jedno sklo</b>. Hrubý otvor 3 000 sedí na IPE 3,5 m s uložením 250 (6. 12. 2026, posudek zdiva SOLBET 500).</li>
   <li>Vstup D1 ve stejném otvoru 1 800, nově křídlo 1 200 + světlík 600. Dveře předsíň → chodba jednokřídlé 1 000 v ose vstupu (D1.2: 1 600 dvoukřídlé).</li>
   <li class="warn">Příčka předsíň a chodba / WC a koupelna má líc na 5 170 (D1.2: 5 100, po rozšíření domu 5 250). Světlík pak končí v rohu u WC, předsíň a chodba jsou o 80 mm užší, WC a koupelna o 80 mm širší. Pokud chceš držet D1.2, posuň příčku a oboje dveře o 80 mm.</li>
   <li>Koupelna bez pračky a sušičky (jsou v podkroví 2.05), vana se zástěnou, skříňka pod oknem. Nad vanou nika 800 × 320 v příčce P5 (80 do tvárnice), umývátko ve WC proto se stojánkovou baterií. Stoupačka K2 v rohu obložená. WC s předstěnou 390 přes čelo, schová K1 a V2 (D1.2: předstěna 165 podél obvodové stěny).</li>
@@ -509,7 +511,7 @@ side.innerHTML=`<style>
  <table class="tb">
   <tr><td style="width:26%">Stavba</td><td colspan="3"><b>Novostavba rodinného domu Hájek</b> · p. p. č. 49/5, k. ú. Krásný Les u Frýdlantu</td></tr>
   <tr><td>Investor</td><td>Ing. Luboš Hájek</td><td>Měřítko</td><td>1 : 100 (A3)</td></tr>
-  <tr><td>Podklady</td><td>D1.2 DSP (Ing. Dávid Jurčo, 02/2024), statika Ing. Khol 04/2024, 3D studie v09, Kanalizace, Topení, zaměření desky</td><td>Datum</td><td>12. 11. 2026</td></tr>
+  <tr><td>Podklady</td><td>D1.2 DSP (Ing. Dávid Jurčo, 02/2024), statika Ing. Khol 04/2024, 3D studie v09, Kanalizace, Topení, zaměření desky</td><td>Datum</td><td>6. 12. 2026</td></tr>
   <tr><td>Zpracoval</td><td>— Claude (AI asistent)</td><td>Výkres</td><td class="big">Půdorys 1NP</td></tr>
  </table>
 </div>`;
