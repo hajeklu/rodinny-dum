@@ -65,7 +65,6 @@ Rozměr domu je podle skutečné desky: změřená deska je 8,3 × 11,9 m a obvo
 - `tools/zamek.mjs` — šifrování obsahu chráněných stránek (viz Finance a návštěvnost)
 - `nav.js` — společné menu „Podklady“; na 3D modelu je skryté a ukáže se po otevření adresy s `#podklady`
 - `povoleni/` — složka pro stavební povolení; zatím je v ní pouze informace, že podklad nebyl k dispozici
-- `experiment-stodola.html` — experiment: jiný dům na stejné desce (sedlová střecha 45°, síň místo průjezdu, sauna v technické místnosti, dětská hnízda pod hřebenem) s 3D modelem na ortofotu, půdorysy, situací, řezy a plochami
 - `teren/okoli.js` — okolí pro 3D model přibalené do skriptu, aby se načetlo i při otevření modelu ze souboru: ortofoto, terén, hranice parcely a cesty (`okoli.json`, `vysky.bin`, `ortofoto-blizko.jpg`), sousední budovy, stromy a vzdálený terén (`sousedi.json`, `daleko.bin`)
 - `tools/sousedi.py` — přidá do `teren/` sousední budovy (RÚIAN, DMP 1G, ortofoto), vegetaci (od 1. 12. z novějšího DMP OK z leteckých snímků, protože laserový DMP 1G z let 2009–2013 měl ještě stromy, které už jsou pokácené, např. podél cesty severozápadně od pozemku) a terén do 16 km (Terrain Tiles) a ostré ortofoto 12,5 cm kolem domu a přegeneruje `teren/okoli.js` ze všech souborů v `teren/`
 - `dokumentace/` — výkresy DSP: D1.2 půdorys 1NP a D1.3 půdorys 2NP (PDF)

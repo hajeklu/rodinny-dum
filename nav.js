@@ -6,8 +6,7 @@
   const GROUPS=[
     {name:'Stavba',pages:[['pudorys-1np','Půdorys 1NP'],['pudorys-2np','Půdorys 2NP'],['zdeni','Průvodce zděním'],['zalozeni-zdiva','První řada zdiva'],['nakup-zdeni','Nákup na zdění'],['rez-vyska','Výškový řez'],['preklady','Překlady a věnec'],['stropni-panely','Stropní panely'],['krov','Krov']]},
     {name:'Instalace',pages:[['kanalizace','Kanalizace'],['vytapeni','Topení'],['voda','Voda'],['rekuperace','Rekuperace'],['elektro','Elektro']]},
-    {name:'Peníze',pages:[['finance','Financování stavby']]},
-    {name:'Experimenty',pages:[['experiment-stodola','Stodola se síní']]}
+    {name:'Peníze',pages:[['finance','Financování stavby']]}
   ];
   const KEY='hajek-podklady';
   const nav=document.querySelector('nav[data-nav]');

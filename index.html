@@ -90,7 +90,7 @@ function driveKerb(yAt,yBot){const t=.12,m=.2361,c=[.62,.63,.62],inn=[[-5.2,MOUT
   mesh(i===4?'Driveway_kerb_end':'Driveway_kerb','site',c,[[a[0],ya,a[1]],[b[0],yb,b[1]],[q[0],yb,q[1]],[o[0],ya,o[1]],[a[0],yBot,a[1]],[b[0],yBot,b[1]],[q[0],yBot,q[1]],[o[0],yBot,o[1]]],
    [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);}}
 // Plan point of the final (mirrored) model to E, N metres from the centre of the building (S-JTSK axes, teren/okoli.json) and back: the
-// house axis runs at 73.06°, the HS facade looks to 163.06° (as in experiment-stodola.html, where x = 8.3 − x of this model).
+// house axis runs at 73.06°, the HS facade looks to 163.06°.
 const GEO={SA:Math.sin(163.06*Math.PI/180),CA:Math.cos(163.06*Math.PI/180),SB:Math.sin(73.06*Math.PI/180),CB:Math.cos(73.06*Math.PI/180)};
 function geoEN(x,z){const dx=4.15-x,dz=z-9.25;return [dx*GEO.SA+dz*GEO.SB,dx*GEO.CA+dz*GEO.CB];}
 function geoXZ(e,n){return [4.15-(e*GEO.SA+n*GEO.CA),9.25+e*GEO.SB+n*GEO.CB];}
@@ -1798,7 +1798,7 @@ function telephonePole(yAt,[x,z]){const y=yAt(x,z),u=[.9999,.0007],v=[-u[1],u[0]
  mesh('Telephone_pole','houses',[.72,.71,.68],[...ring(.11,.09,y-.2),...ring(.065,.055,y+7.5)],F);
  const hy=y+7.1,hk=[[x-.03,hy,z-.055],[x+.03,hy,z-.055],[x+.03,hy+.05,z-.055],[x-.03,hy+.05,z-.055]];   // steel hook on the street face
  mesh('Telephone_pole_hook','houses',[.25,.26,.27],[...hk,...hk.map(([a,b,c])=>[a,b,c-.16])],F);}
-// Surroundings as in the barn study (experiment-stodola.html): DMR 5G terrain ±300 m with the ČÚZK orthophoto (finish 20 samples it by
+// Surroundings: DMR 5G terrain ±300 m with the ČÚZK orthophoto (finish 20 samples it by
 // world position, softened), graded to the lawn level within 18 m of the modelled plot, and the boundary of parcel 49/5. Open surface, so the faces are pushed as parts directly (mesh() would turn them by the centre); they face up, and the tiles
 // keep the bounding boxes small. Built in final model coordinates.
 // Round planter svahovka ("nočník", 3. 12. 2026; assumed Ø 40 cm, 20 cm high, light concrete) centred at (x,z) with its top at y; (ux,uz) is
@@ -2122,7 +2122,7 @@ run('Dark_plinth_passage_main','z',12.1,-.1,8.1);run('Dark_plinth_passage_techni
 // Passage walls are clad edge to edge; the boards wrap the corners and stop on the side facades. At the four corners the boards end
 // as the corner variant asks (cladCorner).
 const cr=CLAD_R[cladCornerMode()],WP=woodPlan(),ST=3.172;
-// Vertical boards of the technical room and the corner pier ('tech'), as in the barn study (experiment-stodola.html): an open joint
+// Vertical boards of the technical room and the corner pier ('tech'): an open joint
 // over a dark strip. Laid in as-built coordinates (abMark) with openings as built (interior +0.15, z past the passage −0.1); STd is the
 // eave soffit as built, so it follows the overhang slider. Boards split where an opening crosses them: narrow strips beside a jamb,
 // gaps over the opening height.
@@ -2360,7 +2360,7 @@ for(let b of buffers){if(!visible(b.part.group))continue;if(isPane(b.part)||b.pa
 // Rentgen (Hrubá stavba): masonry, concrete, panels and wall plates drawn after the steel, faint and without depth writes.
 if(ghosts.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(uniform.alpha,.13);ghosts.forEach(part);gl.uniform1f(uniform.alpha,1);gl.depthMask(true);gl.disable(gl.BLEND);}
 // Eye-level view: glazing drawn last, see-through.
-// See-through glazing in every view (as in the barn study); at night the lit windows are denser.
+// See-through glazing in every view; at night the lit windows are denser.
 if(panes.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);panes.forEach(b=>{gl.uniform1f(uniform.alpha,b.part.name==='Juliet_glass'?.1:eyeMode?.25:nightMode?.6:.3);part(b);});gl.depthMask(true);gl.disable(gl.BLEND);}
 placeLabels(m);placeCompass(right,viewH);lastM=m;placeMeasures();}
 let pointers=new Map(),lastDist=0;
