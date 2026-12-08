@@ -122,9 +122,10 @@ const TRUNKS=[
  {id:'oG',fl:'o',mode:'g',ground:true,pts:[[3.05,15.8],[8.75,15.8],[8.75,6.95],[11.5,6.95]]},
  {id:'oG',fl:'o',mode:'g',ground:true,pts:[[-.45,15.8],[-5.45,15.8],[-5.45,-5.8]]}];
 
-// Done: feeder from the meter pillar with the HDO pair, the gate cable in the same trench. Route by the actual trench (assumed here).
+// Done: feeder from the meter pillar with the HDO pair, the gate cable in the same trench. The pillar stands right in the north corner of
+// the plot by the street (he said so on 8. 12. 2026); the trench route is assumed: inside along the street to the driveway, then along it.
 const DONE=[
- {t:'Přívod z elektroměrového pilíře CYKY-J 4×10 a HDO 3×1,5 (hotovo, trasa podle skutečnosti)',ground:[[-5.85,-7.0],[-5.85,16.65],[-.2,16.65]],pts:[[-.2,.05,16.65],[.4,.05,16.65],[.4,.05,16.5],[2.7,.05,16.5],[2.7,1.04,16.5]]},
+ {t:'Přívod z elektroměrového pilíře CYKY-J 4×10 a HDO 3×1,5 (hotovo, pilíř v severním rohu, trasa výkopu odhadem)',ground:[[-18.5,-5.6],[-5.85,-5.6],[-5.85,16.65],[-.2,16.65]],pts:[[-.2,.05,16.65],[.4,.05,16.65],[.4,.05,16.5],[2.7,.05,16.5],[2.7,1.04,16.5]]},
  {t:'Kabel k bráně CYKY-J 5×2,5 (hotovo)',ground:[[-5.7,16.65],[-5.7,-6.9],[-5.5,-6.9]]}];
 
 // Junctions (boxes where a room cable branches): id, floor, feed mode, point.
@@ -303,18 +304,21 @@ D('H5','sock',[4.45,1.44,16.56],{fl:'t',n:[0,1],t:'Zásuvka u HR'});D('H5','sock
 D('ctl','btn',[5.8,1.44,16.56],{fl:'t',n:[0,1],t:'Vypínač u dveří technické místnosti'});
 for(const x of [1.15,3.15,5.15,7.15])for(const z of [13.0,15.0])D('V1','spot',[x,2.86,z],{fl:'o',t:'Bodovka v podhledu průjezdu'});
 for(const [x,z] of [[-.45,11.95],[8.75,11.95],[-.45,16.05],[8.75,16.05]])D('V1','up',[x,-.1,z],{fl:'o',t:'Zemní světlo, nasvítí dřevo na nároží'});
-for(const z of [-5,0,5,9.9])D('V2','boll',[-5.45,-.095,z],{fl:'o',t:'Sloupkové světlo 60 cm u příjezdovky'});
+// The first one stands at the bevel of the widened mouth by the wicket (8. 12. 2026), it lights the way from the wicket too.
+for(const [x,z] of [[-6.14,-4.37],[-5.45,0],[-5.45,5],[-5.45,9.9]])D('V2','boll',[x,-.095,z],{fl:'o',t:'Sloupkové světlo 60 cm u příjezdovky'});
 D('V2','strip',null,{fl:'o',pts:[[11.74,.08,.0],[11.74,.08,6.5]],t:'LED pod okrajem terasy'});
 D('V2','strip',null,{fl:'o',pts:[[12.14,-.03,.9],[12.14,-.03,5.4]],t:'LED pod plovoucím schodem terasy'});
 for(const x of [8.87,9.29])D('V2','strip',null,{fl:'o',pts:[[x,.03,12.25],[x,.03,15.75]],t:'LED pod hranou schodů do zahrady'});
 D('V3','sock',[4.75,.45,15.89],{fl:'o',n:[0,-1],t:'Venkovní zásuvka v průjezdu (IP44)'});
 D('V3','sock',[8.56,.45,3.7],{fl:'o',n:[1,0],t:'Venkovní zásuvka na terase (IP44)'});
-D('V4','gate',[-5.5,.25,-6.95],{fl:'o',t:'Pohon posuvné brány (natažené)'});
+// Gate drive (8. 12. 2026): the gate of the fence proposal runs south, so the drive stands behind the guide pillar by the house corner; the
+// laid cable ends at the north edge of the driveway and is extended in a duct under the entrance (g, about 5.5 m, before the setts).
+D('V4','gate',[-.26,.25,-5.76],{fl:'o',g:[[-5.7,-5.76],[-.26,-5.76]],t:'Pohon posuvné brány u vodicího pilíře u rohu domu; natažený kabel prodloužit asi o 5,5 m chráničkou pod vjezdem (před dlažbou)'});
 D('V5','tech',[8.2,1.0,18.76],{fl:'t',n:[0,1],drop:[7.75,18.1],mode:'c',far:[9.9,-.16,22.9],g:[[8.2,18.8],[8.2,19.2],[9.9,19.2],[9.9,22.9]],t:'Rozvaděč ČOV na štítu, kabel k ČOV v zemi'});
 D('V6','tech',[-.25,.1,17.85],{fl:'t',n:[-1,0],drop:[.45,17.85],mode:'c',far:[-3.0,-.16,23.4],g:[[-.25,17.85],[-3.0,17.85],[-3.0,23.4]],t:'Čerpadlo retenční nádrže (kabel v zemi)'});
 D('V7','ev',[1.05,1.3,15.88],{fl:'o',n:[0,-1],r:[[2.65,1.3,16.46],[2.65,1.3,16.15],[1.05,1.3,16.15],[1.05,1.3,15.88]],t:'Wallbox v průjezdu, zatím jen kabel 5×6'});
-D('ctl','btn',[-.1,1.3,-6.95],{fl:'o',t:'Tablo zvonku u branky (IP, PoE, Cat6 ve výkopu)'});
-D('done','re',[-6.3,.6,-6.95],{fl:'o',t:'Elektroměrový pilíř u silnice (mimo model)'});
+D('ctl','btn',[-7.02,1.13,-6.44],{fl:'o',t:'Tablo zvonku v pilíři se schránkou u branky (IP, PoE, Cat6 ve výkopu)'});
+D('done','re',[-18.5,.6,-6.35],{fl:'o',t:'Elektroměrový pilíř v severním rohu u silnice (v návrhu plotu obezděný)'});
 
 // New penetrations for the panel drawing P-01 (all trades), [z, x] like schema.js PEN.
 const PEN=[
