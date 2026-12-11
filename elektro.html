@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elektroinstalace · Dům Hájek</title>
-<meta name="description" content="Návrh elektroinstalace: hlavní rozvaděč v technické místnosti, rozvaděč domu v předsíni, dva systémy světel (hlavní 230 V a noční 24 V), zásuvky, spotřebiče, žaluzie, venkovní okruhy, trasy, prostupy a ovládání v Home Assistantu.">
+<meta name="description" content="Návrh elektroinstalace: jeden rozvaděč a slaboproud v technické místnosti, do domu chráničkami věncem přes průjezd, dva systémy světel (hlavní 230 V a noční 24 V), zásuvky, spotřebiče, žaluzie, venkovní okruhy, trasy, prostupy a ovládání v Home Assistantu.">
 <style>
 :root{font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26352f;background:#f1f4f0}
 *{box-sizing:border-box}body{margin:0}a{color:#24533d}
@@ -43,17 +43,18 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 </head>
 <body>
 <header>
-  <div><div class="brand">Krásný Les · rodinný dům Hájek</div><h1>Elektroinstalace</h1><p>Hlavní rozvaděč v technické místnosti · rozvaděč domu v předsíni · dva systémy světel · zásuvky, spotřebiče, žaluzie a venkovní okruhy</p></div>
+  <div><div class="brand">Krásný Les · rodinný dům Hájek</div><h1>Elektroinstalace</h1><p>Jeden rozvaděč v technické místnosti · do domu věncem přes průjezd · dva systémy světel · zásuvky, spotřebiče, žaluzie a venkovní okruhy</p></div>
   <nav data-nav="elektro"></nav>
 </header>
 <main>
-  <div class="eyebrow">Podklad: DSP elektro 05/2024 (Jaromír Bednář, D.1.4.E: technická zpráva, schéma napájení, půdorysy, rozvaděče RD a vytápění), 3D model (přízemí „optimalizovaná“, podkroví podle D1.3), stránky Topení, Voda a Rekuperace · pracovní návrh k předání elektrikáři, stav 10/2026</div>
-  <p class="lead">Přívod z elektroměrového pilíře už končí v technické místnosti 1.02 a kabel k bráně je natažený. <strong>Návrh: hlavní rozvaděč HR zůstává v technické místnosti a napájí rozvaděč domu RD v předsíni</strong>, na stejném místě, kde měl DSP hlavní rozvaděč. Z RD vede do každé místnosti vlastní kabel. Světla jsou ve dvou samostatných systémech: <strong>hlavní světlo 230 V</strong> spínané relé a stmívači v RD a <strong>noční a orientační světlo 24 V</strong> se zálohou z baterie. Tlačítka a čidla jsou na Cat6, takže světla fungují i bez Home Assistantu. Světla a žaluzie vedou nahoru, zásuvky a spotřebiče dolů do podlahy.</p>
+  <div class="eyebrow">Podklad: DSP elektro 05/2024 (Jaromír Bednář, D.1.4.E: technická zpráva, schéma napájení, půdorysy, rozvaděče RD a vytápění), 3D model (přízemí „optimalizovaná“, podkroví podle D1.3), stránky Topení, Voda a Rekuperace · pracovní návrh k předání elektrikáři, stav 12/2026 (od 9. 12. jeden rozvaděč)</div>
+  <p class="lead">Přívod z elektroměrového pilíře už končí v technické místnosti 1.02 a kabel k bráně je natažený. <strong>Návrh: jediný rozvaděč HR a slaboproud SLP jsou v technické místnosti</strong>, kabely vedou po zdi a pod stropem v žlabech, takže se nic nesekají a každá pozdější změna je na jednom místě. Do přízemí vedou kabely <strong>chráničkami E3 zabetonovanými napříč věncem obou stěn průjezdu</strong> a v zateplení podhledu průjezdu, do podkroví prostupem E1 rovnou nahoru. Do každé místnosti vede vlastní kabel. Světla jsou ve dvou samostatných systémech: <strong>hlavní světlo 230 V</strong> spínané relé a stmívači v HR a <strong>noční a orientační světlo 24 V</strong> se zálohou z baterie. Tlačítka a čidla jsou na Cat6, takže světla fungují i bez Home Assistantu. Světla a žaluzie vedou nahoru, zásuvky a spotřebiče dolů do podlahy.</p>
 
   <div class="notice"><strong>Co rozhodnout teď, dokud se neobjednaly stropní panely a nelije se potěr:</strong>
     <ol>
-      <li><strong>Prostupy E1 a E2 do výrobního výkresu panelů</strong> (výkres P-01 níže): E1 v dobetonávce u štítu technické místnosti vedle C a P1, E2 2× Ø 110 v předsíni nad RD v instalačním pásu Z2 u zadní stěny, vedle stoupačky B a odvodu P3. Dodatečné vrty jen se souhlasem výrobce panelů.</li>
-      <li><strong>Přesné místo HR</strong> na stěně technické místnosti k průjezdu (asi 2,35–3,15 m od líce stěny na straně příjezdu) podle toho, kde už vychází přívod z pilíře. Vedle HR nechat volné místo na wallbox a ČOV.</li>
+      <li><strong>Chráničky E3 do dolního věnce obou stěn průjezdu</strong>, dokud se nebetonuje: 7× Ø 63 v řadě nad středem okna komory O4 a naproti ve stěně technické místnosti (tabulka Prostupy). Do věnce se potom vrtat nesmí. Polohu a třmínky kolem nich potvrdí statik.</li>
+      <li><strong>Prostupy E1 a E2 do výrobního výkresu panelů</strong> (výkres P-01 níže): E1 2× Ø 110 v instalačním poli IP u štítu technické místnosti vedle C a P1, E2 2× Ø 110 v předsíni nad kabelovou šachtou za sedací nikou v instalačním pásu Z2, vedle stoupačky B a odvodu P3. Dodatečné vrty jen se souhlasem výrobce panelů.</li>
+      <li><strong>Přesné místo HR a racku SLP</strong> na stěně technické místnosti k průjezdu (HR asi 1,9–3,0 m od líce stěny na straně příjezdu, tam kde už vychází přívod z pilíře, rack vedle). Žlab pod stropem po celé stěně, volné místo na wallbox a ČOV.</li>
       <li><strong>Hluboké krabice s nulovým vodičem N</strong> všude, kde bude vypínač nebo tlačítko. Jde to předělat i na klasické vypínače nebo moduly v krabici.</li>
       <li><strong>Chráničky v EPS podlahy</strong> (přízemí 150 mm, podkroví 50 mm) položit před podlahovým topením a potěrem, každou s protahovacím drátem. Kabely ke stropním světlům přízemí uložit v podlaze podkroví dřív, než přijde EPS.</li>
       <li><strong>Změny proti DSP</strong> zapsat do prováděcí dokumentace elektra. Bez výchozí revize se instalace nesmí uvést do provozu.</li>
@@ -61,17 +62,17 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   </div>
 
   <div class="verdict">
-    <div class="fact"><b>1 · HR v technické místnosti, RD v předsíni</b><span>Přívod už je v technické místnosti, tam zůstává hlavní vypínač, svodiče, HDO, TČ a venkovní okruhy. Dům napájí jeden kabel CYKY-J 5×10 do RD za sedací nikou v předsíni, vedle R1 a SLP.</span></div>
-    <div class="fact"><b>2 · Každá místnost vlastní kabel</b><span>Z RD paprskově do každé místnosti. Relé a stmívače jsou na DIN liště v RD, tlačítka vedou Cat6 do vstupů ESPHome. Když spadne Home Assistant nebo Wi-Fi, tlačítka spínají dál.</span></div>
+    <div class="fact"><b>1 · Jeden rozvaděč v technické místnosti</b><span>Přívod už je v technické místnosti. HR a vedle něj rack SLP jsou na stěně k průjezdu, kabely po zdi a pod stropem v žlabech. Všechno je na jednom místě, i pro chytrou domácnost.</span></div>
+    <div class="fact"><b>2 · Každá místnost vlastní kabel</b><span>Z HR paprskově do každé místnosti: přízemí chráničkami E3 přes průjezd, podkroví prostupem E1. Relé a stmívače jsou na DIN liště v HR, tlačítka vedou Cat6 do vstupů ESPHome. Když spadne Home Assistant nebo Wi-Fi, tlačítka spínají dál.</span></div>
     <div class="fact"><b>3 · Dva systémy světel</b><span>Hlavní světlo 230 V (okruhy L1–L4) a noční orientační světlo 24 V (N1, N2) se zálohou z baterie. Když vypadne jistič hlavních světel nebo proud, v noci se dál svítí na cestu.</span></div>
-    <div class="fact"><b>4 · Světla nahoře, zásuvky dole</b><span>V podkroví vedou světla nad rovným stropem v izolaci, nad kterou je studená půda, v přízemí podlahou podkroví a vývrtem do dutiny panelu nebo v podhledech 2,40 m. Zásuvky a spotřebiče vedou v chráničkách v EPS podlahy a nahoru stěnou.</span></div>
+    <div class="fact"><b>4 · Světla nahoře, zásuvky dole</b><span>V podkroví vedou světla nad rovným stropem v izolaci, nad kterou je studená půda. V přízemí vedou v předsíni, komoře, koupelně a WC žlabem v podhledu 2,40 m rovnou z kabelové šachty, jinde podlahou podkroví a vývrtem do dutiny panelu. Shora vedou i čidla na stropě, tlačítka na stěnách u předsíně, koupelny a WC a vývod pro lednici nad skříní. Zásuvky, spotřebiče a noční světla vedou v chráničkách v EPS podlahy a nahoru stěnou.</span></div>
     <div class="fact"><b>5 · Spotřebiče na vlastních okruzích</b><span>Varná deska 400 V a trouba v ostrůvku, myčka, lednice a mrazák s vlastním chráničem, pračka a sušička v prádelně, tři elektrické žebříky přes relé.</span></div>
     <div class="fact"><b>6 · Venku z HR</b><span>Světla v průjezdu, sloupky u příjezdovky, LED pod terasou a schody, zásuvky v průjezdu a na terase, ČOV, čerpadlo retenční nádrže, brána (hotovo) a kabel na wallbox.</span></div>
   </div>
 
   <section class="card">
     <h2>Prostorové schéma · celý dům</h2>
-    <p class="desc">Rozložený pohled ze strany terasy: dole přízemí s technickou místností a průjezdem, nad ním podkroví a nahoře studená půda nad rovným stropem podkroví, kde v izolaci stropu vede páteř světel a napáječ RD. Šedé jsou svazky kabelů v chráničkách, barevné jednotlivé kabely k prvkům. Bez měřítka, čísla odkazují na seznam pod obrázkem.</p>
+    <p class="desc">Rozložený pohled ze strany terasy: dole přízemí s technickou místností a průjezdem, nad ním podkroví a nahoře studená půda nad rovným stropem podkroví, kde v izolaci stropu vede páteř světel. Černé jsou svazky z HR do domu (E3 přes průjezd, E1 nahoru), šedé svazky kabelů v chráničkách, barevné jednotlivé kabely k prvkům. Bez měřítka, čísla odkazují na seznam pod obrázkem.</p>
     <div class="wrap"><svg id="iso" viewBox="0 0 1110 620" role="img" aria-label="Prostorové schéma elektroinstalace v domě"></svg></div>
     <div class="legend" id="legIso"></div>
     <ol class="isolist" id="isoList"></ol>
@@ -79,15 +80,15 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 
   <section class="card">
     <h2>Přízemí · E-01</h2>
-    <p class="desc">Plné čáry vedou v podlaze (chráničky v EPS 150 pod potěrem s topením), čárkované shora: v podlaze podkroví s vývrtem do dutiny panelu, v podhledech 2,40 m a v pásu podhledu v obýváku. Tečkovaně jsou kabely v zemi. Zásuvky a tlačítka jsou nakreslené na líci stěny, krabice 10 cm od zárubně.</p>
+    <p class="desc">Plné čáry vedou v podlaze (chráničky v EPS 150 pod potěrem s topením), čárkované shora: žlabem v podhledech 2,40 m z kabelové šachty, v podlaze podkroví s vývrtem do dutiny panelu a v pásu podhledu v obýváku. Tečkovaně jsou kabely v zemi. Zásuvky a tlačítka jsou nakreslené na líci stěny, krabice 10 cm od zárubně.</p>
     <div class="switch" role="group" aria-label="Zobrazit"><span>Zobrazit:</span><button type="button" data-show="all" aria-pressed="true">Vše</button><button type="button" data-show="light" aria-pressed="false">Světla a ovládání</button><button type="button" data-show="power" aria-pressed="false">Zásuvky a spotřebiče</button><button type="button" data-show="other" aria-pressed="false">Žaluzie, technika, venku</button></div>
     <div class="wrap"><svg id="ground" viewBox="0 0 1200 744" role="img" aria-label="Půdorys přízemí s elektroinstalací"></svg></div>
     <div class="legend syms" id="legSym"></div>
     <div class="notes" style="margin-top:12px">
-      <div class="note"><strong>A · Rozvaděč domu RD a SLP v předsíni</strong><br>RD visí na příčce ke komoře za zadní stěnou sedací niky, která se udělá jako servisní dvířka (nika bude asi o 15 cm mělčí). Vedle je ve vestavěné skříni R1 s regulátorem a nad ním SLP. Z RD vedou dolů chráničky do podlahy a nahoru stoupačka E2 do rohu vestavěné skříně pokoje 2.04.</div>
+      <div class="note"><strong>A · Kabelová šachta v předsíni</strong><br>Svazek z HR přijde chráničkami E3 do komory nad podhled a prostupem v horní části příčky do předsíně za zadní stěnu sedací niky. Ta se udělá jako servisní dvířka (nika bude asi o 15 cm mělčí) a za ní je místo, kde dřív byl RD, teď otevřená kabelová šachta: dolů chráničky do podlahy, vodorovně žlab v podhledu předsíně, komory, WC a koupelny (světla, čidla a tlačítka těchto místností, lednice přes příčku komory), nahoru stoupačka E2 do podlahy podkroví ke stropním světlům obýváku, jídelny, kuchyně a chodby. Vedle ve vestavěné skříni zůstává rozdělovač R1 s regulátorem.</div>
       <div class="note"><strong>B · Obývák, jídelna a kuchyň</strong><br>Bodovky, římsy, LED u lamelové stěny a oblouk vajíčka napájí krabice v pásu podhledu u TV. Zdroje 24 V pro římsy a lamely jsou v podhledu u revizního otvoru. Mechové svítidlo, Sofian nad stolem a bodovky nad linkou mají vývrt do dutiny panelu z podlahy podkroví. Varná deska, trouba a výsuvná zásuvka jdou do ostrůvku podlahou.</div>
       <div class="note"><strong>C · Koupelna, WC, předsíň a komora</strong><br>Světla jsou v podhledech 2,40 m, kde vede i odvod rekuperace. Zásuvka u umyvadla ve výšce 1,2 m mimo zóny 0–2, žebřík na vlastním okruhu přes relé, vývod 0,6 m nad podlahou. WC a komora se rozsvěcují čidlem přítomnosti a kontaktem dveří.</div>
-      <div class="note"><strong>D · Technická místnost a průjezd</strong><br>HR na stěně k průjezdu, pod stropem žlab k prostupu E1 a k TČ, záložnímu ohřevu a rekuperaci. Do průjezdu vedou světla v podhledu a zásuvka přímo stěnou, kabel na wallbox ve stěně. Do země vede chránička pod průjezdem ke světlům na nárožích a dál k příjezdovce a terase.</div>
+      <div class="note"><strong>D · Technická místnost a průjezd</strong><br>HR a rack SLP na stěně k průjezdu, pod stropem žlab k chráničkám E3, k prostupu E1 a k TČ, záložnímu ohřevu a rekuperaci. E3 vedou v zateplení podhledu průjezdu, nad nimi i pod nimi izolace. Do průjezdu vedou světla v podhledu a zásuvka přímo stěnou, kabel na wallbox ve stěně. Do země vede chránička pod průjezdem ke světlům na nárožích a dál k příjezdovce a terase.</div>
     </div>
   </section>
 
@@ -96,7 +97,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <p class="desc">Čárkovaně nad rovným stropem (2,60 m nad podlahou podkroví, na kleštinách v izolaci stropu, nad ní je studená půda), plně v podlaze (chráničky v EPS 50 pod anhydritem). Páteř nad stropem vede souběžně s chodbou asi 0,15 m od stěny k terase, mimo rozdělovače rekuperace a kazetu klimatizace. Nakreslená je dispozice podle D1.3, varianta „Zadní část neobytná“ by potřebovala vlastní výkres.</p>
     <div class="wrap"><svg id="attic" viewBox="0 0 1200 744" role="img" aria-label="Půdorys podkroví s elektroinstalací"></svg></div>
     <div class="notes" style="margin-top:12px">
-      <div class="note"><strong>Napáječ RD</strong><br>CYKY-J 5×10 z HR stoupá prostupem E1 do vestavěné skříně pokoje 2.08 (stejný kastlík jako rekuperace V1), vede nad rovným stropem podél páteře k rohu skříně pokoje 2.04 a stoupačkou E2 dolů do RD. <span id="feedLen"></span></div>
+      <div class="note"><strong>Kabely podkroví z E1</strong><br>Z HR žlabem pod stropem technické místnosti k prostupu E1 (2× Ø 110) a nahoru do vestavěné skříně pokoje 2.08 (stejný kastlík jako rekuperace V1). Odtud zásuvky a spotřebiče v podlaze, světla a žaluzie nad rovným stropem podél páteře. E2 v předsíni nese jen kabely ke stropním světlům přízemí, druhá chránička je rezerva. <span id="feedLen"></span></div>
       <div class="note"><strong>Ložnice</strong><br>Jedna krabice nad stropem napájí strop, šatnu, obě nástěnná u postele a LED nad lamelami. U postele jsou po obou stranách dvojzásuvka a tlačítka Světlo a Noc. Pod plovoucí postelí a u dveří je noční světlo, čidlo pohybu míří na podlahu u dveří, ne na postel.</div>
       <div class="note"><strong>Koupelny a prádelna</strong><br>Pračka a sušička mají vlastní okruhy, zásuvky nad pracovní deskou. Zrcadla jsou na okruhu světel, žebříky na S7. V koupelnách IP44 a zásuvky mimo zóny 0–2. LED pod umyvadly a WC jsou noční světlo, rozsvítí je pohyb.</div>
       <div class="note"><strong>Střešní okna</strong><br>K horní hraně všech šesti střešních oken vede rezerva CYKY-J 4×1,5 z okruhu Ž2. Hodí se na elektrické otevírání nebo markýzu. Se solární markýzou zůstane kabel zaizolovaný v krabici.</div>
@@ -114,15 +115,12 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Rozvaděče a okruhy</h2>
     <p class="desc">Jističe a kabely podle technické zprávy DSP (síť TN-C-S, 3 × 230/400 V, hlavní jistič v pilíři 3 × 32 A, dvoutarif s HDO). Zásuvky, spotřebiče a venkovní okruhy mají proudový chránič 30 mA, lednice a SLP vlastní jistič s chráničem. Počet vývodů je spočítaný z prvků v modelu.</p>
     <div class="kpis" id="kpis"></div>
-    <h3>Hlavní rozvaděč HR · technická místnost 1.02</h3>
+    <h3>Rozvaděč HR · technická místnost 1.02</h3>
     <p class="desc" id="hrNote"></p>
     <div class="wrap"><table class="tbl" id="tblHR"></table></div>
-    <h3>Rozvaděč domu RD · předsíň 1.03</h3>
-    <p class="desc" id="rdNote"></p>
-    <div class="wrap"><table class="tbl" id="tblRD"></table></div>
     <div class="notes" style="margin-top:14px">
-      <div class="note"><strong>Proč dva rozvaděče</strong><br>Technická místnost nemá dveře do domu, jistič by se v noci shazoval přes průjezd. Z předsíně jsou kabely do místností krátké (nejdál asi 17 m) a RD je vedle R1 a SLP, kde se sbíhají i Cat6 z tlačítek. Jeden rozvaděč v technické místnosti by znamenal asi 70 kabelů přes E1 a prostor nad stropem podkroví a každý okruh o 13–20 m delší.</div>
-      <div class="note"><strong>Co je v RD kromě jističů</strong><br>Hlavní vypínač, svodič přepětí typu 2, chrániče a jističe s chráničem, relé a stmívače hlavních světel (asi 30 kanálů), 8 ovladačů žaluzií, dva zdroje 24 V se záložní baterií (DIN UPS), PWM stmívače nočního světla a moduly ESPHome pro tlačítka a čidla. Asi 6 řad po 24 modulech, s větracími mřížkami, relé a zdroje hřejí.</div>
+      <div class="note"><strong>Proč jeden rozvaděč</strong><br>Rozhodnutí 9. 12. 2026: všechno v technické místnosti, kde už je přívod, TČ, rekuperace i venkovní okruhy. Relé, stmívače, moduly ESPHome, SLP s Home Assistantem a žlaby jsou na jednom místě, nic se nesekají a pozdější změny se dělají tam. Cena za to: kabely do přízemí jsou asi o 8 m delší (E3 přes průjezd) a jistič se nahazuje z průjezdu, technická místnost nemá dveře do domu. Do 9. 12. byly v návrhu dva rozvaděče (HR a RD v předsíni).</div>
+      <div class="note"><strong>Co je v HR kromě jističů</strong><br>Hlavní vypínač, svodič přepětí T1+T2, relé HDO, chrániče a jističe s chráničem, relé a stmívače hlavních světel (asi 30 kanálů), 8 ovladačů žaluzií, dva zdroje 24 V se záložní baterií (DIN UPS), PWM stmívače nočního světla, moduly ESPHome pro tlačítka a čidla a elektroměr TČ. Asi 10 řad po 24 modulech (dvoupolová skříň) s větracími mřížkami, relé a zdroje hřejí. Vedle nástěnný rack SLP.</div>
       <div class="note"><strong>HDO a tarif</strong><br>Ovládání sazby 3×1,5 z pilíře končí v HR na relé KA1 jako v DSP. Kontakt blokuje záložní ohřev, druhý kontakt jde do SLP, aby HA věděl, kdy je nízký tarif (topení, bod 13).</div>
       <div class="note"><strong>Návaznost na ostatní stránky</strong><br>Kabely pro topení (čidla, termopohony, R1/R2, TČ Modbus, kalorimetr, HDO), vodu (cirkulace, ventil, vodoměr) a rekuperaci (jednotka, čidla CO₂, tlakový hlídač krbu) zůstávají podle seznamů na stránkách <a href="./vytapeni.html">Topení</a>, <a href="./voda.html">Voda</a> a <a href="./rekuperace.html">Rekuperace</a>. Tady jsou jen jejich jističe (T1, H2–H5).</div>
     </div>
@@ -132,7 +130,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Světla · dva okruhy a ovládání</h2>
     <p class="desc">Hlavní světlo a noční světlo jsou dva oddělené systémy s vlastními jističi, zdroji i stmívači. Noční světlo je to, co ukazuje přepínač „Noční světlo“ v 3D modelu: jantarová světla ve stěně 30 cm nad podlahou, LED pod schody, soklem linky, postelí, umyvadly a WC.</p>
     <div class="notes">
-      <div class="note"><strong>A · Hlavní světlo 230 V (L1–L4)</strong><br>Z RD vede do každé místnosti CYKY-J 5×1,5 nebo 3×1,5 do krabice u svítidel. Na DIN liště jsou relé a stmívače (fázová regulace pro LED, nebo DALI). Bodovky, římsy a mechové svítidlo se stmívají, ostatní se jen spínají. Večerní scény (římsy, Sofian, koule nad ostrůvkem, LED u lamel) jsou na stejných okruzích.</div>
+      <div class="note"><strong>A · Hlavní světlo 230 V (L1–L4)</strong><br>Z HR vede do každé místnosti CYKY-J 5×1,5 nebo 3×1,5 do krabice u svítidel. Na DIN liště jsou relé a stmívače (fázová regulace pro LED, nebo DALI). Bodovky, římsy a mechové svítidlo se stmívají, ostatní se jen spínají. Večerní scény (římsy, Sofian, koule nad ostrůvkem, LED u lamel) jsou na stejných okruzích.</div>
       <div class="note"><strong>B · Noční a orientační světlo 24 V (N1, N2)</strong><br>Dva zdroje 24 V (přízemí a podkroví, po 60–100 W) za DIN UPS s baterií, PWM kanály na ESPHome a ke každé zóně kabel 2×1,5 (SELV, vedený odděleně od 230 V nebo s izolací na 230 V). Pásky a světla mají 2200 K nebo jantar. Při výpadku proudu svítí z baterie několik hodin na pár procent jako nouzové orientační světlo.</div>
       <div class="note"><strong>Ovládání</strong><br>U dveří tlačítka (krátce světlo, dlouze vše v místnosti vypnout, dvojklik jen noční světlo). U vchodu panel s Odchodem a Nocí, v obýváku scény a žaluzie HS a fixu, u postele Světlo a Noc. Čidla pohybu jsou drátová (Cat6, 12–24 V) a vedou do stejného modulu jako noční světlo, takže noční režim funguje i bez HA.</div>
       <div class="note"><strong>Noční režim</strong><br>Od 22:00 do 6:30, nebo po stisku Noc: pohyb rozsvítí jantarová světla v dané zóně na 5–10 % na 2–3 minuty. Hlavní světla se v noci samy nikdy nerozsvítí. Koule nad ostrůvkem (L1) zůstanou ztlumené jako noční světlo kuchyně. Večer svítí noční světla na chodbách a schodech na 30 %, než se zhasne.</div>
@@ -158,15 +156,16 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 
   <section class="card">
     <h2>Prostupy a příprava</h2>
-    <p class="desc">Prostupy elektra stropem přízemí jsou na společném výkresu P-01 fialově, spolu s rekuperací, topením a kanalizací. Polohy se měří od vnitřních líců zdí, strana kuchyně je strana příjezdu.</p>
+    <p class="desc">Prostupy elektra stropem přízemí jsou na společném výkresu P-01 fialově, spolu s rekuperací, topením a kanalizací. Chráničky E3 jdou napříč věncem stěn k průjezdu, ne stropem, proto jsou jen v tabulce, ve výkresech elektra oranžově a v 3D modelu v Hrubé stavbě s Rentgenem. Polohy se měří od vnitřních líců zdí, strana kuchyně je strana příjezdu.</p>
     <div class="wrap"><svg id="pen" viewBox="0 0 1200 744" role="img" aria-label="Výkres prostupů stropem přízemí"></svg></div>
     <div class="wrap"><table class="tbl">
       <thead><tr><th>#</th><th>Kde</th><th>Co</th><th>Rozměr</th><th>Kdy a jak</th></tr></thead>
       <tbody>
-        <tr><td><b>E1</b></td><td>strop technické místnosti u štítu, v dobetonávce vedle C a P1: osa 0,2 m od líce štítu a 4,30 m od líce stěny na straně příjezdu</td><td>napáječ RD CYKY-J 5×10, rezerva</td><td>chránička Ø 110 (případně 2× Ø 50)</td><td>Vložit do dobetonávky spolu s C a P1, dobetonávku rozšířit asi o 0,3 m ke straně terasy. Nahoře končí ve vestavěné skříni pokoje 2.08.</td></tr>
-        <tr><td><b>E2</b></td><td>strop předsíně nad RD za sedací nikou, instalační pás Z2: osy 2,65 a 2,81 m od líce stěny na straně příjezdu a 0,30 m od líce vstupní stěny</td><td>všechny kabely z RD do podkroví a ke stropním světlům přízemí, napáječ shora</td><td>2 chráničky Ø 110 v betonu pásu Z2</td><td>Osadit do bednění pásu Z2 před betonáží, vedle P3 a B (do panelu se nevrtá). Nahoře v rohu vestavěné skříně pokoje 2.04 u chodby, odtud nad strop a do podlahy podkroví.</td></tr>
-        <tr><td>—</td><td>stropní světla přízemí na holém panelu (mech, Sofian, bodovky v kuchyni a chodbě)</td><td>vývod světla</td><td>vývrt Ø 20–25 do dutiny</td><td>Kabel leží v podlaze podkroví (chránička v EPS 50), shora i zespodu vývrt do stejné dutiny. Poloha podle dutin, ±10 cm.</td></tr>
-        <tr><td>—</td><td>obvodové zdi u oken se žaluziemi, venkovní svítidla a zásuvky</td><td>průchod kabelu k motoru, k fasádě</td><td>chránička Ø 20</td><td>Před zateplením, s těsnicí manžetou na vzduchotěsnou vrstvu. Motor žaluzie je v nadpraží v zateplení.</td></tr>
+        <tr><td><b>E3</b></td><td>dolní věnec obou stěn průjezdu, napříč zdí i EPS 200: ve stěně domu nad středem okna komory O4 (osy 1,09–1,61 m od vnitřního líce stěny na straně příjezdu, tj. 1,39–1,91 od vnějšího), ve stěně technické místnosti přímo naproti. Výška osy +2,79 nad deskou, uprostřed věnce mezi horní a dolní výztuží.</td><td>všechny kabely přízemí z HR: asi 30 silových a 20 Cat6</td><td>7× chránička Ø 63 v jedné řadě po 88 mm (4 silové, 1 data, 2 rezerva s protahovacím drátem)</td><td>Osadit do bednění věnce před betonáží, třmínky mezi trubky. Nikdy nad vchodem D1, tam věnec nese strop průjezdu a stojky R3. Polohu potvrdí statik. V průjezdu vedou v zateplení podhledu (nad nimi i pod nimi izolace), po zatažení kabelů oba konce každé chráničky na teplé straně vzduchotěsně ucpat, jinak teplý vzduch zkondenzuje v chladné části. V domě končí v komoře nad podhledem, odtud otvorem v horní části příčky za sedací niku.</td></tr>
+        <tr><td><b>E1</b></td><td>strop technické místnosti u štítu, v instalačním poli IP vedle C a P1: osy 0,2 m od líce štítu a 4,30 a 4,46 m od líce stěny na straně příjezdu</td><td>všechny kabely podkroví z HR, Cat6, rezerva</td><td>2 chráničky Ø 110</td><td>Vložit do instalačního pole IP spolu s C a P1 (pole je 1 690 mm široké, E1 se do něj vejde). Nahoře končí ve vestavěné skříni pokoje 2.08.</td></tr>
+        <tr><td><b>E2</b></td><td>strop předsíně nad kabelovou šachtou za sedací nikou, instalační pás Z2: osy 2,65 a 2,81 m od líce stěny na straně příjezdu a 0,30 m od líce vstupní stěny</td><td>kabely ke stropním světlům přízemí (v podlaze podkroví), druhá chránička rezerva</td><td>2 chráničky Ø 110 v betonu pásu Z2</td><td>Osadit do bednění pásu Z2 před betonáží, vedle P3 a B (do panelu se nevrtá). Nahoře v rohu vestavěné skříně pokoje 2.04 u chodby, odtud nad strop a do podlahy podkroví.</td></tr>
+        <tr><td>—</td><td>stropní světla a čidla pohybu přízemí na holém panelu (mech, Sofian, bodovky a čidla v kuchyni a chodbě)</td><td>vývod světla, čidla</td><td>vývrt Ø 20–25 do dutiny</td><td>Kabel leží v podlaze podkroví (chránička v EPS 50), shora i zespodu vývrt do stejné dutiny. Poloha podle dutin, ±10 cm.</td></tr>
+        <tr><td>—</td><td>obvodové zdi u oken se žaluziemi, venkovní svítidla a zásuvky</td><td>průchod kabelu k motoru, k fasádě</td><td>chránička Ø 20, u HS Ø 25 (i Cat6 k čidlu větru)</td><td>Před zateplením, s těsnicí manžetou na vzduchotěsnou vrstvu. Motor žaluzie je v nadpraží v zateplení.</td></tr>
         <tr><td>—</td><td>podlaha přízemí a podkroví</td><td>zásuvky, spotřebiče, noční světlo</td><td>chráničky Ø 20–32</td><td>V EPS pod potěrem, mimo smyčky topení u rozdělovačů, křížení kolmo. Konce chrániček vyfotit a zaměřit.</td></tr>
       </tbody>
     </table></div>
@@ -178,10 +177,10 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
       <thead><tr><th>Téma</th><th>DSP 05/2024</th><th>Návrh</th><th>Proč</th></tr></thead>
       <tbody>
         <tr><td>Rozměry domu</td><td>zdivo 8,00 × 11,83 m</td><td>skutečná deska 8,30 × 11,90 m, hřeben o 0,15 m výš, polohy na této stránce podle ní</td><td>Deska je zaměřená na stavbě. Vnitřní dispozice zůstala podle projektu, jen o 0,15 m dál od stěny na straně příjezdu.</td></tr>
-        <tr><td>Hlavní rozvaděč</td><td>RD v předsíni (Hager 96 modulů), podružný rozvaděč vytápění v technické místnosti</td><td>HR v technické místnosti, RD v předsíni napájený z HR kabelem 5×10</td><td>Přívod z pilíře už končí v technické místnosti. Pořadí rozvaděčů se otočí, RD zůstává, kde byl.</td></tr>
+        <tr><td>Hlavní rozvaděč</td><td>RD v předsíni (Hager 96 modulů), podružný rozvaděč vytápění v technické místnosti</td><td>jediný rozvaděč HR v technické místnosti, do domu chráničkami E3 věncem přes průjezd a prostupem E1</td><td>Přívod z pilíře už končí v technické místnosti. Vše na jednom místě, v žlabech po zdi, i pro chytrou domácnost (rozhodnutí 9. 12. 2026).</td></tr>
         <tr><td>Garáž</td><td>rozvaděč garáže SO-02, kabel 5×6</td><td>odpadá</td><td>Dům je bez garáže. Kabel 5×6 se hodí na wallbox v průjezdu.</td></tr>
-        <tr><td>Světla</td><td>4 okruhy, vypínače a přepínače, svítidla na vývodech podle investora</td><td>hlavní světlo L1–L4 paprskově po místnostech přes relé v RD a samostatný systém nočního světla 24 V N1, N2</td><td>Dva oddělené systémy, ovládání z HA i bez něj, noční světlo i při výpadku.</td></tr>
-        <tr><td>Vypínače</td><td>230 V vypínače, schodišťové a křížové přepínače</td><td>tlačítka na Cat6 do vstupů ESPHome v RD, v krabicích i N</td><td>Libovolné ovládání z více míst bez křížových přepínačů. Krabice se dají osadit i klasikou.</td></tr>
+        <tr><td>Světla</td><td>4 okruhy, vypínače a přepínače, svítidla na vývodech podle investora</td><td>hlavní světlo L1–L4 paprskově po místnostech přes relé v HR a samostatný systém nočního světla 24 V N1, N2</td><td>Dva oddělené systémy, ovládání z HA i bez něj, noční světlo i při výpadku.</td></tr>
+        <tr><td>Vypínače</td><td>230 V vypínače, schodišťové a křížové přepínače</td><td>tlačítka na Cat6 do vstupů ESPHome v HR, v krabicích i N</td><td>Libovolné ovládání z více míst bez křížových přepínačů. Krabice se dají osadit i klasikou.</td></tr>
         <tr><td>Žaluzie</td><td>nejsou</td><td>8 motorů (HS, fix, okna obýváku a kuchyně, balkonové dveře, okna 2.08), rezerva ke 6 střešním oknům, čidlo větru</td><td>Venkovní žaluzie C80 z modelu, chlazení přízemí stojí na stínění.</td></tr>
         <tr><td>Ventilátory v koupelnách a WC</td><td>vývody VZT</td><td>odpadají</td><td>Odvod dělá rekuperace (viz Rekuperace).</td></tr>
         <tr><td>Pračka a sušička</td><td>v koupelně 1.05</td><td>v prádelně 2.05 v podkroví</td><td>Optimalizovaná dispozice.</td></tr>
@@ -189,7 +188,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <tr><td>Venkovní osvětlení</td><td>okruh pro venkovní osvětlení bez návrhu</td><td>V1 průjezd (podhled, nároží), V2 příjezdovka, terasa, schody do zahrady</td><td>Podle 3D modelu.</td></tr>
         <tr><td>ČOV, retenční nádrž</td><td>ČOV z RD, čerpadlo z rozvaděče garáže</td><td>obojí z HR</td><td>Kratší trasa, garáž odpadá.</td></tr>
         <tr><td>Domácí telefon</td><td>dvoudrát, zdroj v RD, TCEKPFLE k tablu</td><td>IP tablo na PoE, Cat6 (venkovní) ve výkopu</td><td>Obraz a ovládání brány v HA a v telefonu.</td></tr>
-        <tr><td>Slaboproud</td><td>„řeší investor“</td><td>SLP v předsíni, Cat6 k tlačítkům, čidlům, TČ, rekuperaci, tablu</td><td>Viz Topení, Voda a Rekuperace.</td></tr>
+        <tr><td>Slaboproud</td><td>„řeší investor“</td><td>SLP (rack) v technické místnosti vedle HR, Cat6 k tlačítkům, čidlům, R1, R2, TČ, rekuperaci, tablu</td><td>Viz Topení, Voda a Rekuperace.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -198,12 +197,14 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Postup</h2>
     <ol class="steps">
       <li><strong>Před objednáním panelů:</strong> E1 a E2 do výrobního výkresu spolu s P1–P3, P9, B a C.</li>
+      <li><strong>Dolní věnec:</strong> do bednění nad oknem komory O4 a naproti ve stěně technické místnosti 7 chrániček E3 Ø 63, konce zaslepit. Vyfotit a zaměřit, než se zabetonuje.</li>
       <li><strong>Hrubá stavba:</strong> chráničky přes obvodové zdi k motorům žaluzií a k venkovním světlům a zásuvkám, před zateplením. Výkop pod průjezdem a podél příjezdovky, dokud není dlažba.</li>
-      <li><strong>Technická místnost:</strong> HR na stěnu, připojit stávající přívod a HDO. Prozatímní staveništní zásuvky z HR.</li>
-      <li><strong>Podkroví po parozábraně stropu, před SDK a před foukáním izolace:</strong> páteř nad stropem, napáječ RD, krabice světel a rezervy ke střešním oknům. Každý kabel dolů do stropu projde parozábranou vzduchotěsně.</li>
+      <li><strong>Technická místnost:</strong> HR a rack SLP na stěnu, žlaby pod strop, připojit stávající přívod a HDO. Prozatímní staveništní zásuvky z HR.</li>
+      <li><strong>Průjezd před zateplením podhledu:</strong> trubky E3 mezi věnci, nad ně i pod ně izolace. Kotvit do roštu podhledu, ne do předpjatých panelů.</li>
+      <li><strong>Podkroví po parozábraně stropu, před SDK a před foukáním izolace:</strong> páteř nad stropem, krabice světel a rezervy ke střešním oknům. Každý kabel dolů do stropu projde parozábranou vzduchotěsně.</li>
       <li><strong>Podlahy:</strong> v podlaze podkroví kabely ke stropním světlům přízemí s vývrty do dutin, pak chráničky zásuvek a spotřebičů v obou podlažích. Teprve potom topení a potěr.</li>
       <li><strong>Stěny:</strong> drážky v instalačních zónách, hluboké krabice s N, Cat6 k tlačítkům a čidlům. Každý kabel popsat na obou koncích, vše vyfotit a zaměřit od rohů, než přijde omítka.</li>
-      <li><strong>RD a SLP:</strong> zapojit rozvaděč, výchozí revize, pak kompletace vypínačů, zásuvek a svítidel.</li>
+      <li><strong>HR a SLP:</strong> zapojit rozvaděč, ucpat konce chrániček E3, výchozí revize, pak kompletace vypínačů, zásuvek a svítidel.</li>
       <li><strong>Ovládání:</strong> moduly ESPHome (tlačítka, relé, noční světlo) nastavit tak, aby fungovaly samy, a teprve potom napojit Home Assistant.</li>
     </ol>
   </section>
@@ -223,7 +224,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <li>Cat6 a slaboproud, SLP, ESPHome a Home Assistant.</li>
         <li>Výkopy, písek, fólie a chráničky venku.</li></ul></div>
       <div class="note risk"><strong>Jen elektrikář s oprávněním</strong><ul>
-        <li>Zapojení HR a RD, připojení přívodu a HDO.</li>
+        <li>Zapojení HR, připojení přívodu a HDO.</li>
         <li>Měření a připojení spotřebičů 400 V (TČ, deska, záložní ohřev).</li>
         <li>Výchozí revize podle ČSN 33 1500 a ČSN 33 2000-6. Bez ní se instalace nesmí uvést do provozu a nepůjde kolaudace.</li>
         <li>Zásahy v elektroměrovém pilíři dělá distributor nebo elektrikář s jeho souhlasem.</li></ul></div>
@@ -235,19 +236,20 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="notes">
       <div class="note risk"><strong>Koupelny</strong><br>Zóny podle ČSN 33 2000-7-701: zásuvky jen mimo zóny 0–2, svítidla nad vanou a ve sprše IP65 nebo SELV, doplňující pospojování. Žebříky pevně připojené, ne zásuvka u vany.</div>
       <div class="note risk"><strong>SELV 24 V</strong><br>Kabely nočního světla vést odděleně od 230 V, nebo použít kabel s izolací na 230 V. Zdroje 24 V s bezpečnostním transformátorem, ne levné LED zdroje bez certifikace.</div>
-      <div class="note risk"><strong>Chrániče a selektivita</strong><br>Všechny zásuvky, koupelny a venkovní okruhy na chránič 30 mA. Chrániče rozdělit, aby porucha nevypnula půl domu. Napáječ RD 3 × 25 A pod hlavním jističem 3 × 32 A v pilíři selektivní není, při zkratu může vypadnout pilíř. Zvážit s elektrikářem.</div>
-      <div class="note risk"><strong>Teplo v RD</strong><br>Relé, stmívače a zdroje hřejí. RD nesmí být zavřený bez větrání v plné skříni. Dvířka niky s mřížkou a mezera nad rozvaděčem.</div>
-      <div class="note"><strong>Bez Wi-Fi v krabicích</strong><br>Všechno spínání je v RD na drátě. Případné moduly v krabicích (Shelly, Zigbee) jen jako doplněk, ne jako jediná cesta k rozsvícení.</div>
+      <div class="note risk"><strong>Chrániče a selektivita</strong><br>Všechny zásuvky, koupelny a venkovní okruhy na chránič 30 mA. Chrániče rozdělit, aby porucha nevypnula půl domu. Pod hlavním jističem 3 × 32 A v pilíři už není další napáječ, selektivitu jističů v HR vůči pilíři ověří elektrikář.</div>
+      <div class="note risk"><strong>Teplo v HR</strong><br>Relé, stmívače a zdroje hřejí. Skříň s větracími mřížkami a mezera nad ní, technickou místnost větrá rekuperace.</div>
+      <div class="note risk"><strong>Chráničky E3 v podhledu průjezdu</strong><br>Průjezd je venku, kabely tu dvakrát projdou obálkou domu. Po zatažení kabelů oba konce každé chráničky na teplé straně vzduchotěsně ucpat (i rezervní), jinak teplý vzduch zkondenzuje v chladné části a vadí to i blower door testu. Trubky Ø 63 ubírají zateplení jen v pruhu asi 0,6 × 4,3 m, řádově desítky kWh tepla za rok.</div>
+      <div class="note"><strong>Bez Wi-Fi v krabicích</strong><br>Všechno spínání je v HR na drátě. Případné moduly v krabicích (Shelly, Zigbee) jen jako doplněk, ne jako jediná cesta k rozsvícení.</div>
       <div class="note"><strong>Výkon a tarif</strong><br>Hlavní jistič 3 × 32 A. TČ, záložní ohřev 9 kW, deska a později wallbox najednou ho mohou shodit. Záložní ohřev blokuje HDO, wallbox potřebuje řízení výkonu podle odběru (měření v HR, HA).</div>
       <div class="note"><strong>Rozvod je pracovní návrh</strong><br>Polohy prvků a tras jsou z 3D modelu, přepočtené na skutečnou desku 8,30 × 11,90 m, s přesností asi ±10 cm. Dimenzování, selektivitu, úbytky napětí a ochrany potvrdí prováděcí projekt nebo elektrikář.</div>
       <div class="note"><strong>Varianta podkroví</strong><br>Nakreslená je dispozice podle D1.3. Ve variantě „Zadní část neobytná“ zůstává HR, E1, E2 i páteř nad stropem, mění se jen vývody v podkroví.</div>
-      <div class="note risk"><strong>Kabely v izolaci stropu</strong><br>Nad rovným stropem je studená půda a kabely tam leží v asi 600 mm izolace. Kabel celý obalený izolací má zhruba poloviční zatížitelnost (ČSN 33 2000-5-52, koeficient 0,5). Napáječ RD CYKY-J 5×10 na B25 pak vychází právě na hranici a světelné okruhy podkroví 1,5 mm² na B10 těsně pod ní. Elektrikář to musí přepočítat: o průřez víc, menší jistič, nebo kabely vést navrchu izolace. Kabely dolů ke krabicím ve stropě procházejí parozábranou, proto vzduchotěsné krabice nebo průchodky s manžetou.</div>
+      <div class="note risk"><strong>Kabely v izolaci stropu</strong><br>Nad rovným stropem je studená půda a kabely tam leží v asi 600 mm izolace. Kabel celý obalený izolací má zhruba poloviční zatížitelnost (ČSN 33 2000-5-52, koeficient 0,5). Světelné okruhy podkroví 1,5 mm² na B10 pak vycházejí těsně pod hranicí. Elektrikář to musí přepočítat: o průřez víc, menší jistič, nebo kabely vést navrchu izolace. Kabely dolů ke krabicím ve stropě procházejí parozábranou, proto vzduchotěsné krabice nebo průchodky s manžetou.</div>
     </div>
   </section>
 
   <section class="card">
     <h2>Technická místnost · detail</h2>
-    <p class="desc">Společný výkres V-04 se stránkami Rekuperace a Topení. HR je na stěně k průjezdu (vlevo od dveří při pohledu dovnitř), prostup E1 je v dobetonávce u štítu vedle C a P1.</p>
+    <p class="desc">Společný výkres V-04 se stránkami Rekuperace a Topení. HR a rack SLP jsou na stěně k průjezdu (vlevo od dveří při pohledu dovnitř), chráničky E3 vedou z žlabu pod stropem věncem té stěny do průjezdu, prostup E1 je v instalačním poli IP u štítu vedle C a P1.</p>
     <div class="wrap"><svg id="plant" viewBox="0 0 1120 980" role="img" aria-label="Štít a půdorys technické místnosti"></svg></div>
   </section>
 
@@ -258,7 +260,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 // Plans use the model's pre-mirror coordinates through schema.js (Dum): z along the house, x across, points are [z, x].
 // elektro.js keeps the 3D model's heights (ground floor at +0.24); the exploded view converts them to ±0 like the other pages.
 const $=id=>document.getElementById(id),A=Dum.PAL,el=Dum.el,f1=Dum.f1,fk=n=>Math.round(n).toLocaleString('cs-CZ');
-const E=Elektro,CAT=E.CAT,col=k=>CAT[k].c,lvl=y=>y-.24,TRUNK='#9aa49e';
+const E=Elektro,CAT=E.CAT,col=k=>CAT[k].c,lvl=y=>y-.24,TRUNK='#9aa49e',SLV='#f7851a';
 let SHOW='all';
 const GROUPS={light:['light','night','ctl'],power:['sock','appl'],other:['blind','tech','out']};
 const shown=k=>SHOW==='all'||k==='feed'||k==='done'||GROUPS[SHOW].includes(k);
@@ -308,11 +310,11 @@ function symLegend(){const cats={ceil:'light',spot:'light',pend:'light',wall:'li
 function planRoute(d){const r=E.route(d);if(!r)return null;
  if(r.ground)return {pts:dedupe(r.ground.map(([x,z])=>[z,x])),mode:'g'};
  return {pts:dedupe(r.pts.map(q=>[q[2],q[0]])),mode:E.modeOf(d)};}
-const DASH={c:'5 3',f:null,g:'1.5 3'};
+const DASH={c:'5 3',p:'5 3',f:null,g:'1.5 3'};
 const onPlan=(fl,d)=>fl==='a'?E.floorOf(d)==='a':['g','t','o'].includes(E.floorOf(d));
 function drawPlan(svgId,fl){const ground=fl==='g',g=Dum.plan($(svgId),ground?
   {title:'Přízemí · elektroinstalace',sub:'Pohled shora · nahoře strana příjezdu, dole terasa (HS), vlevo přední štít · technická místnost a průjezd vpravo',code:'E-01'}:
-  {title:'Podkroví · elektroinstalace',sub:'Dispozice podle D1.3 · páteř světel nad rovným stropem, zásuvky v podlaze · napáječ HR → RD přes E1 a E2',code:'E-02'});
+  {title:'Podkroví · elektroinstalace',sub:'Dispozice podle D1.3 · páteř světel nad rovným stropem, zásuvky v podlaze · kabely z HR prostupem E1',code:'E-02'});
  if(ground)Dum.groundBase(g,{under:g=>{for(const r of [[.3,8.0,.3,1.65],[5.76,8.0,1.65,4.2],[2.0,3.05,6.65,8.75],[5.32,8.0,7.54,10.33],[5.32,8.0,10.48,11.6],[2.74,5.17,9.82,11.6],[.3,2.59,10.02,11.6]])g.rect(...r,{fill:g.url('drop'),stroke:A.dropEdge,'stroke-width':.6,'stroke-dasharray':'4 3'});}});
  else Dum.atticBase(g,'d13');   // no ridge frames: their R1–R3 tags would read as the heating regulators
  // everything installed is clipped to the drawing area, so ground routes stop at the sheet edge
@@ -321,7 +323,7 @@ function drawPlan(svgId,fl){const ground=fl==='g',g=Dum.plan($(svgId),ground?
  // trunks: bundles of conduits
  for(const t of E.TRUNKS){const ok=fl==='a'?t.fl==='a':t.fl!=='a';if(!ok||!t.mode)continue;
   const p=t.ground?t.pts.map(([x,z])=>[z,x]):t.pts.map(q=>[q[2],q[0]]);
-  g.line(p,TRUNK,t.mode==='f'?6:4.5,{'stroke-opacity':t.mode==='f'?.5:.45,'stroke-dasharray':t.mode==='c'?'9 5':t.mode==='g'?'2 4':null},L);}
+  g.line(p,TRUNK,t.mode==='f'?6:4.5,{'stroke-opacity':t.mode==='f'?.5:.45,'stroke-dasharray':t.mode==='c'||t.mode==='p'?'9 5':t.mode==='g'?'2 4':null},L);}
  // existing feeder and gate cable (ground floor only)
  if(ground)for(const dn of E.DONE){g.line(dn.ground.map(([x,z])=>[z,x]),col('done'),2.4,{'stroke-dasharray':'7 4'},L);if(dn.pts)g.line(dedupe(dn.pts.map(q=>[q[2],q[0]])),col('done'),2.4,{'stroke-dasharray':'7 4'},L);}
  // branches
@@ -332,9 +334,10 @@ function drawPlan(svgId,fl){const ground=fl==='g',g=Dum.plan($(svgId),ground?
  // junction boxes and their feeds
  if(shown('light'))for(const J of E.JUNCTIONS)if(J.fl===(ground?'g':'a')){g.line(dedupe(E.junctionRoute(J).map(q=>[q[2],q[0]])),col('light'),2.2,{'stroke-dasharray':'5 3'},L);
   g.rect(J.p[0]-.09,J.p[0]+.09,J.p[2]-.09,J.p[2]+.09,{fill:'#fff',stroke:'#3d4744','stroke-width':1.4},L);}
- // feeder HR → RD: plant-room part and the drop to RD on the ground floor, the run above the ceiling in the attic
- const F=E.FEED;for(let i=1;i<F.length;i++){const a=F[i-1],b=F[i],up=a[1]>3.3&&b[1]>3.3,dn=a[1]<3.3&&b[1]<3.3;
-  if(ground?dn:up)g.line(dedupe([[a[2],a[0]],[b[2],b[0]]]),col('feed'),2.8,{'stroke-dasharray':up?'10 4':null},L);}
+ // bundles from HR: to the ground floor through E3 across the passage, to E1 in the plant room (ground floor sheet only)
+ if(ground)for(const k in E.LINKS)g.line(dedupe(E.LINKS[k].map(q=>[q[2],q[0]])),col('feed'),3.4,{},L);
+ // sleeves E3 across the lower ring beam of both passage walls (orange, as in the shell's Rentgen)
+ if(ground)for(const w of E.WALLPEN){g.rect(w.xs[0]-w.d/2,w.xs[w.xs.length-1]+w.d/2,w.z[0],w.z[1],{fill:SLV,stroke:'#8a4300','stroke-width':1.2},L);}
  // boards
  for(const b of E.BOARDS){if(!ground)continue;const [x0,x1,,,z0,z1]=b.box,slp=b.id==='SLP';
   g.rect(x0,x1,z0,z1,{fill:slp?'#fff':'#263a30',stroke:'#263a30','stroke-width':1.4},L);}
@@ -346,15 +349,16 @@ function drawPlan(svgId,fl){const ground=fl==='g',g=Dum.plan($(svgId),ground?
   if(['sock','sock2','appl','motor'].includes(d.k)&&E.catOf(d)!=='out'){const n=d.n||[0,1];g.text(d.p[2]+n[1]*.36+(n[1]?0:.28),d.p[0]+n[0]*.36+.05,d.c,{'font-size':8.5,'font-weight':700,fill:E.color(d),'stroke-width':2.4},L);}}
  // risers E1 and E2, board labels
  const riser=(z,x,t,lz,lx)=>{g.circle(z,x,8.5,{fill:'#fff',stroke:col('feed'),'stroke-width':2.4},L);g.text(z,x+.07,'↕',{'font-size':11,'font-weight':800,fill:col('feed'),stroke:'none'},L);g.text(lz,lx,t,{'font-size':10.5,'font-weight':800,fill:col('feed')},L);};
- for(const p of E.PEN){const [z,x]=p.at;if(ground||true)riser(z,x,p.id,z+(p.id==='E2'?.42:-.1),x+(p.id==='E2'?.05:-.3));}
- if(ground){g.text(16.3,3.05,'HR',{'font-size':12,'font-weight':800,fill:'#263a30'});g.text(11.25,2.3,'RD',{'font-size':12,'font-weight':800,fill:'#263a30','text-anchor':'end'});
-  g.text(10.35,3.65,'SLP · R1',{'font-size':9.5,'font-weight':700,fill:A.sub,'text-anchor':'start'});}
+ const seen=new Set();for(const p of E.PEN){const [z,x]=p.at;riser(z,x,seen.has(p.id)?'':p.id,z+(p.id==='E2'?.42:-.1),x+(p.id==='E2'?.05:-.3));seen.add(p.id);}
+ if(ground){g.text(17.0,2.8,'HR',{'font-size':12,'font-weight':800,fill:'#263a30'});g.text(17.0,3.8,'SLP',{'font-size':9.5,'font-weight':700,fill:A.sub});
+  g.text(14.0,1.3,'E3 · 7× Ø 63 věncem',{'font-size':9.5,'font-weight':800,fill:'#8a4300'});g.text(11.25,2.3,'šachta',{'font-size':9.5,'font-weight':700,fill:A.sub,'text-anchor':'end'});
+  g.text(10.35,3.65,'R1',{'font-size':9.5,'font-weight':700,fill:A.sub,'text-anchor':'start'});}
  else{g.text(18.0,3.7,'skříň 2.08 · E1',{'font-size':9.5,fill:A.sub,'text-anchor':'end'});g.text(11.2,2.5,'skříň 2.04 · E2',{'font-size':9.5,fill:A.sub,'text-anchor':'end'});}
  Dum.roomTags(g,ground?'g':'d13',ground?{over:{'1.11':[3.0,4.55],'1.06':[7.6,4.2],'1.03':[11.05,4.2],'1.05':[8.9,6.75],'1.02':[16.85,6.7]},noArea:true}:{over:{'2.01':[10.9,4.2]},noArea:true});
  Dum.finish(g,[{k:'line',c:col('light'),w:2,t:'hlavní světlo 230 V'},{k:'line',c:col('night'),w:2,t:'noční světlo 24 V'},{k:'line',c:col('sock'),w:2,t:'zásuvky'},{k:'line',c:col('appl'),w:2,t:'spotřebiče'},{k:'line',c:col('blind'),w:2,t:'žaluzie, střešní okna'},
-  {k:'line',c:col('tech'),w:2,t:'technika (TČ, VZT, R1/R2)'},{k:'line',c:col('out'),w:2,t:'venku'},{k:'line',c:TRUNK,w:6,t:ground?'svazek v podlaze':'svazek v podlaze podkroví'},{k:'dash',c:TRUNK,w:3,t:ground?'shora (podlaha podkroví, podhled)':'nad rovným stropem'},{k:'line',c:col('feed'),w:3,t:'napáječ HR → RD, CYKY-J 5×10'},
-  {k:'riser',c:col('feed'),s:'↕',t:'stoupačky E1, E2'},{k:'sq',c:'#3d4744',t:'krabice (odbočení v místnosti)'},{k:'sq',c:col('ctl'),t:'tlačítka, čidla: Cat6 do RD'},{k:'fill',c:'#263a30',f:'#263a30',t:'rozvaděč HR, RD'},{k:'dash',c:col('done'),w:2.4,t:'hotovo: přívod, HDO, brána'}],
-  {title:ground?'Elektro · přízemí':'Elektro · podkroví',sub:ground?'HR, RD, světla, zásuvky, žaluzie':'světla nad stropem, zásuvky v podlaze',code:ground?'E-01':'E-02'});}
+  {k:'line',c:col('tech'),w:2,t:'technika (TČ, VZT, R1/R2)'},{k:'line',c:col('out'),w:2,t:'venku'},{k:'line',c:TRUNK,w:6,t:ground?'svazek v podlaze':'svazek v podlaze podkroví'},{k:'dash',c:TRUNK,w:3,t:ground?'shora (podhled 2,40, podlaha podkroví)':'nad rovným stropem'},{k:'line',c:col('feed'),w:3,t:'svazek z HR: E3 přes průjezd, k E1'},{k:'fill',c:'#8a4300',f:SLV,t:'chráničky E3 věncem (7× Ø 63)'},
+  {k:'riser',c:col('feed'),s:'↕',t:'stoupačky E1, E2'},{k:'sq',c:'#3d4744',t:'krabice (odbočení v místnosti)'},{k:'sq',c:col('ctl'),t:'tlačítka, čidla: Cat6 do SLP'},{k:'fill',c:'#263a30',f:'#263a30',t:'rozvaděč HR a rack SLP'},{k:'dash',c:col('done'),w:2.4,t:'hotovo: přívod, HDO, brána'}],
+  {title:ground?'Elektro · přízemí':'Elektro · podkroví',sub:ground?'HR a SLP v technické m., E3 přes průjezd, světla, zásuvky, žaluzie':'světla nad stropem, zásuvky v podlaze',code:ground?'E-01':'E-02'});}
 
 // ---------- outdoors: own sheet with a smaller scale ----------
 function drawOut(){const s=$('out');s.replaceChildren();Dum.defs(s);const K=25,X=z=>40+(z+8)*K,Y=x=>110+(x+7)*K,id=s.id;
@@ -395,7 +399,7 @@ function drawOut(){const s=$('out');s.replaceChildren();Dum.defs(s);const K=25,X
  lg.forEach(([c,t,da],i)=>{const x=24+i*210,y=630;el(s,'line',{x1:x,y1:y,x2:x+28,y2:y,stroke:c,'stroke-width':da?2.6:5,'stroke-dasharray':da,'stroke-linecap':'round'});el(s,'text',{x:x+36,y:y+4,'font-size':10.5,fill:A.txt},t);});
  for(let i=0;i<5;i++)el(s,'rect',{x:700+i*K,y:624,width:K,height:6,fill:i%2?'#fff':A.ink,stroke:A.ink,'stroke-width':.8});el(s,'text',{x:700+5*K+6,y:631,'font-size':9.5,fill:A.txt},'5 m');
  // table of outdoor items
- const rows=E.CIRCUITS.filter(c=>c.b==='HR'&&c.id!=='H1').map(c=>{const n=E.DEVICES.filter(d=>d.c===c.id);
+ const rows=E.CIRCUITS.filter(c=>/^[HV]/.test(c.id)).map(c=>{const n=E.DEVICES.filter(d=>d.c===c.id);
   return `<tr><td class="cid" style="color:${col(c.cat)}">${c.id}</td><td>${c.t}${c.n?' · '+c.n:''}</td><td>${[...new Set(n.map(d=>d.t))].join('; ')||'–'}</td><td>${c.cab}</td></tr>`;}).join('');
  $('outTbl').innerHTML='<thead><tr><th>Okruh</th><th>Co</th><th>Prvky</th><th>Kabel</th></tr></thead><tbody>'+rows+'</tbody>';}
 
@@ -422,13 +426,16 @@ function drawIso(){const s=$('iso'),E1=1.4,E2=2.4,lev=y=>y<=3.0?y:y<5.6?y+E1:y+E
  for(const z of [.3,18.2])I.line([[Dum.FLAT[0],5.69,z],[4.15,8.06,z],[Dum.FLAT[1],5.69,z]],'#c9b37a',1.3,{'stroke-dasharray':'6 4'});I.line([[4.15,8.06,.3],[4.15,8.06,18.2]],'#c9b37a',1.3,{'stroke-dasharray':'6 4'});
  // boxes for the risers (translucent): wardrobes of 2.04 and 2.08
  for(const r of [[2.87,3.47,10.7,11.45],[3.45,4.85,17.6,18.2]])I.box(r[0],r[1],3.06,5.66,r[2],r[3],'#ffffff',.45);
+ // the cable shaft behind the seat niche (old RD place)
+ I.box(2.74,2.89,lvl(.3),lvl(2.6),10.88,11.52,'#ffffff',.5);
  // trunks, existing feeder, branches
  for(const t of E.TRUNKS)if(!t.ground)I.pipe(Q(t.pts),TRUNK,3);
  if(E.DONE[0].pts)I.line(Q(E.DONE[0].pts),col('done'),2,{'stroke-dasharray':'5 4'});
  const devs=E.DEVICES.filter(d=>E.catOf(d)!=='ctl'&&E.catOf(d)!=='done'&&(E.floorOf(d)!=='o'||E.modeOf(d)==='c'||d.r));
  for(const J of E.JUNCTIONS)I.line(Q(E.junctionRoute(J)),col('light'),1.6);
  for(const d of devs){const r=E.route(d);if(r&&r.pts)I.line(Q(r.pts),E.color(d),1.1,{opacity:.9});}
- I.pipe(Q(E.FEED),col('feed'),2.6);
+ for(const k in E.LINKS)I.pipe(Q(E.LINKS[k]),col('feed'),2.6);
+ for(const w of E.WALLPEN)I.pipe(Q([[1.65,w.y,w.z[0]],[1.65,w.y,w.z[1]]]),SLV,7);
  // devices
  for(const d of devs){if(d.k==='strip'){I.line(Q(d.pts),E.color(d),2.6);continue;}dot(d.p,E.color(d),['appl','tech','motor'].includes(d.k)?3.4:2.4);}
  for(const d of E.DEVICES)if(E.catOf(d)==='ctl'&&E.floorOf(d)!=='o')dot(d.p,col('ctl'),1.8);
@@ -438,30 +445,30 @@ function drawIso(){const s=$('iso'),E1=1.4,E2=2.4,lev=y=>y<=3.0?y:y<5.6?y+E1:y+E
  const [fx,fy]=P(8.5,0,6.0);el(s,'text',{x:fx,y:fy+22,'font-size':11,fill:'#8a978e','text-anchor':'middle'},'strana terasy (HS) · vlevo přední štít · vpravo technická místnost');
  // numbered callouts
  const ink='#263a30';
- I.mark([3.05,1.4,16.47],-40,40,1,ink,'<strong>HR</strong> v technické místnosti na stěně k průjezdu. Sem už vede přívod z pilíře a HDO (šedě čárkovaně). Odtud TČ, záložní ohřev, rekuperace, venkovní okruhy a napáječ RD.');
- I.mark([4.65,2.6,18.02],34,10,2,col('feed'),'<strong>Prostup E1</strong> v dobetonávce u štítu vedle C a P1. Napáječ CYKY-J 5×10 stoupá ve vestavěné skříni pokoje 2.08.');
- I.mark([4.97,5.79,14.4],18,-34,3,col('feed'),'<strong>Nad rovným stropem podkroví</strong> vede páteř světel a žaluzií podkroví a napáječ RD, v izolaci stropu, nad ní je studená půda.');
- I.mark([2.95,4.6,11.3],-44,-24,4,col('feed'),'<strong>Stoupačka E2</strong> v rohu skříně pokoje 2.04 a za zadní stěnou sedací niky v předsíni, stropem v pásu Z2: napáječ dolů, okruhy podkroví nahoru.');
- I.mark([2.81,1.2,11.2],-48,30,5,ink,'<strong>RD</strong> v předsíni za sedací nikou, vedle R1 a SLP. Relé a stmívače světel, ovladače žaluzií, zdroje 24 V se zálohou, moduly ESPHome.');
+ I.mark([2.75,1.4,16.5],-40,40,1,ink,'<strong>HR a rack SLP</strong> v technické místnosti na stěně k průjezdu, jediný rozvaděč domu. Sem už vede přívod z pilíře a HDO (šedě čárkovaně). Relé a stmívače, žaluzie, zdroje 24 V, ESPHome, Home Assistant, kabely v žlabech po zdi a pod stropem.');
+ I.mark([4.68,2.6,18.0],34,10,2,col('feed'),'<strong>Prostup E1</strong> 2× Ø 110 v instalačním poli IP u štítu vedle C a P1. Kabely podkroví stoupají ve vestavěné skříni pokoje 2.08.');
+ I.mark([4.97,5.79,14.4],18,-34,3,col('feed'),'<strong>Nad rovným stropem podkroví</strong> vede páteř světel a žaluzií podkroví v izolaci stropu, nad ní je studená půda.');
+ I.mark([1.65,2.79,14.0],-30,-40,4,'#8a4300','<strong>Chráničky E3</strong>, 7× Ø 63 napříč dolním věncem obou stěn průjezdu (v domě nad oknem komory O4) a v zateplení podhledu průjezdu. Kabely přízemí jdou nad podhledem komory do šachty za sedací nikou.');
+ I.mark([2.81,1.2,11.2],-48,30,5,ink,'<strong>Kabelová šachta</strong> za zadní stěnou sedací niky (místo dřívějšího RD, servisní dvířka): dolů do podlahy, nahoru stoupačkou E2 ke stropním světlům přízemí.');
  I.mark([3.65,2.95,4.0],-28,-30,6,col('light'),'<strong>Světla přízemí shora</strong>: kabely v podlaze podkroví, vývrt do dutiny panelu nebo krabice v podhledu (pás v obýváku, ostrůvek, koupelna, předsíň).');
  I.mark([4.0,0,6.0],-10,40,7,col('sock'),'<strong>Zásuvky a spotřebiče dole</strong>: chráničky v EPS 150 pod potěrem, k ostrůvku deska 400 V, trouba a výsuvná zásuvka.');
  I.mark([5.45,.25,7.05],30,36,8,col('night'),'<strong>Noční světlo 24 V</strong>: světla ve stěně 30 cm nad podlahou, LED pod schody, soklem linky, postelí, umyvadly a WC.');
- I.mark([8.6,2.48,1.82],-34,34,9,col('blind'),'<strong>Žaluzie</strong>: motor v nadpraží, každý vlastní kabel 4×1,5 z RD, čidlo větru na fasádě.');
+ I.mark([8.6,2.48,1.82],-34,34,9,col('blind'),'<strong>Žaluzie</strong>: motor v nadpraží, každý vlastní kabel 4×1,5 z HR, čidlo větru na fasádě.');
  I.mark([5.15,2.62,15.0],30,-18,10,col('out'),'<strong>Průjezd</strong>: bodovky v podhledu a zemní světla na nárožích (V1), zásuvka a kabel na wallbox ve stěně technické místnosti.');
  I.marks($('isoList'));
  $('legIso').innerHTML=['light','night','sock','appl','blind','tech','out','feed','done'].map(k=>`<span><i style="border-color:${col(k)}${k==='done'?';border-top-style:dashed':''}"></i>${CAT[k].t}</span>`).join('')+`<span><i class="thick" style="border-color:${TRUNK}"></i>${CAT.trunk.t}</span>`;}
 
 // ---------- tables ----------
 const count=id=>E.DEVICES.filter(d=>d.c===id).length;
-const GRP_RD=[['L','Hlavní světlo 230 V'],['N','Noční a orientační světlo 24 V'],['Z','Zásuvky'],['S','Spotřebiče'],['Ž','Žaluzie'],['T','Technika']],GRP_HR=[['H','Technika a napáječ'],['V','Venku']];
+const GRP_HR=[['L','Hlavní světlo 230 V'],['N','Noční a orientační světlo 24 V'],['Z','Zásuvky'],['S','Spotřebiče'],['Ž','Žaluzie'],['T','Technika v domě'],['H','Technická místnost'],['V','Venku']];
 function boardTable(id,b,groups){const row=c=>`<tr><td class="cid" style="color:${col(c.cat)}">${c.id}</td><td>${c.t}${c.n?`<br><span style="color:#66756b;font-size:12px">${c.n}</span>`:''}</td><td>${c.brk}</td><td>${c.cab}</td><td class="n">${count(c.id)||'–'}</td></tr>`;
  $(id).innerHTML='<thead><tr><th>Okruh</th><th>Co</th><th>Jistič</th><th>Kabel</th><th class="n">Vývodů</th></tr></thead><tbody>'+groups.map(([p,t])=>{const cs=E.CIRCUITS.filter(c=>c.b===b&&c.id.startsWith(p));
   return cs.length?`<tr class="grp"><td colspan="5">${t}</td></tr>`+cs.map(row).join(''):'';}).join('')+'</tbody>';}
-function tables(){boardTable('tblHR','HR',GRP_HR);boardTable('tblRD','RD',GRP_RD);
- $('hrNote').textContent=E.BOARDS[0].note;$('rdNote').textContent=E.BOARDS[1].note;
- const fl3=len3(E.FEED);$('feedLen').textContent=`Podle tras v modelu ${f1(fl3)} m, s rezervou asi ${Math.ceil(fl3*1.15)} m. Úbytek napětí při 25 A asi ${f1(Math.sqrt(3)*25*fl3*.0178/10/4)} %.`;
+function tables(){boardTable('tblHR','HR',GRP_HR);
+ $('hrNote').textContent=E.BOARDS[0].note+' '+E.BOARDS[1].t+': '+E.BOARDS[1].note;
+ $('feedLen').textContent=`Svazek z HR do přízemí přes E3 má podle tras v modelu asi ${f1(len3(E.LINKS.g))} m, k E1 a do podlahy podkroví asi ${f1(len3(E.LINKS.a))} m.`;
  const by=k=>E.DEVICES.filter(d=>E.catOf(d)===k),socks=E.DEVICES.filter(d=>d.k==='sock'||d.k==='sock2').reduce((t,d)=>t+(d.k==='sock2'?2:1),0);
- $('kpis').innerHTML=[[`${E.CIRCUITS.filter(c=>c.b==='RD').length} + ${E.CIRCUITS.filter(c=>c.b==='HR').length}`,'okruhů v RD a HR'],[`${by('light').length} / ${by('night').length}`,'vývodů hlavního / nočního světla'],
+ $('kpis').innerHTML=[[`${E.CIRCUITS.length}`,'okruhů v jediném HR'],[`${by('light').length} / ${by('night').length}`,'vývodů hlavního / nočního světla'],
   [`${socks}`,'zásuvek (dvojzásuvka = 2)'],[`${E.DEVICES.filter(d=>d.k==='btn').length} + ${E.DEVICES.filter(d=>d.k==='pir').length}`,'tlačítek a čidel na Cat6']].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
  // night zones: N1 and N2 devices grouped by what they are
  const grp=list=>{const m=new Map();for(const d of list)m.set(d.t,(m.get(d.t)||0)+1);return [...m].map(([t,n])=>`${t}${n>1?' ('+n+'×)':''}`);};
@@ -472,37 +479,38 @@ function tables(){boardTable('tblHR','HR',GRP_HR);boardTable('tblRD','RD',GRP_RD
  $('tblCtl').innerHTML='<thead><tr><th>Patro</th><th>Prvek</th><th>Kde a co ovládá</th></tr></thead><tbody>'+E.DEVICES.filter(d=>d.c==='ctl').map(d=>{const [w,...r]=d.t.split(/: /);
   return `<tr><td>${fl[E.floorOf(d)]}</td><td>${d.k==='btn'?'tlačítko / panel':'čidlo'}</td><td>${r.length?`<strong>${w}</strong>: ${r.join(': ')}`:d.t}</td></tr>`;}).join('')+'</tbody>';}
 
-// Cable lengths from the drawn routes: each branch plus the run from its board to where it leaves the trunk (rectilinear), + 15 %.
+// Cable lengths from the drawn routes: each branch plus the run from HR to where it leaves the trunk, + 15 %. Ground floor and attic go
+// through their bundle (E.LINKS: E3 across the passage, E1 up), then rectilinear to the trunk; plant room and outdoors straight from HR.
 // Branches from a junction count only from the junction; the junction's own cable counts once.
-const BOARD_AT={RD:[2.81,1.4,11.2],HR:[3.05,1.64,16.475]};
+const BOARD_AT=[2.75,1.55,16.5];
 const manh=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+const fromHR=(fl,p)=>{const L=E.LINKS[fl];return L?len3(L)+manh(L[L.length-1],p):manh(BOARD_AT,p);};
 const cabType=c=>(c.cab.match(/\d×[\d,]+/)||['3×1,5'])[0];
 function cableLengths(){const tot={},add=(t,m)=>{tot[t]=(tot[t]||0)+m;};
  for(const d of E.DEVICES){const k=E.catOf(d);if(k==='ctl'||k==='done')continue;const c=E.circuit(d.c),r=E.route(d);if(!r)continue;
-  let m;if(r.ground)m=len2(r.ground)+1.5+manh(BOARD_AT[c.b],[r.ground[0][0],.1,r.ground[0][1]]);else m=len3(r.pts)+(d.j?0:manh(BOARD_AT[c.b],r.pts[0]));
+  const fl=E.floorOf(d);let m;if(r.ground)m=len2(r.ground)+1.5+fromHR(fl,[r.ground[0][0],.1,r.ground[0][1]]);else m=len3(r.pts)+(d.j?0:fromHR(fl,r.pts[0]));
   if(d.g)m+=len2(d.g);add(d.j&&k==='light'?'3×1,5':cabType(c),m);}
- for(const J of E.JUNCTIONS){const p=E.junctionRoute(J);add('5×1,5',len3(p)+manh(BOARD_AT.RD,p[0]));}
- add('5×10',len3(E.FEED));
- let cat6=0;for(const d of E.DEVICES)if(d.c==='ctl'&&E.floorOf(d)!=='o')cat6+=manh(BOARD_AT.RD,d.p)+2;
+ for(const J of E.JUNCTIONS){const p=E.junctionRoute(J);add('5×1,5',len3(p)+fromHR(J.fl,p[0]));}
+ let cat6=0;for(const d of E.DEVICES)if(d.c==='ctl'&&E.floorOf(d)!=='o')cat6+=fromHR(E.floorOf(d),d.p)+2;
  for(const k in tot)tot[k]*=1.15;return {tot,cat6:cat6*1.15+90};}   // + data from vytapeni/voda/rekuperace runs not drawn here
 function bomTable(){const {tot,cat6}=cableLengths(),m=t=>Math.round((tot[t]||0)/10)*10,sum=(...t)=>t.reduce((a,b)=>a+m(b),0);
  const nL=E.DEVICES.filter(d=>E.catOf(d)==='light'&&d.k!=='strip').length,nN=E.DEVICES.filter(d=>E.catOf(d)==='night').length,nM=E.DEVICES.filter(d=>d.k==='motor').length,nS=E.DEVICES.filter(d=>d.k==='sock'||d.k==='sock2').length,nB=E.DEVICES.filter(d=>d.k==='btn').length;
  const items=[
-  ['Rozvaděč HR: skříň 4 × 24 modulů, hlavní vypínač, svodič T1+T2, relé HDO, jističe a chrániče','1 ks',[18,30]],
-  ['Rozvaděč RD: skříň 6 × 24 modulů s větráním, svodič T2, chrániče, jističe s chráničem','1 ks',[30,50]],
+  ['Rozvaděč HR: dvoupolová skříň asi 2 × 5 řad po 24 modulech s větráním, hlavní vypínač, svodič T1+T2, relé HDO, chrániče, jističe s chráničem','1 ks',[40,70]],
+  ['Rack SLP 12U, žlaby po zdi a pod stropem technické místnosti','',[6,12]],
   ['Relé a stmívače hlavních světel na DIN (Shelly Pro, DALI nebo ESPHome), ovladače žaluzií','~30 kanálů, '+nM+' motorů',[25,50]],
   ['Noční světlo: 2 zdroje 24 V, DIN UPS s baterií, PWM moduly ESPHome, pásky a světla do stěny',nN+' vývodů',[15,30]],
   ['Moduly vstupů ESPHome, čidla pohybu (drátová), čidlo větru','',[8,15]],
   [`Kabely CYKY-J 3×1,5 a 5×1,5 (světla, technika)`,`~${fk(sum('3×1,5','5×1,5'))} m`,[.012*sum('3×1,5','5×1,5'),.02*sum('3×1,5','5×1,5')]],
   [`Kabely CYKY-J 3×2,5 a 5×2,5 (zásuvky, spotřebiče, venku)`,`~${fk(sum('3×2,5','5×2,5'))} m`,[.02*sum('3×2,5','5×2,5'),.032*sum('3×2,5','5×2,5')]],
   ['Kabely 4×1,5 k žaluziím, 2×1,5 k nočnímu světlu',`~${fk(sum('4×1,5'))} + ${fk(sum('2×1,5'))} m`,[.012*sum('4×1,5','2×1,5'),.02*sum('4×1,5','2×1,5')]],
-  ['Napáječ RD CYKY-J 5×10, kabel na wallbox 5×6',`~${fk(m('5×10'))} m + ~5 m`,[5,9]],
+  ['Chráničky E3 7× Ø 63 věncem a podhledem průjezdu, E1 a E2 Ø 110, vzduchotěsné ucpávky; kabel na wallbox 5×6','~7 × 6 m + ~5 m',[4,8]],
   ['Cat6 U/UTP k tlačítkům a čidlům (bez kabelů topení, vody a rekuperace)',`~${fk(Math.round(cat6/10)*10)} m`,[.009*cat6,.015*cat6]],
   ['Krabice (hluboké, do SDK, přístrojové), chráničky 20–32 mm, protahovací dráty, svorky',`~${nS+nB+nL+40} krabic`,[12,20]],
   ['Vypínače, tlačítka a zásuvky (běžná designová řada)',`${nB} tlačítek, ${nS} zásuvek`,[20,45]],
   ['Venku: sloupková a zemní světla, LED pod terasou a schody, venkovní zásuvky, zemní kabely, Kopoflex, fólie',`${E.DEVICES.filter(d=>E.floorOf(d)==='o').length} prvků`,[25,50]],
   ['Svítidla v interiéru bez designových kusů: bodovky, profily, zdroje 24 V do podhledů',nL+' vývodů',[40,90]],
-  ['Elektrikář: zapojení HR a RD, připojení 400 V, dozor nad svépomocí','',[30,60]],
+  ['Elektrikář: zapojení HR, připojení 400 V, dozor nad svépomocí','',[30,60]],
   ['Výchozí revize','',[8,15]]];
  let a=0,b=0;for(const it of items){a+=it[2][0];b+=it[2][1];}
  $('bom').innerHTML='<thead><tr><th>Položka</th><th>Množství</th><th class="n">tis. Kč</th></tr></thead><tbody>'+items.map(([t,q,[lo,hi]])=>`<tr><td>${t}</td><td>${q}</td><td class="n">${fk(lo)}–${fk(hi)}</td></tr>`).join('')+

@@ -45,7 +45,7 @@ const ROOFWIN={compact:{k:[5.5,8.6,10.7],t:[4.8,8.0,10.35,11.65]},d13:{k:[4.96,7
 // Plant room: tanks, the heat pump outdoor unit, the MVHR unit.
 const PLANT={tv:[17.5,1.15,.45],aku:[17.75,2.3,.27],rtl:[3.15,4.05,17.85,18.15],ctl:[1.9,2.2,16.55,17.15],hp:[1.37,2.47,19.0,19.4],unit:[5.1,5.85,17.64,18.2]};
 // Ceiling penetrations of the ground floor (all trades). at [z,x], d diameter (m), who: vzt, top, kan, ele. Grouped as on stropni-panely:
-// P1, C, E1 in the cast strip DB at the plant-room gable; B, P3, E2, K1, V2 in the installation strip Z2 at the wall to the passage
+// P1, C, E1 in the cast installation field IP of the plant-room ceiling (x 3.305–4.995 between its two walls); B, P3, E2, K1, V2 in the installation strip Z2 at the wall to the passage
 // (z 10.835–11.6 over the rooms); S2 + V3 in a cut-out on the edge of panel 06; P2, P9 and K2 are core holes in the middle of a panel.
 const PEN=[
  {id:'P1',who:'vzt',at:[18.0,3.87],d:.23,t:'přívod Ø 180 (V1)'},{id:'P1',who:'vzt',at:[18.0,4.23],d:.23,t:'odvod Ø 180 (V1)'},{id:'C',who:'top',at:[18.0,3.5],d:.2,t:'topení 2× 32, voda, data'},
@@ -53,7 +53,8 @@ const PEN=[
  {id:'P3',who:'vzt',at:[11.0,3.25],d:.14,t:'odvod přízemí Ø 125 (V3) v pásu Z2'},{id:'P9',who:'vzt',at:[9.45,2.95],d:.14,t:'odvod kuchyně Ø 125 (ventil ve stropě)'},{id:'B',who:'top',at:[11.0,3.06],d:.16,t:'stoupačka R2 → R1 + 2 chráničky v pásu Z2'},
  {id:'S2',who:'kan',at:[5.85,.5],d:.13,t:'odpad DN 110 z koupelny u ložnice'},{id:'K2',who:'kan',at:[10.27,7.7],d:.13,t:'stoupačka K2 (ZTI)'},{id:'K1',who:'kan',at:[11.42,7.7],d:.13,t:'stoupačka K1 (ZTI) v pásu Z2'},
  {id:'V3',who:'top',at:[5.71,.5],d:.11,t:'stoupačka vody V3 (SV 26 + TV 20) vedle S2'},{id:'V2',who:'top',at:[11.42,7.88],d:.06,t:'stoupačka vody V2 (vratka cirkulace 16) vedle K1'},
- {id:'E1',who:'ele',at:[18.0,4.6],d:.11,t:'elektro HR → podkroví (napáječ RD) v dobetonávce u štítu'},{id:'E2',who:'ele',at:[11.3,2.95],d:.11,t:'elektro RD → podkroví, chránička Ø 110 nad RD'},{id:'E2',who:'ele',at:[11.3,3.11],d:.11,t:'elektro RD → podkroví, druhá chránička Ø 110'}];
+ {id:'E1',who:'ele',at:[18.0,4.6],d:.11,t:'elektro HR → podkroví (kabely podkroví) v poli IP u štítu'},{id:'E1',who:'ele',at:[18.0,4.76],d:.11,t:'elektro HR → podkroví, druhá chránička (Cat6, rezerva)'},
+ {id:'E2',who:'ele',at:[11.3,2.95],d:.11,t:'elektro předsíň → podlaha podkroví (světla přízemí), nad kabelovou šachtou'},{id:'E2',who:'ele',at:[11.3,3.11],d:.11,t:'elektro předsíň → podkroví, druhá chránička (rezerva)'}];
 const area=r=>r.reduce((t,[x0,x1,z0,z1])=>t+(x1-x0)*(z1-z0),0);
 
 // ---------------------------------------------------------------- plan sheet
@@ -211,8 +212,8 @@ function penetrations(svg){const g=plan(svg,{title:'Prostupy stropem přízemí 
  // panels span across the house between the long walls
  g.line([[13.1,.4],[13.1,7.9]],'#9aa59f',1.2,{'marker-end':g.url('ink'),'marker-start':g.url('ink')});
  for(const [x,t] of [[1.15,'panely vedou napříč domem,'],[1.45,'nesou je podélné zdi,'],[1.75,'rozpětí ~7,7 m']])g.text(14.3,x,t,{'font-size':9.5,fill:PAL.sub});
- // cast strips: DB at the plant-room gable for P1 + C + E1, Z2 at the wall to the passage; cut-out for S2 + V3 on the edge of panel 06
- g.rect(3.35,4.75,17.85,18.2,{fill:'#f6e2c7',stroke:'#c79a5a','stroke-dasharray':'4 3'});g.rect(.3,8.0,10.835,11.6,{fill:'#f6e2c7',stroke:'#c79a5a','stroke-dasharray':'4 3'});
+ // cast on site: the installation field IP in the plant room for P1 + C + E1, Z2 at the wall to the passage; cut-out for S2 + V3 on the edge of panel 06
+ g.rect(3.305,4.995,16.4,18.2,{fill:'#f6e2c7','fill-opacity':.6,stroke:'#c79a5a','stroke-dasharray':'4 3'});g.rect(.3,8.0,10.835,11.6,{fill:'#f6e2c7',stroke:'#c79a5a','stroke-dasharray':'4 3'});
  g.rect(.38,.62,5.645,5.945,{fill:'#fff',stroke:'#c79a5a','stroke-dasharray':'3 2'});
  for(const p of PEN){const c=WHO[p.who][0];g.circle(...p.at,Math.max(4.5,p.d/2*PX.K),{fill:'#fff',stroke:c,'stroke-width':2.4});g.line([[p.at[0]-.16,p.at[1]],[p.at[0]+.16,p.at[1]]],c,.8);g.line([[p.at[0],p.at[1]-.16],[p.at[0],p.at[1]+.16]],c,.8);}
  // dimension each penetration from the inner wall faces
@@ -220,14 +221,14 @@ function penetrations(svg){const g=plan(svg,{title:'Prostupy stropem přízemí 
  const dx=(z,x,x0)=>{g.line([[z,x0],[z,x]],PAL.ink,.7,{'stroke-dasharray':'2 2'});g.text(z+.12,(x+x0)/2,f2(Math.abs(x-x0)),{'font-size':9.5,fill:PAL.ink,'text-anchor':'start'});};
  dz(1.22,3.99,.3);dz(1.42,4.27,.3);dx(1.22,3.99,.3);dz(11.0,3.75,11.6);dz(11.3,2.6,11.6);dx(9.45,2.95,.3);dz(5.85,.5,.3);dx(5.85,.5,.3);dx(10.27,7.7,8.0);
  for(const [x,t] of [[2.6,'pás Z2 u zadní stěny (z 10,84–11,60):'],[2.9,'osy B 2,76 · P3 2,95 · E2 2,65 a 2,81 m'],[3.2,'od líce stěny na straně příjezdu,'],[3.5,'K1 0,30 a V2 0,12 m od líce u terasy']])g.text(14.0,x,t,{'font-size':9.5,fill:PAL.ink});
- for(const [x,t] of [[5.5,'P1 + C + E1 u štítu technické m.:'],[5.8,'osy C 3,20 · P1 3,57 a 3,93 · E1 4,30 m'],[6.1,'od líce stěny na straně příjezdu,'],[6.4,'0,20 m od líce štítu']])g.text(14.0,x,t,{'font-size':9.5,fill:PAL.ink});
+ for(const [x,t] of [[5.5,'P1 + C + E1 u štítu technické m.:'],[5.8,'osy C 3,20 · P1 3,57 a 3,93 · E1 4,30 a 4,46 m'],[6.1,'od líce stěny na straně příjezdu,'],[6.4,'0,20 m od líce štítu']])g.text(14.0,x,t,{'font-size':9.5,fill:PAL.ink});
  const lab=(z,x,t,c,anchor='middle')=>g.text(z,x,t,{'font-size':11,'font-weight':800,fill:c,'text-anchor':anchor});
  lab(17.52,3.45,'C',WHO.top[0]);lab(17.52,4.07,'P1',WHO.vzt[0]);lab(1.75,3.99,'P2',WHO.vzt[0]);lab(11.0,3.55,'P3',WHO.vzt[0]);lab(9.05,2.99,'P9',WHO.vzt[0],'end');lab(10.86,3.12,'B',WHO.top[0],'end');lab(17.52,4.7,'E1',WHO.ele[0]);lab(11.3,2.82,'E2',WHO.ele[0]);
  lab(6.25,.62,'S2',WHO.kan[0],'start');lab(10.27,7.35,'K2',WHO.kan[0]);lab(11.42,7.5,'K1',WHO.kan[0]);lab(5.55,.62,'V3',WHO.top[0],'end');lab(11.3,7.98,'V2',WHO.top[0],'end');g.text(5.55,.9,'0,14 od S2',{'font-size':9,fill:PAL.ink,'text-anchor':'end'});
- g.text(14.0,6.75,'v dobetonávce (oranžově)',{'font-size':9.5,fill:'#8a5a17'});g.text(14.0,3.8,'v pásu Z2 (oranžově), chráničky před betonáží',{'font-size':9.5,fill:'#8a5a17'});
+ g.text(14.0,6.75,'v instalačním poli IP (oranžově)',{'font-size':9.5,fill:'#8a5a17'});g.text(14.0,3.8,'v pásu Z2 (oranžově), chráničky před betonáží',{'font-size':9.5,fill:'#8a5a17'});
  roomTags(g,'g',{noArea:true,hide:['1.02']});
  finish(g,[{k:'disc',c:WHO.vzt[0],t:'rekuperace (P1–P3)'},{k:'disc',c:WHO.top[0],t:'topení, voda, data (B, C, V2, V3)'},{k:'disc',c:WHO.kan[0],t:'kanalizace (S2, K1, K2 podle ZTI)'},{k:'disc',c:WHO.ele[0],t:'elektro (E1, E2)'},
-  {k:'fill',c:'#c79a5a',f:'#f6e2c7',t:'beton na stavbě (DB, pás Z2)'},{k:'line',c:'#b9c2bc',w:1.4,t:'směr rozpětí panelů'},{k:'dash',c:PAL.ink,w:1,t:'kóta od líce zdi (m)'}],
+  {k:'fill',c:'#c79a5a',f:'#f6e2c7',t:'beton na stavbě (pole IP, pás Z2)'},{k:'line',c:'#b9c2bc',w:1.4,t:'směr rozpětí panelů'},{k:'dash',c:PAL.ink,w:1,t:'kóta od líce zdi (m)'}],
   {title:'Prostupy stropem přízemí',sub:'všechny profese, pro výrobce panelů',code:'P-01'});}
 
 // ---------------------------------------------------------------- shared drawing: plant room detail (elevation of the gable + plan)
@@ -276,7 +277,7 @@ function plantRoom(svg){svg.replaceChildren();svg.setAttribute('viewBox','0 0 11
  PR(5.95,6.95,15.9,16.4,{fill:'#fff'});T(PXx(6.45),PYz(16.15)+4,'dveře z průjezdu',{'text-anchor':'middle','font-size':9.5,fill:PAL.sub});
  el(svg,'circle',{cx:PXx(1.15),cy:PYz(17.5),r:.45*K,fill:'#fff',stroke:'#8e9a93','stroke-width':1.3});T(PXx(1.15),PYz(17.5)+4,'TV 300',{'text-anchor':'middle','font-size':10,fill:PAL.sub});
  el(svg,'circle',{cx:PXx(2.3),cy:PYz(17.75),r:.27*K,fill:'#fff',stroke:'#8e9a93','stroke-width':1.3});T(PXx(2.3),PYz(17.75)+4,'AKU',{'text-anchor':'middle','font-size':10,fill:PAL.sub});
- PR(3.15,4.05,17.85,18.15,{fill:'#fff',stroke:'#8e9a93'});PR(1.9,2.2,16.55,17.15,{fill:'#fff',stroke:'#8e9a93'});T(PXx(2.05),PYz(16.4),'řízení TČ',{'text-anchor':'middle','font-size':9.5,fill:PAL.sub});
+ PR(3.15,4.05,17.85,18.15,{fill:'#fff',stroke:'#8e9a93'});PR(1.9,2.2,16.55,17.15,{fill:'#fff',stroke:'#8e9a93'});T(PXx(1.85),PYz(16.7)+4,'řízení TČ',{'text-anchor':'end','font-size':9.5,fill:PAL.sub});
  PR(1.37,2.47,19.0,19.4,{fill:'#e3e7e4',stroke:'#7d8b83'});T(PXx(1.92),PYz(19.2)+4,'TČ venku',{'text-anchor':'middle','font-size':10,'font-weight':700});
  PR(3.35,4.75,17.85,18.2,{fill:'#f6e2c7',stroke:'#c79a5a','stroke-dasharray':'4 3'});
  L([[PXx(1.71),PYz(19.0)],[PXx(1.71),PYz(17.2)],[PXx(3.43),PYz(17.2)],[PXx(3.43),PYz(17.95)]],PAL.hs,3);L([[PXx(1.89),PYz(19.0)],[PXx(1.89),PYz(17.36)],[PXx(3.57),PYz(17.36)],[PXx(3.57),PYz(17.95)]],PAL.hr,3);
@@ -284,15 +285,18 @@ function plantRoom(svg){svg.replaceChildren();svg.setAttribute('viewBox','0 0 11
  D([[PXx(5.45),PYz(17.9)],[PXx(5.45),PYz(17.7)],[PXx(3.87),PYz(17.7)],[PXx(3.87),PYz(18.0)]],PAL.sup,7);D([[PXx(5.65),PYz(17.9)],[PXx(5.65),PYz(18.05)],[PXx(4.23),PYz(18.05)]],PAL.ext,7);
  D([[PXx(5.25),PYz(17.9)],[PXx(5.25),PYz(17.25)],[PXx(.7),PYz(17.25)],[PXx(.7),PYz(17.1)],[PXx(-.33),PYz(17.1)]],PAL.eha,7);D([[PXx(5.85),PYz(17.9)],[PXx(8.63),PYz(17.9)]],PAL.oda,7);
  R(PXx(-.47),PYz(17.22),.26*K,.24*K,{fill:PAL.eha,rx:3});R(PXx(8.5),PYz(18.02),.26*K,.24*K,{fill:PAL.oda,rx:3});
- for(const [x,z,c,t] of [[3.87,18.0,PAL.sup,'↑'],[4.23,18.05,PAL.ext,'↑'],[3.5,18.0,PAL.hs,'↑'],[4.6,18.0,WHO.ele[0],'↑']]){el(svg,'circle',{cx:PXx(x),cy:PYz(z),r:9,fill:'#fff',stroke:c,'stroke-width':2.4});T(PXx(x),PYz(z)+4,t,{'text-anchor':'middle','font-weight':800,fill:c,stroke:'none'});}
+ for(const [x,z,c,t] of [[3.87,18.0,PAL.sup,'↑'],[4.23,18.05,PAL.ext,'↑'],[3.5,18.0,PAL.hs,'↑'],[4.6,18.0,WHO.ele[0],'↑'],[4.76,18.0,WHO.ele[0],'↑']]){el(svg,'circle',{cx:PXx(x),cy:PYz(z),r:9,fill:'#fff',stroke:c,'stroke-width':2.4});T(PXx(x),PYz(z)+4,t,{'text-anchor':'middle','font-weight':800,fill:c,stroke:'none'});}
  // short branches for the room itself and the condensate
  L([[PXx(4.9),PYz(17.7)],[PXx(4.9),PYz(17.45)]],PAL.sup,2.4);L([[PXx(5.65),PYz(17.9)],[PXx(5.65),PYz(17.52)],[PXx(6.35),PYz(17.52)],[PXx(6.35),PYz(17.45)]],PAL.ext,2.4);
  for(const [x,c] of [[4.9,PAL.sup],[6.35,PAL.ext]]){el(svg,'circle',{cx:PXx(x),cy:PYz(17.38),r:7,fill:'#fff',stroke:c,'stroke-width':2.2});el(svg,'circle',{cx:PXx(x),cy:PYz(17.38),r:2.4,fill:c});}
  T(PXx(4.9),PYz(17.38)+20,'15',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:PAL.sup});T(PXx(6.35),PYz(17.38)+20,'15',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:PAL.ext});
  L([[PXx(5.45),PYz(17.64)],[PXx(5.45),PYz(16.8)]],PAL.sub,1.4,{'stroke-dasharray':'4 3'});T(PXx(5.45),PYz(16.8)+15,'kondenzát → podlahová vpusť (D1.2)',{'text-anchor':'middle','font-size':9.5,fill:PAL.sub});
  // plan labels and dimensions from the kitchen-side wall
- PR(2.65,3.45,16.4,16.55,{fill:'#263a30'});T(PXx(3.05),PYz(16.55)-8,'HR',{'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#263a30'});
- T(PXx(4.05),PYz(18.2)-8,'dobetonávka P1 + C + E1',{'text-anchor':'middle','font-size':10,fill:'#8a5a17','font-weight':700});
+ // the only electrical board HR with the SLP rack beside it (9. 12. 2026) and the sleeves E3 across the ring beam of this wall
+ PR(2.35,3.15,16.4,16.565,{fill:'#263a30'});T(PXx(2.75),PYz(16.6)-8,'HR',{'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#263a30'});
+ PR(3.45,4.05,16.4,16.85,{fill:'#fff',stroke:'#263a30','stroke-width':1.4});T(PXx(3.75),PYz(16.85)-7,'SLP',{'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#263a30'});
+ PR(1.36,1.94,16.1,16.4,{fill:'#f7851a',stroke:'#8a4300','stroke-width':1.2});T(PXx(1.3),PYz(16.25)+4,'E3 věncem',{'text-anchor':'end','font-size':10,'font-weight':800,fill:'#8a4300'});
+ T(PXx(4.05),PYz(18.2)-8,'pole IP: P1 + C + E1',{'text-anchor':'middle','font-size':10,fill:'#8a5a17','font-weight':700});
  const hd=(x0,x1,z,t)=>{L([[PXx(x0),PYz(z)],[PXx(x1),PYz(z)]],PAL.ink,.8);for(const x of [x0,x1])L([[PXx(x)-5,PYz(z)+5],[PXx(x)+5,PYz(z)-5]],PAL.ink,1.2);T((PXx(x0)+PXx(x1))/2,PYz(z)-5,t,{'text-anchor':'middle','font-size':10});};
  hd(.3,3.5,15.65,'3,20');hd(3.5,3.87,15.65,'0,37');hd(3.87,4.23,15.65,'0,36');hd(4.23,8.0,15.65,'3,77');
  for(const x of [3.5,3.87,4.23,4.6])L([[PXx(x),PYz(17.85)],[PXx(x),PYz(15.6)]],PAL.faint,.6,{'stroke-dasharray':'2 3'});

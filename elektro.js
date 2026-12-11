@@ -5,22 +5,33 @@
 // All positions are as built (slab measured at 8.3 × 11.9 m): the interior layout as designed, 0.15 m further from the driveway-side wall,
 // things on the terrace-side wall and outside it 0.3 m, everything from z 9.7 on 0.1 m closer to the front gable. The 3D model takes them as they are.
 //
-// Concept (stav 10/2026): the main feeder from the meter pillar already ends in the plant room 1.02, so the main board HR is there (TČ,
-// back-up heater, MVHR, outdoor circuits, gate, ČOV, retention pump, a wallbox spare) and feeds the house board RD in the hall 1.03 (behind
-// the seat niche, next to R1 and the SLP, where DSP had the main board). From RD every room gets its own cables (a star per room): lighting
-// in two separate systems, mains lights (230 V, relays and dimmers on DIN rails in RD) and night / orientation lights (24 V from two power
-// supplies with a battery backup), sockets in radial circuits per room group, own circuits for appliances, one cable per blind motor.
-// Routes: "up" for lights and blinds (attic: above the flat ceiling, ground floor: in the attic floor build-up and down through a panel
-// core, or in the dropped ceilings), "down" for sockets and appliances (in the floor insulation in conduits, then up the wall).
+// Concept (9. 12. 2026, Luboš: one board, everything in the plant room): the feeder from the meter pillar already ends in the plant room
+// 1.02, so the only board HR is there with the SLP rack next to it, cables on the walls and under the ceiling in trays, nothing chased, so
+// any later change happens in one place. The house is reached two ways: the ground floor through the sleeves E3 (7× Ø 63) cast across the
+// lower ring beam of both passage walls (house wall over the middle of the pantry window O4, plant-room wall straight opposite), in the
+// passage soffit insulation and above the pantry's dropped ceiling into the hall, where the old RD place behind the seat niche is now an
+// open cable shaft (down to the floor, up through E2); the attic straight up through E1 (2× Ø 110) in the cast installation field IP of the plant-room ceiling.
+// Every room gets its own cables (a star per room): lighting in two separate systems, mains lights (230 V, relays and dimmers on DIN rails
+// in HR) and night / orientation lights (24 V from two power supplies with a battery backup), sockets in radial circuits per room group,
+// own circuits for appliances, one cable per blind motor. (Until 9. 12. 2026 there were two boards: HR here and RD in the hall.)
+// Routes: "up" for lights, blinds and what sits on the ceiling (attic: above the flat ceiling, ground floor: in the dropped ceilings 2.40 of
+// the hall, pantry, bathroom and WC straight from the cable shaft, elsewhere in the attic floor build-up and down through a panel core),
+// "down" for sockets, appliances and night lights (in the floor insulation in conduits, then up the wall). Since 9. 12. 2026 the ceiling
+// sensors, the push-buttons on the walls of the dropped-ceiling rooms and the fridge outlet above the cabinet come from above too.
 (function(){
 'use strict';
 const Y0=.24,Y1=2.9,PY=2.64,U0=3.3,Uc=5.9;
 // Route heights: gF ground-floor floor build-up, gC attic floor build-up (feeds the ground-floor ceiling), aF attic floor, aC above the flat
 // attic ceiling, tC under the plant-room ceiling, oP in the passage soffit. Outdoor ground routes are plan polylines on the terrain.
-const H={Y0,Y1,PY,U0,Uc,gF:Y0+.015,gC:3.19,aF:U0+.015,aC:Uc+.07,tC:2.78,oP:2.88};
+// E3 the sleeves across the lower ring beam (+2 675…2 900, centre +2.79 between its top and bottom bars), hub the hall end of the link,
+// gP the cable tray in the void of the dropped ceilings 2.40 (+2.64 to the panels at +2.925).
+const H={Y0,Y1,PY,U0,Uc,gF:Y0+.015,gC:3.19,gP:2.8,aF:U0+.015,aC:Uc+.07,tC:2.78,oP:2.88,E3:2.79,hub:2.79};
+// Rooms with the dropped ceiling 2.40 [x0,x1,z0,z1]: hall 1.03, pantry 1.08, bathroom 1.05, WC 1.04 (schema.js ROOMS).
+const PODHLED=[[2.74,5.17,9.82,11.6],[.3,2.59,10.02,11.6],[5.32,8.0,7.54,10.33],[5.32,8.0,10.48,11.6]];
+const inPodhled=(x,z)=>PODHLED.some(([a,b,c,e])=>x>=a-.02&&x<=b+.02&&z>=c-.02&&z<=e+.02);
 
 const CAT={
- feed:{c:'#1f2427',t:'Napáječ HR → RD (CYKY-J 5×10)'},
+ feed:{c:'#1f2427',t:'Svazek z HR do domu (E3 věncem přes průjezd, E1)'},
  done:{c:'#8b948f',t:'Hotovo: přívod z pilíře, HDO, brána'},
  light:{c:'#f0b400',t:'Hlavní světlo 230 V'},
  night:{c:'#7a4fd6',t:'Noční a orientační světlo 24 V'},
@@ -29,59 +40,57 @@ const CAT={
  blind:{c:'#2f9e44',t:'Žaluzie a střešní okna'},
  tech:{c:'#7a4b2a',t:'Technika (TČ, VZT, regulace)'},
  out:{c:'#0c9bb0',t:'Venku (světla, zásuvky, ČOV)'},
- ctl:{c:'#4c8fd6',t:'Tlačítka a čidla (Cat6 do RD/SLP)'},
+ ctl:{c:'#4c8fd6',t:'Tlačítka a čidla (Cat6 do HR/SLP)'},
  trunk:{c:'#5b6460',t:'Svazek kabelů / chráničky'}};
 
 // Boards. box: [x0,x1,y0,y1,z0,z1].
 const BOARDS=[
- {id:'HR',t:'Hlavní rozvaděč HR',where:'technická místnost 1.02, stěna k průjezdu',box:[2.65,3.45,1.04,2.24,16.4,16.55],
-  note:'Nástěnný, 4 řady × 24 modulů. Hlavní vypínač, svodiče přepětí T1+T2, relé HDO, jističe TČ, záložního ohřevu, rekuperace, technické místnosti a venkovních okruhů, napáječ RD.'},
- {id:'RD',t:'Rozvaděč domu RD',where:'předsíň 1.03, za zadní stěnou sedací niky (servisní dvířka)',box:[2.74,2.89,.7,2.1,10.88,11.52],
-  note:'Na příčce ke komoře vedle R1, 6 řad × 24 modulů: chrániče a jističe s chráničem, relé a stmívače světel, ovladače žaluzií, dva zdroje 24 V s bateriovou zálohou, moduly ESPHome pro tlačítka a čidla.'},
- {id:'SLP',t:'Slaboproud SLP',where:'předsíň 1.03, vestavěná skříň nad R1',box:[2.75,3.05,1.55,2.55,9.95,10.8],
-  note:'Router, switch s PoE, mini-PC s Home Assistantem, UPS. Sem vede Cat6 z tlačítek, čidel, TČ, rekuperace a tabla u branky.'}];
+ {id:'HR',fl:'t',t:'Rozvaděč HR',where:'technická místnost 1.02, stěna k průjezdu',box:[2.35,3.15,1.05,2.15,16.4,16.565],
+  note:'Jediný rozvaděč domu: velká nástěnná skříň Hager FW, tři pole × 7 řad (FWB73N, asi 800 × 1 100 × 165 mm, 180 modulů na přístroje a 72 na svorky), s větráním. Hlavní vypínač, svodiče přepětí T1+T2, relé HDO, chrániče a jističe všech okruhů, relé a stmívače hlavních světel, ovladače žaluzií, dva zdroje 24 V se záložní baterií, moduly ESPHome pro tlačítka a čidla. Kabely vedou po zdi a pod stropem v žlabech, nic se nesekají, takže každá pozdější změna je na jednom místě.'},
+ {id:'SLP',fl:'t',t:'Slaboproud SLP',where:'technická místnost 1.02, nástěnný rack vedle HR',box:[3.45,4.05,1.465,2.1,16.4,16.85],
+  note:'Menší nástěnný rack 19″ 12U, 600 × 450 mm, výška 635 mm, se skleněnými dvířky: patch panel, switch s PoE, router, na polici mini-PC s Home Assistantem a Zigbee, dole UPS 2U. Sem vede Cat6 z tlačítek, čidel, regulátorů R1 a R2, TČ, rekuperace a tabla u branky.'}];
 
 // Circuits: board, category, breaker, cable, description. Lighting is two systems: L (mains) and N (24 V night lights).
 const CIRCUITS=[
- // ---- RD, mains lights (relays and dimmers in RD, push-buttons on Cat6)
- {id:'L1',b:'RD',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5 do místnosti (3 spínané vývody)',t:'Světla přízemí · obývák, jídelna, kuchyň',
+ // ---- house, mains lights (relays and dimmers in HR, push-buttons on Cat6)
+ {id:'L1',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5 do místnosti (3 spínané vývody)',t:'Světla přízemí · obývák, jídelna, kuchyň',
   n:'Bodovky v pásu u TV a u HS, římsy (zdroj 24 V v podhledu), mechové svítidlo, lamelová stěna, vajíčko, Sofian nad stolem, vitrína, bodovky a LED nad linkou, koule a římsa nad ostrůvkem.'},
- {id:'L2',b:'RD',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla přízemí · předsíň, chodba, schodiště, koupelna, WC, komora',n:'Bodovky v podhledech 2,40 m, nika v předsíni, nástěnné nad schody, zrcadlo a nika nad vanou.'},
- {id:'L3',b:'RD',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla podkroví · ložnice, šatna, koupelna u ložnice, pokoje 2.04 a 2.08, šatna 2.09',n:'Strop, nástěnná u postele, LED nad lamelami, zrcadlo.'},
- {id:'L4',b:'RD',cat:'light',brk:'B10',cab:'CYKY-J 3×1,5',t:'Světla podkroví · chodba, podesta, prádelna, WC, koupelna 2.07',n:'Bodovky v chodbě, zrcadlo v koupelně.'},
- // ---- RD, night lights 24 V (SELV)
- {id:'N1',b:'RD',cat:'night',brk:'B6',cab:'2×1,5 (24 V), dvoubarevný pásek 3×1,5',t:'Noční světlo přízemí · zdroj 24 V + stmívač ESPHome',
+ {id:'L2',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla přízemí · předsíň, chodba, schodiště, koupelna, WC, komora',n:'Bodovky v podhledech 2,40 m, nika v předsíni, nástěnné nad schody, zrcadlo a nika nad vanou.'},
+ {id:'L3',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla podkroví · ložnice, šatna, koupelna u ložnice, pokoje 2.04 a 2.08, šatna 2.09',n:'Strop, nástěnná u postele, LED nad lamelami, zrcadlo.'},
+ {id:'L4',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 3×1,5',t:'Světla podkroví · chodba, podesta, prádelna, WC, koupelna 2.07',n:'Bodovky v chodbě, zrcadlo v koupelně.'},
+ // ---- house, night lights 24 V (SELV)
+ {id:'N1',b:'HR',cat:'night',brk:'B6',cab:'2×1,5 (24 V), dvoubarevný pásek 3×1,5',t:'Noční světlo přízemí · zdroj 24 V + stmívač ESPHome',
   n:'Světla ve stěně 30 cm nad podlahou v chodbě a předsíni, LED pod schody, soklem linky a ostrůvku, stolkem TV, květináčem, komodou, v liště vajíčka, pod umyvadlem a WC.'},
- {id:'N2',b:'RD',cat:'night',brk:'B6',cab:'2×1,5 (24 V)',t:'Noční světlo podkroví · zdroj 24 V + stmívač ESPHome',
+ {id:'N2',b:'HR',cat:'night',brk:'B6',cab:'2×1,5 (24 V)',t:'Noční světlo podkroví · zdroj 24 V + stmívač ESPHome',
   n:'Světla ve stěnách chodby a ložnice, LED pod postelí, pod umyvadly a WC, příprava pod postelemi v pokojích.'},
- // ---- RD, sockets
- {id:'Z1',b:'RD',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · obývák a jídelna'},
- {id:'Z2',b:'RD',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · kuchyňská linka'},
- {id:'Z3',b:'RD',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · ostrůvek a digestoř'},
- {id:'Z4',b:'RD',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · předsíň, chodba, komora, koupelna 1.05'},
- {id:'Z5',b:'RD',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · ložnice a koupelna u ložnice'},
- {id:'Z6',b:'RD',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · pokoje 2.04, 2.08 a šatna 2.09'},
- {id:'Z7',b:'RD',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · chodba podkroví, prádelna, koupelna 2.07'},
- // ---- RD, appliances
- {id:'S1',b:'RD',cat:'appl',brk:'B16/3 s chráničem',cab:'CYKY-J 5×2,5',t:'Varná deska 400 V (ostrůvek)'},
- {id:'S2',b:'RD',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Trouba (ostrůvek)'},
- {id:'S3',b:'RD',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Myčka'},
- {id:'S4',b:'RD',cat:'appl',brk:'B16, vlastní chránič (RCBO)',cab:'CYKY-J 3×2,5',t:'Lednice a mrazák v komoře',n:'Vlastní chránič, aby je nevypnula porucha jinde.'},
- {id:'S5',b:'RD',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Pračka (prádelna 2.05)'},
- {id:'S6',b:'RD',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Sušička (prádelna 2.05)'},
- {id:'S7',b:'RD',cat:'appl',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5',t:'Elektrické žebříky v koupelnách (3×, přes relé)'},
- // ---- RD, blinds
- {id:'Ž1',b:'RD',cat:'blind',brk:'B10',cab:'CYKY-J 4×1,5 ke každému motoru',t:'Žaluzie přízemí · HS, fix, okno obýváku a kuchyně'},
- {id:'Ž2',b:'RD',cat:'blind',brk:'B10',cab:'CYKY-J 4×1,5',t:'Žaluzie podkroví · balkonové dveře ložnice, okna pokoje 2.08, rezerva ke střešním oknům'},
- // ---- RD, technology
- {id:'T1',b:'RD',cat:'tech',brk:'B10',cab:'CYKY-J 3×1,5',t:'Regulátory R1 a R2, kazetový fancoil'},
- {id:'T2',b:'RD',cat:'tech',brk:'B10, vlastní chránič (RCBO)',cab:'CYKY-J 3×2,5',t:'SLP (router, switch, Home Assistant, UPS)'},
- // ---- HR
- {id:'H1',b:'HR',cat:'feed',brk:'B25/3',cab:'CYKY-J 5×10',t:'Napáječ rozvaděče domu RD',n:'Přes E1 do skříně pokoje 2.08, nad stropem podkroví a stoupačkou E2 do předsíně.'},
+ // ---- house, sockets
+ {id:'Z1',b:'HR',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · obývák a jídelna'},
+ {id:'Z2',b:'HR',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · kuchyňská linka'},
+ {id:'Z3',b:'HR',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · ostrůvek a digestoř'},
+ {id:'Z4',b:'HR',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · předsíň, chodba, komora, koupelna 1.05'},
+ {id:'Z5',b:'HR',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · ložnice a koupelna u ložnice'},
+ {id:'Z6',b:'HR',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · pokoje 2.04, 2.08 a šatna 2.09'},
+ {id:'Z7',b:'HR',cat:'sock',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Zásuvky · chodba podkroví, prádelna, koupelna 2.07'},
+ // ---- house, appliances
+ {id:'S1',b:'HR',cat:'appl',brk:'B16/3 s chráničem',cab:'CYKY-J 5×2,5',t:'Varná deska 400 V (ostrůvek)'},
+ {id:'S2',b:'HR',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Trouba (ostrůvek)'},
+ {id:'S3',b:'HR',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Myčka'},
+ {id:'S4',b:'HR',cat:'appl',brk:'B16, vlastní chránič (RCBO)',cab:'CYKY-J 3×2,5',t:'Lednice a mrazák v komoře',n:'Vlastní chránič, aby je nevypnula porucha jinde.'},
+ {id:'S5',b:'HR',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Pračka (prádelna 2.05)'},
+ {id:'S6',b:'HR',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Sušička (prádelna 2.05)'},
+ {id:'S7',b:'HR',cat:'appl',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5',t:'Elektrické žebříky v koupelnách (3×, přes relé)'},
+ // ---- house, blinds
+ {id:'Ž1',b:'HR',cat:'blind',brk:'B10',cab:'CYKY-J 4×1,5 ke každému motoru',t:'Žaluzie přízemí · HS, fix, okno obýváku a kuchyně'},
+ {id:'Ž2',b:'HR',cat:'blind',brk:'B10',cab:'CYKY-J 4×1,5',t:'Žaluzie podkroví · balkonové dveře ložnice, okna pokoje 2.08, rezerva ke střešním oknům'},
+ // ---- house, technology
+ {id:'T1',b:'HR',cat:'tech',brk:'B10',cab:'CYKY-J 3×1,5',t:'Regulátory R1 a R2, kazetový fancoil'},
+ {id:'T2',b:'HR',cat:'tech',brk:'B10, vlastní chránič (RCBO)',cab:'CYKY-J 3×2,5',t:'SLP (router, switch, Home Assistant, UPS)'},
+ // ---- plant room and outdoors
  {id:'H2',b:'HR',cat:'tech',brk:'B16/3',cab:'CYKY-J 5×2,5',t:'Tepelné čerpadlo · venkovní jednotka'},
  {id:'H3',b:'HR',cat:'tech',brk:'B16/3, blokuje HDO',cab:'CYKY-J 5×2,5',t:'Záložní ohřev 9 kW'},
  {id:'H4',b:'HR',cat:'tech',brk:'B10',cab:'CYKY-J 3×1,5',t:'Rekuperační jednotka'},
  {id:'H5',b:'HR',cat:'tech',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5 / 3×2,5',t:'Technická místnost · světla, zásuvky, ESP32, cirkulační čerpadlo'},
+ {id:'H6',b:'HR',cat:'tech',brk:'C16 s chráničem',cab:'CYKY-J 3×2,5',t:'Čerpadlo studny · ovládací skříňka a presostat'},
  {id:'V1',b:'HR',cat:'out',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5',t:'Venkovní světla · průjezd'},
  {id:'V2',b:'HR',cat:'out',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5 v zemi',t:'Venkovní světla · příjezdovka, terasa, schody do zahrady'},
  {id:'V3',b:'HR',cat:'out',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Venkovní zásuvky · průjezd a terasa'},
@@ -93,23 +102,29 @@ const CIRCUITS=[
 // Trunks (bundles of cables in conduits). 3D polylines; ground:true are plan polylines on the terrain (outdoor trenches).
 const T=(y,p)=>p.map(([x,z])=>[x,y,z]);
 const TRUNKS=[
- // risers and connectors
- {id:'E2',fl:'g',pts:[[2.81,2.1,11.15],[2.81,2.75,11.15],[2.95,2.75,11.3],[2.95,H.aC,11.3]],t:'stoupačka E2: z RD do podkroví (za zadní stěnou sedací niky, 2 chráničky v instalačním pásu Z2, roh skříně pokoje 2.04)'},
- {id:'gF0',fl:'g',pts:[[2.81,.7,11.2],[2.81,H.gF,11.2]]},
- // ground floor: floor build-up from RD, attic floor build-up for the ceiling
+ // risers and connectors: the cable shaft behind the seat niche (old RD place) down to the floor and E2 up from the hall
+ {id:'E2',fl:'g',pts:[[2.95,H.hub,11.3],[2.95,H.aC,11.3]],t:'stoupačka E2: z kabelové šachty za sedací nikou do podlahy podkroví ke stropním světlům přízemí (2 chráničky v instalačním pásu Z2, roh skříně pokoje 2.04, druhá rezerva)'},
+ {id:'gF0',fl:'g',pts:[[2.81,H.hub,11.2],[2.81,H.gF,11.2]],t:'kabelová šachta za zadní stěnou sedací niky (servisní dvířka), dolů do podlahy'},
+ // E1: from the plant-room tray straight up into the wardrobe of room 2.08, to the attic floor and above the flat ceiling
+ {id:'E1',fl:'a',pts:[[4.68,H.tC,16.58],[4.68,H.tC,18.0],[4.68,H.aF,18.0],[4.68,H.aC,18.0],[4.9,H.aC,17.95]],t:'stoupačka E1: 2× Ø 110 v instalačním poli IP u štítu, ve vestavěné skříni pokoje 2.08'},
+ // ground floor: floor build-up from the cable shaft, attic floor build-up for the ceiling
  {id:'gF',fl:'g',mode:'f',pts:T(H.gF,[[2.81,11.2],[4.0,11.2],[4.0,1.2]])},
  {id:'gF',fl:'g',mode:'f',pts:T(H.gF,[[4.0,9.35],[5.75,9.35]])},
  {id:'gF',fl:'g',mode:'f',pts:T(H.gF,[[4.0,7.05],[1.0,7.05]])},
  {id:'gF',fl:'g',mode:'f',pts:T(H.gF,[[2.81,11.2],[1.45,11.2]])},
  {id:'gC',fl:'g',mode:'c',pts:T(H.gC,[[2.95,11.3],[3.65,11.3],[3.65,.8]])},
  {id:'gC',fl:'g',mode:'c',pts:T(H.gC,[[3.65,9.9],[6.55,9.9]])},
+ // dropped ceilings 2.40: from the cable shaft over the pantry (to the kitchen partition) and over the hall, WC and bathroom
+ {id:'gP',fl:'g',mode:'p',pts:T(H.gP,[[2.81,11.2],[.6,11.2],[.6,10.15]])},
+ {id:'gP',fl:'g',mode:'p',pts:T(H.gP,[[2.81,11.2],[5.6,11.2],[5.6,7.8]])},
  // attic: floor and above the flat ceiling (warm space under the ridge)
  {id:'aF',fl:'a',mode:'f',pts:T(H.aF,[[2.95,11.3],[4.2,11.3]])},
  {id:'aF',fl:'a',mode:'f',pts:T(H.aF,[[4.2,3.8],[4.2,14.7]])},
+ {id:'aF',fl:'a',mode:'f',pts:T(H.aF,[[4.68,18.0],[4.2,18.0],[4.2,14.7]])},
  {id:'aC',fl:'a',mode:'c',pts:T(H.aC,[[2.95,11.3],[4.9,11.3]])},
  {id:'aC',fl:'a',mode:'c',pts:T(H.aC,[[4.9,.9],[4.9,17.95]])},
- // plant room: under the ceiling, from the top of HR
- {id:'tC0',fl:'t',pts:[[3.05,2.24,16.475],[3.05,H.tC,16.58]]},
+ // plant room: trays under the ceiling, from the top of HR
+ {id:'tC0',fl:'t',pts:[[2.75,2.15,16.5],[2.75,H.tC,16.58]]},
  {id:'tC',fl:'t',mode:'c',pts:T(H.tC,[[.6,16.58],[7.7,16.58]])},
  {id:'tC',fl:'t',mode:'c',pts:T(H.tC,[[3.05,16.58],[3.05,18.05]])},
  // outdoor: passage soffit and trenches
@@ -117,7 +132,7 @@ const TRUNKS=[
  {id:'oP',fl:'o',mode:'c',pts:T(H.oP,[[2.15,15.85],[2.15,13.35]])},
  {id:'oP',fl:'o',mode:'c',pts:T(H.oP,[[1.15,15.35],[7.15,15.35]])},
  {id:'oP',fl:'o',mode:'c',pts:T(H.oP,[[1.15,13.35],[7.15,13.35]])},
- {id:'oG0',fl:'o',pts:[[3.05,1.04,16.46],[3.05,.05,16.46],[3.05,.05,15.8]]},
+ {id:'oG0',fl:'o',pts:[[3.05,.95,16.5],[3.05,.05,16.5],[3.05,.05,15.8]]},
  {id:'oG',fl:'o',mode:'g',ground:true,pts:[[3.05,15.8],[-.45,15.8],[-.45,11.95]]},
  {id:'oG',fl:'o',mode:'g',ground:true,pts:[[3.05,15.8],[8.75,15.8],[8.75,6.95],[11.5,6.95]]},
  {id:'oG',fl:'o',mode:'g',ground:true,pts:[[-.45,15.8],[-5.45,15.8],[-5.45,-5.8]]}];
@@ -132,8 +147,8 @@ const DONE=[
 const JUNCTIONS=[
  {id:'Jband',fl:'g',mode:'c',p:[3.65,2.8,1.3],t:'krabice v pásu podhledu u TV'},
  {id:'Jisl',fl:'g',mode:'c',p:[2.525,2.8,7.7],t:'krabice v podhledu nad ostrůvkem'},
- {id:'Jhall',fl:'g',mode:'c',p:[4.45,2.78,10.75],t:'krabice v podhledu předsíně'},
- {id:'Jbath',fl:'g',mode:'c',p:[6.25,2.78,9.15],t:'krabice v podhledu koupelny'},
+ {id:'Jhall',fl:'g',mode:'p',p:[4.45,2.78,10.75],t:'krabice v podhledu předsíně'},
+ {id:'Jbath',fl:'g',mode:'p',p:[6.25,2.78,9.15],t:'krabice v podhledu koupelny'},
  {id:'Jbed',fl:'a',mode:'c',p:[4.75,H.aC,2.4],t:'krabice nad stropem ložnice'}];
 
 // Devices: id, circuit, kind, position, options {n:[nx,nz] facing, t label, j junction, via [[x,z]] waypoints, drop [x,z] where the cable
@@ -181,19 +196,19 @@ D('N1','strip',null,{pts:arc(.27,.95),t:'LED v liště vajíčka, nasvítí lame
 D('N1','strip',null,{pts:[[.95,.3,4.8],[.95,.3,5.8]],t:'LED pod plovoucí komodou'});
 D('N1','strip',null,{pts:[[5.5,.63,8.02],[7.0,.63,8.02]],t:'LED pod umyvadlovou skříňkou'});
 D('N1','strip',null,{pts:[[7.68,.5,10.88],[7.68,.5,11.2]],t:'LED pod závěsným WC'});
-// controls on the ground floor (Cat6 to RD, no route drawn)
-D('ctl','btn',[3.36,1.44,11.35],{n:[1,0],t:'Panel u vchodu: předsíň, chodba, Odchod (vše vypnout, žaluzie), Noc'});
-D('ctl','btn',[4.6,1.44,9.665],{n:[0,-1],t:'Panel u dveří z předsíně: chodba, kuchyň, jídelna'});
+// controls on the ground floor (Cat6 to HR / SLP, no route drawn)
+D('ctl','btn',[3.36,1.44,11.35],{n:[1,0],mode:'p',t:'Panel u vchodu: předsíň, chodba, Odchod (vše vypnout, žaluzie), Noc'});
+D('ctl','btn',[4.6,1.44,9.665],{n:[0,-1],mode:'p',t:'Panel u dveří z předsíně: chodba, kuchyň, jídelna'});
 D('ctl','btn',[7.4,1.44,4.19],{n:[0,-1],t:'Panel v obýváku: bodovky, římsa, mech, scény, žaluzie HS a fixu, terasa'});
-D('ctl','btn',[5.16,1.44,7.72],{n:[-1,0],t:'U schodů: schodiště, chodba v podkroví'});
-D('ctl','btn',[5.16,1.44,8.18],{n:[-1,0],t:'Koupelna 1.05 (u dveří zvenku)'});
-D('ctl','btn',[5.16,1.44,10.72],{n:[-1,0],t:'WC 1.04 (u dveří zvenku)'});
-D('ctl','pir',[4.25,PY,10.65],{t:'Čidlo pohybu · předsíň'});
-D('ctl','pir',[4.55,Y1,7.6],{t:'Čidlo pohybu · chodba a schody'});
-D('ctl','pir',[1.55,Y1,7.75],{t:'Čidlo pohybu · kuchyň'});
-D('ctl','pir',[6.85,PY,9.15],{t:'Čidlo pohybu · koupelna'});
-D('ctl','pir',[7.05,PY,11.05],{t:'Čidlo přítomnosti · WC'});
-D('ctl','pir',[8.6,2.95,4.2],{t:'Čidlo větru pro žaluzie (fasáda u HS)'});
+D('ctl','btn',[5.16,1.44,7.72],{n:[-1,0],mode:'p',t:'U schodů: schodiště, chodba v podkroví'});
+D('ctl','btn',[5.16,1.44,8.18],{n:[-1,0],mode:'p',t:'Koupelna 1.05 (u dveří zvenku)'});
+D('ctl','btn',[5.16,1.44,10.72],{n:[-1,0],mode:'p',t:'WC 1.04 (u dveří zvenku)'});
+D('ctl','pir',[4.25,PY,10.65],{mode:'p',t:'Čidlo pohybu · předsíň'});
+D('ctl','pir',[4.55,Y1,7.6],{mode:'c',t:'Čidlo pohybu · chodba a schody'});
+D('ctl','pir',[1.55,Y1,7.75],{mode:'c',t:'Čidlo pohybu · kuchyň'});
+D('ctl','pir',[6.85,PY,9.15],{mode:'p',t:'Čidlo pohybu · koupelna'});
+D('ctl','pir',[7.05,PY,11.05],{mode:'p',t:'Čidlo přítomnosti · WC'});
+D('ctl','pir',[8.55,2.72,3.65],{mode:'c',j:'Jband',via:[[7.9,1.3],[7.9,3.65]],drop:[8.25,3.65],t:'Čidlo větru pro žaluzie (fasáda u konce HS, Cat6 s kabelem motoru HS chráničkou Ø 25 v patce)'});
 // Z sockets and S appliances, through the floor
 D('Z1','sock2',[2.55,1.15,.31],{n:[0,1],t:'Za televizí (2× + data)'});
 D('Z1','sock2',[1.95,.42,.31],{n:[0,1],t:'V televizním stolku'});
@@ -213,7 +228,7 @@ D('Z4','sock2',[7.2,1.44,7.555],{n:[0,1],t:'U umyvadla v koupelně (IP44, mimo z
 D('S1','appl',[2.45,.75,7.7],{t:'Varná deska 400 V v ostrůvku'});
 D('S2','appl',[2.55,.3,8.2],{t:'Trouba pod varnou deskou'});
 D('S3','appl',[.33,.45,7.75],{n:[1,0],t:'Myčka (vývod ve skříňce dřezu)'});
-D('S4','appl',[.33,2.45,9.5],{n:[1,0],t:'Lednice (vývod nad vestavnou lednicí)'});
+D('S4','appl',[.33,2.45,9.5],{n:[1,0],mode:'p',t:'Lednice (vývod nad vestavnou lednicí, z podhledu komory přes příčku)'});
 D('S4','appl',[2.35,Y0+.3,11.59],{n:[0,-1],t:'Mrazák v komoře'});
 D('S7','appl',[5.34,1.0,9.38],{n:[1,0],t:'Elektrický žebřík v koupelně (přes relé)'});
 // Ž1 ground-floor blinds: motor in the head box outside, cable down the wall
@@ -221,7 +236,7 @@ D('Ž1','motor',[8.6,2.72,1.82],{j:'Jband',via:[[7.9,1.3],[7.9,1.82]],drop:[8.25
 D('Ž1','motor',[6.78,2.72,-.33],{j:'Jband',via:[[6.78,1.3]],drop:[6.78,.05],t:'Žaluzie fixu'});
 D('Ž1','motor',[-.33,1.82,2.9],{drop:[.05,2.9],t:'Žaluzie okna obýváku'});
 D('Ž1','motor',[-.33,1.82,7.7],{drop:[.05,7.7],t:'Žaluzie okna kuchyně'});
-// T1 / T2 next to RD
+// T1 next to the cable shaft behind the seat niche
 D('T1','tech',[2.76,1.3,10.35],{n:[1,0],r:[[2.81,1.3,10.88],[2.81,1.3,10.5],[2.76,1.3,10.35]],t:'Zónový regulátor R1 nad rozdělovačem'});
 
 // ---------------- attic (D1.3 layout)
@@ -294,13 +309,14 @@ for(const z of [4.96,7.58,10.23])D('Ž2','rez',[1.85,5.82,z+.33],{fl:'a',t:'Reze
 D('T1','tech',[4.45,Uc+.12,5.6],{fl:'a',t:'Kazetový fancoil FC'});
 D('T1','tech',[3.65,U0+1.4,10.85],{fl:'a',n:[1,0],t:'Zónový regulátor R2'});
 
-// ---------------- plant room and outdoors (HR)
+// ---------------- plant room and outdoors
 D('H2','tech',[1.92,.9,18.98],{fl:'t',drop:[1.92,18.1],t:'Venkovní jednotka TČ 400 V'});
-D('H3','tech',[2.75,1.3,18.18],{fl:'t',n:[0,-1],t:'Záložní ohřev 9 kW, blokovaný HDO'});
+D('H3','tech',[3.5,1.4,18.18],{fl:'t',n:[0,-1],t:'Záložní ohřev 9 kW, blokovaný HDO'});
 D('H4','tech',[5.53,2.0,17.9],{fl:'t',t:'Rekuperační jednotka'});
 D('H5','tech',[1.7,1.5,18.18],{fl:'t',n:[0,-1],t:'ESP32, cirkulační čerpadlo, teploměry'});
-D('H5','ceil',[2.15,Y1,17.3],{fl:'t',t:'Světlo technické místnosti'});D('H5','ceil',[5.65,Y1,16.9],{fl:'t',t:'Světlo technické místnosti'});
-D('H5','sock',[4.45,1.44,16.56],{fl:'t',n:[0,1],t:'Zásuvka u HR'});D('H5','sock',[7.99,1.0,17.3],{fl:'t',n:[-1,0],t:'Zásuvka u rekuperace'});
+D('H6','tech',[5.325,1.1,18.11],{fl:'t',n:[0,-1],r:[[2.85,1.05,16.48],[2.85,.2,16.48],[2.85,.2,18.17],[5.37,.2,18.17],[5.37,1.0,18.17]],t:'Ovládací skříňka ponorného čerpadla studny nad tlakovou nádobou vpravo od výlevky (kabel z HR chráničkou v podlaze)'});
+D('H5','ceil',[2.15,Y1,16.95],{fl:'t',t:'Světlo technické místnosti'});D('H5','ceil',[5.65,Y1,16.9],{fl:'t',t:'Světlo technické místnosti'});
+D('H5','sock',[4.45,1.44,16.56],{fl:'t',n:[0,1],t:'Zásuvka u HR a SLP'});D('H5','sock',[7.99,1.0,17.3],{fl:'t',n:[-1,0],t:'Zásuvka u rekuperace'});
 D('ctl','btn',[5.8,1.44,16.56],{fl:'t',n:[0,1],t:'Vypínač u dveří technické místnosti'});
 for(const x of [1.15,3.15,5.15,7.15])for(const z of [13.0,15.0])D('V1','spot',[x,2.86,z],{fl:'o',t:'Bodovka v podhledu průjezdu'});
 for(const [x,z] of [[-.45,11.95],[8.75,11.95],[-.45,16.05],[8.75,16.05]])D('V1','up',[x,-.1,z],{fl:'o',t:'Zemní světlo, nasvítí dřevo na nároží'});
@@ -322,15 +338,28 @@ D('done','re',[-18.5,.6,-6.35],{fl:'o',t:'Elektroměrový pilíř v severním ro
 
 // New penetrations for the panel drawing P-01 (all trades), [z, x] like schema.js PEN.
 const PEN=[
- {id:'E1',who:'ele',at:[18.0,4.6],d:.11,t:'elektro HR → podkroví (napáječ RD, rezerva) v dobetonávce u štítu'},
- {id:'E2',who:'ele',at:[11.3,2.95],d:.11,t:'elektro RD → podkroví, chránička Ø 110 v pásu Z2 nad RD'},{id:'E2',who:'ele',at:[11.3,3.11],d:.11,t:'elektro RD → podkroví, druhá chránička Ø 110'}];
+ {id:'E1',who:'ele',at:[18.0,4.6],d:.11,t:'elektro HR → podkroví, chránička Ø 110 v instalačním poli IP u štítu (silové kabely podkroví)'},
+ {id:'E1',who:'ele',at:[18.0,4.76],d:.11,t:'elektro HR → podkroví, druhá chránička Ø 110 (Cat6 a rezerva)'},
+ {id:'E2',who:'ele',at:[11.3,2.95],d:.11,t:'elektro předsíň → podlaha podkroví, chránička Ø 110 v pásu Z2 nad kabelovou šachtou'},{id:'E2',who:'ele',at:[11.3,3.11],d:.11,t:'elektro předsíň → podkroví, druhá chránička Ø 110 (rezerva)'}];
+
+// Sleeves through the walls to the passage (not through the ceiling): E3, a row of 7× Ø 63 cast across the lower ring beam, centre +2.79
+// between its top and bottom bars (Ø 110 would not fit between them), 88 mm apart so a stirrup fits between two. House wall D over the middle
+// of the pantry window O4 (x 1.15–2.15, lightly loaded part of the ring beam, low shear in mid-span), plant-room wall E straight opposite (no
+// opening under it). Never over the entrance D1: there the ring beam carries the passage ceiling and two R3 posts. z: masonry + EPS 200.
+const E3X=Array.from({length:7},(_,i)=>1.65+(i-3)*.088);
+const WALLPEN=[
+ {id:'E3',wall:'D',xs:E3X,y:H.E3,d:.063,z:[11.6,12.1],t:'dům: věnec nad oknem komory O4, do komory nad podhled'},
+ {id:'E3',wall:'E',xs:E3X,y:H.E3,d:.063,z:[15.9,16.4],t:'technická místnost: věnec naproti, ke žlabu pod stropem'}];
 
 // ---------------- routing
 const byId=id=>CIRCUITS.find(c=>c.id===id);
 const catOf=d=>d.c==='ctl'?'ctl':d.c==='done'?'done':(byId(d.c)||{}).cat||'tech';
 const floorOf=d=>d.fl||'g';
 const modeOf=d=>{if(d.mode)return d.mode;const c=catOf(d);if(floorOf(d)==='o')return d.k==='spot'?'c':'g';
- return c==='light'||c==='blind'||(c==='tech'&&floorOf(d)!=='t')||d.k==='rez'?'c':floorOf(d)==='t'?'c':'f';};
+ const m=c==='light'||c==='blind'||(c==='tech'&&floorOf(d)!=='t')||d.k==='rez'?'c':floorOf(d)==='t'?'c':'f';
+ // ground floor "from above" in a room with the dropped ceiling 2.40 means its void, not a hole through the panel
+ if(m==='c'&&floorOf(d)==='g'){const p=d.p||d.pts[0];if(inPodhled(p[0],p[2]))return 'p';}
+ return m;};
 const anchor=d=>d.p||d.pts[0];
 // Nearest point on the trunks of a floor and mode (plan distance), with the segment direction.
 function nearest(fl,mode,q){let best=null;
@@ -351,7 +380,11 @@ function route(d){if(d.r)return {pts:d.r};const fl=floorOf(d),mode=modeOf(d),p=a
  const pts=plan.map(([x,z])=>[x,y,z]);pts.push([target[0],p[1],target[1]]);if(d.drop)pts.push([p[0],p[1],p[2]]);return {pts:dedupe(pts)};}
 // Junction feeds: trunk → junction.
 function junctionRoute(J){const n=nearest(J.fl,J.mode,[J.p[0],J.p[2]]);const plan=ell(n.p,[J.p[0],J.p[2]],n.alongX);return dedupe([...plan.map(([x,z])=>[x,n.y,z]),J.p]);}
-const FEED=[[3.05,2.24,16.475],[3.05,2.84,16.52],[4.65,2.84,16.52],[4.65,2.84,18.02],[4.65,H.aC+.06,18.02],[4.97,H.aC+.06,18.02],[4.97,H.aC+.06,11.3],[3.17,H.aC+.06,11.3],[3.17,2.84,11.3],[2.85,2.84,11.3],[2.85,2.1,11.3]];
+// Links from HR to the floors (cable bundles drawn black): g through E3 across the passage and over the pantry ceiling to the cable shaft
+// behind the seat niche, a up E1. Their last point is where the floor's cables leave the bundle (cable lengths add the rest per device).
+const LINKS={
+ g:[[2.75,2.15,16.5],[2.75,H.tC,16.58],[1.65,H.tC,16.58],[1.65,H.E3,16.4],[1.65,H.E3,11.6],[1.65,H.hub,11.3],[2.81,H.hub,11.3]],
+ a:[[2.75,2.15,16.5],[2.75,H.tC,16.58],[4.68,H.tC,16.58],[4.68,H.tC,18.0],[4.68,H.aF,18.0]]};
 const hex=h=>h.match(/\w\w/g).map(v=>parseInt(v,16)/255);
-window.Elektro={H,CAT,BOARDS,CIRCUITS,TRUNKS,DONE,JUNCTIONS,DEVICES,PEN,FEED,circuit:byId,catOf,floorOf,modeOf,route,junctionRoute,color:d=>CAT[catOf(d)].c,rgb:k=>hex(CAT[k].c),hex};
+window.Elektro={H,CAT,BOARDS,CIRCUITS,TRUNKS,DONE,JUNCTIONS,DEVICES,PEN,WALLPEN,LINKS,circuit:byId,catOf,floorOf,modeOf,route,junctionRoute,color:d=>CAT[catOf(d)].c,rgb:k=>hex(CAT[k].c),hex};
 })();

@@ -50,7 +50,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 
   <div class="notice"><strong>Co rozhodnout teď, dokud se neobjednaly stropní panely a komín:</strong>
     <ol>
-      <li><strong>Prostupy P1–P3 do výrobního výkresu panelů</strong> (výkres P-01 níže): P1 v dobetonávce u štítu technické místnosti společně s prostupem topení C, P2 2× Ø 110 v obýváku, P3 Ø 140 v předsíni vedle stoupačky topení B v instalačním pásu Z2 u zadní stěny a P9 Ø 140 ve stropě kuchyně u dveří do předsíně. Samostatné otvory navíc má rekuperace v obýváku (P2, dva vývrty vedle sebe) a v kuchyni (P9). Otvory v panelech udělá výrobce, chráničky v dobetonávce a v pásu Z2 se osadí před betonáží. Na stavbě se do předpjatých panelů nevrtá.</li>
+      <li><strong>Prostupy P1–P3 do výrobního výkresu panelů</strong> (výkres P-01 níže): P1 v instalačním poli IP u štítu technické místnosti společně s prostupem topení C, P2 2× Ø 110 v obýváku, P3 Ø 140 v předsíni vedle stoupačky topení B v instalačním pásu Z2 u zadní stěny a P9 Ø 140 ve stropě kuchyně u dveří do předsíně. Samostatné otvory navíc má rekuperace v obýváku (P2, dva vývrty vedle sebe) a v kuchyni (P9). Otvory v panelech udělá výrobce, chráničky v poli IP a v pásu Z2 se osadí před betonáží. Na stavbě se do předpjatých panelů nevrtá.</li>
       <li><strong>Komín se vzduchovou šachtou</strong> pro spalovací vzduch krbu, nebo chránička Ø 160 v první řadě zdiva předního štítu. Krb bez vlastního přívodu vzduchu s rekuperací nejde dohromady.</li>
       <li><strong>Rozvody nad stropem zasypat izolací.</strong> Střecha se zateplí ve sklonu jen po rovný strop a nad ním zůstane studená půda, protože ocelová hřebenová vaznice prochází štíty a v teple by u nich kondenzovala. Potrubí proto leží co nejníž, přímo na kleštinách, a izolace stropu ho musí krýt aspoň 200 mm. Prakticky je to asi 600 mm foukané izolace po sednutí, nebo 400 mm v rolích a nad trasami další vrstva. Napsat do zadání zateplení.</li>
       <li><strong>Do ZTI</strong> odbočku odpadu se sifonem pro kondenzát v technické místnosti, <strong>do elektra</strong> samostatný okruh a Cat6 pro jednotku.</li>
@@ -149,7 +149,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 
   <section class="card">
     <h2>Technická místnost · detail</h2>
-    <p class="desc">Tady se potkává rekuperace s topením. Okna ve štítu mají nadpraží ve výšce 2,20 m a strop je ve 2,66 m. Veškeré potrubí proto vede v pásu 46 cm nad okny: přívod a odvod k prostupu P1, nad nimi výfuk na bok a sání podél štítu k rohu u terasy. Obě boční stěny nesou stropní panely na věnci, proto sání i výfuk těsně před svou stěnou klesnou a projdou zdí pod věncem. Topení jde ze strany příjezdu do prostupu C ve stejné dobetonávce.</p>
+    <p class="desc">Tady se potkává rekuperace s topením. Okna ve štítu mají nadpraží ve výšce 2,20 m a strop je ve 2,66 m. Veškeré potrubí proto vede v pásu 46 cm nad okny: přívod a odvod k prostupu P1, nad nimi výfuk na bok a sání podél štítu k rohu u terasy. Obě boční stěny nesou stropní panely na věnci, proto sání i výfuk těsně před svou stěnou klesnou a projdou zdí pod věncem. Topení jde ze strany příjezdu do prostupu C ve stejném instalačním poli IP.</p>
     <div class="wrap"><svg id="plant" viewBox="0 0 1120 980" role="img" aria-label="Štít a půdorys technické místnosti s rekuperací a topením"></svg></div>
   </section>
 
@@ -229,7 +229,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
       <thead><tr><th>#</th><th>Co</th><th>Odkud → kam</th><th>Kabel</th><th>Poznámka</th></tr></thead>
       <tbody>
         <tr><td>1</td><td><strong>Napájení jednotky</strong></td><td>rozvaděč → technická místnost</td><td>CYKY-J 3×1,5, jistič B10</td><td>Samostatný okruh, předehřev ~1 kW. Zásuvka nebo pevné připojení podle výrobce.</td></tr>
-        <tr><td>2</td><td><strong>Jednotka → HA</strong></td><td>technická místnost → SLP v předsíni</td><td>Cat6 (Modbus TCP) nebo J-Y(St)Y 2×2×0,8 (RS-485)</td><td>Stejnou trasou jako data TČ (topení, kabel č. 6): přes půdu a stoupačkou B, nebo výkopem.</td></tr>
+        <tr><td>2</td><td><strong>Jednotka → HA</strong></td><td>technická místnost → SLP vedle rozvaděče</td><td>Cat6 (Modbus TCP) nebo J-Y(St)Y 2×2×0,8 (RS-485)</td><td>SLP je od 9. 12. 2026 ve stejné místnosti, jen pár metrů žlabem pod stropem.</td></tr>
         <tr><td>3</td><td><strong>CO₂</strong> v obýváku, ložnici a dětských pokojích</td><td>krabice čidel topení</td><td>beze změny (Cat6 z topení)</td><td>Do ESPHome modulů termostatů přidat čidlo CO₂ (např. SCD41). Žádné další kabely.</td></tr>
         <tr><td>4</td><td><strong>Vlhkost koupelen</strong></td><td>krabice čidel topení v koupelnách</td><td>beze změny</td><td>Krabice jsou v seznamu kabelů topení i v koupelnách bez zóny. Jednotka má navíc vlastní čidlo v odvodu.</td></tr>
         <tr><td>5</td><td><strong>Tlakový hlídač krbu</strong></td><td>u krbu → vstup jednotky</td><td>volný pár v Cat6 přes SLP, nebo J-Y(St)Y 2×2×0,8</td><td>Hadička k venkovní stěně. Kontakt rozpíná při podtlaku a vypne jednotku i bez HA.</td></tr>
@@ -237,7 +237,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <tr><td>7</td><td><strong>Digestoř</strong></td><td>okruh digestoře v rozvaděči</td><td>měřicí modul na DIN liště</td><td>Odběr = vaření = boost kuchyně.</td></tr>
         <tr><td>8</td><td><strong>Tlačítko boost</strong> (volitelně)</td><td>koupelny</td><td>bezdrátové (Zigbee)</td><td>Bez kabelu, přes HA.</td></tr>
         <tr><td>9</td><td><strong>Čidlo přítomnosti WC</strong></td><td>WC 1.04, ve variantě D1.3 i WC 2.06</td><td>bezdrátové (Zigbee), na baterie</td><td>Spouští boost po použití WC. Bez kabelu, přes HA.</td></tr>
-        <tr><td>10</td><td><strong>Klapka WC</strong> (rezerva)</td><td>sběrná komora SK nad vestavěnou skříní → SLP v předsíni</td><td>Cat6 (24 V a ovládání z modulu ESPHome)</td><td>Jen kabel a místo na motorovou klapku Ø 90 na trubce WC. Klapka se dá doplnit kdykoli později. Ve variantě D1.3 totéž u RO nad chodbou pro WC 2.06.</td></tr>
+        <tr><td>10</td><td><strong>Klapka WC</strong> (rezerva)</td><td>sběrná komora SK nad vestavěnou skříní → SLP v technické místnosti (šachtou za sedací nikou a E3)</td><td>Cat6 (24 V a ovládání z modulu ESPHome)</td><td>Jen kabel a místo na motorovou klapku Ø 90 na trubce WC. Klapka se dá doplnit kdykoli později. Ve variantě D1.3 totéž u RO nad chodbou pro WC 2.06.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -249,7 +249,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><table class="tbl">
       <thead><tr><th>#</th><th>Kde</th><th>Co</th><th>Rozměr</th><th>Kdy a jak</th></tr></thead>
       <tbody>
-        <tr><td><strong>P1 + C</strong></td><td>strop technické místnosti u štítu, v pilíři mezi okny podkroví: osy 0,2 m od líce štítu a 3,57 a 3,93 m (P1) a 3,20 m (C topení) od líce stěny na straně příjezdu</td><td>hlavní přívod a odvod (V1), topení 2× 32, voda a data (C)</td><td>2× Ø 230 + Ø 200, nebo otvor asi 1,05 × 0,35 m</td><td>Nejlépe monolitická dobetonávka u štítu (vyrovná šířku panelů) se třemi vloženými trubkami, jinak výřez z výroby. Prostup topení C se sem přesouvá od průjezdu, takže v technické místnosti je jen jedno místo.</td></tr>
+        <tr><td><strong>P1 + C</strong></td><td>strop technické místnosti u štítu, v pilíři mezi okny podkroví: osy 0,2 m od líce štítu a 3,57 a 3,93 m (P1) a 3,20 m (C topení) od líce stěny na straně příjezdu</td><td>hlavní přívod a odvod (V1), topení 2× 32, voda a data (C)</td><td>2× Ø 230 + Ø 200, nebo otvor asi 1,05 × 0,35 m</td><td>Instalační pole IP z betonu na stavbě mezi krátkými panely technické místnosti (1 690 × 1 800 mm) se vloženými trubkami. Prostup topení C se sem přesouvá od průjezdu, takže v technické místnosti je jen jedno místo.</td></tr>
         <tr><td><strong>P2</strong></td><td>strop obýváku, osy 3,7 m od líce stěny na straně kuchyně a 0,9 a 1,1 m od líce předního štítu</td><td>přívod obýváku 2× Ø 90 (V2)</td><td>2× Ø 110</td><td>Vývrty v osách sousedních dutin uprostřed rozpětí, podle výkresu výrobce.</td></tr>
         <tr><td><strong>P3 + B</strong></td><td>strop předsíně ve skříňce nad sedací nikou, instalační pás Z2: osy 0,60 m od líce vstupní stěny, 2,95 m (P3) a 2,76 m (B topení) od líce stěny na straně příjezdu</td><td>odvod přízemí Ø 125 (V3) a stoupačka topení R2 → R1 s chráničkami (B)</td><td>Ø 140 + Ø 160</td><td>Dvě chráničky v betonu pásu Z2, osadí se před betonáží. Nahoře vedou obě trasy v rohu <span data-v="compact">vestavěné skříně dětského pokoje 1</span><span data-v="d13">pokoje 2.04 u chodby</span>.</td></tr>
         <tr><td><strong>P4</strong></td><td>bok technické místnosti na straně terasy (jih), 0,3 m od líce štítu, osa ~2,25 m nad podlahou, celý vrt pod věncem</td><td>sání</td><td>Ø 230–250</td><td>Jádrový vrt po vyzdění, před zateplením. Manžeta na vzduchotěsnou vrstvu, hlavice na fasádu. Stěna nese stropní panely, vrt těsně pod věncem ukázat statikovi.</td></tr>
@@ -267,7 +267,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Postup</h2>
     <ol class="steps">
       <li><strong>Teď (podzim 2026):</strong> rozhodnout body z rámečku nahoře, vybrat typ jednotky (rozměry, hrdla, rozměry filtrů) a předat požadavky elektrikáři a do ZTI.</li>
-      <li><strong>Před objednáním stropních panelů:</strong> P2 a P9 do výrobního výkresu spolu s prostupy topení a kanalizace (výkres P-01). P1 v dobetonávce u štítu technické místnosti a P3 v instalačním pásu Z2 u zadní stěny, chráničky před betonáží.</li>
+      <li><strong>Před objednáním stropních panelů:</strong> P2 a P9 do výrobního výkresu spolu s prostupy topení a kanalizace (výkres P-01). P1 v instalačním poli IP u štítu technické místnosti a P3 v instalačním pásu Z2 u zadní stěny, chráničky před betonáží.</li>
       <li><strong>Hrubá stavba:</strong> případně chránička P7 v první řadě zdiva. Vrty P4 a P5 (osa ~2,25 m nad podlahou, celý vrt pod věncem) udělat po vyzdění a před zateplením, vložit chráničky s manžetami. Vrty P6 v příčkách.</li>
       <li><strong>Krov, střecha a strop:</strong> vata ve sklonu po rovný strop, parozábrana na šikminách a pod roštem rovného stropu, napojená na štíty, nadezdívky a komín. Zateplený vzduchotěsný poklop do půdy. Lávka na stojkách nad úrovní izolace od poklopu k rozdělovačům.<span data-v="compact"> Zateplená příčka PP10 k půdě, parozábrana stropu napojená na ni.</span></li>
       <li><strong>Rozvody v podkroví (po parozábraně stropu, před SDK a před izolací stropu):</strong> hlavní rozvody na kleštinách, odbočka T2 s klapkou IRIS, rozdělovače, trubky Ø 90 (i obě do obýváku), boxy ventilů zavěšené na rošt, hrdla a kastlíky napojené manžetami na parozábranu. Kastlíky V2 a V3<span data-v="d13"> a V1</span>: nejdřív potrubí, pak SDK. Konce trubek hned zaslepit.<span data-v="compact"> Na půdě obalit hlavní rozvody 100 mm vaty s parotěsnou fólií.</span> Izolaci stropu foukat až po kontrole spojů.</li>
@@ -335,7 +335,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <tr><td>Ventily v podkroví</td><td>model: odvod koupelny dětí / prádelny 2.05 u chodby, přívod 2.04 u chodby</td><td>posunuté od chodby (nad sprchu, do pokoje)</td><td>Nad chodbou leží rozdělovače a poklop do půdy.</td></tr>
         <tr><td>Šachta odvodu přízemí (V3)</td><td>první verze: v rohu koupelny 1.05 u schodiště</td><td>v předsíni vedle stoupačky topení B, sběrná komora nad vestavěnou skříní</td><td>Kratší trasy z kuchyně a komory, revize z vestavěné skříně a v podkroví jedna společná šachta s topením.</td></tr>
         <tr><td>Prostup hlavních rozvodů (P1)</td><td>model: svisle nad jednotkou</td><td>v pilíři mezi okny podkroví, rozvody v technické místnosti nad okny</td><td>Nad jednotkou je ve variantě D1.3 okno pokoje 2.08.</td></tr>
-        <tr><td>Prostup topení z technické místnosti (C)</td><td>topení: u stěny k průjezdu</td><td>v dobetonávce u štítu spolu s P1</td><td>Jedno místo místo dvou. Topení jde od TČ podél štítu stejně krátce.</td></tr>
+        <tr><td>Prostup topení z technické místnosti (C)</td><td>topení: u stěny k průjezdu</td><td>v instalačním poli IP u štítu spolu s P1</td><td>Jedno místo místo dvou. Topení jde od TČ podél štítu stejně krátce.</td></tr>
         <tr><td>Ventilátory v koupelnách a WC (elektro)</td><td>odsávací ventilátory, vývody VZT v půdorysu 2NP</td><td>odpadají</td><td>Odvod zajistí rekuperace. Vývody VZT elektrikáři zrušit.</td></tr>
         <tr><td>Odvod WC</td><td>první verze: 20 m³/h</td><td>30 m³/h trvale, ložnice 70 místo 60; ve variantě D1.3 prádelna 20 a koupelna 2.07 25</td><td>ČSN EN 15665/Z1 chce pro WC aspoň 25 m³/h. Boost celého domu by WC přidal málo, proto vyšší trvalý odvod.</td></tr>
         <tr><td>Přívod obýváku</td><td>první verze: odbočka Ø 125 s klapkou IRIS a tlumičem, dvě štěrbiny s plénem, u HS přes klimatizaci</td><td>dvě trubky Ø 90 z rozdělovače RP, každá do vlastní štěrbiny 1,0 m s boxem, 2 × 50 m³/h</td><td>Jednodušší a levnější, obývák je zapojený jako ostatní pokoje. Víc než 50 m³/h na trubku Ø 90 nedávat, proto má obývák 100 a zbytek přívodu dostala ložnice.</td></tr>
@@ -519,7 +519,7 @@ function drawIso(){const s=$('iso'),cmp=ATTIC==='compact',av=A_VALVES[ATTIC];
  I.mark([5.25,1.6,17.64],-46,34,1,A.ink,'<strong>Jednotka</strong> na štítu technické místnosti (entalpický výměník, předehřev, filtry), kondenzát do podlahové vpusti.');
  I.mark([8.7,2.25,17.9],-38,10,2,C.oda,`<strong>Sání P4</strong> bokem na jižní stranu u rohu se štítem, pod věncem, asi ${f1(Math.hypot(ODA[0]-17.1,ODA[1]+.33))} m od výfuku.`);
  I.mark([-.4,2.25,17.1],26,-22,3,C.eha,'<strong>Výfuk P5</strong> bokem na stranu příjezdu, vede pod stropem nad přívodem a odvodem a u stěny klesne pod věnec.');
- I.mark([4.05,2.6,18.02],38,-6,4,C.sup,'<strong>Prostup P1</strong> ve stropě technické místnosti mezi okny podkroví, v jedné dobetonávce s prostupem topení C.');
+ I.mark([4.05,2.6,18.02],38,-6,4,C.sup,'<strong>Prostup P1</strong> ve stropě technické místnosti mezi okny podkroví, v instalačním poli IP spolu s prostupem topení C.');
  I.mark(cmp?[3.65,6.0,15.5]:[4.05,4.4,18.02],cmp?0:36,cmp?-36:-4,5,C.sup,cmp?'<strong>Studená neobytná půda:</strong> Ø 180 zavěšené pod kleštinami, obalené 100 mm vaty s parotěsnou fólií, nad příčkou PP10 dál do izolace stropu.':'<strong>Kastlík V1</strong> v pokoji 2.08 u štítu mezi okny, asi 70 × 35 cm, ideálně ve vestavěné skříni.');
  I.mark([3.3,6.0,12.5],-14,-38,6,C.sup,'<strong>Hlavní přívod a odvod Ø 180</strong> na kleštinách, zasypané asi 600 mm izolace stropu (nad ní je studená půda), přívod na straně kuchyně, odvod na straně terasy.');
  I.mark([3.3,6.15,8.3],-6,-42,7,C.sup,'<strong>Rozdělovače RP a RO</strong> u zatepleného poklopu ve stropě chodby, z nich vede ke každému ventilu vlastní trubka Ø 90.');
@@ -665,7 +665,7 @@ function drawGround(){const flow=MODE.ground==='flow',op=flow?.28:1,O={'stroke-o
  for(const v of G_VALVES){valve(g,v);if(v.up)g.text(v.at[0]+.3,v.at[1]+.4,'↑ P9 k V3',{'font-size':9.5,'font-weight':700,fill:C.ext,'text-anchor':'start'});}
  // plant room
  g.line([[19.0,1.71],[17.2,1.71],[17.2,3.43],[17.95,3.43]],A.hs,2.2,{'stroke-opacity':.55});g.line([[19.0,1.89],[17.36,1.89],[17.36,3.57],[17.95,3.57]],A.hr,2.2,{'stroke-opacity':.55});
- g.rect(3.35,4.45,17.85,18.2,{fill:'#f6e2c7',stroke:'#c79a5a','stroke-dasharray':'4 3'});
+ g.rect(3.305,4.995,16.4,18.2,{fill:'#f6e2c7','fill-opacity':.45,stroke:'#c79a5a','stroke-dasharray':'4 3'});
  g.rect(5.1,5.85,17.64,18.2,{fill:'#263a30',rx:2});
  g.duct(TECHR.eha,C.eha,6,O);g.duct(TECHR.oda,C.oda,6,O);g.duct(TECHR.ext,C.ext,6,O);g.duct(TECHR.sup,C.sup,6,O);g.duct(TECHR.tsup,C.sup,2.4,O);g.duct(TECHR.text,C.ext,2.4,O);
  g.rect(8.51,8.68,17.78,18.02,{fill:C.oda,rx:3});g.rect(-.45,-.21,16.98,17.22,{fill:C.eha,rx:3});
@@ -680,7 +680,7 @@ function drawGround(){const flow=MODE.ground==='flow',op=flow?.28:1,O={'stroke-o
  Dum.roomTags(g,'g',{over:{'1.02':[16.95,7.1],'1.03':[10.9,4.55],'1.04':[11.2,6.55]},stack:['1.02']});
  Dum.finish(g,[...LEG_BASE,{k:'sq',c:C.ext,t:'nástěnný ventil (kuchyň)'},{k:'line',c:C.oda,w:6,t:'sání (venkovní vzduch)'},{k:'line',c:C.eha,w:6,t:'výfuk (odpadní vzduch)'},
   {k:'fill',c:C.dropEdge,f:C.drop,t:'snížený podhled +2,40 m'},{k:'fill',c:C.ext,f:'#f8dcc2',t:'sběrná komora SK'},{k:'riser',c:A.hs,s:'B',t:'topení: stoupačka B, prostup C'},
-  {k:'fill',c:'#c79a5a',f:'#f6e2c7',t:'dobetonávka P1 + C'},{k:'arrow',c:C.air,t:'proudění vzduchu (přepínač)'}],{title:'Přízemí · rekuperace',sub:'rozvody v podhledech a v technické místnosti',code:'V-01'});}
+  {k:'fill',c:'#c79a5a',f:'#f6e2c7',t:'instalační pole IP (P1 + C)'},{k:'arrow',c:C.air,t:'proudění vzduchu (přepínač)'}],{title:'Přízemí · rekuperace',sub:'rozvody v podhledech a v technické místnosti',code:'V-01'});}
 
 // ---------- attic plan ----------
 function drawAttic(){const flow=MODE.attic==='flow',op=flow?.28:1,O={'stroke-opacity':op},cmp=ATTIC==='compact',av=A_VALVES[ATTIC];
