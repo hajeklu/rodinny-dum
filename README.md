@@ -16,6 +16,8 @@ Interaktivní 3D studie bez garáže. Zachovává dohodnutou stranově převrác
 <tr><td width="50%"><a href="https://hajeklu.github.io/rodinny-dum/"><img src="screenshots/model-vecer.webp" alt="Večer: rozsvícená okna, terasa a průjezd"></a><br><sub>Večer: rozsvícená okna, terasa a průjezd</sub></td><td width="50%"><a href="https://hajeklu.github.io/rodinny-dum/"><img src="screenshots/model-stropni-panely.webp" alt="Stropní panely Spiroll podle kladečského plánu S-01"></a><br><sub>Stropní panely Spiroll podle kladečského plánu S-01</sub></td></tr>
 </table>
 
+Vykreslování je od 12. 12. 2026 úspornější, aby se model dal plynule otáčet i na starších počítačích: díly se stejným vzhledem se kreslí najednou (asi 1 600 volání grafiky na snímek místo 7 600), při otáčení a přibližování se na Retina displeji kreslí v poloviční ostrosti a po puštění myši zase ostře a okolí (`teren/okoli.js`) se načítá až po vykreslení domu, takže dům se ukáže dřív.
+
 ## Výkresy a podklady
 
 Výkresy se kreslí v prohlížeči ze stejných dat jako model (`schema.js`, `elektro.js`), takže změna v datech se projeví v modelu i ve výkresech zároveň. Stránky se tisknou rovnou z prohlížeče na A3 nebo A4, PDF půdorysu 1NP a stropních panelů jsou i v repozitáři.
