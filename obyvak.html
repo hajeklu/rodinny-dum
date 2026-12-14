@@ -325,14 +325,23 @@ const BOX={x0:-36,x1:44,z0:-36,z1:52};   // what is kept around the house (garde
 function keep(p){
  if(!p.vertices||p.vertices.length<3||!p.faces||!p.faces.length)return false;
  const n=p.name,g=p.group;if(REPLACED.test(n))return false;
- if(n==='Floor_tile_joint')return false;   // the tile texture draws the joints (2 mm, on the same grid); thin boxes on the floor only flickerif(n==='Sky'||n==='Far_terrain'||n==='Road'||g==='upperint'||g==='upperglass')return false;
+ if(n==='Floor_tile_joint')return false;   // the tile texture draws the joints (2 mm, on the same grid); thin boxes on the floor only flicker
+ if(n==='Sky'||n==='Far_terrain'||n==='Road'||g==='upperint'||g==='upperglass')return false;
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(const v of p.vertices){if(v[0]<x0)x0=v[0];if(v[0]>x1)x1=v[0];if(v[2]<z0)z0=v[2];if(v[2]>z1)z1=v[2];if(v[1]<y0)y0=v[1];}
  if(n!=='Terrain'&&(x1-x0>120||z1-z0>120))return false;
  if(x1<BOX.x0||x0>BOX.x1||z1<BOX.z0||z0>BOX.z1)return false;
  // Inside the house only the ground floor and the slab over it (the attic rooms are left out).
  if(x0>-.6&&x1<8.9&&z0>-.6&&z1<19.2&&y0>3.45&&g!=='roof')return false;
  return true;}
+// The studio puts the toe-kick LED of the run and the island 2 mm off the cabinet face. Here the plinth is set back (KIT.toeBack), so the
+// strip moves back onto it instead of lying on the floor in front of the plinth.
+function seatToeLeds(parts){const boxes=[bboxOf(parts,/^Kitchen_run$/),bboxOf(parts,/^Kitchen_island$/)].filter(Boolean),TB=KIT.toeBack;
+ for(const p of parts){if(p.name!=='Amber_line')continue;const l=bboxOf([p],/^Amber_line$/);
+  for(const b of boxes){if(l.y1>b.y0+KIT.plinth||l.z0<b.z0-.01||l.z1>b.z1+.01)continue;
+   const d=l.x1<=b.x0&&b.x0-l.x1<.01?TB:l.x0>=b.x1&&l.x0-b.x1<.01?-TB:0;
+   if(d){p.vertices=p.vertices.map(([x,y,z])=>[x+d,y,z]);break;}}}}
 function buildScene(parts,scene){
+ seatToeLeds(parts);
  const buckets=new Map(),R=rng(5);
  for(let i=0;i<parts.length;i++){const p=parts[i];if(!keep(p))continue;const cl=classify(p,i);
   let bk=buckets.get(cl.key);if(!bk){bk={mat:cl.mat,cast:cl.cast,pos:[],nor:[],uv:[],key:cl.key};buckets.set(cl.key,bk);}
@@ -490,7 +499,7 @@ function buildFireplace(b,c,k){
 // ------------------------------------------------------------------------------------------------------------------------------
 const KIT={
  frontCol:[.21,.196,.188],frontRough:.8,  // Egger U961 PM Graphite Grey (PerfectSense Premium Matt, NCS S 7500-N; Egger's decor colour 54/50/48), 19 mm, Blum TIP-ON 2.5 mm joints
- plinth:.1,                                // toe kick, set back 50 mm
+ plinth:.1,toeBack:.05,                    // toe kick 100 mm high, set back 50 mm
  sink:{W:.615,D:.51,bw:.545,bd:.4,depth:.22,rimF:.04,r:.03,col:[.18,.177,.18]},   // BLANCO PLEON 6 Silgranit antracit (46/45/46 in BLANCO's image): outer W along the run (z) × D (x), bowl
  hob:{W:.592,D:.522,t:.005},               // Bosch PIF631HB1E, 592 × 522, bevelled front edge
  hood:{W:1.0,D:.5},                        // Airforce Silhouette FL Easy Up 100 Flat, white, 100 × 50 × 19 cm, flush in the island canopy
@@ -605,7 +614,7 @@ function buildKitchen(parts,G){
   for(const h of rows){const yy=y+(y1-y0)*h/tot;at(RB(dir<0?fx:fx-ft,dir<0?fx+ft:fx,y+gp/2,yy-gp/2,z0+gp/2,z1-gp/2),front);y=yy;}}};
  // Base run under the window: two drawer units, sink cabinet, dishwasher on its right (toward the fridge), drawers.
  const sc=(sk.z0+sk.z1)/2,S=KIT.sink,sx=top.x0+.07+S.D/2;
- at(WB(run.x0+ft,run.x1,FY+PH,CT,run.z0,run.z1),body);at(WB(run.x0+.05,run.x0+.068,FY,FY+PH,run.z0,run.z1),toe);
+ at(WB(run.x0+ft,run.x1,FY+PH,CT,run.z0,run.z1),body);at(WB(run.x0+KIT.toeBack,run.x0+KIT.toeBack+.018,FY,FY+PH,run.z0,run.z1),toe);
  facade(run.x0,-1,[[run.z0,run.z0+.6,D3],[run.z0+.6,sc-.3,D3],[sc-.3,sc+.3,[1]],[sc+.3,sc+.9,[1]],[sc+.9,run.z1,D3]],FY+PH,CT);
  // Worktop in four pieces round the sink cut-out (grain along the run, continuous across the pieces).
  const ox0=sx-S.D/2,ox1=sx+S.D/2,oz0=sc-S.W/2,oz1=sc+S.W/2,cx0=ox0+.01,cx1=ox1-.01,cz0=oz0+.01,cz1=oz1-.01;   // cut-out 595 × 490
@@ -624,14 +633,14 @@ function buildKitchen(parts,G){
  A.fronts=up?V(up.x0-.004,(up.y0+up.y1)/2,(up.z0+up.z1)/2-.6):V(run.x0-.004,FY+PH+.36,run.z0+.3);A.dishwasher=V(run.x0-.004,FY+PH+.42,sc+.6);
  // Tall column with the integrated fridge-freezer, 60 cm, filler to the pantry wall.
  const fz0=col.z0,fz1=fz0+.6,wall=fill?fill.z1:fz1+.07,rows=[...KIT.colRows];rows.push(col.y1-FY-PH-rows.reduce((s,h)=>s+h,0));
- at(WB(run.x0+ft,run.x1,FY+PH,col.y1,fz0,fz1),body);at(WB(run.x0+.05,run.x0+.068,FY,FY+PH,fz0,wall),toe);facade(run.x0,-1,[[fz0,fz1,rows]],FY+PH,col.y1);A.fridge=V(run.x0-.004,FY+PH+1.15,(fz0+fz1)/2);
+ at(WB(run.x0+ft,run.x1,FY+PH,col.y1,fz0,fz1),body);at(WB(run.x0+KIT.toeBack,run.x0+KIT.toeBack+.018,FY,FY+PH,fz0,wall),toe);facade(run.x0,-1,[[fz0,fz1,rows]],FY+PH,col.y1);A.fridge=V(run.x0-.004,FY+PH+1.15,(fz0+fz1)/2);
  if(wall>fz1+.005)at(RB(run.x0,run.x1,FY,col.y1,fz1,wall),front);
  // Wall cabinets over the strip window, five doors split at 66 cm.
  if(up){at(WB(up.x0+ft,up.x1,up.y0,up.y1,up.z0,up.z1),body);const n=5,w=(up.z1-up.z0)/n,r=[.66,up.y1-up.y0-.66];
   facade(up.x0,-1,[...Array(n)].map((_,i)=>[up.z0+i*w,up.z0+(i+1)*w,r]),up.y0,up.y1);}
  // Island: drawers either side of the oven toward the run, closed panels toward the stools, end panels to the floor, oak top.
  const hc=hb?(hb.z0+hb.z1)/2:(isl.z0+isl.z1)/2,hx=hb?(hb.x0+hb.x1)/2:(isl.x0+isl.x1)/2,oy0=FY+PH+.118,oy1=oy0+.595,X1=isl.x1;
- at(WB(isl.x0+ft,isl.x1-ft,FY+PH,CT,isl.z0+ft,isl.z1-ft),body);at(WB(isl.x0+.05,isl.x1-.05,FY,FY+PH,isl.z0+.05,isl.z1-.05),toe);
+ at(WB(isl.x0+ft,isl.x1-ft,FY+PH,CT,isl.z0+ft,isl.z1-ft),body);at(WB(isl.x0+KIT.toeBack,isl.x1-KIT.toeBack,FY,FY+PH,isl.z0+KIT.toeBack,isl.z1-KIT.toeBack),toe);
  for(const z of [isl.z0,isl.z1-ft])at(RB(isl.x0,isl.x1,FY,CT-gp/2,z,z+ft),front);
  facade(X1,1,[[isl.z0+ft,hc-.3,D3],[hc+.3,isl.z1-ft,D3]],FY+PH,CT);facade(X1,1,[[hc-.3,hc+.3,[1]]],FY+PH,oy0);facade(X1,1,[[hc-.3,hc+.3,[1]]],oy1,CT);
  const zm=(isl.z0+isl.z1)/2;facade(isl.x0,-1,[[isl.z0+ft,zm,[1]],[zm,isl.z1-ft,[1]]],FY+PH,CT);

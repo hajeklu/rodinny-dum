@@ -141,11 +141,13 @@ function abPoint([x,y,z],side=0){const Z=abZ(z);
 function abMark(f){const n=parts.length;f();for(let i=n;i<parts.length;i++)parts[i].ab=1;}
 // Walls, floors, ceilings, partitions, stairs, cladding, terrain and routes move point by point, so they stretch where they span the new
 // width; furniture and fittings move whole, as clusters of touching parts, with the long wall they stand at or with the interior.
-const AB_POINTWISE=/^(Floor|Partition|Reveal_lining|Sterka|Podhled_ceiling|Wet_dropped|Attic_ceiling|Attic_partition|Attic_rail|Roof_window|Wall_tile|Stair_|Amber_line|TV_wall_backing|Hrv_duct|AC_line|AC_condensate|Drain_pipe|Drain_under|Drain_trench|Fire_air|Fire_base|Passage_timber|WC_wall_box)/,   // the WC 1.04 pre-wall grows to 0.39 m and still holds K1 and V2
+// Amber_line is a fitting too: it sits 2 mm off the face it lights and moves with that piece (point by point it stayed 15 cm in front of
+// the kitchen run and of the WCs at a long wall); only the stair lines (p.pw) stretch with the treads.
+const AB_POINTWISE=/^(Floor|Partition|Reveal_lining|Sterka|Podhled_ceiling|Wet_dropped|Attic_ceiling|Attic_partition|Attic_rail|Roof_window|Wall_tile|Stair_|TV_wall_backing|Hrv_duct|AC_line|AC_condensate|Drain_pipe|Drain_under|Drain_trench|Fire_air|Fire_base|Passage_timber|WC_wall_box)/,   // the WC 1.04 pre-wall grows to 0.39 m and still holds K1 and V2
  AB_SOLID=/^(Corner_pier|Heat_pump|Hrv_intake|Hrv_exhaust|Drain_(manhole|septic|tank|filter|downpipe)|Uplight|Lamp_uplight|Terrace_(table|chair)|Lounge|Planter|Tree|Grass|Garden|Lamp_passage)/,
  AB_SHELL=new Set(['ground','upper','glass','upperglass','site','horizon']);
 function asBuilt(){const solid=[],bb=p=>{const b=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(const v of p.vertices)for(let i=0;i<3;i++){b[2*i]=Math.min(b[2*i],v[i]);b[2*i+1]=Math.max(b[2*i+1],v[i]);}return b;};
- for(const p of parts){if(p.ab)continue;if(AB_SHELL.has(p.group)?!AB_SOLID.test(p.name):AB_POINTWISE.test(p.name)){p.vertices=p.vertices.map(v=>abPoint(v));p.ab=1;}else solid.push(p);}
+ for(const p of parts){if(p.ab)continue;if(AB_SHELL.has(p.group)?!AB_SOLID.test(p.name):AB_POINTWISE.test(p.name)||p.pw){p.vertices=p.vertices.map(v=>abPoint(v));p.ab=1;}else solid.push(p);}
  const B=solid.map(bb),up=solid.map((_,i)=>i),find=i=>{while(up[i]!==i)i=up[i]=up[up[i]];return i;},order=[...solid.keys()].sort((a,b)=>B[a][0]-B[b][0]),t=.01;
  for(let k=0;k<order.length;k++){const a=B[order[k]];for(let m=k+1;m<order.length;m++){const b=B[order[m]];if(b[0]>a[1]+t)break;
   if(b[2]<=a[3]+t&&a[2]<=b[3]+t&&b[4]<=a[5]+t&&a[4]<=b[5]+t)up[find(order[k])]=find(order[m]);}}
@@ -184,9 +186,10 @@ function amberGlobe(group,c,r,lit){const seg=18,rings=8,tmax=.8*Math.PI,vs=[[c[0
   [bn,bc]=lit==='evening'?['Globe_bulb_glow',[1.0,.9,.62]]:lit==='night'?['Amber_bulb',[1.0,.66,.28]]:['Globe_bulb',[.95,.9,.8]];
  mesh(gn,group,gc,vs,f);ball(bn,group,bc,[c[0],c[1]-r*.05,c[2]],r*.32,10,6);pipe('Globe_gallery',group,[.6,.48,.28],[c[0],c[1]+r*.9,c[2]],[c[0],c[1]+r+.012,c[2]],r*.38,16);}
 // LED line along a→b (plan points) on a vertical face looking along n, at height y; its pool reaches out along n on the surface at floorY.
-function amberLine(group,a,b,n,y,floorY,reach=.22){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],A=[a[0]+u[0]*.03,a[1]+u[1]*.03],B=[b[0]-u[0]*.03,b[1]-u[1]*.03],
+// pw: the face stretches with the as-built width (stair treads), so the line moves point by point with it, not whole with a cluster.
+function amberLine(group,a,b,n,y,floorY,reach=.22,pw=false){const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],A=[a[0]+u[0]*.03,a[1]+u[1]*.03],B=[b[0]-u[0]*.03,b[1]-u[1]*.03],
   p=(P,w)=>[P[0]+n[0]*w,P[1]+n[1]*w],ring=[p(A,.002),p(B,.002),p(B,.003),p(A,.003)];
- mesh('Amber_line',group,orientMode?AMBER:AMBER_OFF,[...ring.map(([x,z])=>[x,y,z]),...ring.map(([x,z])=>[x,y+.008,z])],[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);
+ mesh('Amber_line',group,orientMode?AMBER:AMBER_OFF,[...ring.map(([x,z])=>[x,y,z]),...ring.map(([x,z])=>[x,y+.008,z])],[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]);if(pw)parts[parts.length-1].pw=1;
  amberPool(group,s=>[A,B,p(B,reach*s),p(A,reach*s)],floorY+.007);}
 
 // Box in a local frame L; the top face can be shifted along local z (leaning backs and cushions).
@@ -1084,7 +1087,7 @@ function interior(){kitTags=[];const G='interior',Y0=.24,Y1=2.9,H=Y1-Y0,DH=2.12,
  // Amber LED in a groove under every nosing lights the tread below: the stair part of the night orientation lights.
  steps.forEach((poly,k)=>{const top=Y0+(k+1)*rise,[a,b]=k<6?[poly[3],poly[0]]:k<10||(k>=12&&k<16)?[poly[0],poly[1]]:k<12?[poly[2],poly[3]]:[poly[1],poly[2]],
    c=poly.reduce((s,p)=>[s[0]+p[0]/poly.length,s[1]+p[1]/poly.length],[0,0]);let n=[a[1]-b[1],b[0]-a[0]];const L=Math.hypot(...n);n=n.map(v=>v/L);
-  if((c[0]-a[0])*n[0]+(c[1]-a[1])*n[1]>0)n=n.map(v=>-v);amberLine(G,a,b,n,top-.03,top-rise-.006,.2);});
+  if((c[0]-a[0])*n[0]+(c[1]-a[1])*n[1]>0)n=n.map(v=>-v);amberLine(G,a,b,n,top-.03,top-rise-.006,.2,true);});
  box('Stair_core_wall',G,white,6.6,Y0,5.57,.1,H,.63);            // slim central wall (~100 mm) the stair turns around
  box('Stair_wall_fireplace',G,white,4.95,Y0,5.95,1.65,H,.25);      // P7 between first flight and fireplace niche, load-bearing under VM2, 150 past the first step
  // Wall toward living room 1.11 starts behind the corner fireplace and has an open firewood niche under the top steps.
