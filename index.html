@@ -135,7 +135,7 @@ function abPoint([x,y,z],side=0){const Z=abZ(z);
   if(y>=s-.06)return [x<3.7?x:x>4.3?x+.3:x+.15,y+(Math.abs(x-4)<=.3?.15:0),Z];   // on the slopes and in the roof: the planes stay at 45°
   if(y>=5.87&&x>1.78&&x<6.22){const nx=x+.15,ns=8.268-Math.abs(nx-AB.ax);return [nx,y<=5.905?y:5.9+(y-5.9)*(ns-5.9)/(s-5.9),Z];}}   // flat ceiling and the space over it
  if(side)return [side<0?x:x+.3,y,Z];
- if(z>-.3&&z<.32&&x>=8-fixOffset-fixW()-.08&&x<7.7&&(y<=2.66||z<.29&&y<2.95))return [x+.3,y,Z];   // FIX opening in the front gable with its blind (from its left surround on)
+ if(z>-.3&&z<.325&&x>=8-fixOffset-fixW()-.08&&x<7.7&&(y<=2.66||z<.29&&y<2.95))return [x+.3,y,Z];   // FIX opening in the front gable with its blind (from its left surround on), up to the room face of the corner pier lining at z .32 (with z < .32 its bottom corner by the fix stayed 15 cm behind and stuck out of the pier as a white spike)
  if(y>=2.6&&y<=2.95&&z>.25&&z<4.25&&x>=5.4&&x<7.7)return [x+.3,y,Z];   // dropped ceiling band along the HS, its edge in line with the FIX
  return [abX(x),y,Z];}
 function abMark(f){const n=parts.length;f();for(let i=n;i<parts.length;i++)parts[i].ab=1;}
