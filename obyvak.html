@@ -77,7 +77,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <li><a href="https://www.ton.eu/stul-stelvio-italske-stolovani" target="_blank" rel="noopener">TON Stelvio 4M5716</a>: jídelní stůl, masivní dub, 220 × 90 cm, výška 76 cm.</li>
   <li><a href="https://www.ton.eu/zidle-merano-moderni-klasika" target="_blank" rel="noopener">TON Merano 311401</a>: 6 židlí, dub, výška sedu 45 cm.</li>
   <li><a href="https://www.ikea.com/cz/cs/p/kivik-4mistna-pohovka-s-lenoskou-tibbleby-bezove-sede-s99440585/" target="_blank" rel="noopener">IKEA KIVIK</a>: čtyřmístná pohovka s lenoškou u okna, 318 × 95/163 × 83 cm (trojka 228 cm a lenoška 90 × 163 cm), sed 45 cm, hloubka sedáku 60 cm, taštičkové pružiny, pratelné snímatelné potahy, záruka 10 let, nerozkládá se, 17 490 Kč v potahu Tibbleby béžové/šedé (cena od 1. 9. 2026).</li>
-  <li>Komoda s lamelami za sedačkou na míru od truhláře: 318 × 33 × 86 cm na délku pohovky, na ní dubové lamely do stropu, 12 zásuvek bez úchytek v dekoru linky <a href="https://www.egger.com/en/furniture-interior-design/decors/U961_PM" target="_blank" rel="noopener">Egger U961 PM</a> s otevíráním <a href="https://www.blum.com/cz/cs/products/motion-technologies/tip-on-blumotion/overview/" target="_blank" rel="noopener">Blum TIP-ON BLUMOTION</a>, deska z <a href="https://www.schody-sparovky.cz/kuchynske-pracovni-desky-z-masivu" target="_blank" rel="noopener">dubové pracovní desky</a> 40 mm, plovoucí na soklu s LED, za lamelami v desce zapuštěný samozavlažovací žlab se zelení.</li>
   <li><a href="https://www.ton.eu/stul-p-o-v-474-mistr-modularity" target="_blank" rel="noopener">TON P.O.V. 474</a>: konferenční stolek Ø 80 cm, výška 42 cm, dub olej, 31 790 Kč.</li></ul></section>
  <section><h2>Produkty: povrchy a světla</h2><ul class="prod">
   <li><a href="https://parador.de/en/engineered-wood-flooring-oak-1518262" target="_blank" rel="noopener">Parador Basic 11-5 dub, přírodní olej</a>: dřevěná podlaha 2200 × 185 × 11,5 mm, nášlap 2,5 mm, na podlahové topení i chlazení, lepená; <a href="https://www.hornbach.cz/p/drevena-podlaha-11-5-dub-rustik/5937476/" target="_blank" rel="noopener">Hornbach</a> 1 350 Kč/m² na objednávku.</li>
@@ -296,9 +295,6 @@ function classify(p,i){
  if(n==='Pendant_cord'&&isl)return L(colorMat('dark',[.06,.06,.06]));
  if(n==='Window_sill_white')return L(MAT.whiteSill);
  if(n==='Pantry_cladding')return L(MAT.front);
- if(/^Credenza_(body|front)$/.test(n))return L(MAT.front);   // cabinet behind the sofa: body and drawer fronts in the kitchen decor
- if(n==='Credenza_top')return L(MAT.oakTop,'long',2.4,.6);
- if(n==='Credenza_trough')return L(colorMat('metal',c));
  if(RX.glass.test(n))return L(MAT.glass,'long',1,1,{cast:false});
  if(/^(Mirror|WC_mirror)$/.test(n))return L(MAT.mirror);
  if(/^(TV|Kitchen_hob)$/.test(n))return L(MAT.glossBlack);
@@ -864,7 +860,6 @@ const SPOTS=[
  {id:'stul',k:'Jídelna',n:'TON Stelvio 4M5716',t:'Jídelní stůl z masivního dubu, 220 × 90 cm, výška 76 cm, nohy rozkročené ke koncům.',l:[['ton.eu','https://www.ton.eu/stul-stelvio-italske-stolovani']]},
  {id:'zidle',k:'Jídelna',n:'TON Merano 311401',t:'Šest jídelních židlí z dubu, výška sedu 45 cm, ohýbané opěradlo.',l:[['ton.eu','https://www.ton.eu/zidle-merano-moderni-klasika']]},
  {id:'sedacka',k:'Obývák',n:'IKEA KIVIK',t:'Čtyřmístná pohovka s lenoškou u okna, 318 × 95/163 × 83 cm: trojka 228 cm a lenoška 90 × 163 cm. Sed 45 cm, hloubka sedáku 60 cm, taštičkové pružiny, pratelné snímatelné potahy, záruka 10 let. Nerozkládá se.',p:'17 490 Kč v potahu Tibbleby béžové/šedé',l:[['IKEA','https://www.ikea.com/cz/cs/p/kivik-4mistna-pohovka-s-lenoskou-tibbleby-bezove-sede-s99440585/']]},
- {id:'komoda',k:'Obývák',n:'Komoda s lamelami za sedačkou na míru',t:'Od truhláře přesně na délku pohovky: 318 × 33 × 86 cm, deska 3 cm nad opěradlem, na ní dubové lamely 4 × 4 cm po 10 cm do černé lišty ve stropě. Ke stolu 12 zásuvek po 53 cm bez úchytek v dekoru linky (Egger U961 PM, Blum TIP-ON BLUMOTION): horní řada 35 cm vysoká, dolní 39 cm na celou hloubku. Vyjedou asi 30 cm, opěradla židlí jsou 41 cm daleko. Deska z masivního dubu jako pracovní deska, plovoucí na soklu zapuštěném o 5 cm s LED. Za lamelami je v desce zapuštěný samozavlažovací zinkový žlab 2,12 × 0,13 m s tchýniným jazykem, lopatkovcem, kapradinami a potosem na lamelách, přisvětlený LED v liště.',p:'cena podle nabídky truhláře',l:[['dekor Egger','https://www.egger.com/en/furniture-interior-design/decors/U961_PM'],['Blum TIP-ON',BLUM_TIP],['deska',DESKA]]},
  {id:'stolek',k:'Obývák',n:'TON P.O.V. 474',t:'Konferenční stolek Ø 80 cm, výška 42 cm, dub olej.',p:'31 790 Kč',l:[['ton.eu','https://www.ton.eu/stul-p-o-v-474-mistr-modularity']]},
  {id:'barove',k:'Kuchyň',n:'Normann Copenhagen Hyg Barstool 65',t:'Tři barové židle k ostrůvku: čalouněná skořepina (Camira Synergy 16, světle šedá vlna) na nohách z lakovaného dubu, sed 65 cm, celková výška 84 cm, takže zajede pod desku.',p:'15 450 Kč za kus (v akci, běžně 18 180 Kč)',l:[['Finnish Design Shop','https://www.finnishdesignshop.com/en-cz/product/hyg-bar-stool-65-cm-oak-synergy-16']]},
  {id:'fronts',k:'Kuchyň · dekor',n:'Egger U961 PM Graphite Grey',t:'Dvířka a čela bez úchytek od truhláře, antiotisková supermat (PerfectSense Premium Matt), 19 mm, spáry 2,5 mm. Otevírání na dotyk Blum TIP-ON BLUMOTION, lednice a myčka SERVO-DRIVE flex.',p:'cena podle nabídky truhláře',l:[['dekor Egger','https://www.egger.com/en/furniture-interior-design/decors/U961_PM'],['Blum TIP-ON',BLUM_TIP],['SERVO-DRIVE flex','https://www.blum.com/cz/cs/products/motion-technologies/servo-drive/servo-drive-flex/programme/']]},
@@ -891,7 +886,6 @@ function spotAnchors(parts,P){const B=re=>bboxOf(parts,re),V=(x,y,z)=>new THREE.
  const ch=P.dining&&P.dining.children[6];if(ch){ch.updateWorldMatrix(true,false);A.zidle=ch.localToWorld(V(0,.8,-.2));}
  const st=P.stools&&P.stools[1];if(st){st.updateWorldMatrix(true,false);A.barove=st.localToWorld(V(0,.86,-.2));}
  const sb=B(/^Sofa_back$/);if(sb)A.sedacka=V(sb.x0+1.0,sb.y0+.5,sb.z0-.38);
- const cr=B(/^Credenza_top$/);if(cr)A.komoda=V(cr.x0+.27,cr.y1+.004,cr.z1-.1);
  if(P.coffee){const b=new THREE.Box3().setFromObject(P.coffee);A.stolek=V((b.min.x+b.max.x)/2+.12,b.max.y+.004,(b.min.z+b.max.z)/2+.1);}
  A.podlaha=V(3.7,.245,2.4);A.dlazba=V(4.2,.245,8.0);
  const sl=B(/^TV_wall_slat$/);if(sl)A.lamely=V(sl.x0+.28,1.6,sl.z1+.004);
