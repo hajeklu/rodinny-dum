@@ -67,7 +67,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="fact"><b>3 · Dva systémy světel</b><span>Hlavní světlo 230 V (okruhy L1–L4) a noční orientační světlo 24 V (N1, N2) se zálohou z baterie. Když vypadne jistič hlavních světel nebo proud, v noci se dál svítí na cestu.</span></div>
     <div class="fact"><b>4 · Světla nahoře, zásuvky dole</b><span>V podkroví vedou světla nad rovným stropem v izolaci, nad kterou je studená půda. V přízemí vedou v předsíni, komoře, koupelně a WC žlabem v podhledu 2,40 m rovnou z kabelové šachty, jinde podlahou podkroví a vývrtem do dutiny panelu. Shora vedou i čidla na stropě, tlačítka na stěnách u předsíně, koupelny a WC a vývod pro lednici nad skříní. Zásuvky, spotřebiče a noční světla vedou v chráničkách v EPS podlahy a nahoru stěnou.</span></div>
     <div class="fact"><b>5 · Spotřebiče na vlastních okruzích</b><span>Varná deska 400 V a trouba v ostrůvku, myčka, lednice a mrazák s vlastním chráničem, pračka a sušička v prádelně, tři elektrické žebříky přes relé.</span></div>
-    <div class="fact"><b>6 · Venku z HR</b><span>Světla v průjezdu, sloupky u příjezdovky, LED pod terasou a schody, zásuvky v průjezdu a na terase, ČOV, čerpadlo retenční nádrže, brána (hotovo) a kabel na wallbox.</span></div>
+    <div class="fact"><b>6 · Venku z HR</b><span>Světla v průjezdu, sloupky u příjezdovky, LED pod terasou a schody, zásuvky na rohu u technické (nad ventilem Z1) a na terase, ČOV, čerpadlo retenční nádrže, brána (hotovo) a kabel na wallbox.</span></div>
   </div>
 
   <section class="card">
@@ -454,7 +454,7 @@ function drawIso(){const s=$('iso'),E1=1.4,E2=2.4,lev=y=>y<=3.0?y:y<5.6?y+E1:y+E
  I.mark([4.0,0,6.0],-10,40,7,col('sock'),'<strong>Zásuvky a spotřebiče dole</strong>: chráničky v EPS 150 pod potěrem, k ostrůvku deska 400 V, trouba a výsuvná zásuvka.');
  I.mark([5.45,.25,7.05],30,36,8,col('night'),'<strong>Noční světlo 24 V</strong>: světla ve stěně 30 cm nad podlahou, LED pod schody, soklem linky, postelí, umyvadly a WC.');
  I.mark([8.6,2.48,1.82],-34,34,9,col('blind'),'<strong>Žaluzie</strong>: motor v nadpraží, každý vlastní kabel 4×1,5 z HR, čidlo větru na fasádě.');
- I.mark([5.15,2.62,15.0],30,-18,10,col('out'),'<strong>Průjezd</strong>: bodovky v podhledu a zemní světla na nárožích (V1), zásuvka a kabel na wallbox ve stěně technické místnosti.');
+ I.mark([5.15,2.62,15.0],30,-18,10,col('out'),'<strong>Průjezd</strong>: bodovky v podhledu a zemní světla na nárožích (V1), kabel na wallbox ve stěně technické místnosti (venkovní zásuvka je na rohu technické u příjezdu nad ventilem Z1).');
  I.marks($('isoList'));
  $('legIso').innerHTML=['light','night','sock','appl','blind','tech','out','feed','done'].map(k=>`<span><i style="border-color:${col(k)}${k==='done'?';border-top-style:dashed':''}"></i>${CAT[k].t}</span>`).join('')+`<span><i class="thick" style="border-color:${TRUNK}"></i>${CAT.trunk.t}</span>`;}
 

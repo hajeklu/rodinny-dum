@@ -93,7 +93,7 @@ const CIRCUITS=[
  {id:'H6',b:'HR',cat:'tech',brk:'C16 s chráničem',cab:'CYKY-J 3×2,5',t:'Čerpadlo studny · ovládací skříňka a presostat'},
  {id:'V1',b:'HR',cat:'out',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5',t:'Venkovní světla · průjezd'},
  {id:'V2',b:'HR',cat:'out',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5 v zemi',t:'Venkovní světla · příjezdovka, terasa, schody do zahrady'},
- {id:'V3',b:'HR',cat:'out',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Venkovní zásuvky · průjezd a terasa'},
+ {id:'V3',b:'HR',cat:'out',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Venkovní zásuvky · roh u technické a terasa'},
  {id:'V4',b:'HR',cat:'done',brk:'B16 s chráničem',cab:'CYKY-J 5×2,5',t:'Pohon brány (natažené)'},
  {id:'V5',b:'HR',cat:'out',brk:'B16 s chráničem',cab:'CYKY-J 5×2,5',t:'ČOV (rozvaděč ČOV na štítu)'},
  {id:'V6',b:'HR',cat:'out',brk:'B16 s chráničem',cab:'CYKY-J 5×2,5',t:'Čerpadlo retenční nádrže'},
@@ -325,7 +325,7 @@ for(const [x,z] of [[-6.14,-4.37],[-5.45,0],[-5.45,5],[-5.45,9.9]])D('V2','boll'
 D('V2','strip',null,{fl:'o',pts:[[11.74,.08,.0],[11.74,.08,6.5]],t:'LED pod okrajem terasy'});
 D('V2','strip',null,{fl:'o',pts:[[12.14,-.03,.9],[12.14,-.03,5.4]],t:'LED pod plovoucím schodem terasy'});
 for(const x of [8.87,9.29])D('V2','strip',null,{fl:'o',pts:[[x,.03,12.25],[x,.03,15.75]],t:'LED pod hranou schodů do zahrady'});
-D('V3','sock',[4.75,.45,15.89],{fl:'o',n:[0,-1],t:'Venkovní zásuvka v průjezdu (IP44)'});
+D('V3','sock',[-.3,1.42,18.0],{fl:'t',n:[-1,0],drop:[.45,18.0],mode:'c',t:'Venkovní zásuvka na rohu u technické, na servisním panelu nad ventilem Z1 (IP44 s víčkem)'});
 D('V3','sock',[8.56,.45,3.7],{fl:'o',n:[1,0],t:'Venkovní zásuvka na terase (IP44)'});
 // Gate drive (8. 12. 2026): the gate of the fence proposal runs south, so the drive stands behind the guide pillar by the house corner; the
 // laid cable ends at the north edge of the driveway and is extended in a duct under the entrance (g, about 5.5 m, before the setts).
