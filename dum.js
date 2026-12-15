@@ -31,12 +31,12 @@ window.createHouse=function createHouse(api){
    if(/^(Ground|Grass_bank)$/.test(n))return L(colorMat('grass',[.45,.54,.35]),'long',3,3,{rand:false});
    if(/^(Ensuite_shower_head|Ensuite_towel_bar|Bath207_towel_rail|Drying_rack|Bath_shower|Bed_sconce)/.test(n))return L(colorMat('metal',c));
  }
- const keep=p=>!['sky','far','horizon','terrain','trees','houses','parcel','roads','fence'].includes(p.group);
+ const keep=p=>!['sky','far','horizon','terrain','trees','houses','parcel','roads'].includes(p.group);
  function groupOf(p){
    if(p.group==='eyeceil')return p.vertices[0][1]>3.3?'atticCeiling':'ceiling';
    if(/^Sun_tunnel_(sleeve|seam)$/.test(p.name))return 'roof';
    if(/^Sterka_ceiling$|^Pendant_|^Globe_|^Lamp_globe/.test(p.name)&&p.group==='interior')return 'ceiling';
-   if(p.group==='upperglass'||p.group==='upperint')return 'upper';
+   if(p.group==='upperint')return 'upper';
    return p.group;
  }
  function softPart(p,g){
@@ -185,7 +185,7 @@ window.createHouse=function createHouse(api){
    const [label,p,t,fov]=views[id],floor=id==='prizemi'||id==='podkrovi',kind=floor?'floor':zones[0].includes(id)?'orbit':'walk';
    current={id,kind,fov};
    for(const [key,g] of Object.entries(layers)){
-     g.visible=!(floor&&['roof','ceiling','atticCeiling'].includes(key)||id==='prizemi'&&key==='upper');
+     g.visible=!(floor&&['roof','ceiling','atticCeiling'].includes(key)||id==='prizemi'&&['upper','upperglass'].includes(key));
    }
    for(const m of hood)m.visible=!floor;
    orbit.enabled=kind!=='walk';
@@ -314,5 +314,21 @@ window.createHouse=function createHouse(api){
    addEventListener('resize',fit);
    view(id);
  }
- return {keep,finish,build,light,hood,start,frame,get moving(){return moving}};
+ // Mirror the technical viewer without replacing its controls or picking geometry.
+ function showIndex(v){
+   const floor=!v.roof;
+   current={kind:floor?'floor':v.inside?'walk':'orbit'};
+   for(const [key,g] of Object.entries(layers)){
+     if(key==='roof')g.visible=v.roof;
+     else if(key==='site')g.visible=v.site;
+     else if(key==='fence')g.visible=v.fence;
+     else if(key==='glass')g.visible=v.glass;
+     else if(key==='upperglass')g.visible=v.upper&&v.glass;
+     else if(key==='upper')g.visible=v.upper;
+     else if(key==='ceiling'||key==='atticCeiling')g.visible=!floor;
+   }
+   for(const m of hood)m.visible=!floor;
+   light(brightness,altitude);
+ }
+ return {keep,finish,build,light,hood,start,frame,showIndex,get moving(){return moving}};
 };

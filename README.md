@@ -6,6 +6,15 @@ Interaktivní 3D studie a pracovní podklady ke stavbě rodinného domu: model, 
 
 <a href="https://hajeklu.github.io/rodinny-dum/"><img src="screenshots/model-dum.webp" alt="3D model domu, celkový pohled od terasy"></a>
 
+## Vzhled přímo v indexu
+
+Otevři `index.html` přímo ze složky projektu. V panelu **Zobrazení** jsou dvě volby.
+
+- **Rychlé** je výchozí při každém otevření. Stačí původní WebGL 1. Knihovny pro materiály se nenačítají a při otevření ze souboru se nestahují ani webová písma.
+- **Materiály** načtou na vyžádání místní Three.js. Vyžadují WebGL 2 a rozšíření `EXT_color_buffer_float`. Prohlídka přímo v indexu přebírá kameru, aktuální variantu domu, plot a zobrazená podlaží. Místo ortofota a sousedů používá jednoduchý trávník, pro denní pohled používá jarní odpoledne. Při změně geometrie se náhled znovu připraví.
+
+Při pohybu, měření, řezu, zapnutých technických vrstvách, večerním osvětlení nebo sluneční studii zůstává vidět rychlý model. Materiály se vrátí po zastavení nebo vypnutí příslušného nástroje. Přepnutí zpět na **Rychlé** uvolní rám s druhým vykreslováním. Při nedostupnosti WebGL 2 se zobrazí vysvětlení a rychlý model funguje dál.
+
 ## Celý dům v materiálech
 
 V hlavičce 3D studie otevři [Celý dům v materiálech](obyvak.html?dum). Odkaz funguje i při otevření místního `index.html` v prohlížeči s WebGL 2. Vykreslení používá geometrii aktuální výchozí varianty z modelu při načtení. Volby z jiného otevřeného okna nepřebírá. Měření, rozvody, konstrukční řezy a změny dispozic zůstávají v [technickém modelu](index.html).

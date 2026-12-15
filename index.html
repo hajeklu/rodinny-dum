@@ -32,6 +32,11 @@
  main{grid-template-columns:minmax(0,1fr) clamp(340px,25vw,390px);min-height:0;height:calc(100dvh - var(--bar))}
  .stage{isolation:isolate;min-height:0;container-type:inline-size}
  .stage canvas{position:absolute;inset:0;cursor:grab}
+ .material-preview{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0}
+ .quality{display:flex;gap:4px;padding:4px;border-radius:10px;background:#edf2ee}
+ .quality button{flex:1;padding:8px 4px;background:none;border:0;color:var(--ink);font:600 13px system-ui}
+ .quality button[aria-pressed=true]{background:var(--pine);color:white;box-shadow:0 1px 3px #18362921}
+ #detailNote{display:block;font-size:12px;line-height:1.35;color:#52675b;margin:7px 0 12px}
  .stage canvas:active{cursor:grabbing}
  .stage canvas.measuring{cursor:crosshair}
  .stage canvas:focus-visible{outline:2px solid #a17236;outline-offset:-2px}
@@ -142,7 +147,13 @@
 @media screen and (max-width:800px){
  .room-label[data-format=name] span{display:none}
 }
-</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23264b39%22%2F%3E%3Cpath%20d%3D%22M5%2016%2016%206%2027%2016M9%2014v12h14V14%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E"><meta name="description" content="Interaktivní 3D studie rodinného domu: model fasády, tašek, terasy a přesahů střechy."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Roboto+Condensed:ital,wght@0,700;1,700&family=Ultra&display=swap">
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23264b39%22%2F%3E%3Cpath%20d%3D%22M5%2016%2016%206%2027%2016M9%2014v12h14V14%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E"><meta name="description" content="Interaktivní 3D studie rodinného domu: model fasády, tašek, terasy a přesahů střechy.">
+<script>
+// The permit uses decorative web fonts on the hosted site. A local file never waits for a network.
+if(location.protocol==='https:'||location.protocol==='http:'){
+ const font=document.createElement('link');font.rel='stylesheet';font.href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Roboto+Condensed:ital,wght@0,700;1,700&family=Ultra&display=swap";document.head.append(font);
+}
+</script>
 <meta name="robots" content="noindex,nofollow">
 <script src="./elektro.js"></script>
 <link rel="preload" href="./teren/okoli.js" as="script">
@@ -193,6 +204,11 @@
 <aside class="panel"><details class="quick" open>
  <summary><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> Zobrazení <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
  <div class="layers">
+  <section class="quality" role="group" aria-label="Vzhled modelu" style="margin:0;border:0">
+   <button id="quickView" type="button" aria-pressed="true">Rychlé</button>
+   <button id="detailView" type="button" aria-pressed="false" aria-describedby="detailNote">Materiály</button>
+  </section>
+  <small id="detailNote" role="status">Rychlé zobrazení i pro starší počítače.</small>
   <h2>Dům a okolí</h2><div class="toggles" role="group" aria-label="Dům a okolí"><label class="tog"><input id="roof" type="checkbox" checked><span>Střecha</span></label><label class="tog"><input id="upper" type="checkbox" checked><span>Podkroví a strop</span></label><label class="tog"><input id="glass" type="checkbox" checked><span>Okna a dveře</span></label><label class="tog"><input id="site" type="checkbox" checked><span>Terasa a okolí</span></label><label class="tog" title="Návrh plotu: k ulici zděné pilíře a podezdívka s hliníkovými latěmi, posuvná brána a branka, po stranách a vzadu antracitové 3D panely (Exteriér › Plot a brána)"><input id="fence" type="checkbox" checked><span>Plot</span></label><label class="tog" title="Dům bez zateplení, omítek, fasády a oken: tvárnice SOLBET po řadách, překlady, věnce, ZB roh a stropní panely"><input id="shell" type="checkbox"><span>Hrubá stavba</span></label><label class="tog" title="Návrh z review oken: úzké pevné okno 0,5 × 2,4 m v rohu předního štítu u příjezdu"><input id="cornerWin" type="checkbox"><span>Rohové okno</span></label><label class="tog" title="Pevná okna v přízemí (FIX, O2, O3 a pevné pole HS) bez viditelného rámu; varianty v Exteriér › Fixy bez rámu"><input id="fixFrameless" type="checkbox" checked><span>Fixy bez rámu</span></label></div>
   <h2>Světlo a stín</h2><div class="toggles" role="group" aria-label="Světlo a stín"><label class="tog" title="Večerní osvětlení"><input id="night" type="checkbox"><span>Večer</span></label><label class="tog" title="Noční orientační světlo (jantarové)"><input id="orient" type="checkbox"><span>Noční světlo</span></label><label class="tog" title="Venkovní žaluzie a markýzy stažené"><input id="screens" type="checkbox"><span>Stáhnout žaluzie</span></label></div>
   <h2>Vrstvy a nástroje</h2><div class="toggles" role="group" aria-label="Vrstvy a nástroje"><label class="tog" title="Popisky místností v interiéru a řezu"><input id="labels" type="checkbox" checked><span>Popisky</span></label><label class="tog" title="Zvýraznit přívod (modře) a odvod (oranžově)"><input id="hrv" type="checkbox"><span>Rekuperace</span></label><label class="tog" title="Elektroinstalace: rozvaděče, světla, zásuvky, žaluzie a trasy kabelů"><input id="elek" type="checkbox"><span>Elektro</span></label><label class="tog" title="Kanalizace: odpady, stoupačky a dešťová voda"><input id="drain" type="checkbox"><span>Kanalizace</span></label><label class="tog" title="Krb: přívod vzduchu podlahou, nehořlavý podklad pod obkladem, čisticí a revizní dvířka"><input id="fireAir" type="checkbox"><span>Krb · vzduch</span></label><label class="tog" title="Stropní panely Spiroll 250 podle kladečského plánu S-01"><input id="slab" type="checkbox"><span>Stropní panely</span></label><label class="tog" title="Hluk TČ · hranice 25 dB (C2)"><input id="tcNoise" type="checkbox"><span>Hluk TČ</span></label><label class="tog" title="Pomalé otáčení"><input id="spin" type="checkbox"><span>Otáčení</span></label></div></div></details>
@@ -2913,6 +2929,81 @@ function visible(g){return !((g==='roof'&&!$('roof').checked)||((g==='upper'||g=
 const litGlass=p=>/_glass$/.test(p.name)&&(p.group==='glass'||p.group==='upperglass')&&p.color===C.glass;
 // Clear glazing: lets the sun through and turns see-through in the eye-level view.
 const isPane=p=>litGlass(p)||(p.name.endsWith('_sidelight')&&p.color===C.glass);
+// Keep the original WebGL 1 canvas as the input surface and fallback. The optional
+// renderer starts after explicit selection and only paints stationary daylight views.
+const materialPreview=(()=>{
+ const quick=$('quickView'),detail=$('detailView'),note=$('detailNote');
+ let frame=null,model=null,ready=false,wanted=false,request=0,timer=0,timeout=0,latest=null;
+ const say=text=>{if(note.textContent!==text)note.textContent=text};
+ function stop(){
+   clearTimeout(timer);clearTimeout(timeout);
+   if(frame)frame.remove();
+   frame=model=latest=null;ready=false;
+ }
+ function choose(on,message){
+   wanted=on;
+   quick.setAttribute('aria-pressed',String(!on));detail.setAttribute('aria-pressed',String(on));
+   if(!on)stop();
+   say(message||(on?'Připravuji materiály…':'Rychlé zobrazení i pro starší počítače.'));
+   if(on)draw();
+ }
+ const fail=()=>choose(false,'Materiály se nepodařilo načíst. Zůstává rychlé zobrazení.');
+ function send(){
+   if(!ready||!latest||model!==parts)return;
+   frame.contentWindow.postMessage({preview:'view',...latest},'*');
+ }
+ function load(){
+   if(!wanted||!latest)return;
+   if(frame&&model===parts){send();return}
+   const view=latest;stop();latest=view;
+   model=parts;
+   say('Načítám místní materiály…');
+   frame=document.createElement('iframe');
+   frame.className='material-preview';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
+   frame.title='Materiály domu';frame.src='obyvak.html?dum&nahled';
+   frame.onerror=e=>{if(e.target===frame)fail()};
+   canvas.after(frame);
+   timeout=setTimeout(fail,45000);
+ }
+ addEventListener('message',e=>{
+   if(!frame||e.source!==frame.contentWindow)return;
+   const q=e.data;
+   if(q?.preview==='unsupported'){choose(false,'Materiály vyžadují WebGL 2 s podporou textur HDR. Rychlé zobrazení zůstává dostupné.');return}
+   if(q?.preview==='failed'){fail();return}
+   if(q?.preview==='model'){
+     // No terrain tiles or neighbouring houses in the material study.
+     const list=model.filter(p=>p.group==='fence'||!AROUND(p.group)&&p.group!=='horizon')
+       .map(({name,group,color,vertices,faces})=>({name,group,color,vertices,faces}));
+     const s=sunAt(80,900);
+     e.source.postMessage({preview:'geometry',parts:list,sun:{...s,h:azDir(s.az)}},'*');
+   }
+   if(q?.preview==='ready'){
+     ready=true;clearTimeout(timeout);send();
+   }
+   if(q?.preview==='painted'&&latest&&q.request===latest.request){
+     frame.style.opacity='1';
+     say('Materiály se vykreslí po zastavení. Okolí je zjednodušené.');
+   }
+ });
+ function sync(matrix,eyePos,right,up){
+   clearTimeout(timer);latest=null;
+   if(frame&&model!==parts)stop();
+   if(frame&&frame.style.opacity==='1')frame.style.opacity='0';
+   if(measureOn||cutMode!=='none'||nightMode||sunOn||VIEW_LAYERS.some(([id])=>$(id).checked)){
+     say('Pro nástroje, technické vrstvy a světelné studie se dočasně používá rychlé zobrazení.');
+     return;
+   }
+   if($('spin').checked){say('Materiály se zobrazí po vypnutí otáčení.');return}
+   latest={request:++request,matrix,eye:[...eyePos],right,up,parallel:!eyeMode&&!drone,
+     inside:eyeMode&&(eyeIndoors(eyePos[0],eyePos[2])||eyePos[1]>3.3&&eyePos[0]>0&&eyePos[0]<8.3&&eyePos[2]>0&&eyePos[2]<18.5),
+     upper:visible('upper'),roof:visible('roof'),glass:visible('glass'),site:visible('site'),fence:visible('fence')&&(drone||eyeMode||el>=.3)};
+   // Coalesce wheel, pointer, resize and rebuild bursts. Never queue a heavy frame per pointer event.
+   timer=setTimeout(load,240);
+ }
+ quick.onclick=()=>choose(false);detail.onclick=()=>choose(true);
+ if(!gl||window.parent!==window)detail.disabled=true;
+ return {sync,get active(){return wanted}};
+})();
 function draw(){if(!gl)return;if(drawQ){cancelAnimationFrame(drawQ);drawQ=0;}let rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,moving?1:2);width=rect.width;height=rect.height;if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
 const sunLive=sunOn&&!nightMode&&!!sunState;if(sunLive&&shadowDirty)renderShadow();
 gl.viewport(0,0,canvas.width,canvas.height);orientMode?gl.clearColor(.03,.035,.05,1):nightMode?gl.clearColor(.07,.08,.11,1):eyeMode?gl.clearColor(.82,.87,.9,1):gl.clearColor(.916,.937,.922,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
@@ -2957,7 +3048,8 @@ if(ghosts.length){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC
 // See-through glazing in every view; at night the lit windows are denser.
 // At night the glass keeps the canvas opaque: plain blending also lowered its alpha, so the light page background showed through the panes as pale grey windows (14. 12. 2026).
 if(panes.length){gl.enable(gl.BLEND);nightMode?gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE):gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);panes.forEach(b=>{gl.uniform1f(uniform.alpha,b.part.name==='Juliet_glass'?.1:eyeMode?.25:nightMode?.6:.3);part(b);});gl.depthMask(true);gl.disable(gl.BLEND);}
-placeLabels(m);placeCompass(right,viewH);lastM=m;placeMeasures();}
+placeLabels(m);placeCompass(right,viewH);lastM=m;placeMeasures();
+if(materialPreview.active)materialPreview.sync(m,eyePos,right,up);}
 // Mouse and touch (8. 12. 2026). One finger or the left button turns the view, in the eye view it looks around; right button or Shift
 // pans. Two fingers: in the overviews pinching zooms and moving both pans; in the eye view (a phone has no wheel and no W/A/S/D) spreading
 // them or pushing both up walks forward, pinching or pulling down walks back and moving both sideways is a side step.
@@ -3261,7 +3353,7 @@ function placeMeasures(){const svg=$('measureLayer');if(!measureOn||!lastM){svg.
  for(const m of measures)h+=seg(m.a,m.b)+dot(m.a,'face')+dot(m.b,'face');
  if(measureA&&measureHover)h+=seg(measureA,measureHover.p,true);if(measureA)h+=dot(measureA,'face');if(measureHover)h+=dot(measureHover.p,measureHover.kind);svg.innerHTML=h;}
 function setMeasure(on){measureOn=on;measureA=null;measureHover=null;$('measureBtn').classList.toggle('active',on);$('measureBtn').setAttribute('aria-pressed',String(on));$('measurePanel').hidden=!on;canvas.classList.toggle('measuring',on);
- $('status').textContent=on?'Metr: klikněte na první bod':'Metr vypnut';measureList();placeMeasures();}
+ $('status').textContent=on?'Metr: klikněte na první bod':'Metr vypnut';measureList();placeMeasures();if(materialPreview.active)draw();}
 $('measureBtn').onclick=()=>setMeasure(!measureOn);$('measureClose').onclick=()=>setMeasure(false);
 $('measureClear').onclick=()=>{measures=[];measureA=null;measureList();placeMeasures();$('status').textContent='Metr: rozměry smazány';};
 canvas.addEventListener('pointerdown',e=>{measureDown=measureOn&&e.button===0&&e.isPrimary?[e.clientX,e.clientY]:null;});
@@ -3494,6 +3586,7 @@ $('reset').onclick=()=>{const s=viewSnap();for(const k of VIEW_KEYS)s.t[k]=$(k).
 }
 
 viewUI();
+$('spin').addEventListener('change',()=>{if(materialPreview.active)redraw()});
 // Reframe untouched floor presets on rotation. Preserve any manual pan, zoom or layer changes.
 new ResizeObserver(()=>{
  const f=floorPreset;
