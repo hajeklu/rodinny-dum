@@ -60,7 +60,7 @@ const CIRCUITS=[
  {id:'L4',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 3×1,5',t:'Světla podkroví · chodba, podesta, prádelna, WC, koupelna 2.07',n:'Bodovky v chodbě, zrcadlo v koupelně.'},
  // ---- house, night lights 24 V (SELV)
  {id:'N1',b:'HR',cat:'night',brk:'B6',cab:'2×1,5 (24 V), dvoubarevný pásek 3×1,5',t:'Noční světlo přízemí · zdroj 24 V + stmívač ESPHome',
-  n:'Světla ve stěně 30 cm nad podlahou v chodbě a předsíni, LED pod schody, soklem linky a ostrůvku, stolkem TV, květináčem, komodou, v liště vajíčka, pod umyvadlem a WC.'},
+  n:'Světla ve stěně 30 cm nad podlahou v chodbě a předsíni, LED pod schody, soklem linky a ostrůvku, stolkem TV, komodou za sedačkou, komodou u pilíře, v liště vajíčka, pod umyvadlem a WC.'},
  {id:'N2',b:'HR',cat:'night',brk:'B6',cab:'2×1,5 (24 V)',t:'Noční světlo podkroví · zdroj 24 V + stmívač ESPHome',
   n:'Světla ve stěnách chodby a ložnice, LED pod postelí, pod umyvadly a WC, příprava pod postelemi v pokojích.'},
  // ---- house, sockets
@@ -169,7 +169,7 @@ D('L1','strip',null,{pts:[[3.87,.32,.33],[3.87,2.6,.33]],j:'Jband',t:'LED profil
 D('L1','strip',null,{pts:arc(2.62,.97),j:'Jband',t:'LED v podhledu kopíruje oblouk vajíčka'});
 D('L1','ceil',[2.55,Y1,2.75],{t:'Mechové svítidlo nad sedačkou (stmívání ve 3 krocích)'});
 D('L1','pend',[3.025,Y1,5.25],{t:'Závěsné Sofian nad stolem'});
-D('L1','strip',null,{pts:[[1.3,2.88,3.83],[3.8,2.88,3.83]],t:'Lišta s LED pro rostliny nad přepážkou (časovač)'});
+D('L1','strip',null,{pts:[[.87,2.88,3.72],[4.05,2.88,3.72]],t:'LED v liště lamel nad zelení v komodě za sedačkou (časovač)'});
 D('L1','strip',null,{pts:[[.62,1.95,4.85],[.62,1.95,5.75]],t:'LED ve vitríně v obkladu pilíře'});
 for(const z of [6.85,8.65])D('L1','spot',[1.3,Y1,z],{t:'Přisazená bodovka nad linkou (vývrt do dutiny panelu)'});
 D('L1','strip',null,{pts:[[.45,1.75,6.25],[.45,1.75,9.15]],t:'LED pod horními skříňkami'});
@@ -191,7 +191,7 @@ D('N1','strip',null,{pts:[[.92,.27,6.25],[.92,.27,9.15]],t:'Dvoubarevný pásek 
 for(const x of [2.03,2.87])D('N1','strip',null,{pts:[[x,.27,6.75],[x,.27,8.65]],t:'Pásek v soklu ostrůvku'});
 D('N1','strip',null,{pts:[[5.45,.45,7.05],[7.48,1.3,7.05],[7.6,1.95,5.6],[7.2,2.6,4.7],[6.25,3.2,4.85]],t:'LED pod hranou každého schodu'});
 D('N1','strip',null,{pts:[[1.65,.36,.55],[3.45,.36,.55]],t:'LED pod televizním stolkem'});
-D('N1','strip',null,{pts:[[1.35,.27,3.62],[3.75,.27,3.62]],t:'LED pod soklem květináče'});
+D('N1','strip',null,{pts:[[.94,.27,3.88],[3.98,.27,3.88]],t:'LED pod komodou za sedačkou'});
 D('N1','strip',null,{pts:arc(.27,.95),t:'LED v liště vajíčka, nasvítí lamely zespodu'});
 D('N1','strip',null,{pts:[[.95,.3,4.8],[.95,.3,5.8]],t:'LED pod plovoucí komodou'});
 D('N1','strip',null,{pts:[[5.5,.63,8.02],[7.0,.63,8.02]],t:'LED pod umyvadlovou skříňkou'});
@@ -212,7 +212,7 @@ D('ctl','pir',[8.55,2.72,3.65],{mode:'c',j:'Jband',via:[[7.9,1.3],[7.9,3.65]],dr
 // Z sockets and S appliances, through the floor
 D('Z1','sock2',[2.55,1.15,.31],{n:[0,1],t:'Za televizí (2× + data)'});
 D('Z1','sock2',[1.95,.42,.31],{n:[0,1],t:'V televizním stolku'});
-D('Z1','sock2',[2.55,.33,3.67],{n:[0,-1],t:'V soklu květináče za sedačkou (+ USB)'});
+D('Z1','sock2',[2.55,.33,3.67],{n:[0,-1],t:'V soklu komody za sedačkou (+ USB)'});
 D('Z1','sock',[.31,Y0+.3,2.0],{n:[1,0],t:'Pod oknem obýváku'});
 D('Z1','sock',[5.72,Y0+.3,.31],{n:[0,1],t:'Ve vajíčku (lampa na čtení)'});
 D('Z1','sock',[7.99,Y0+.3,3.75],{n:[-1,0],t:'U HS'});
