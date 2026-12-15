@@ -157,7 +157,7 @@
  <div class="project-links">
   <button type="button" id="permitOpen" title="Stavba povolena" aria-haspopup="dialog"><span>Stavba povolena</span></button>
   <nav data-nav="index"></nav>
-  <a class="vizlink" href="obyvak.html" title="Obývák s jídelnou a kuchyní v texturách: dub, omítka, dlažba, krb, slunce podle data a fotka path tracingem"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M2 17v-5a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM5 19v2m14-2v2"/></svg><span>Obývák <span>fotorealisticky</span></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a class="vizlink" href="obyvak.html?dum" title="Celý dům v materiálech, prohlídka místností a slunce podle času"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 11 12 2l10 9v10h-7v-8H9v8H2Z"/></svg><span>Celý dům <span>v materiálech</span></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
  </div>
 </header>
 <dialog class="permit-dialog" id="permitDialog" aria-labelledby="permitTitle"><div class="permit">
@@ -542,7 +542,7 @@ function cladView(k){if($('shell').checked){$('shell').checked=false;build();}
 const WOOD_TONES={thermoD:[[.624,.478,.355],2],thermoS:[[.782,.624,.457],2]};
 function woodTone(){const b=document.querySelector('[data-woodtone].active');return b?b.dataset.woodtone:'thermoS';}   // lighter 190 °C by default since 3. 12. 2026
 function timber(i){const [c,k]=WOOD_TONES[woodTone()],v=[-.006,.002,.005,-.003,.001][i%5]*k;return [c[0]+v,c[1]+v,c[2]+v];}
-function oakSlat(i){let v=[-.006,.002,.005,-.003,.001][i%5];return [.57+v,.43+v,.30+v];}
+function oakSlat(i){let v=[-.006,.002,.005,-.003,.001][(i%5+5)%5];return [.57+v,.43+v,.30+v];}
 // Board width and open joint (Exteriér › Dřevo na fasádě): rhombus 68 mm (the „Natural“ 21 × 68 board), rhombus 115 mm (HAPex C7
 // 20 × 115) or the original wide 165 mm board.
 const BOARDS={68:[.068,.008],115:[.115,.010],165:[.165,.014]};
@@ -1748,7 +1748,8 @@ function upperInterior(){const G='upperint',U0=3.30,Uc=5.9,DH=2.12,white=[.95,.9
  box('Bedroom_divider',G,white,3.92,U0,1.15,.15,Uc-U0,2.2);
  {const px=4.07;box('Bed_wall_backing',G,[.18,.14,.11],px,U0,1.15,.02,2.3,2.2);for(let z=1.16,i=0;z+.045<=3.35;z+=.07,i++)box('Bed_wall_slat',G,oakSlat(i).map(c=>c*1.12),px+.02,U0,z,.04,2.3,.045);
   box('Bed_wall_led',G,glow,px,U0+2.3,1.1,.06,.03,2.3);}
- box('Bed_plinth',G,[.12,.10,.09],4.25,U0,1.57,1.81,.1,1.36);box('Bed_frame',G,oak,4.13,U0+.1,1.45,2.05,.2,1.6);   // floats on a recessed plinth with an amber LEDbox('Bed_mattress',G,[.93,.92,.9],4.15,U0+.3,1.47,2.0,.22,1.56);box('Bed_duvet',G,[.62,.66,.68],4.8,U0+.52,1.45,1.38,.06,1.6);
+ box('Bed_plinth',G,[.12,.10,.09],4.25,U0,1.57,1.81,.1,1.36);box('Bed_frame',G,oak,4.13,U0+.1,1.45,2.05,.2,1.6);   // floats on a recessed plinth with an amber LED
+ box('Bed_mattress',G,[.93,.92,.9],4.15,U0+.3,1.47,2.0,.22,1.56);box('Bed_duvet',G,[.62,.66,.68],4.8,U0+.52,1.45,1.38,.06,1.6);
  for(const z of [1.55,2.3])box('Bed_pillow',G,[.96,.96,.95],4.2,U0+.52,z,.45,.14,.62);
  for(const z of [1.08,3.07]){box('Nightstand',G,dark,4.13,U0,z,.4,.45,.35);if(pendantMode==='amber'){const y=U0+1.2,zc=z+.17,brass=[.6,.48,.28];   // wall light on the slat headboard: brass arm, amber globe Ø 15 cm over the nightstand
    pipe('Bed_sconce_plate',G,brass,[4.13,y,zc],[4.15,y,zc],.04,16);pipe('Bed_sconce_arm',G,brass,[4.15,y,zc],[4.33,y,zc],.007,8);pipe('Bed_sconce_neck',G,brass,[4.33,y+.005,zc],[4.33,y-.035,zc],.01,10);
@@ -3392,7 +3393,8 @@ if(new URLSearchParams(location.search).has('hruba'))$('shell').checked=true;   
 // file without a server or internet); if that script is missing, fetched from teren/ on a server. Without either the lawn stays.
 // Since 12. 12. 2026 teren/okoli.js (2,6 MB) is not a blocking script in the head any more: the head only preloads it and it runs
 // here, after the house is drawn, so the model shows without waiting for the surroundings.
-if(gl)(window.OKOLI?Promise.resolve(window.OKOLI):new Promise(ok=>{const s=document.createElement('script');s.src='./teren/okoli.js';
+const materialView=window.parent!==window&&new URLSearchParams(location.search).has('materialy');
+if(gl&&!materialView)(window.OKOLI?Promise.resolve(window.OKOLI):new Promise(ok=>{const s=document.createElement('script');s.src='./teren/okoli.js';
  s.onload=()=>ok(window.OKOLI||null);s.onerror=()=>ok(null);document.head.append(s);})).then(O=>{const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,opt=(u,k)=>fetch(u).then(r=>r.ok?r[k]():null).catch(()=>null),
   img=u=>u?new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=u;}):Promise.resolve(null),
   tex=im=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
@@ -3507,7 +3509,7 @@ build();let previous=0;function animate(t){const dt=Math.min(100,t-previous);pre
 // (or after 6 s without them) and the part count has settled; 'sun' returns this page's sun position and compass direction.
 if(window.parent!==window){const t0=performance.now();addEventListener('message',e=>{const q=e.data;if(e.source!==window.parent||!q||typeof q.obyvak!=='string')return;
  const reply=d=>e.source.postMessage(Object.assign({obyvak:q.obyvak,id:q.id},d),'*');
- if(q.obyvak==='parts'){let last=-1;const send=()=>{const ready=parts.length&&(TERRAIN||performance.now()-t0>6000);if(!ready||parts.length!==last){last=ready?parts.length:-1;setTimeout(send,350);return;}
+ if(q.obyvak==='parts'){let last=-1;const send=()=>{const ready=parts.length&&(materialView||TERRAIN||performance.now()-t0>6000);if(!ready||parts.length!==last){last=ready?parts.length:-1;setTimeout(send,350);return;}
    reply({parts:parts.map(p=>({name:p.name,group:p.group,color:p.color,vertices:p.vertices,faces:p.faces}))});};send();}
  else if(q.obyvak==='sun'){const s=sunAt(q.day,q.min);reply({az:s.az,alt:s.alt,dst:s.dst,h:azDir(s.az)});}});}
 window.modelStats=()=>({parts:parts.length,vertices:parts.reduce((s,p)=>s+p.vertices.length,0),openings:parts.filter(p=>p.name.endsWith('_glass')).length,roofWindows:parts.filter(p=>p.name==='Roof_window_glass').length,flatTileCourses:parts.filter(p=>p.name.startsWith('Flat_tile_course_')).length,waveTileCourses:parts.filter(p=>p.name.startsWith('Wave_tile_course_')).length,roofProfile,horizontalTimberCourses:parts.filter(p=>p.name.includes('_course_')&&p.name.includes('timber')).length,roofFinish,terraceMode,terraceLength:Math.max(...parts.find(p=>p.name==='Terrace').vertices.map(v=>v[2]))-Math.min(...parts.find(p=>p.name==='Terrace').vertices.map(v=>v[2])),webglError:gl?gl.getError():-1});

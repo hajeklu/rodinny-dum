@@ -104,13 +104,30 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <div class="card hint">Tažením se rozhlížíš, kolečkem nebo W/S jdeš, A/D úkrok.</div>
 <div id="load">Načítám model domu…<small>Geometrie se bere z 3D studie, chvíli to trvá.</small></div>
 <script type="module">
-import * as THREE from 'three';
-import {Sky} from 'three/addons/objects/Sky.js';
-import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
-import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+// Keep the room's online path tracer separate from the offline house viewer.
+const whole=new URLSearchParams(location.search).has('dum');
+async function localScript(src){
+ await new Promise((ok,fail)=>{const s=document.createElement('script');s.onload=ok;s.onerror=()=>fail(new Error(src));s.src=src;document.head.append(s);});
+}
+async function libraries(){
+ if(whole){
+  document.title='Krásný Les · Celý dům v materiálech';
+  document.documentElement.classList.add('whole');
+  document.getElementById('load').textContent='Načítám dům…';
+  await Promise.all([localScript('vendor/dum-three.min.js'),localScript('dum.js')]);
+  return window.DumLib;
+ }
+ const [THREE,...addons]=await Promise.all([import('three'),import('three/addons/objects/Sky.js'),
+    import('three/addons/postprocessing/EffectComposer.js'),import('three/addons/postprocessing/RenderPass.js'),
+    import('three/addons/postprocessing/GTAOPass.js'),import('three/addons/postprocessing/OutputPass.js'),
+    import('three/addons/geometries/RoundedBoxGeometry.js')]);
+ return Object.assign({THREE},...addons);
+}
+const {THREE,Sky,EffectComposer,RenderPass,GTAOPass,OutputPass,RoundedBoxGeometry}=await libraries().catch(e=>{
+ document.getElementById('load').textContent='Knihovny se nepodařilo načíst. '+e.message;
+ throw e;
+});
+let house=null;
 
 // The living room, dining room and kitchen (1.11, 1.10, 1.07) of the 3D studio rendered with physically based materials.
 // The geometry is the studio's own `parts` list (final, mirrored, as-built coordinates, metres, y up), read from index.html in a
@@ -129,8 +146,8 @@ function ask(fr,msg,timeout){return new Promise((res,rej)=>{const id=Math.random
  const t=setTimeout(()=>{removeEventListener('message',on);rej(new Error('3D studie neodpověděla (index.html ve stejné složce?).'));},timeout);
  addEventListener('message',on);fr.contentWindow.postMessage(Object.assign({id},msg),'*');});}
 async function loadSource(){
- const fr=$('src');fr.src='index.html';
- await new Promise(r=>{fr.onload=r;});
+ const fr=$('src');
+ await new Promise(r=>{fr.onload=r;fr.src=whole?'index.html?materialy':'index.html';});
  const {parts}=await ask(fr,{obyvak:'parts'},120000);
  if(!parts||!parts.length)throw new Error('Model domu se nenačetl.');
  return {parts,sun:(day,min)=>ask(fr,{obyvak:'sun',day,min},15000)};
@@ -279,6 +296,7 @@ function classify(p,i){
  const n=p.name,g=p.group,c=p.color||[.7,.7,.7],[r,gg,b]=c,mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),sat=mx?(mx-mn)/mx:0;
  const oakish=r>gg&&gg>b&&sat>.25&&sat<.66&&mx>.4&&mx<.88&&r-b>.12,white=mn>.8&&sat<.08,dark=mx<.33;
  const L=(mat,grain='long',tu=1,tv=1,o={})=>({mat,grain,tu,tv,cast:o.cast??true,key:o.key||mat.uuid,rand:o.rand??true,off:o.off});
+ if(whole){const finish=house.finish(p,L);if(finish)return finish;}
  if(n==='Floor_oak')return L(MAT.oakFloor,'z',4.4,1.1,{rand:false});
  if(n==='Living_window_sill')return L(MAT.oakTop,'long',2.4,.6,{key:'sillO2'});
  if(n==='Downlight_lens')return L(MAT.downLens,'long',1,1,{cast:false});
@@ -326,6 +344,7 @@ function keep(p){
  if(!p.vertices||p.vertices.length<3||!p.faces||!p.faces.length)return false;
  const n=p.name,g=p.group;if(REPLACED.test(n))return false;
  if(n==='Floor_tile_joint')return false;   // the tile texture draws the joints (2 mm, on the same grid); thin boxes on the floor only flicker
+ if(whole)return house.keep(p);
  if(n==='Sky'||n==='Far_terrain'||n==='Road'||g==='upperint'||g==='upperglass')return false;
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(const v of p.vertices){if(v[0]<x0)x0=v[0];if(v[0]>x1)x1=v[0];if(v[2]<z0)z0=v[2];if(v[2]>z1)z1=v[2];if(v[1]<y0)y0=v[1];}
  if(n!=='Terrain'&&(x1-x0>120||z1-z0>120))return false;
@@ -662,10 +681,10 @@ function buildKitchen(parts,G){
  // suction slot, LED lines along the long sides. Filters inside the body, the cleaned air goes up into the canopy, which needs a
  // return gap into the room.
  const hd=B(/^Hood_ceiling$/);
- if(hd){const K=KIT.hood,cx=(hd.x0+hd.x1)/2,cz=(hd.z0+hd.z1)/2,y=hd.y1,x0=cx-K.D/2,x1=cx+K.D/2,z0=cz-K.W/2,z1=cz+K.W/2,sl=.012;
+ if(hd){const start=G.children.length,K=KIT.hood,cx=(hd.x0+hd.x1)/2,cz=(hd.z0+hd.z1)/2,y=hd.y1,x0=cx-K.D/2,x1=cx+K.D/2,z0=cz-K.W/2,z1=cz+K.W/2,sl=.012;
   const glw=new THREE.MeshStandardMaterial({color:srgb(.9,.9,.89),roughness:.18,side:THREE.DoubleSide}),slot=colorMat('dark',[.03,.03,.03]),led=colorMat('led',[1,.93,.8]);
   at(WB(x0,x1,y-.0015,y,z0,z1),slot,{cast:false});at(RB(x0+sl,x1-sl,y-.006,y-.001,z0+sl,z1-sl,.002),glw,{cast:false});
-  for(const x of [x0+sl+.02,x1-sl-.032])at(WB(x,x+.012,y-.0063,y-.0059,z0+.06,z1-.06),led,{cast:false});A.hood=V(cx,y-.008,cz-.25);}
+  for(const x of [x0+sl+.02,x1-sl-.032])at(WB(x,x+.012,y-.0063,y-.0059,z0+.06,z1-.06),led,{cast:false});A.hood=V(cx,y-.008,cz-.25);if(whole)house.hood.push(...G.children.slice(start));}
  A.oven=V(X1+.035,oy0+.3,hc);A.hob=V(hx,itop.y1+.009,hc);
  return {G,A};}
 
@@ -700,7 +719,12 @@ function setFire(on){fireOn=on;fireLevel();renderer.shadowMap.needsUpdate=true;i
 // ------------------------------------------------------------------------------------------------------------------------------
 // 5. Renderer, sky, sun
 // ------------------------------------------------------------------------------------------------------------------------------
-const canvas=$('c'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+const canvas=$('c');
+if(!canvas.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true})){
+ setLoad('Prohlídka potřebuje WebGL 2.','Zkus aktuální Chrome nebo Safari se zapnutou grafickou akcelerací.');
+ throw new Error('WebGL 2');
+}
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
 maxAniso=renderer.capabilities.getMaxAnisotropy();
 renderer.toneMapping=THREE.AgXToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;   // static scene: shadows redraw on sun or fire changes only
 renderer.shadowMap.type=THREE.PCFShadowMap;
@@ -728,7 +752,7 @@ function buildSkyEnv(dir){
   vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
   fragmentShader:`uniform samplerCube env;varying vec2 vUv;void main(){float ph=(vUv.x-.5)*6.28318530718,th=(vUv.y-.5)*3.14159265359;
    vec3 d=vec3(cos(th)*cos(ph),sin(th),cos(th)*sin(ph));vec3 h=textureCube(env,normalize(vec3(d.x,max(d.y,.02),d.z))).rgb;
-   vec3 g=textureCube(env,vec3(0.,1.,0.)).rgb*vec3(.32,.33,.26);gl_FragColor=vec4(d.y>0.?h:mix(h,g,smoothstep(0.,-.06,d.y)),1.);}`});
+   vec3 g=textureCube(env,vec3(0.,1.,0.)).rgb*vec3(.32,.33,.26);gl_FragColor=vec4(mix(g,h,smoothstep(-.11,.12,d.y)),1.);}`});
  const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat),sc=new THREE.Scene();sc.add(q);const prev=renderer.getRenderTarget();
  renderer.setRenderTarget(rt);renderer.render(sc,new THREE.OrthographicCamera(-1,1,1,-1,0,1));const buf=new Float32Array(W*H*4);renderer.readRenderTargetPixels(rt,0,0,W,H,buf);renderer.setRenderTarget(prev);
  rt.dispose();cubeRT.dispose();q.geometry.dispose();mat.dispose();
@@ -753,7 +777,7 @@ async function updateSun(){
  scene.background=eqTex;scene.environment=ptOn?eqTex:indoorRT.texture;scene.environmentIntensity=ptOn?1:RASTER_FILL;scene.backgroundIntensity=1;
  $('tval').textContent=hm(sunMin)+(s.dst?' SELČ':' SEČ');
  $('sunInfo').textContent=s.alt<=0?'Slunce je pod obzorem.':`Azimut ${Math.round(s.az)}°, výška ${Math.round(s.alt)}° nad obzorem.`;
- fireLevel();downLevel();renderer.shadowMap.needsUpdate=true;if(pt){pt.updateMaterials&&pt.updateMaterials();pt.updateLights&&pt.updateLights();pt.updateEnvironment&&pt.updateEnvironment();pt.reset&&pt.reset();}invalidate();}
+ if(house)house.light(skyL,s.alt);fireLevel();downLevel();renderer.shadowMap.needsUpdate=true;if(pt){pt.updateMaterials&&pt.updateMaterials();pt.updateLights&&pt.updateLights();pt.updateEnvironment&&pt.updateEnvironment();pt.reset&&pt.reset();}invalidate();}
 function applyExposure(){renderer.toneMappingExposure=expBase*Math.pow(2,expEV);$('expv').textContent=(expEV>0?'+':'')+expEV.toFixed(1);invalidate();}
 
 // ------------------------------------------------------------------------------------------------------------------------------
@@ -787,10 +811,12 @@ function setView(k,instant){const v=VIEWS[k],to=lookFrom(v.p,v.t);viewName=k;if(
 function clampCam(){cam.p.x=Math.min(7.85,Math.max(.45,cam.p.x));cam.p.z=Math.min(11.3,Math.max(.45,cam.p.z));cam.pitch=Math.max(-1.3,Math.min(1.3,cam.pitch));}
 let drag=null;
 let down=null;
+if(!whole){
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};down={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;cam.yaw-=(e.clientX-drag.x)*.0042;cam.pitch+=(e.clientY-drag.y)*.0042;drag={x:e.clientX,y:e.clientY};clampCam();tween=null;moved();});
 canvas.addEventListener('pointerup',e=>{drag=null;if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5&&hsOpen)closeSpot();down=null;});
 canvas.addEventListener('wheel',e=>{e.preventDefault();const d=camDir();d.y=0;d.normalize();cam.p.addScaledVector(d,-e.deltaY*.0025);clampCam();tween=null;moved();},{passive:false});
+}
 const keys=new Set();addEventListener('keydown',e=>{if(e.key==='Escape'&&hsOpen){closeSpot();return;}if(e.target.tagName==='INPUT')return;keys.add(e.key.toLowerCase());});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 function walk(){if(!keys.size)return;const d=camDir();d.y=0;d.normalize();const r=new THREE.Vector3(-d.z,0,d.x);let m=false;
  if(keys.has('w')||keys.has('arrowup')){cam.p.addScaledVector(d,.045);m=true;}if(keys.has('s')||keys.has('arrowdown')){cam.p.addScaledVector(d,-.045);m=true;}
@@ -806,7 +832,7 @@ function invalidate(){needs=true;}
 // 4× MSAA in the composer's target: joints of 2–3 mm and thin frames are narrower than a pixel and would break into dashes without it.
 function makeComposer(){composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:4}));composer.addPass(new RenderPass(scene,camera));
  gtao=new GTAOPass(scene,camera,innerWidth,innerHeight);gtao.updateGtaoMaterial({radius:.35,distanceExponent:1.3,thickness:1,scale:1,samples:16});gtao.blendIntensity=.9;composer.addPass(gtao);composer.addPass(new OutputPass());}
-function resize(){const w=innerWidth,h=innerHeight,pr=Math.min(devicePixelRatio||1,ptOn?1.25:1.5);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight,pr=Math.min(devicePixelRatio||1,ptOn?1.25:1.5);renderer.setPixelRatio(pr);renderer.setSize(w,h,false);
  if(composer){composer.setPixelRatio(pr);composer.setSize(w,h);}camera.aspect=w/h;camera.updateProjectionMatrix();invalidate();if(pt)ptCamDirty=true;}
 async function setPT(on){
  ptOn=on;downLevel();$('pt').classList.toggle('on',on);$('pt').setAttribute('aria-pressed',on);$('pt').textContent=on?'Zpět na rychlý náhled':'Spočítat fotku (path tracing)';
@@ -823,12 +849,15 @@ function ptFrame(){
   ptPrep=0;pt.setScene(scene,camera);ptSceneDirty=false;ptCamDirty=false;ptShown=-1;}
  else if(ptCamDirty){pt.updateCamera();ptCamDirty=false;}
  pt.renderSample();const n=Math.floor(pt.samples);if(n!==ptShown){ptShown=n;$('ptInfo').textContent=`Fotka: ${n} vzorků. Čím déle obraz stojí, tím méně šumu.`;}}
-function loop(now){requestAnimationFrame(loop);walk();
+function loop(now){requestAnimationFrame(loop);if(whole)house.frame(now);else walk();
  if(tween){const k=Math.min(1,(now-tween.t0)/tween.dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,a=tween.from,b=tween.to;
   cam.p.lerpVectors(a.p,b.p,e);cam.yaw=a.yaw+(b.yaw-a.yaw)*e;cam.pitch=a.pitch+(b.pitch-a.pitch)*e;camera.fov=a.fov+(b.fov-a.fov)*e;camera.updateProjectionMatrix();if(k>=1)tween=null;moved();}
- spotsFrame();
+ if(!whole)spotsFrame();
  if(ptOn&&pt){ptFrame();return;}
- if(!needs||!composer)return;needs=false;composer.render();}
+ if(!needs||!composer)return;
+ needs=false;
+ if(house?.moving)renderer.render(scene,camera);
+ else composer.render();}
 
 // ------------------------------------------------------------------------------------------------------------------------------
 // 8. UI
@@ -934,6 +963,15 @@ function setSpots(on){hsOn=on;$('hs').classList.toggle('off',!on);if(!on)closeSp
   TX={floor:genFloor(),solid:genSolid(),veneer:genVeneer(),plaster:genPlaster(),tile:genTile(),concrete:genConcrete(),stone:genStone(),fabric:genFabric(),wool:genWool(),grass:genGrass(),fine:genFine()};
   baseMats();
   setLoad('Skládám scénu…');await sleep(30);
+  if(whole){
+   house=window.createHouse({scene,camera,renderer,canvas,MAT,colorMat,piece,cushion,rr,slab,extUp,rng,sun,buildScene,buildProducts,
+     invalidate,resize,keys,applyCam,cam,camDir,setFire,setDown,setTone,save:()=>composer.render(),
+     exposure:v=>{expEV=v;applyExposure();},time:(day,min)=>{sunDay=day;sunMin=min;return updateSun();}});
+   PROD=house.build(SRC.parts);
+   makeComposer();resize();await updateSun();
+   house.start(q.get('pohled'));$('load').remove();requestAnimationFrame(loop);
+   return;
+  }
   meshes=buildScene(SRC.parts,scene);PROD=buildProducts(SRC.parts,scene);
   if(q.has('den'))sunDay=+q.get('den');if(q.has('cas'))sunMin=+q.get('cas');$('time').value=sunMin;
   initUI();initSpots(SRC.parts);makeComposer();resize();await updateSun();
