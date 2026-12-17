@@ -54,7 +54,7 @@ const BOARDS=[
 const CIRCUITS=[
  // ---- house, mains lights (relays and dimmers in HR, push-buttons on Cat6)
  {id:'L1',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5 do místnosti (3 spínané vývody)',t:'Světla přízemí · obývák, jídelna, kuchyň',
-  n:'Bodovky v pásu u TV a u HS, římsy (zdroj 24 V v podhledu), mechové svítidlo, lamelová stěna, vajíčko, Sofian nad stolem, vitrína, bodovky a LED nad linkou, koule a římsa nad ostrůvkem.'},
+  n:'Bodovky v pásu u TV a u HS, římsy (zdroj 24 V v podhledu), Nordlux Grant nad sedačkou, lamelová stěna, vajíčko, Sofian nad stolem, vitrína, bodovky a LED nad linkou, koule a římsa nad ostrůvkem.'},
  {id:'L2',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla přízemí · předsíň, chodba, schodiště, koupelna, WC, komora',n:'Bodovky v podhledech 2,40 m, nika v předsíni, nástěnné nad schody, zrcadlo a nika nad vanou.'},
  {id:'L3',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla podkroví · ložnice, šatna, koupelna u ložnice, pokoje 2.04 a 2.08, šatna 2.09',n:'Strop, nástěnná u postele, LED nad lamelami, zrcadlo.'},
  {id:'L4',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 3×1,5',t:'Světla podkroví · chodba, podesta, prádelna, WC, koupelna 2.07',n:'Bodovky v chodbě, zrcadlo v koupelně.'},
@@ -167,7 +167,7 @@ D('L1','strip',null,{pts:[[.35,2.62,1.7],[5.72,2.62,1.7],[5.72,2.62,4.15]],j:'Jb
 D('L1','strip',null,{pts:[[1.23,.32,.33],[1.23,2.6,.33]],j:'Jband',t:'LED profil na boku lamelové stěny'});
 D('L1','strip',null,{pts:[[3.87,.32,.33],[3.87,2.6,.33]],j:'Jband',t:'LED profil na boku lamelové stěny'});
 D('L1','strip',null,{pts:arc(2.62,.97),j:'Jband',t:'LED v podhledu kopíruje oblouk vajíčka'});
-D('L1','ceil',[2.55,Y1,2.75],{t:'Mechové svítidlo nad sedačkou (stmívání ve 3 krocích)'});
+D('L1','ceil',[2.55,Y1,2.75],{t:'Nordlux Grant 3-Spot nad sedačkou (návrh se stmívatelnými LED 3× E14)'});
 D('L1','pend',[3.025,Y1,5.25],{t:'Závěsné Sofian nad stolem'});
 D('L1','strip',null,{pts:[[.87,2.88,3.72],[4.05,2.88,3.72]],t:'LED v liště lamel nad zelení v komodě za sedačkou (časovač)'});
 D('L1','strip',null,{pts:[[.62,1.95,4.85],[.62,1.95,5.75]],t:'LED ve vitríně v obkladu pilíře'});
@@ -203,7 +203,7 @@ D('N1','strip',null,{pts:[[7.68,.5,10.88],[7.68,.5,11.2]],t:'LED pod závěsným
 // stair, where the HS socket is (the old place in front of the firewood niche had no wall).
 D('ctl','btn',[5.16,1.44,10.5],{n:[-1,0],mode:'p',keys:[2,2],does:'předsíň · chodba · Odchod (vše vypnout, žaluzie) · Noc',t:'Panel u vchodu: předsíň, chodba, Odchod (vše vypnout, žaluzie), Noc'});
 D('ctl','btn',[4.6,1.44,9.665],{n:[0,-1],mode:'p',keys:[2,1],does:'chodba · kuchyň · jídelna',t:'Panel u dveří z předsíně: chodba, kuchyň, jídelna'});
-D('ctl','btn',[7.99,1.44,3.62],{n:[-1,0],keys:[2,2,2],does:'bodovky · římsa · mech · scény · žaluzie HS a fixu · terasa',t:'Panel v obýváku u HS: bodovky, římsa, mech, scény, žaluzie HS a fixu, terasa'});
+D('ctl','btn',[7.99,1.44,3.62],{n:[-1,0],keys:[2,2,2],does:'bodovky · římsa · lustr · scény · žaluzie HS a fixu · terasa',t:'Panel v obýváku u HS: bodovky, římsa, lustr, scény, žaluzie HS a fixu, terasa'});
 D('ctl','btn',[5.16,1.44,7.72],{n:[-1,0],mode:'p',keys:[2],does:'schodiště · chodba v podkroví',t:'U schodů: schodiště, chodba v podkroví'});
 D('ctl','btn',[5.16,1.44,8.18],{n:[-1,0],mode:'p',keys:[2],does:'koupelna: bodovky · zrcadlo a nika nad vanou',t:'Koupelna 1.05 (u dveří zvenku)'});
 D('ctl','btn',[5.16,1.44,10.72],{n:[-1,0],mode:'p',keys:[1],does:'WC: bodovka',t:'WC 1.04 (u dveří zvenku)'});
