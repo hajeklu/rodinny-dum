@@ -714,14 +714,17 @@ if(finish>=41.&&finish<=56.){
 `;
 
 const ROOM_FIELD=`
-if(furnished>.5&&sunMode<.5&&worldPos.x>.23&&worldPos.x<8.07&&worldPos.z>.23&&worldPos.z<18.27&&worldPos.y>.22&&worldPos.y<5.94&&(worldPos.y>3.26||worldPos.z<11.63||worldPos.z>16.38)){
+// Stop the room field inside the insulated slope. The rectangular atlas extends
+// above the eaves and would otherwise project attic partitions onto the tiles.
+float atticCeiling=4.118+min(worldPos.x,8.3-worldPos.x);
+if(furnished>.5&&sunMode<.5&&worldPos.x>.23&&worldPos.x<8.07&&worldPos.z>.23&&worldPos.z<18.27&&worldPos.y>.22&&worldPos.y<min(5.94,atticCeiling+.15)&&(worldPos.y>3.26||worldPos.z<11.63||worldPos.z>16.38)){
  vec2 field=roomAt(worldPos+nn*.12);
  if(finish<30.||finish>40.){
   float occlusion=clamp((field.r-.066)*.61,0.,.35);
   float h=worldPos.y-(worldPos.y>3.?3.3:.24);
   float low=(1.-smoothstep(-.052,.23,h))*(1.-abs(nn.y));
   float high=smoothstep(2.26,2.67,h)*(1.-abs(nn.y));
-  float slope=worldPos.y>3.?1.-smoothstep(-.04,.28,4.118+min(worldPos.x,8.3-worldPos.x)-worldPos.y):0.;
+  float slope=worldPos.y>3.?1.-smoothstep(-.04,.28,atticCeiling-worldPos.y):0.;
   float ambient=1.012-occlusion-.076*low-.034*high-.048*slope;
   if(finish!=48.&&finish!=49.&&finish!=51.)base*=ambient;
   if(night>.5&&deep<.5&&finish!=49.&&finish!=51.)base+=base*field.g*vec3(1.36,.989,.64);
