@@ -1788,8 +1788,27 @@ function upperInterior(){const G='upperint',U0=3.30,Uc=5.9,DH=2.12,white=[.95,.9
  box('Bedroom_divider',G,white,3.92,U0,1.15,.15,Uc-U0,2.2);
  {const px=4.07;box('Bed_wall_backing',G,[.18,.14,.11],px,U0,1.15,.02,2.3,2.2);for(let z=1.16,i=0;z+.045<=3.35;z+=.07,i++)box('Bed_wall_slat',G,oakSlat(i).map(c=>c*1.12),px+.02,U0,z,.04,2.3,.045);
   box('Bed_wall_led',G,glow,px,U0+2.3,1.1,.06,.03,2.3);}
- box('Bed_plinth',G,[.12,.10,.09],4.25,U0,1.57,1.81,.1,1.36);box('Bed_frame',G,oak,4.13,U0+.1,1.45,2.05,.2,1.6);   // floats on a recessed plinth with an amber LEDbox('Bed_mattress',G,[.93,.92,.9],4.15,U0+.3,1.47,2.0,.22,1.56);box('Bed_duvet',G,[.62,.66,.68],4.8,U0+.52,1.45,1.38,.06,1.6);
- for(const z of [1.55,2.3])box('Bed_pillow',G,[.96,.96,.95],4.2,U0+.52,z,.45,.14,.62);
+ // The recessed plinth supports the oak frame. All bedding rests on the same mattress surface.
+ box('Bed_plinth',G,[.12,.10,.09],4.25,U0,1.57,1.81,.1,1.36);
+ box('Bed_frame',G,oak,4.13,U0+.1,1.45,2.05,.2,1.6);
+ const mattressBase=U0+.3,mattressH=.22,bedTop=mattressBase+mattressH;
+ // Stack rounded rectangular outlines [height, inset] with a flat contact patch underneath.
+ function bedding(name,color,x,y,z,w,d,r,profile){
+  const vs=[],faces=[],n=16;
+  for(const [h,inset] of profile){
+   const start=vs.length;
+   for(let q=0;q<4;q++)for(let j=0;j<4;j++){
+    const a=(q+j/3)*Math.PI/2,b=r+inset;
+    vs.push([x+(q===0||q===3?w-b:b)+r*Math.cos(a),y+h,z+(q<2?d-b:b)+r*Math.sin(a)]);
+   }
+   if(start)for(let i=0;i<n;i++){const a=start+i,b=start+(i+1)%n;faces.push([a-n,b-n,b,a]);}
+  }
+  faces.push(Array.from({length:n},(_,i)=>i),Array.from({length:n},(_,i)=>vs.length-1-i));
+  mesh(name,G,color,vs,faces);
+ }
+ bedding('Bed_mattress',[.93,.92,.9],4.15,mattressBase,1.47,2,1.56,.04,[[0,.018],[.02,0],[mattressH-.02,0],[mattressH,.018]]);
+ bedding('Bed_duvet',[.62,.66,.68],4.8,bedTop,1.45,1.38,1.6,.045,[[0,.03],[.022,0],[.045,.008],[.06,.04]]);
+ for(const z of [1.55,2.3])bedding('Bed_pillow',[.98,.97,.94],4.2,bedTop,z,.45,.62,.06,[[0,.055],[.025,.018],[.06,0],[.1,.022],[.13,.07],[.14,.13]]);
  for(const z of [1.08,3.07]){box('Nightstand',G,dark,4.13,U0,z,.4,.45,.35);if(pendantMode==='amber'){const y=U0+1.2,zc=z+.17,brass=[.6,.48,.28];   // wall light on the slat headboard: brass arm, amber globe Ø 15 cm over the nightstand
    pipe('Bed_sconce_plate',G,brass,[4.13,y,zc],[4.15,y,zc],.04,16);pipe('Bed_sconce_arm',G,brass,[4.15,y,zc],[4.33,y,zc],.007,8);pipe('Bed_sconce_neck',G,brass,[4.33,y+.005,zc],[4.33,y-.035,zc],.01,10);
    amberGlobe(G,[4.33,y-.122,zc],.075,evening()?'evening':'off');continue;}
@@ -1835,7 +1854,10 @@ function upperInterior(){const G='upperint',U0=3.30,Uc=5.9,DH=2.12,white=[.95,.9
   if(hi)box('AC_cassette_unit',G,[.80,.81,.82],x0+.025,Uc,z0+.025,.57,.27,.57);}
  box('Wardrobe_low',G,oak,.35,U0,1.2,.5,.9,2.9);box('Wardrobe_low_top',G,[.88,.87,.84],.33,U0+.9,1.18,.54,.03,2.94);
  box('Wardrobe_island',G,oak,1.75,U0,1.8,.9,.9,1.3);box('Wardrobe_island_top',G,[.88,.87,.84],1.72,U0+.9,1.77,.96,.03,1.36);
- box('Wardrobe_mirror',G,[.74,.8,.83],3.25,U0+.2,3.4,.02,1.9,.6);box('Wardrobe_pouf',G,[.72,.66,.58],2.1,U0,3.55,.45,.42,.45);
+ // Full-length mirror on the wardrobe door between z 2.70 and 3.35. Keep the passage to the hall clear.
+ box('Wardrobe_mirror_frame',G,dark,3.288,U0+.18,2.725,.012,1.94,.6);
+ box('Wardrobe_mirror',G,[.74,.8,.83],3.282,U0+.2,2.745,.006,1.9,.56);
+ box('Wardrobe_pouf',G,[.72,.66,.58],.97,U0,3.55,.45,.42,.45);
  // ---- En-suite (former wardrobe 2.03): walk-in shower, vanity, WC under the slope ----
  prism('Wall_tile',G,[.80,.77,.72],clipRoof([[.3,U0],[3.34,U0],[3.34,U0+2.3],[.3,U0+2.3]]),'z',6.392,.008);box('Wall_tile',G,[.80,.77,.72],3.332,U0,4.44,.008,2.3,1.96);
  box('Ensuite_shower_tray',G,[.56,.53,.49],2.34,U0+.004,5.3,1.0,.004,1.1);box('Ensuite_shower_glass',G,[.80,.88,.90],2.33,U0,5.3,.012,2.0,.75);
@@ -3185,7 +3207,7 @@ $('sunNow').onclick=()=>{const n=new Date();$('sunDay').value=Math.min(365,Math.
 $('sunPlay').onclick=()=>{sunPlaying=!sunPlaying;$('sunPlay').textContent=sunPlaying?'■ Zastavit':'▶ Celý den';if(sunPlaying){if(sunMin>=1300)$('sunTime').value=240;sunInput();}};
 $('night').addEventListener('change',()=>{if(nightMode&&sunOn){sunOn=false;$('sunOn').checked=false;sunPlaying=false;$('sunPlay').textContent='▶ Celý den';updateSun();draw();}});
 // ---- Eye-level perspective (model space, after the mirror; eyes 1.65 m above the ground or floor) ----
-const eyeViews={drive:[[11.6,1.56,-12],[3.0,2.8,7.0]],garden:[[-12.5,1.49,15],[0,2.6,7.5]],terrace:[[-3.3,1.85,5.0],[-.2,2.0,1.2]],living:[[6.6,1.89,6.1],[.5,1.25,1.4]],sofa:[[1.6,1.89,1.95],[6.1,1.8,3.75]],kitchen:[[6.9,1.89,9.3],[2.6,1.1,1.6]],pantry:[[4.4,1.89,7.2],[6.6,1.95,9.9]],stairs:[[4.5,1.89,9.4],[2.2,1.0,6.6]],corner:[[.75,1.7,3.75],[1.35,1.05,.9]],pod:[[.6,1.55,.42],[1.6,.95,1.1]],bedroom:[[1.4,4.95,4.05],[3.6,4.4,.6]],hall:[[3.95,4.95,8.2],[3.7,5.75,5.3]],tech:[[2.4,1.89,17.15],[7.35,1.15,17.65]]};
+const eyeViews={drive:[[11.6,1.56,-12],[3.0,2.8,7.0]],garden:[[-12.5,1.49,15],[0,2.6,7.5]],terrace:[[-3.3,1.85,5.0],[-.2,2.0,1.2]],living:[[6.6,1.89,6.1],[.5,1.25,1.4]],sofa:[[1.6,1.89,1.95],[6.1,1.8,3.75]],kitchen:[[6.9,1.89,9.3],[2.6,1.1,1.6]],pantry:[[4.4,1.89,7.2],[6.6,1.95,9.9]],stairs:[[4.5,1.89,9.4],[2.2,1.0,6.6]],corner:[[.75,1.7,3.75],[1.35,1.05,.9]],pod:[[.6,1.55,.42],[1.6,.95,1.1]],bedroom:[[1.05,4.95,4.0],[3.3,4.18,2.25]],hall:[[3.95,4.95,8.2],[3.7,5.75,5.3]],tech:[[2.4,1.89,17.15],[7.35,1.15,17.65]]};
 // Stations are post-mirror points in design coordinates; mapped to the as-built size (the pod one moves with the FIX).
 for(const [k,v] of Object.entries(eyeViews))eyeViews[k]=v.map(([x,y,z])=>{const q=abPoint([8-x,y,z],k==='pod'?1:0);return [AB.W-q[0],q[1],q[2]];});
 const eyeDir=()=>[Math.sin(eye.yaw)*Math.cos(eye.pitch),Math.sin(eye.pitch),-Math.cos(eye.yaw)*Math.cos(eye.pitch)];
@@ -3539,6 +3561,8 @@ new ResizeObserver(()=>{
 build();let previous=0;function animate(t){const dt=Math.min(100,t-previous);previous=t;
  if(sunPlaying){sunMin=Math.min(1320,sunMin+dt*.06);if(sunMin>=1320){sunPlaying=false;$('sunPlay').textContent='▶ Celý den';}$('sunTime').value=sunMin;updateSun();draw();}
  if($('spin').checked){if(eyeMode)eye.yaw+=dt*.00012;else az+=dt*.00012;draw();}requestAnimationFrame(animate);}requestAnimationFrame(animate);
+// Direct link to room 2.02 in the furnished model.
+if(parts.length&&!$('shell').checked&&new URLSearchParams(location.search).has('loznice'))setEye('bedroom');
 // Bridge for obyvak.html, which loads this page in a hidden frame and takes the model from it. postMessage also works when both
 // pages are opened from disk (file://), where the frame cannot be scripted directly. 'parts' answers once the surroundings are in
 // (or after 6 s without them) and the part count has settled; 'sun' returns this page's sun position and compass direction.
