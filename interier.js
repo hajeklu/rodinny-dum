@@ -22,11 +22,12 @@ const Interior=(()=>{
  // makes a proper hollow vessel, including the underside of the rim.
  function profile(G,name,color,fin,x,y,z,w,d,r,levels,segments=4){
   const vertices=[],faces=[],vn=[],N=(segments+1)*4;
-  for(const [h,i,j=i,rad=r] of levels){
-   const start=vertices.length,R=Math.min(rad,w/2-i-.0001,d/2-j-.0001);
+  // A larger inset at the back leaves room for a tap without narrowing the front rim.
+  for(const [h,i,j=i,rad=r,back=0] of levels){
+   const start=vertices.length,R=Math.min(rad,w/2-i-.0001,(d-back)/2-j-.0001);
    for(let q=0;q<4;q++)for(let k=0;k<=segments;k++){
     const a=(q+k/segments)*PI/2;
-    vertices.push([x+(q===0||q===3?w-R-i:R+i)+R*cos(a),y+h,z+(q<2?d-R-j:R+j)+R*sin(a)]);
+    vertices.push([x+(q===0||q===3?w-R-i:R+i)+R*cos(a),y+h,z+(q<2?d-R-j:R+j+back)+R*sin(a)]);
     if(start){const u=vertices.length-1,v=start+(u+1)%N;faces.push([u-N,u,v,v-N]);}
     vn.push([cos(a),0,sin(a)]);
    }
@@ -190,12 +191,12 @@ const Interior=(()=>{
   const {x,y,z,w,h,d,cx,cz}=b,metal=type==='steel',tub=type==='bath',oval=n==='Bath207_tub',
    r=tub?(oval?.368:.028):metal?.012:.063,t=tub?(oval?.046:.067):.019,
    inner=oval?.327:tub?.126:metal?.025:.033,f=metal?METAL:PORCELAIN;
-  const foot=oval?.068:tub?0:.012;
+  const foot=oval?.068:tub?0:.012,deck=n==='WC_basin'?.048:0;
   profile(G,n,c,f,x,y,z,w,d,r,[
-   [0,foot],[.012,foot],[h-.016,0],[h-.004,0],[h,.005],[h,t-.004,t-.004,inner],[h-.005,t,t,inner],
-   [h-.022,t+.004,t+.004,inner],[tub?.18:.047,t+.016,t+.016,inner],[tub?.121:.029,t+.038,t+.038,inner],
-   [tub?.114:.024,t+.054,t+.054,inner]],tub?7:4);
-  const a=oval?cx:tub?x+.32:cx,v=tub?y+.115:y+.025,u=oval?z+.29:cz;
+   [0,foot],[.012,foot],[h-.016,0],[h-.004,0],[h,.005],[h,t-.004,t-.004,inner,deck],[h-.005,t,t,inner,deck],
+   [h-.022,t+.004,t+.004,inner,deck],[tub?.18:.047,t+.016,t+.016,inner,deck],[tub?.121:.029,t+.038,t+.038,inner,deck],
+   [tub?.114:.024,t+.054,t+.054,inner,deck]],tub?7:4);
+  const a=oval?cx:tub?x+.32:cx,v=tub?y+.115:y+.025,u=oval?z+.29:cz+deck/2;
   rod(G,'Drain',trim,[a,v,u],[a,v+.003,u],metal?.044:.025,24);
   rod(G,'Drain_cap',steel,[a,v+.003,u],[a,v+.006,u],metal?.034:.02,24);
  }
