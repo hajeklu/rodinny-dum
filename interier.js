@@ -3,7 +3,7 @@
 // (after asBuilt, before reflection). Keep the original groups for cuts and floor plans.
 const Interior=(()=>{
  const OAK=41,BOARD=42,CLOTH=43,MATT=44,METAL=45,GLASS=46,PORCELAIN=47,MIRROR=48,
-   AMBER_GLASS=49,SMOKE=50,HEARTH=51,STAIR=52,WEAVE=53,OPAL=54,WOOL=55,GRANT=56,BRASS=57;
+   AMBER_GLASS=49,SMOKE=50,HEARTH=51,STAIR=52,WEAVE=53,OPAL=54,WOOL=55,BACKPLATE=56;
  const black=[.105,.105,.115],trim=[.21,.214,.215],joint=[.095,.084,.076],steel=[.57,.57,.565],
   white=[.95,.94,.91],linen=[.928,.91,.867],oak=[.66,.51,.35];
  const {sin,cos,PI}=Math,shade=(c,k)=>c.map(x=>x*k);
@@ -288,30 +288,28 @@ const Interior=(()=>{
    block(G,'Notebook_paper',linen,MATT,l-.001,Y+dy+.004,t+.002,.245,.023,.174);
   }
  }
- // Nordlux Grant 3-Spot, brass 2010583035. Design coordinates before asBuilt().
- // External dimensions from Nordlux. The shape of the fittings is illustrative.
- function grant(G,x,y,z){
-  const brass=[.748,.565,.333],opal=[.981,.964,.92],radius=.145/2,
-   step=(.693-.145)/2,cy=y-.292+radius,rail=y-.093;
-  function metal(u,v,a,b,r,k=20){
-   return rod(G,'Grant_brass',brass,[u,v,z],[a,b,z],r,k,BRASS);
+ // LED2 Bella Slim 78 B, 1271773DT. Modelled on the Ø780 x 60 mm section
+ // (25 mm backing, 35 mm rim). The lens curvature is illustrative.
+ function bella(G,x,y,z){
+  const n=96;
+  rod(G,'Bella_back',[.94,.935,.925],[x,y-.025,z],[x,y,z],.358,n,BACKPLATE);
+  // Revolve a section specified by radius and drop below the ceiling.
+  function ring(name,color,fin,section){
+   const vertices=[],faces=[];
+   for(const [r,h] of section){
+    const base=vertices.length;
+    for(let i=0;i<n;i++){
+     const a=2*PI*i/n,u=base+i,v=base+(i+1)%n;
+     vertices.push([x+r*cos(a),y-h,z+r*sin(a)]);
+     if(base)faces.push([u-n,u,v,v-n]);
+    }
+   }
+   parts.push({name,group:G,color,fin,vertices,faces});
   }
-  metal(x,y-.025,x,y,.06,40);
-  metal(x,y-.029,x,y-.025,.024,28);
-  metal(x,rail,x,y-.028,.007);
-  metal(x-step,rail,x+step,rail,.006);
-  for(const u of [x-step,x,x+step]){
-   metal(u,rail-.01,u,rail+.008,.010);
-   metal(u,cy+.071,u,rail-.009,.007);
-   metal(u,cy+.068,u,cy+.092,.015);
-   metal(u,cy+.063,u,cy+.075,.032,32);
-   metal(u,cy+.062,u,cy+.066,.038,36);
-   ball('Grant_opal',G,opal,[u,cy,z],radius,36,20);
-   const p=finish(GRANT);
-   // Smoothed normals in the final, mirrored space.
-   p.vn=p.vertices.map(([a,b,c])=>NORM([u-a,b-cy,c-z]));
-  }
+  ring('Bella_rim',black,MATT,[[.384,.060],[.389,.060],[.390,.059],[.390,.026],[.389,.025],[.358,.025]]);
+  ring('Bella_diffuser',[.995,.975,.936],OPAL,[[.323,.025],[.337,.026],[.35,.03],[.363,.037],[.376,.048],[.384,.060]]);
  }
+
  function ceilingLights(){
   const G='eyeceil',opal=[1,.94,.824];
   function lamp(x,y,z,spot){
@@ -561,10 +559,10 @@ const Interior=(()=>{
     else if(/^(Ceiling_light|Plant_light|Downlight_lens|Spot_lens|Ceiling_line_diffuser)$/.test(n))light(b,2.05,119);
     else if(n==='Desk_light')light(b,.735,235);
     else if(/^(Kitchen_upper_led|.*[Mm]irror_glow|Vanity_glow|Hall_niche_led|Bath_niche_led)$/.test(n))light(b,.94,178);
-    else if(n==='Grant_opal'){
-     // Diffuse pool at seating height and a softer wash above each shade.
-     light({...b,y:1.51,Y:1.59},1.63,23);
-     light(b,1.36,48);
+    else if(n==='Bella_diffuser'){
+     // Dimmed evening scene. A broad pool at seat level, with spill at the rim.
+     light({...b,y:1.55,Y:1.6},1.66,59);
+     light(b,1.28,76);
     }
    }
    if(/^(Floor_|Partition|Attic_partition|Door_leaf|Kitchen_(run|island|upper|fridge)|Pantry_cladding|Sofa|Credenza_body|Fireplace_surround|Stair_(step|wall|core)|TV_board|Vanity|Bathtub|.*_(vanity|bed|wardrobe|washer|dryer|WC_box)|Wardrobe|Bath_cabinet|Hall_niche|Wet_dropped|Podhled_ceiling|Dining_table|Bed_(frame|wall_panel)|WC_wall_box|Upper_(left|right)|.*_(ground|gable|upper)_\d)/.test(n)){
@@ -592,7 +590,7 @@ const Interior=(()=>{
   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,texture||dummyTex);
   gl.uniform1i(uniform.roomField,3);gl.uniform1f(uniform.furnished,enabled?1:0);gl.activeTexture(gl.TEXTURE0);
  }
- return {dress,door,grant,bake,bind,bridge,pane:p=>p.fin===GLASS||p.fin===AMBER_GLASS,
+ return {dress,door,bella,bake,bind,bridge,pane:p=>p.fin===GLASS||p.fin===AMBER_GLASS,
   opacity:p=>p.fin===GLASS?.126:p.fin===AMBER_GLASS?.57:0};
 })();
 
@@ -616,7 +614,7 @@ float paneLight(vec3 ray){
 `;
 
 const ROOM_SURFACES=`
-if(finish>=41.&&finish<=57.){
+if(finish>=41.&&finish<=56.){
  vec3 p=worldPos,n=nn,r=reflect(-vv,n);
  vec2 uv=abs(n.y)>.6?p.xz:vec2(abs(n.z)>abs(n.x)?p.x:p.z,p.y);
  float facing=clamp(abs(dot(n,vv)),0.,1.);
@@ -692,15 +690,11 @@ if(finish>=41.&&finish<=57.){
   base=mix(vec3(.735,.379,.096),vec3(1.18,.523,.128),lit)*(.83+.19*facing+.07*n.y);
   base+=vec3(1.,.93,.79)*(.375*window+.21*rim+.44*shine);
  }else if(finish==56.){
-  // Frosted glass, with soft contact shading under the brass gallery.
-  float neck=smoothstep(.70,.925,n.y);
-  float soft=dot(n,normalize(vec3(-.72,.39,-.63)));
-  base=c*(.887+.098*soft+.043*rim-.16*neck)+.04*window;
-  if(sunMode>.5)base*=.63+.42*light;
- }else if(finish==57.){
-  float gleam=pow(max(0.,dot(r,normalize(vec3(-.45,.62,.64)))),6.);
-  float satin=.84+.165*sin(7.*r.y+2.*r.x)+.055*vnoise(uv*380.);
-  base=c*(satin+.22*rim)*light+vec3(.38,.32,.217)*(window+.67*gleam);
+  // Light reflected from the curved diffuser onto the matte centre at L1.
+  float d=distance(p.xz,vec2(5.75,2.75));
+  float spill=pow(clamp(d/.323,0.,1.),4.);
+  float lit=night>.5&&deep<.5?1.:0.;
+  base=c*mix(.89-.1*spill+.21*lit*spill,light,sunMode);
  }else if(finish==50.){
   base=c*(.74+.39*r.y)+vec3(.072,.084,.093)*(window+.62*rim+.35*max(r.y+.4,0.));
  }else if(finish==51.){
@@ -735,10 +729,6 @@ if(furnished>.5&&sunMode<.5&&worldPos.x>.23&&worldPos.x<8.07&&worldPos.z>.23&&wo
 }
 if(finish==49.||finish==51.){
  if(deep>.5||night>.5&&finish==49.&&emissive<.5)base*=vec3(.435,.34,.23);
-}else if(finish==56.&&night>.5&&deep<.5){
- float facing=clamp(abs(dot(nn,vv)),0.,1.);
- float glow=.86+.14*facing-.19*smoothstep(.70,.925,nn.y);
- base=vec3(1.096,.885,.614)*glow+vec3(.02,.062,.105)*facing;
 }else if(finish==54.&&night>.5&&deep<.5)base=vec3(1.,.919,.745);
 else
 `;

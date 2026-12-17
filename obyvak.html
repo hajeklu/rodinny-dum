@@ -268,7 +268,7 @@ let tileCasing=null;const TILE_CASING=()=>tileCasing||(tileCasing=texMat(TX.conc
 
 // Part → material class. Returns {mat, grain:'z'|'long', tu, tv, cast, key}. Order matters: specific names first, colours last.
 const RX={
- leds:/(_led|_glow)$|^(Podhled_led|Pod_ceiling_led|Grant_opal|Hood_light_strip|Step_light|Globe_bulb|Screen_rail_led|Amber_.*|TV_wall_glow|Fireplace_glow.*)$/,
+ leds:/(_led|_glow)$|^(Podhled_led|Pod_ceiling_led|Bella_diffuser|Hood_light_strip|Step_light|Globe_bulb|Screen_rail_led|Amber_.*|TV_wall_glow|Fireplace_glow.*)$/,
  glass:/(_glass|_sidelight)$|^(Fireplace_glass_.*|Globe_glass|Glass_bowl|Glass_stem|Bath_screen|Ensuite_shower_glass|Bottle)$/,
  leaf:/(leaf|_mass|fern|pothos|vine|flower|tuft|Herb|Grass_blade|crown|Crown|foliage|Foliage)/,
  fabric:/^(Sofa.*|Swing_cushion|Swing_back_cushion|Swing_pillow|Bath_seat_cushion|Chair_seat_pad)$/,
@@ -314,7 +314,7 @@ function classify(p,i){
  if(/^(Ground|Terrain|Grass.*|Lawn.*)$/.test(n))return L(colorMat('grass',c),'long',2,2,{rand:false});
  if(/^(Deck_board|Deck_fascia|Deck.*)$/.test(n))return L(colorMat('deck',c),'long',2,.5);
  if(/^(Cobble.*|Kerb.*|Gravel.*|Paving.*)$/.test(n))return L(colorMat('paving',c),'long',1.2,.6,{rand:false});
- if(n==='Grant_brass'||RX.metal.test(n))return L(colorMat('metal',c));
+ if(n==='Bella_rim'||RX.metal.test(n))return L(colorMat('metal',c));
  if(RX.frame.test(n)&&(dark||g==='glass'))return L(colorMat('alu',c));
  if(RX.walls.test(n)||white)return L(colorMat('plaster',c),'long',1,1,{rand:false});
  if(oakish&&g!=='site'&&g!=='terrain')return L(MAT.oakStudio,'long',2,.5);
