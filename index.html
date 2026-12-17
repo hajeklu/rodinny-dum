@@ -692,6 +692,23 @@ function elekLayer(fls){const E=Elektro,shown=c=>elekFilter==='all'||ELEK_GROUPS
   else if(k==='boll'){pipe('Elek_bollard',g,col,p,[p[0],p[1]+.6,p[2]],.065,10);pipe('Elek_bollard_cap',g,col.map(v=>Math.min(1,v+.35)),[p[0],p[1]+.6,p[2]],[p[0],p[1]+.67,p[2]],.08,10);}
   else if(k==='gate')box('Elek_gate',g,grey,p[0]-.2,p[1]-.25,p[2]-.12,.4,.5,.24);
   else if(k==='re')box('Elek_meter_pillar',g,grey,p[0]-.3,G0,p[2]-.2,.6,1.2,.4);}}
+// Wall switches as they will hang (17. 12. 2026), from the push-buttons of elektro.js (kind 'btn', Cat6 to HR/SLP): a flat white frame of
+// 86 mm per gang at a 71 mm pitch with one or two rockers per gang (d.keys) and a grey shadow joint around them, on the wall face 1 cm
+// behind d.p. Drawn in the plain view; with the Elektro layer on, its blue plates stand in for them. Each one gets a label (Popisky) with
+// what its keys do, shown in the room it faces. As built, so called inside abMark; fls as in elekLayer.
+function switchLayer(fls){const E=Elektro,frame=[.95,.95,.94],rocker=[.985,.985,.98],joint=[.6,.61,.6],draw=!$('elek').checked,
+  rooms={g:roomList('g'),a:roomList(atticLayout)};
+ for(const d of E.DEVICES){const fl=E.floorOf(d);if(d.k!=='btn'||!d.n||!fls.includes(fl))continue;
+  const [nx,nz]=d.n,p=d.p,alongZ=Math.abs(nx)>Math.abs(nz),s=alongZ?Math.sign(nx):Math.sign(nz),keys=d.keys||[1],g=p[1]>3.31?'upperint':'interior',
+   F=(alongZ?p[0]:p[2])-s*.01,
+   // u along the wall from the middle of the frame, w wide, h high, o0..o1 out from the wall face
+   part=(name,col,u,w,h,o0,o1)=>{const c=(alongZ?p[2]:p[0])+u,n0=s>0?F+o0:F-o1;
+    alongZ?box(name,g,col,n0,p[1]-h/2,c-w/2,o1-o0,h,w):box(name,g,col,c-w/2,p[1]-h/2,n0,w,h,o1-o0);};
+  if(draw){part('Switch_frame',frame,0,.086+(keys.length-1)*.071,.086,0,.009);
+   keys.forEach((k,i)=>{const u=(i-(keys.length-1)/2)*.071;part('Switch_joint',joint,u,.06,.06,.009,.0095);
+    if(k===2)for(const side of [-1,1])part('Switch_rocker',rocker,u+side*.0145,.027,.056,.009,.013);else part('Switch_rocker',rocker,u,.056,.056,.009,.013);});}
+  const q=[p[0]+nx*.25,p[2]+nz*.25],rect=rooms[fl==='a'?'a':'g'].flatMap(r=>r.rects).find(([a,b,c,e])=>q[0]>=a&&q[0]<=b&&q[1]>=c&&q[1]<=e);
+  kitTags.push({t:'Vypínač',d:d.does||d.t,at:[p[0]+nx*.02,p[1]+.05,p[2]+nz*.02],cls:'elec',box:rect||[p[0]-1.5,p[0]+1.5,p[2]-1.5,p[2]+1.5]});}}
 // Drainage after kanalizace.html and the ZTI drawings ZT01–ZT04, shown with the "Kanalizace" toggle like the MVHR highlight. Green: the KG 160
 // already laid under the slab with the outlets K1–K3 (dashed on the floor above it) and the ZTI routes outside (manhole LŠ, DN 150 along the
 // terrace side past the plant-room gully K4 to the ČOV). Rust: new DN 110 (WCs, stack S2), orange: DN 50 branches (basins, bath, shower, sink,
@@ -1241,6 +1258,7 @@ function interior(){kitTags=[];const G='interior',Y0=.24,Y1=2.9,H=Y1-Y0,DH=2.12,
    box('Hrv_collector',G,c.map(v=>v*.85),3.0,Y0+2.44,10.0,.3,.2,1.2);   // narrow, along the wardrobe front, so B (x 2.91 design) passes beside it
   pipe('Hrv_duct_riser',G,c,[3.1,Y0+2.64,11.1],[3.1,3.30,11.1],.0625,14);}
   if($('elek').checked)abMark(()=>elekLayer(['g','t']));
+  abMark(()=>switchLayer(['g','t']));
   if($('drain').checked)drainLayer('g');if($('fireAir').checked)fireAirLayer();
   // Optional linen sheers on the flush track; stacked, they park in the corner over the pier.
   if($('cornerCurtains').checked){const linen=[.91,.89,.84];
@@ -1778,6 +1796,7 @@ function upperInterior(){const G='upperint',U0=3.30,Uc=5.9,DH=2.12,white=[.95,.9
  for(const [k,r] of hrvAttic)hrvValve(G,k,r[0][0],Uc,r[0][1]);
  {const g=$('hrv').checked?G:'eyeceil';box('Attic_hatch_gap',g,[.55,.55,.53],3.7,Uc-.002,8.0,.7,.002,.8);box('Attic_hatch',g,[.95,.95,.94],3.71,Uc-.004,8.01,.68,.002,.78);}
  if($('elek').checked&&atticLayout==='d13')abMark(()=>elekLayer(['a']));
+ if(atticLayout==='d13')abMark(()=>switchLayer(['a']));   // switches are placed for the D1.3 layout only, like the rest of elektro.js
  if($('drain').checked)drainLayer('a');   // drawn for the D1.3 layout only (elektro.html)
  box('Chimney_attic',G,white,5.12,U0,5.2,.38,Uc-U0,.4);         // plastered like the walls
  // Oak slat balustrade around the stair opening. Both runs stop on the chimney, which works as the newel; the front run carries on
@@ -3324,10 +3343,11 @@ function buildLabels(){
  for(const k of kitTags){const div=document.createElement('div');div.className='room-label kit '+k.cls;div.innerHTML=`<b>${k.t}</b>${k.d?` <span>${k.d}</span>`:''}`;div.style.display='none';host.appendChild(div);
   roomLabels.push({div,kit:[AB.W-k.box[1],AB.W-k.box[0],k.box[2],k.box[3]],pos:[AB.W-k.at[0],k.at[1],k.at[2]]});}
  // Things in the labelled rooms that can hide a label in the eye view: boxes of the parts, without glass, cable trays and whole walls or slabs.
- kitOcc=[];for(const k of kitTags.length?[kitTags[0]]:[]){const R=[k.box[0]-.05,k.box[1]+.05,k.box[2]-.05,k.box[3]+.05];   // parts are still unreflected here
-  for(const p of parts){if(p.group==='glass'||/glass|Cable_tray|Cable_bundle|Plant_light/.test(p.name))continue;const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];
+ // Every labelled room counts (plant room, rooms with switches), each on its own floor: x0, x1, z0, z1, y0, y1.
+ kitOcc=[];{const RS=[...new Map(kitTags.map(k=>{const up=k.at[1]>3.25;return [k.box.join()+up,[k.box[0]-.05,k.box[1]+.05,k.box[2]-.05,k.box[3]+.05,up?3.32:.26,up?5.88:2.88]];})).values()];   // parts are still unreflected here
+  if(RS.length)for(const p of parts){if(p.group==='glass'||/glass|Cable_tray|Cable_bundle|Plant_light/.test(p.name))continue;const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];
    for(const v of p.vertices)for(let i=0;i<3;i++){if(v[i]<a[i])a[i]=v[i];if(v[i]>b[i])b[i]=v[i];}
-   if(b[0]<R[0]||a[0]>R[1]||b[2]<R[2]||a[2]>R[3]||b[1]<.26||a[1]>2.88||(b[0]-a[0])*(b[1]-a[1])*(b[2]-a[2])>1.5)continue;
+   if((b[0]-a[0])*(b[1]-a[1])*(b[2]-a[2])>1.5||!RS.some(R=>!(b[0]<R[0]||a[0]>R[1]||b[2]<R[2]||a[2]>R[3]||b[1]<R[4]||a[1]>R[5])))continue;
    if(p.vertices.length>8){const L=[0,1,2].reduce((m,i)=>b[i]-a[i]>b[m]-a[m]?i:m,0);for(let i=0;i<3;i++)if(i!==L){const c=(a[i]+b[i])/2,h=(b[i]-a[i])*.354;a[i]=c-h;b[i]=c+h;}}   // round parts (tanks, pipes): the square inside the circle
    kitOcc.push([[AB.W-b[0],a[1],a[2]],[AB.W-a[0],b[1],b[2]]]);}}
  if($('drain').checked)for(const [id,t,at] of [['K3','vývod DN 110',[.45,1.0,7.9]],['K1, K2','stoupačky nad střechu',[7.55,2.4,9.9]],['LŠ','lomová šachta',[9.1,0,12.5]],['K4','vpusť',[4.45,.6,18.0]],['RN','retenční nádrž 4,7 m³',[-3.0,.4,23.5]],['ČOV','',[9.6,.4,23.0]],...(stackMode!=='none'?[['S2','stoupačka v pilíři',[.5,1.6,5.85]]]:[])]){
@@ -3342,9 +3362,10 @@ function buildLabels(){
    lab('',`<b>${p.id}</b>${info?` <span>${info}</span>`:''}`,p.along?(p.x0+p.x1)/2000:(p.x0+(p.x1-p.x0)*f)/1000,p.along?(p.s0+(p.s1-p.s0)*f)/1000:(p.s0+p.s1)/2000);});
   for(const [id,x,z,cls] of [...(slabStair==='B'?[['HEB 140',5.17,7.0,' steel'],['Podesta ŽB',5.75,4.75,' cast']]:[['VM1',6.2,4.6,' steel'],['VM2',5.17,6.2,' steel']]),['Z2',5.9,11.2,' cast'],['IP',4.15,17.3,' cast']])lab(cls,`<b>${id}</b>`,x,z);}}
 function labelFloor(){if(!$('labels').checked||eyeMode)return null;if(cutMode==='y')return cutAt()<3.25?'g':'a';if($('roof').checked)return null;return $('upper').checked?'a':$('slab').checked?'slab':'g';}
-// Equipment labels: in the eye view only for the room the eye stands in (within 6 m), in the ground-floor view only when zoomed in.
-function kitShown(l){if(!$('labels').checked)return false;const k=l.kit,p=eye.p;if(!eyeMode)return labelFloor()==='g'&&zoom>=3;
- if(!(p[0]>k[0]&&p[0]<k[1]&&p[2]>k[2]&&p[2]<k[3]&&Math.hypot(l.pos[0]-p[0],l.pos[2]-p[2])<6))return false;
+// Equipment labels: in the eye view only for the room the eye stands in (within 6 m, on the same floor), in the floor view of its own
+// floor only when zoomed in.
+function kitShown(l){if(!$('labels').checked)return false;const k=l.kit,p=eye.p,up=l.pos[1]>3.25;if(!eyeMode)return labelFloor()===(up?'a':'g')&&zoom>=3;
+ if(!(p[0]>k[0]&&p[0]<k[1]&&p[2]>k[2]&&p[2]<k[3]&&(p[1]>3.25)===up&&Math.hypot(l.pos[0]-p[0],l.pos[2]-p[2])<6))return false;
  // hidden behind something (the last 12 cm before the point belong to the labelled thing itself)
  const d=SUB(l.pos,p),L=Math.hypot(...d),tMax=1-.12/L;
  for(const [a,b] of kitOcc){let t0=0,t1=tMax;for(let i=0;i<3&&t0<=t1;i++){if(Math.abs(d[i])<1e-9){if(p[i]<a[i]||p[i]>b[i])t0=2;continue;}
