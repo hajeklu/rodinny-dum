@@ -80,7 +80,7 @@ const CIRCUITS=[
  {id:'S6',b:'HR',cat:'appl',brk:'B16 s chráničem',cab:'CYKY-J 3×2,5',t:'Sušička (prádelna 2.05)'},
  {id:'S7',b:'HR',cat:'appl',brk:'B10 s chráničem',cab:'CYKY-J 3×1,5',t:'Elektrické žebříky v koupelnách (3×, přes relé)'},
  // ---- house, blinds
- {id:'Ž1',b:'HR',cat:'blind',brk:'B10',cab:'CYKY-J 4×1,5 ke každému motoru',t:'Žaluzie přízemí · HS, fix, okno obýváku a kuchyně'},
+ {id:'Ž1',b:'HR',cat:'blind',brk:'B10',cab:'CYKY-J 4×1,5 ke každému motoru',t:'Žaluzie přízemí · HS a fix'},
  {id:'Ž2',b:'HR',cat:'blind',brk:'B10',cab:'CYKY-J 4×1,5',t:'Žaluzie podkroví · balkonové dveře ložnice, okna pokoje 2.08, rezerva ke střešním oknům'},
  // ---- house, technology
  {id:'T1',b:'HR',cat:'tech',brk:'B10',cab:'CYKY-J 3×1,5',t:'Regulátory R1 a R2, kazetový fancoil'},
@@ -238,8 +238,6 @@ D('S7','appl',[5.34,1.0,9.38],{n:[1,0],t:'Elektrický žebřík v koupelně (př
 // Ž1 ground-floor blinds: motor in the head box outside, cable down the wall
 D('Ž1','motor',[8.6,2.72,1.82],{j:'Jband',via:[[7.9,1.3],[7.9,1.82]],drop:[8.25,1.82],t:'Žaluzie HS, motor v nadpraží'});
 D('Ž1','motor',[6.78,2.72,-.33],{j:'Jband',via:[[6.78,1.3]],drop:[6.78,.05],t:'Žaluzie fixu'});
-D('Ž1','motor',[-.33,1.82,2.9],{drop:[.05,2.9],t:'Žaluzie okna obýváku'});
-D('Ž1','motor',[-.33,1.82,7.7],{drop:[.05,7.7],t:'Žaluzie okna kuchyně'});
 // T1 next to the cable shaft behind the seat niche
 D('T1','tech',[2.76,1.3,10.35],{n:[1,0],r:[[2.81,1.3,10.88],[2.81,1.3,10.5],[2.76,1.3,10.35]],t:'Zónový regulátor R1 nad rozdělovačem'});
 
