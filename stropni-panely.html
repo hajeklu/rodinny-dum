@@ -176,7 +176,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Detaily</h2>
     <p class="desc">Schematické řezy v měřítku asi 1 : 10 (spára 1 : 5). Výztuž věnců, ztužidel, pásu Z2 a pole IP je návrh k potvrzení statikem.</p>
     <div class="dgrid">
-      <figure><svg id="d1"></svg><figcaption><b>D1 · Uložení na podélnou obvodovou zeď.</b> Panel leží 125 mm na dolním věnci v maltovém loži. Zbylých 175 mm do líce zdiva tvoří horní věnec s věncovkou. Na konce panelů a horní věnec se pak zdí nadezdívka.</figcaption></figure>
+      <figure><svg id="d1"></svg><figcaption><b>D1 · Uložení na podélnou obvodovou zeď.</b> Panel leží 125 mm na dolním věnci v maltovém loži. Dolní věnec má beton 240 a venku pás XPS 60 v bednění, panel tedy leží celou délkou uložení na betonu. Zbylých 175 mm do líce zdiva tvoří horní věnec s věncovkou. Na konce panelů a horní věnec se pak zdí nadezdívka.</figcaption></figure>
       <figure><svg id="d9"></svg><figcaption><b>D2 · Průjezd: panely na stěně domu nad vchodem.</b> Panely průjezdu leží 100 mm na dolním věnci stěny domu, druhým koncem na stěně technické místnosti. Pole A končí panelem 10 a posledních 765 mm nad předsíní a pás nad stěnou tvoří instalační pás Z2, bedněný zespodu. Nad vstupními dveřmi je v 11. řadě systémový překlad SOLBET NS 230 a na něm dolní věnec se zesílenou spodní výztuží (~3× Ø 14), který nese panely i stojky R3.</figcaption></figure>
       <figure><svg id="d3"></svg><figcaption><b>D3 · Podélná spára.</b> Zálivka spojí panely, aby spolupůsobily (soused převezme asi 15 % bodové síly). U řezané hrany musí být spára aspoň 50 mm, aby se zálivka zaklínila.</figcaption></figure>
       <figure><svg id="d4"></svg><figcaption><b>D4 · Ocelová výměna VM2 u schodiště.</b> VM2 leží na betonovém prahu nosné stěny P7 a vzadu visí patkou na panelu 08. Konce 06, 07 a pruhu 05 u komína leží na jejím spodním rameni. Osazuje se po panelu 08 a před panely 05, 06 a 07.</figcaption></figure>
@@ -458,6 +458,8 @@ function sheet(svg,o){svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${o.
  pat('aac',7,7,'rotate(45)',p=>{el(p,'rect',{width:7,height:7,fill:'#ede7db'});el(p,'line',{x1:0,y1:0,x2:0,y2:7,stroke:'#cfc2a9','stroke-width':1.1});});
  pat('conc',7,7,null,p=>{el(p,'rect',{width:7,height:7,fill:'#f3e3cc'});el(p,'circle',{cx:2,cy:2,r:.8,fill:'#b99a6c'});el(p,'circle',{cx:5.4,cy:5.2,r:.6,fill:'#b99a6c'});el(p,'path',{d:'M4 1.2l1 1.6h-2z',fill:'#c8ab80'});});
  pat('eps',6,6,null,p=>{el(p,'rect',{width:6,height:6,fill:'#f6f7f3'});el(p,'circle',{cx:3,cy:3,r:.7,fill:'#c2cac4'});});
+ pat('geps',6,6,null,p=>{el(p,'rect',{width:6,height:6,fill:'#dfe1de'});el(p,'circle',{cx:3,cy:3,r:.75,fill:'#8e958f'});});   // grey facade EPS (17. 12.)
+ pat('xps',7,7,'rotate(45)',p=>{el(p,'rect',{width:7,height:7,fill:'#d6e6f0'});el(p,'line',{x1:0,y1:0,x2:0,y2:7,stroke:'#9dbdd2','stroke-width':1});});
  pat('ins',7,7,'rotate(-45)',p=>{el(p,'rect',{width:7,height:7,fill:'#fbf3dc'});el(p,'line',{x1:0,y1:0,x2:0,y2:7,stroke:'#e2c98a','stroke-width':2.2});});
  pat('pir',6,6,'rotate(45)',p=>{el(p,'rect',{width:6,height:6,fill:'#fff6c8'});el(p,'line',{x1:0,y1:0,x2:0,y2:6,stroke:'#e6d37a','stroke-width':1});});
  pat('scr',5,5,null,p=>{el(p,'rect',{width:5,height:5,fill:'#e9e9e4'});el(p,'circle',{cx:1.5,cy:1.5,r:.5,fill:'#a9aaa2'});el(p,'circle',{cx:4,cy:3.8,r:.4,fill:'#a9aaa2'});});
@@ -499,9 +501,9 @@ function sheet(svg,o){svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${o.
 // D1 · bearing on a long external wall
 function d1(svg){const S=sheet(svg,{w:660,h:470,title:'D1 · Uložení na podélnou obvodovou zeď',sub:'řez kolmo na zeď, výšky od hrubé desky (varianta A)',code:'D1',k:.3,ox:440,oy:420,h0:-200,v0:2400,flip:1});
  const {R,L}=S,E=850;
- R(-200,2400,0,3480,{fill:S.u('eps'),stroke:'#b9c2bc'});
+ R(-200,2400,0,3480,{fill:S.u('geps'),stroke:'#a9b0aa'});
  R(0,2400,300,2433,{fill:S.u('aac'),stroke:'#8f8571','stroke-width':.8});R(0,2435,300,2675,{fill:S.u('aac'),stroke:'#8f8571','stroke-width':.8});
- R(0,2675,300,2915,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.9});R(30,2705,270,2885,{fill:'none',stroke:'#555','stroke-width':.7});for(const [h,v] of [[45,2720],[255,2720],[45,2870],[255,2870]])S.bar(h,v);
+ R(0,2675,60,2915,{fill:S.u('xps'),stroke:'#7fa3bb','stroke-width':.8});R(60,2675,300,2915,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.9});R(90,2705,270,2885,{fill:'none',stroke:'#555','stroke-width':.7});for(const [h,v] of [[105,2720],[255,2720],[105,2870],[255,2870]])S.bar(h,v);
  R(0,2915,50,3175,{fill:S.u('aac'),stroke:'#8f8571','stroke-width':.8});R(50,2915,175,3175,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.9});S.bar(112,2965);S.bar(112,3125);
  R(175,2915,300,2925,{fill:'#8d8679'});
  S.panelLong(175,E,2925,175);S.brk(E,2925,3175);
@@ -514,8 +516,9 @@ function d1(svg){const S=sheet(svg,{w:660,h:470,title:'D1 · Uložení na podél
  S.lab(600,3050,140,322,['panel Spiroll 250, L = 7 950','(dutina čárkovaně)']);S.lab(480,3075,140,362,['výztuž spáry Ø 8–10 za řezem,','konec zahnutý do věnce']);
  const c=470;S.lab(150,3400,c,128,'nadezdívka SOLBET 300');S.lab(25,3150,c,160,['věncovka 50 mm','(ztracené bednění)']);
  S.lab(112,3080,c,196,['horní věnec 125 × 250, 2× Ø 12,','betonuje se po montáži']);S.lab(231,3040,c,232,['ucpávka, beton věnce zateče','do dutiny asi 50 mm']);
- S.lab(260,2920,c,270,'maltové lože MC 10, tl. 10');S.lab(150,2800,c,298,['dolní ŽB věnec 300 × 240 místo','12. řady, vršek +2 915 ±5 mm']);
- S.lab(150,2560,c,346,'SOLBET 300, 11. řada');S.lab(-100,2470,c,384,'EPS 200 přes věnce');}
+ S.lab(260,2920,c,270,'maltové lože MC 10, tl. 10');S.lab(180,2800,c,298,['dolní ŽB věnec 240 × 240 místo','12. řady, vršek +2 915 ±5 mm']);
+ S.lab(30,2740,c,334,['XPS 60 vložené do bednění z prken','(17. 12.), navazuje na izolaci před IPE']);
+ S.lab(150,2560,c,370,'SOLBET 300, 11. řada');S.lab(-100,2470,c,400,'šedý EPS 200 přes věnce');}
 
 // D3 · longitudinal joint
 function d3(svg){const S=sheet(svg,{w:660,h:400,title:'D3 · Podélná spára mezi panely',sub:'řez napříč spárou, 1 : 5',code:'D3',k:.9,ox:220,oy:335,h0:0,v0:0});
@@ -578,7 +581,7 @@ function d9(svg){const S=sheet(svg,{w:660,h:470,title:'D2 · Průjezd: panely na
  R(11600,2675,11900,2915,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.9});R(11630,2700,11870,2885,{fill:'none',stroke:'#555','stroke-width':.7});
  for(const h of [11645,11750,11855])S.bar(h,2720);for(const h of [11645,11855])S.bar(h,2870);
  R(11680,2300,11780,2425,{fill:'#3b4248'});R(11600,2425,11900,2435,{fill:'#8d8679'});
- R(11900,2435,12100,2925,{fill:S.u('eps'),stroke:'#b9c2bc'});R(12100,2525,12350,2925,{fill:S.u('eps'),stroke:'#b9c2bc'});R(12100,2505,12350,2525,{fill:S.u('wood'),stroke:'#b0864f','stroke-width':.5});
+ R(11900,2435,12100,2925,{fill:S.u('geps'),stroke:'#a9b0aa'});R(12100,2525,12350,2925,{fill:S.u('eps'),stroke:'#b9c2bc'});R(12100,2505,12350,2525,{fill:S.u('wood'),stroke:'#b0864f','stroke-width':.5});
  R(11800,2915,11900,2925,{fill:'#8d8679'});
  // Z2 replaces panel 11: cast strip 765 mm over the hall (shuttered from below) and over the wall up to the passage panels
  R(11150,2925,11800,3175,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.9});R(11600,2915,11800,2925,{fill:S.u('conc'),stroke:'none'});S.brk(11150,2925,3175);
@@ -595,8 +598,8 @@ function d9(svg){const S=sheet(svg,{w:660,h:470,title:'D2 · Průjezd: panely na
  S.lab(11290,2912,c,216,['bednění zespodu pod pásem 765,','podpěry po ~1 m, odstranit podle statika']);
  S.lab(11750,2780,c,252,['dolní věnec 300 × 240 nad vchodem,','spodní výztuž ~3× Ø 14 (statik)']);S.lab(11660,2550,c,276,'SOLBET NS 230 (120 + 180) v 11. řadě');
  S.lab(11750,2480,c,300,['věnec nese panely ~17 kN/m a dvě','stojky R3 po ~11,5 kN, M ≈ 23 kNm']);
- S.lab(12000,2700,c,336,'EPS 200 na straně průjezdu');S.lab(12225,2600,c,360,['zateplení podhledu průjezdu','a dřevěný obklad']);
- S.lab(11730,2360,c,396,['vstupní dveře, otvor 1 800','(dveře 1 200 + světlík 600)']);}
+ S.lab(12000,2700,c,336,['šedý EPS 200 na straně průjezdu; věnec tu','zůstává 300 bez XPS (uložení panelů 100)']);S.lab(12225,2600,c,374,['zateplení podhledu průjezdu','a dřevěný obklad']);
+ S.lab(11730,2360,c,412,['vstupní dveře, otvor 1 800','(dveře 1 200 + světlík 600)']);}
 
 // D5 (svg d6) · chimney and landing, plan
 function d6(svg){const S=sheet(svg,{w:660,h:500,title:'D5 · Komín a podesta u schodiště',sub:'půdorys, pohled shora, s vodorovně jako na S-01',code:'D5',k:.215,ox:40,oy:0,h0:4300,v0:0});
@@ -630,7 +633,7 @@ function d6(svg){const S=sheet(svg,{w:660,h:500,title:'D5 · Komín a podesta u 
 // h = x across the house (driveway side left), v = s along the house (the gable at the top), as in D7.
 function d7(svg){const S=sheet(svg,{w:660,h:480,title:'D6 · Technická místnost: panely podél a instalační pole IP',sub:'půdorys stropu, pohled shora · štít nahoře, stěna k průjezdu dole · šedě čárkovaně líce zdí pod stropem',code:'D6',k:.068,ox:30,oy:300,h0:-250,v0:15900});
  const {R,L}=S,CP=PANELS.filter(p=>p.f==='C');
- R(-200,16100,8500,18700,{fill:S.u('eps'),stroke:'#b9c2bc','stroke-width':.6});R(0,16100,8300,18500,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.8});
+ R(-200,16100,8500,18700,{fill:S.u('geps'),stroke:'#a9b0aa','stroke-width':.6});R(0,16100,8300,18500,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.8});
  R(0,18450,8300,18500,{fill:C.plate,stroke:'#9a8f7b','stroke-width':.5});for(const [a,b] of [[0,50],[8250,8300]])R(a,16100,b,18500,{fill:C.plate,stroke:'#9a8f7b','stroke-width':.5});
  for(const p of PANELS.filter(q=>q.f==='B')){R(p.x0,15930,p.x1,16200,{fill:p.cut?C.cut:C.panel,stroke:C.edge,'stroke-width':.8});}
  L([[-200,15930],[8500,15930]],'#fff',2.5);S.T(S.X(4150),S.Y(15930)+13,'konce panelů nad průjezdem (pole B)',{'text-anchor':'middle','font-size':9,fill:PAL.sub});
@@ -672,7 +675,7 @@ function d10(svg){const S=sheet(svg,{w:660,h:520,title:'D7 · Instalační pás 
  R(2860,v0,3460,11460,up);R(3490,v0,3640,11630,up);R(2350,11480,3490,11630,up);
  tx(3565,10600,'PP4',{'text-anchor':'middle',fill:C.part,'font-weight':700});tx(2420,11545,'příčka k šatně 2.09',{fill:C.part});
  // WC: front wall with K1 and V2, the inner face of the terrace wall, the attic partition WC 2.06 | bathroom 2.07
- R(W(7610),10480,W(8000),11600,low);R(W(8125),v0,W(8300),v1,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.8});R(W(8300),v0,W(8350),v1,{fill:S.u('eps'),stroke:'#b9c2bc','stroke-width':.6});
+ R(W(7610),10480,W(8000),11600,low);R(W(8125),v0,W(8300),v1,{fill:S.u('conc'),stroke:'#9a7d55','stroke-width':.8});R(W(8300),v0,W(8350),v1,{fill:S.u('geps'),stroke:'#a9b0aa','stroke-width':.6});
  L([[W(8000),v0],[W(8000),v1]],'#7d746a',.9,{'stroke-dasharray':'7 3'});R(W(7250),11200,W(8000),11350,up);
  tx(W(7630),10980,'předstěna WC 390',{fill:'#5f6a63'});tx(W(7270),11275,'příčka WC | koupelna',{fill:C.part});
  // sleeves
