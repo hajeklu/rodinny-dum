@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dům zvenku · fotorealisticky</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Dům zvenku v textuře: bílá omítka, černá glazovaná taška, dřevěný konec, žulové kostky, tráva a skutečné okolí. Geometrie je ze 3D studie, slunce podle data a času, fotka path tracingem.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2016L16%205l12%2011v12H4z%22%20fill%3D%22%23264b39%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#23332e;--muted:#64766b;--accent:#264b39;--line:#cad6cc;--card:#fffffff0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1f1c}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+#c:active{cursor:grabbing}
+#src{position:fixed;left:0;top:0;width:480px;height:320px;border:0;opacity:0;pointer-events:none;z-index:-1}
+.card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;box-shadow:0 6px 24px #0004}
+.title{position:fixed;left:16px;top:14px;padding:10px 14px;z-index:2;max-width:calc(100vw - 32px)}
+.brand{font:700 10.5px/1.2 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:3px 0 4px;font-size:18px;line-height:1.2}
+.title a{color:var(--accent);font-size:12.5px;margin-right:12px}
+.panel{position:fixed;right:16px;top:14px;width:290px;max-height:calc(100vh - 28px);overflow:auto;padding:4px 14px 12px;z-index:2}
+.panel h2{font-size:13px;margin:12px 0 6px;letter-spacing:.02em}
+.panel section+section{border-top:1px solid var(--line);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button,.btn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;color:#23332e;border-radius:999px;padding:5px 10px;cursor:pointer}
+.chips button.on,.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{border-radius:8px;padding:7px 10px;width:100%;margin-top:6px;text-align:left}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 4px;font-size:12.5px}
+.row output{font-variant-numeric:tabular-nums;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.info{font-size:12px;line-height:1.45;color:var(--muted);margin:6px 0}
+.hint{position:fixed;left:16px;bottom:14px;padding:7px 11px;font-size:12px;z-index:2;max-width:calc(100vw - 32px)}
+#load{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:#1a1f1c;color:#e9efe9;font-size:14px;text-align:center;padding:16px}
+#load small{display:block;color:#9fb0a5;margin-top:6px}
+body.cisty .card{display:none}
+@media (max-width:760px){.panel{top:auto;bottom:12px;left:16px;right:16px;width:auto;max-height:40vh}.hint{display:none}}
+</style>
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+ "three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.18/src/index.js",
+ "three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.28/src/index.js"
+}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="Dům zvenku ve 3D"></canvas>
+<iframe id="src" title="Zdroj geometrie" aria-hidden="true" tabindex="-1"></iframe>
+<header class="card title"><div class="brand">Krásný Les · rodinný dům</div><h1>Dům zvenku</h1><a href="fotorealisticky.html">← Fotorealisticky</a><a href="index.html">3D studie</a></header>
+<aside class="card panel" aria-label="Nastavení">
+ <section><h2>Pohled</h2><div class="chips" id="views"></div></section>
+ <section><h2>Slunce</h2><div class="chips" id="days"><button data-d="80">21. 3.</button><button data-d="172">21. 6.</button><button data-d="248">5. 9.</button><button data-d="355">21. 12.</button></div>
+  <div class="row"><label for="time">Čas</label><output id="tval">–</output></div><input id="time" type="range" min="300" max="1350" step="5" value="900">
+  <p class="info" id="sunInfo"></p></section>
+ <section><h2>Fotka</h2>
+  <button class="btn" id="pt" aria-pressed="false">Spočítat fotku (path tracing)</button>
+  <button class="btn" id="save">Uložit obrázek</button>
+  <p class="info" id="ptInfo">Fotka počítá odrazy světla v celé scéně. Nech obraz stát, šum během pár desítek vzorků zmizí.</p>
+  <div class="row"><label for="exp">Expozice</label><output id="expv">0</output></div><input id="exp" type="range" min="-2" max="2" step=".1" value="0">
+  <p class="info">Dům, plot, terén, stromy a sousedi jsou z 3D studie. Kresba dřeva, omítky a trávy je kreslená, vzorník nenahradí.</p></section>
+</aside>
+<div class="card hint">Tažením se rozhlížíš, kolečkem nebo W/S jdeš, A/D úkrok, Q/E dolů a nahoru.</div>
+<div id="load">Načítám model domu…<small>Geometrie se bere z 3D studie, chvíli to trvá.</small></div>
+<script src="./exterier.js"></script>
+</body></html>
