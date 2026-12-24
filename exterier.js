@@ -2,8 +2,8 @@
 // Classic script with dynamic imports, so the page also opens by a double click from disk.
 // The geometry is the studio's own `parts` list (final, mirrored, as-built coordinates, metres, y up; −z street, −x terrace and
 // garden, +x driveway), read from index.html in a hidden frame, so the page never drifts from the model. On top of it this file only
-// refines surfaces the studio draws in a shader or as blocks: roof tiles get a glaze, the driveway real setts, the lawn blades, the
-// trees leaves. Nothing is added to the design; the surroundings are the studio's (ČÚZK terrain, orthophoto, neighbours, trees).
+// refines surfaces the studio draws in a shader or as blocks: roof tiles get their shape and glaze (and ridge tiles on top), the driveway real
+// setts, the lawn blades, the trees leaves. Nothing else is added to the design; the surroundings are the studio's (ČÚZK terrain, orthophoto, neighbours, trees).
 (async()=>{
 const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),Q=new URLSearchParams(location.search);
 const setLoad=(t,s='')=>{$('load').innerHTML=t+(s?`<small>${s}</small>`:'');};
@@ -95,7 +95,7 @@ function materials(){
   if(set){m.map=set.map;m.normalMap=set.normal;m.roughnessMap=set.rough;if(o.ns!==undefined)m.normalScale.set(o.ns,o.ns);}return m;};
  M.render=std(TX.render,{r:.92,ns:.55});M.renderIn=std(null,{r:.9,env:.22});M.wood=std(TX.wood,{r:.95,ns:.5});M.woodIn=std(TX.wood,{r:.62,ns:.2,env:.22});
  M.fabric=std(TX.render,{r:.97,ns:.45});M.alu=std(null,{r:.42});M.metal=std(null,{r:.3,m:1});M.generic=std(null,{r:.7});M.genericIn=std(null,{r:.62,env:.22});
- M.tile=std({normal:TX.wave.normal},{r:.24,phys:true,ns:.16,x:{ior:1.62}});   // black glaze, as in the studio (Röben Bergamo)
+ M.tile=std({normal:TX.wave.normal},{r:.22,phys:true,ns:.09,x:{ior:1.5}});   // black glaze, as in the studio (Röben Bergamo)
  M.dark=std({normal:TX.wave.normal},{r:.05,ns:.05});                                     // panes with nothing to see behind them
  M.concrete=std(TX.concrete,{r:.9,ns:.5});M.granite=std(TX.granite,{r:.72,ns:.5});M.stone=std(null,{r:.85});M.asphalt=std(TX.asphalt,{r:.92,ns:.7});M.soil=std(TX.lawn,{r:1,ns:.8});
  M.lawn=std(TX.lawn,{r:1,ns:.7});M.leaf=std(null,{r:.62});M.grass=std(null,{r:.58});M.bark=std(TX.concrete,{r:.95,ns:.8});M.roofN=std(TX.roof,{r:.85,ns:.7});
@@ -120,7 +120,7 @@ const bufs=new Map(),buf=k=>{if(!bufs.has(k))bufs.set(k,new Buf());return bufs.g
 // 5. Part → surface
 // ------------------------------------------------------------------------------------------------------------------------------
 // `s` surface (material), tu/tv metres per texture tile, t spread of the tone between parts, c colour override (sRGB).
-const DROP=/^(Sky|Far_terrain|Parcel_boundary|Terrain|Ground|Grass_bank|Road|Tree_crown|Tree_fir|Grass_blade|Tree_canopy|Tree_stem|Slope_block_plant|Roof_window_reflection|Sun_tunnel_reflection|Pod_slat|Pod_floor_rail|Amber_pod_rail|Pod_ceiling_led|Attic_hatch_gap|Herb|Herb_leaf|Lounge_(cushion|sofa|sofa_back|sofa_base|table|table_base)|Terrace_table|Terrace_chair_(seat|back|leg))$/;
+const DROP=/^(Flat_tile_course_\d+_\d+|Ridge_cap|Sky|Far_terrain|Parcel_boundary|Terrain|Ground|Grass_bank|Road|Tree_crown|Tree_fir|Grass_blade|Tree_canopy|Tree_stem|Slope_block_plant|Roof_window_reflection|Sun_tunnel_reflection|Pod_slat|Pod_floor_rail|Amber_pod_rail|Pod_ceiling_led|Attic_hatch_gap|Herb|Herb_leaf|Lounge_(cushion|sofa|sofa_back|sofa_base|table|table_base)|Terrace_table|Terrace_chair_(seat|back|leg))$/;
 const RX={wood:/(timber(?!.*(joint|backing|trim))|_soffit$|Timber_reveal|Deck_board|Deck_step_board|Deck_fascia|Eaves_fascia|Lounge_table$|Terrace_table$)/i,
  plaster:/^(Left_ground|Right_ground|Front_ground|Entrance_ground|Technical_(back|entry|left|right)|Upper_left|Upper_right|Front_gable|Back_gable)_\d/,
  concrete:/^(Kerb|Bank_step|Passage_step|Driveway_kerb|Garden_stepping|Heat_pump_footing|Septic_collar|Base_|Chimney_cap|Gate_footing|Fence_board|Slope_block$|Telephone_pole$)/,
@@ -138,7 +138,8 @@ function surface(p,bx){const n=p.name,g=p.group;
  if(/(_glass|_sidelight)$|^(Fireplace_glass|Bath_screen$|Glass_)/.test(n))return S('glass');
  if(n==='TV'||n==='TV_screen'||/^(Kitchen_hob|Oven_window)/.test(n))return S('dark',{c:[.03,.03,.035]});
  if(/^Mirror|_mirror$/.test(n))return S('metal',{c:[.9,.9,.9]});
- if(/^Flat_tile_course/.test(n))return S('tile',{c:[.142,.142,.148],tu:.9,tv:.9,t:-1,smooth:false});
+ if(/^Roof_(window|hatch)_flashing/.test(n))return S('alu',{c:[.17,.18,.185]});
+ if(/^Roof_window_frame/.test(n))return S('alu',{c:[.19,.205,.21]});
  if(/^Roof_\d|_backing$|_joint$/.test(n)&&!inside)return S('generic',{c:[.07,.06,.055]});
  if(n==='Neighbour_roof'){const l=r*.35+gg*.45+b*.2;return S('roofN',{c:c.map(v=>mix(v,l,.42)*.86),tu:1.32,tv:1.32});}   // the orthophoto exaggerates fired clay
  if(n==='Neighbour_walls'||n==='Neighbour_garage'||n==='Neighbour_chimney')return S('render',{c:c.map(v=>v*.93),tu:.8,tv:.8});if(n==='Neighbour_windows')return S('dark',{c:[.10,.12,.14]});
@@ -180,6 +181,54 @@ function rbox(B,a,b,r,col,o={}){const h=[0,1,2].map(i=>(b[i]-a[i])/2),m=[0,1,2].
    const P=[p[0]+m[0],p[1]+m[1],p[2]+m[2]];if(o.lean){const [an,py,pp,axis]=o.lean,c=Math.cos(an),s=Math.sin(an),e=axis;const y=P[1]-py,x=P[e]-pp;P[1]=py+y*c-x*s;P[e]=pp+y*s+x*c;const ny=n[1],nx=n[e];n[1]=ny*c-nx*s;n[e]=ny*s+nx*c;}
    id.push(B.vert(P[0],P[1],P[2],n[0],n[1],n[2],o.soft?(q[u]+m[u])/su:q[L]/su+off[0],o.soft?(q[w]+m[w])/sv:(ax===W?q[3-L-W]:q[W])/sv+off[1],col));}
   const N=C.length;for(let i=0;i<A.length-1;i++)for(let j=0;j<N-1;j++){const a0=id[i*N+j],a1=id[(i+1)*N+j],a2=id[(i+1)*N+j+1],a3=id[i*N+j+1];if(sg>0){B.tri(a0,a1,a2);B.tri(a0,a2,a3);}else{B.tri(a0,a2,a1);B.tri(a0,a3,a2);}}}}
+// The roof: the studio's courses and columns, every tile shaped after Röben Bergamo: a rounded nose that catches the light, eased side
+// edges, 6 mm joints, a slight tilt and bow of its own. Cut out round the windows, where the flashing lies lower than the tiles, with a
+// pleated apron under each window and ridge tiles instead of the studio's plain cap. s runs up the slope from the eave, t square to it.
+const GLAZE=[.122,.118,.119];
+function roof(parts){const ext=p=>{const b=[1e9,-1e9,1e9,-1e9,1e9,-1e9];for(const v of p.vertices)for(let i=0;i<3;i++){b[2*i]=Math.min(b[2*i],v[i]);b[2*i+1]=Math.max(b[2*i+1],v[i]);}return b;};
+ const decks=parts.filter(p=>/^Roof_\d$/.test(p.name)).map(ext),rows=parts.filter(p=>/^Flat_tile_course_/.test(p.name));if(decks.length<2||!rows.length)return;
+ const ax=Math.max(...decks.map(b=>b[0])),yr=Math.max(...decks.map(b=>b[3])),run=Math.max(...decks.map(b=>b[1]))-ax,Q2=Math.SQRT1_2,TB=buf('tile'),GB=buf('generic'),AB=buf('alu'),R=rng(41);
+ const at=(g,s,t,z)=>{const d=run-s*Q2;return [ax+g*(d+t*Q2),yr-d+t*Q2,z];},dir=(g,a,b,c)=>[g*(b-a)*Q2,(a+b)*Q2,c],sOf=x=>(run-Math.abs(x-ax))/Q2,black=lin([.05,.048,.046]);
+ const lay=(B,g,S,Z,f,col,u0,v0,us=2)=>{const id=[];B.grow(S.length*Z.length,(S.length-1)*(Z.length-1)*6);
+  for(const a of S)for(const b of Z){const [sv,t,zv,n]=f(a,b),l=Math.hypot(...n),q=at(g,sv,t,zv),m=dir(g,n[0]/l,n[1]/l,n[2]/l);id.push(B.vert(...q,...m,zv*us+u0,sv*us+v0,col));}
+  const N=Z.length;for(let i=0;i<S.length-1;i++)for(let j=0;j<N-1;j++){const a=id[i*N+j],b=id[i*N+j+1],c=id[(i+1)*N+j+1],d=id[(i+1)*N+j];if(g<0){B.tri(a,b,c);B.tri(a,c,d);}else{B.tri(a,c,b);B.tri(a,d,c);}}};
+ // openings in the tiles: frame of every window and the hatch, with a gutter 5.5 cm wide at the sides and 4.5 cm above
+ const holes=[],frames=new Map();for(const p of parts){const m=/^Roof_(window|hatch)_recess/.exec(p.name);if(!m)continue;const b=ext(p),g=(b[0]+b[1])/2>ax?1:-1,lo=sOf(g>0?b[1]:b[0]),hi=sOf(g>0?b[0]:b[1]);holes.push({g,s0:lo-.008,s1:hi+.045,z0:b[4]-.055,z1:b[5]+.055});frames.set(p.name+b.join(),{g,s:lo,z0:b[4]-.085,z1:b[5]+.085});}
+ const TN=.026,TR=.006,r=.009,e=.005;let P=.34;const starts=[];
+ for(const p of rows){const V=p.vertices,g=/_1_\d+$/.test(p.name)?1:-1,side=(V[0][0]+V[1][0])/2>ax?1:-1,a=sOf(V[0][0]),b=sOf(V[1][0]),s0=Math.min(a,b),s1=Math.max(a,b)+.0085;if(side>0)starts.push(s0);
+  for(let k=0;k+7<V.length;k+=8){const za=Math.min(V[k][2],V[k+2][2])+.0015,zb=Math.max(V[k][2],V[k+2][2])-.0015;
+   const L=s1-s0,ks=(R()-.5)*.011,kz=(R()-.5)*.017,dt=(R()-.5)*.0012,ds=(R()-.5)*.0024,cr=.0003+.0013*R(),zc=(za+zb)/2,hw=(zb-za)/2,q=.94+.12*R(),base=lin(GLAZE,q),u0=R()*9,v0=R()*9;
+   const T=s=>TR+dt+(TN-TR)*(1-(s-s0)/L)+ks*(s-s0-L/2),sl=(TN-TR)/L-ks;
+   let bits=[[s0,s1+.03,za,zb,true]];for(const h of holes)if(h.g===side)bits=bits.flatMap(b=>{if(h.s0>=b[1]||h.s1<=b[0]||h.z0>=b[3]||h.z1<=b[2])return [b];const o=[],lo=Math.max(b[0],h.s0),hi=Math.min(b[1],h.s1);
+     if(h.s0>b[0])o.push([b[0],h.s0,b[2],b[3],b[4]]);if(h.s1<b[1])o.push([h.s1,b[1],b[2],b[3],false]);const n=b[4]&&lo===b[0];if(h.z0>b[2])o.push([lo,hi,b[2],h.z0,n]);if(h.z1<b[3])o.push([lo,hi,h.z1,b[3],n]);return o;});
+   for(const [a0,a1,z0,z1,nose] of bits){if(a1-a0<.012||z1-z0<.03)continue;const y0=z0+1e-4,y1=z1-1e-4;
+    // stations: [s, t, normal s, normal t] along the slope, [z, drop, normal z, normal t] across it
+    const S=[],n0=a0+ds;if(nose){const top=T(s0);S.push([n0+.0015,top-.0165,-1,0]);for(const th of [0,30,60,90]){const c=Math.cos(th*RAD),w=Math.sin(th*RAD);S.push([n0+r-r*c,top-r+r*w,-c+sl*w,w]);}}else S.push([a0,T(a0)-.012,-1,0],[a0,T(a0),sl,1]);
+    if(a1-a0>.08)S.push([mix(a0,a1,.5),T(mix(a0,a1,.5)),sl,1]);S.push([a1,T(a1),sl,1]);
+    const h=1-Math.SQRT1_2,Z=[[y0,e,-1,.05],[y0+e*h,e*h,-.7,.7],[y0+e,0,0,1],[(y0+y1)/2,0,0,1],[y1-e,0,0,1],[y1-e*h,e*h,.7,.7],[y1,e,1,.05]];
+    lay(TB,side,S,Z,([sv,t,ns,nt],[z,d,nz,nn])=>{const y=(z-zc)/hw;return [sv,t-d-cr*y*y+kz*(z-zc),z,[ns*nn,nt*nn,nz+(2*cr*y/hw-kz)*nt*nn]];},base,u0,v0);
+    for(const [y,d,k] of [[y0,.013,-1],[y1,e,1]])lay(GB,side,S,[[y,d],[y,.013+e-d]],([sv,t],[z,d])=>[sv,t-d+kz*(z-zc),z,[0,0,k]],black,0,0);   // the joint itself: matt and dark, also where the quick view has no shade
+    if(nose)lay(GB,side,[[n0+.004,-.001],[n0+.004,T(s0)-.012]],[y0,y1],([sv,t],z)=>[sv,t,z,[-1,0,0]],black,0,0);}}}
+ starts.sort((a,b)=>a-b);if(starts.length>1)P=(starts[starts.length-1]-starts[0])/(starts.length-1);const S0=starts[0]||0;
+ // surface of the tiles, eased over the steps: the apron is dressed over it
+ const surf=s=>{const f=(s-S0)/P;return TR+(TN-TR)*(1-(f-Math.floor(f)));},eased=s=>{let a=0;for(let i=-3;i<=3;i++)a+=surf(s+i*.007);return a/7;},grey=lin([.20,.21,.215]);
+ for(const w of frames.values()){const St=[];for(let i=0;i<=17;i++)St.push(w.s+.012-i*.0095);St.reverse();const n=Math.round((w.z1-w.z0)/.012),Zt=[];for(let i=0;i<=n;i++)Zt.push(mix(w.z0,w.z1,i/n));
+  lay(AB,w.g,[null,...St],Zt,(sv,z)=>{const edge=sv===null,q=edge?St[0]:sv,up=sstep(w.s-.022,w.s-.003,q),am=.0011*(1-up),pl=am*Math.sin(z*2*Math.PI/.048),d=(eased(q+.004)-eased(q-.004))/.008;return [q,mix(eased(q)+.0035,.030,up)+pl-(edge?.005:0),z,edge?[-1,.2,0]:[-d*(1-up)-(up>0&&up<1?.6:0),1,-am*2*Math.PI/.048*Math.cos(z*2*Math.PI/.048)]];},grey,0,0);}
+ // ridge tiles: two legs parallel to the slopes over a rounded back, each laid 1 cm over the one before
+ const v=rows[0].vertices,zA=Math.min(...decks.map(b=>b[4]))-.022,zB=Math.max(...decks.map(b=>b[5]))+.022,N=Math.round((zB-zA)/.40),C=(zB-zA)/N,leg=.165,rf=.062;
+ const prof=t=>{const o=[],cy=yr+t/Q2-rf/Q2,p=(u,sg)=>[sg*(u*Q2+t*Q2),yr-u*Q2+t*Q2],u0=rf-t;for(const sg of [-1,1]){const A=[];const b=p(leg,sg),d=[sg*Q2,-Q2],m=[sg*Q2,Q2],k=.008;
+   A.push([b[0]-m[0]*.030,b[1]-m[1]*.030,...d]);for(const th of [0,45,90]){const c=Math.cos(th*RAD),w=Math.sin(th*RAD);A.push([b[0]-d[0]*k-m[0]*k+(d[0]*c+m[0]*w)*k,b[1]-d[1]*k-m[1]*k+(d[1]*c+m[1]*w)*k,d[0]*c+m[0]*w,d[1]*c+m[1]*w]);}
+   if(sg<0){o.push(...A);for(let i=0;i<=8;i++){const a=(-45+i*90/8)*RAD;o.push([Math.sin(a)*rf,cy+Math.cos(a)*rf,Math.sin(a),Math.cos(a)]);}}else o.push(...A.reverse());}return o;};
+ const ring=(B,z,t,nz,k,col,u0)=>prof(t).map(([x,y,a,b])=>{const l=Math.hypot(k,nz);return B.vert(ax+x,y,z,a*k/l,b*k/l,nz/l,x*2+u0,z*2,col);});
+ for(let i=0;i<N;i++){const a=zA+i*C,q=(R()-.5)*.0018,col=lin(GLAZE,.94+.12*R()),u0=R()*9,t0=.056+q,t1=.046+q,k=.008,n=prof(.05).length,Rg=[];TB.grow(n*7,(n-1)*6*6);
+  Rg.push(ring(TB,a+.001,t0-.018,-1,0,col,u0));for(const th of [0,35,65,90]){const c=Math.cos(th*RAD),w=Math.sin(th*RAD);Rg.push(ring(TB,a+k-k*c,t0-k+k*w,-c,w,col,u0));}Rg.push(ring(TB,mix(a,a+C,.55),mix(t0,t1,.55),(R()-.5)*.012,1,col,u0),ring(TB,a+C+(i<N-1?.03:0),t1,0,1,col,u0));
+  for(let j=0;j<Rg.length-1;j++)for(let m=0;m<n-1;m++){TB.tri(Rg[j][m],Rg[j+1][m],Rg[j+1][m+1]);TB.tri(Rg[j][m],Rg[j+1][m+1],Rg[j][m+1]);}}
+ // closed ends at the gables, the dark ventilation strip under the ridge tiles
+ for(const [z,sg,t] of [[zA+.004,-1,.048],[zB-.002,1,.046]]){const pr=prof(t),col=lin(GLAZE);TB.grow(pr.length+1,pr.length*3);const c=TB.vert(ax,yr-.05,z,0,0,sg,0,0,col),id=pr.map(([x,y])=>TB.vert(ax+x,y,z,0,0,sg,x*2,y*2,col));for(let i=0;i<id.length-1;i++){if(sg<0)TB.tri(c,id[i],id[i+1]);else TB.tri(c,id[i+1],id[i]);}}
+ for(const g of [-1,1])lay(GB,g,[[run/Q2-leg+.012,-.002],[run/Q2-leg+.012,.045]],[zA+.01,zB-.01],([sv,t],z)=>[sv,t,z,[-1,0,0]],black,0,0);
+ // what lies on the tiles or between them moves with their new thickness
+ for(const p of parts){const d=/^Roof_(window|hatch)_flashing/.test(p.name)?-.018:/^Snow_guard/.test(p.name)?.013:/^Chimney_flashing/.test(p.name)?.008:0;if(d)p.vertices=p.vertices.map(v=>[v[0],v[1]+d,v[2]]);}}
+
 // The terrace set at the studio's places and sizes, built properly: teak slats on steel frames, cushions, dining chairs with arms.
 function furniture(parts){const box=n=>parts.filter(p=>p.name===n).map(p=>{const V=p.vertices,f=(i,g)=>g(...V.map(v=>v[i]));return [[f(0,Math.min),f(1,Math.min),f(2,Math.min)],[f(0,Math.max),f(1,Math.max),f(2,Math.max)]];});
  const WD=buf('wood'),AL=buf('alu'),FB=buf('fabric'),steel=lin([.17,.18,.19]),teak=()=>lin([.60,.44,.30],.82+.36*R0()),cream=lin([.80,.775,.72]),grey=lin([.36,.37,.37]),rust=lin([.62,.36,.22]);
@@ -485,7 +534,7 @@ try{
  PARCEL=O&&O.meta.parcel?O.meta.parcel.map(p=>geoXZ(...p)):[[-27,-6],[27,-6],[31,28],[-34,37]];
  for(const [k,img,full,half] of [['orthoD',det,128,64],['orthoN',near,512,310]]){M[k]=new THREE.MeshStandardMaterial({color:img?0xffffff:0x6f7f4a,vertexColors:true,roughness:1,side:THREE.DoubleSide,map:img?orthoTex(img,full,half):null,normalMap:null});}
  setLoad('Skládám dům a okolí…','střecha, kostky, stromy');await sleep(30);
- indexTerrain(parts);buildMask(parts);for(const p of parts)if(!DROP.test(p.name))addPart(p);
+ indexTerrain(parts);buildMask(parts);roof(parts);for(const p of parts)if(!DROP.test(p.name))addPart(p);
  terrainMesh(parts);setts(parts);pebbles(parts);await sleep(10);const leaves=crowns(parts);planter(parts);furniture(parts);hills(parts);
  M.leafFar=M.leaf.clone();for(const k of bufs.keys())if(/^far\d/.test(k))M[k]=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:1,side:THREE.DoubleSide});
  const stats={};for(const [k,B] of bufs){if(!B.k)continue;const m=new THREE.Mesh(B.geo(),k==='glass'?M.glassFast:M[k]);m.name=k;m.castShadow=!/^(glass|far|ortho|lawn|led|lampIn|leafFar)/.test(k);m.receiveShadow=!/^far/.test(k);if(k==='glass'){glassMeshes.push(m);m.renderOrder=2;}scene.add(m);stats[k]=B.k/3|0;}
@@ -495,6 +544,8 @@ try{
  await updateSun();$('load').remove();requestAnimationFrame(loop);if(Q.has('foto'))setPT(true);
  // for tools/fotky.py: fixed picture size, any camera, sample count
  window.__exterier={THREE,scene,camera,renderer,stats,leaves,VIEWS,setView,setPT,updateSun,samples:()=>pt?pt.samples:0,ready:true,size:(w,h)=>{fixed=w?[w,h]:null;resize();},exposure:v=>{expEV=v;setExposure();},clouds:(c,s)=>{cover=c;if(s)cloudSeed=s;return updateSun();},
-  look:(p,t,fov)=>{const l=lookFrom(p,t);cam.p.copy(l.p);cam.yaw=l.yaw;cam.pitch=l.pitch;if(fov)camera.fov=fov;tween=null;moved();regrow();},sun:(d,m)=>{sunDay=d;sunMin=m;return updateSun();},grass:()=>grassMesh.geometry.index.count/3,ground};
+  look:(p,t,fov)=>{const l=lookFrom(p,t);cam.p.copy(l.p);cam.yaw=l.yaw;cam.pitch=l.pitch;if(fov)camera.fov=fov;tween=null;moved();regrow();},sun:(d,m)=>{sunDay=d;sunMin=m;return updateSun();},grass:()=>grassMesh.geometry.index.count/3,ground,
+  // quick view with white tiles and black joints: tells the denoiser of tools/fotky.py where a joint is
+  joints:on=>{scene.traverse(o=>{if(o.isMesh&&(o.name==='tile'||o.name==='generic'))o.material=on?new THREE.MeshBasicMaterial({color:o.name==='tile'?0xffffff:0,side:THREE.DoubleSide}):M[o.name];});moved();}};
 }catch(e){console.error(e);setLoad('Dům se nepodařilo načíst.',String(e&&e.message||e));}
 })();
