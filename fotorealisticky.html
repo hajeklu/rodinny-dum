@@ -22,6 +22,7 @@ h2{font-size:clamp(19px,2.4vw,25px);margin:38px 0 4px;color:#23382d}h2+p{margin:
 .shot:focus-visible,.live a:focus-visible,.home:focus-visible,dialog button:focus-visible,dialog a:focus-visible{outline:3px solid #b98530;outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(8px,1.2vw,16px)}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+#out .shot:last-child:nth-child(odd){grid-column:1/-1}
 .live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
 .live a{display:block;background:#fff;border:1px solid #dce4dd;border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none}
 .live a:hover{border-color:#8fa796;background:#fbfdfb}.live b{display:block;font-size:17px;color:#1f332a;margin-bottom:3px}.live span{color:#5c6c62}.live i{display:block;margin-top:8px;font-style:normal;font-weight:600;color:#24533d}
@@ -69,6 +70,7 @@ dialog button,dialog .go{font:inherit;color:#e9efe9;background:#ffffff14;border:
     ['terasa','Terasa a přední štít','5. září, 15:30'],
     ['vecer','Večer u terasy','21. června, 21:58'],
     ['roh','Prosklený roh obýváku','5. září, 15:30'],
+    ['umyvadlo','Umyvadlo na terase','5. září, 15:30'],
     ['zahrada','Ze zahrady','5. září, 14:00'],
     ['prijezd','Od příjezdu','21. června, 19:25'],
     ['prujezd','Průjezd mezi domem a technickou částí','21. června, 18:30'],
@@ -80,7 +82,7 @@ dialog button,dialog .go{font:inherit;color:#e9efe9;background:#ffffff14;border:
   const $=i=>document.getElementById(i),box=$('box');let at=0;
   P.forEach(([f,t,d],i)=>{
     const b=document.createElement('button'),im=new Image(),s=document.createElement('span'),n=document.createElement('b');b.type='button';b.className='shot';
-    if(i>1)im.loading='lazy';im.alt=t;im.width=1920;im.height=1200;im.sizes=i===0?'100vw':i>8?'(max-width:760px) 100vw, 33vw':'(max-width:760px) 100vw, 50vw';im.srcset=`foto/${f}-m.webp 960w, foto/${f}.webp 1920w`;im.src=`foto/${f}.webp`;
+    if(i>1)im.loading='lazy';im.alt=t;im.width=1920;im.height=1200;im.sizes=i===0||f==='dron'?'100vw':f.startsWith('obyvak-')?'(max-width:760px) 100vw, 33vw':'(max-width:760px) 100vw, 50vw';im.srcset=`foto/${f}-m.webp 960w, foto/${f}.webp 1920w`;im.src=`foto/${f}.webp`;
     n.textContent=t;s.append(n,d);b.append(im,s);b.onclick=()=>show(i);$(i===0?'hero':f.startsWith('obyvak-')?'in':'out').append(b);
   });
   function show(i){at=(i+P.length)%P.length;const [f,t,d]=P[at],v=f.replace('obyvak-','');$('big').src=`foto/${f}.webp`;$('big').alt=t;$('bt').textContent=t;$('bd').textContent=d;$('go').href=(v===f?'exterier':'obyvak')+'.html?pohled='+v;if(!box.open)box.showModal();}

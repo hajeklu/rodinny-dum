@@ -463,6 +463,7 @@ const VIEWS={
  drevo:{n:'Dřevěný štít',p:[-9,1.7,32.4],t:[3.4,4.6,18.7],fov:30,d:172,m:570},
  roh:{n:'Prosklený roh',p:[-5.7,1.55,-5.5],t:[0.8,2.25,1.7],fov:51,d:248,m:930},
  vecer:{n:'Večer u terasy',p:[-11.2,1.7,-4.2],t:[2.2,2.75,6.0],fov:46,d:172,m:1318},
+ umyvadlo:{n:'Umyvadlo na terase',p:[-3.3,1.55,2.0],t:[-.1,1.02,4.9],fov:46,d:248,m:930},
  dron:{n:'Z dronu',p:[-19,14.5,-17],t:[5.2,1.6,10.5],fov:42,d:248,m:930},
 };
 const cam={p:new THREE.Vector3(),yaw:0,pitch:0};let tween=null,viewName='terasa',grassTimer=0;

@@ -13,7 +13,7 @@ import argparse, asyncio, base64, functools, http.server, json, os, pathlib, shu
 import cv2, numpy as np, websockets
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUTSIDE = ['terasa', 'vecer', 'zahrada', 'roh', 'prijezd', 'prujezd', 'drevo', 'ulice', 'dron']
+OUTSIDE = ['terasa', 'vecer', 'zahrada', 'roh', 'prijezd', 'prujezd', 'drevo', 'ulice', 'dron', 'umyvadlo']
 INSIDE = {'obyvak-krb': (80, 900), 'obyvak-jidelna': (264, 1020), 'obyvak-kuchyn': (172, 1080)}      # day of the year, minutes
 MORE = {'vecer': 2.5}                                 # lamps need more samples than the sun
 # The round slats by the hanging chair are switched off in the house (24. 12. 2026); obyvak.html takes the parts by message, so they
@@ -58,7 +58,9 @@ class Tab:
             async for m in self.ws:
                 d = json.loads(m)
                 if 'id' in d:
-                    self.wait.pop(d['id']).set_result(d)
+                    f = self.wait.pop(d['id'])
+                    if not f.done():
+                        f.set_result(d)
                 elif d['method'] == 'Runtime.exceptionThrown':
                     self.log.append(json.dumps(d['params']['exceptionDetails'])[:600])
         except websockets.ConnectionClosed:           # Chrome closed at the end
@@ -68,7 +70,10 @@ class Tab:
         self.n += 1
         f = self.wait[self.n] = asyncio.get_running_loop().create_future()
         await self.ws.send(json.dumps({'id': self.n, 'method': method, 'params': params}))
-        d = await f
+        try:
+            d = await asyncio.wait_for(f, 60)
+        except asyncio.TimeoutError:                  # the answer gets lost when the display goes to sleep during a screenshot
+            raise Stalled(method) from None
         if 'error' in d:
             raise RuntimeError(f"{method}: {d['error']}")
         return d['result']
@@ -218,10 +223,11 @@ async def main():
                                  ('obyvak.html?znacky=ne', '__obyvak', [j for j in jobs if j.startswith('obyvak-')])):
             tries = 0
             while names:                              # shoot() takes finished pictures off the list
+                left = len(names)
                 try:
                     await with_chrome(f'http://127.0.0.1:{web}/{page}', api, names, w, h, a.vzorku, out)
                 except Stalled as e:
-                    tries += 1
+                    tries = tries + 1 if len(names) == left else 1
                     if tries > 4:
                         sys.exit(f'{e}: výpočet se opakovaně zastavil')
                     print(f'{e}: výpočet se zastavil, spouštím Chrome znovu', flush=True)
