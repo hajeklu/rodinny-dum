@@ -522,7 +522,7 @@ function windowSurrounds(name,group,axis,pos,openings){const {L,P,t,fall}=BOX,wr
   ex(-E,0,()=>{bx(name+'_reveal_left',a-t,a,ground?c:c-.04,d,-din,0);if(!skipL)fp(name+'_box_left',[[a-L,bot],[a,bot],[a,d],[a-L,mL?d+L:d]],0,P);});
   ex(E,0,()=>{bx(name+'_reveal_right',b,b+t,ground?c:c-.04,d,-din,0);if(!skipR)fp(name+'_box_right',[[b,bot],[b+L,bot],[b+L,mR?d+L:d],[b,d]],0,P);});
   ex(0,E,()=>{bx(name+'_reveal_head',a-t,b+t,d,d+t,-din,0);fp(name+'_box_head',[[mL?a:L0,d],[mR?b:R0,d],[R0,d+L],[L0,d+L]],0,P);});
-  ex(0,-E,()=>{if(ground)bx(name+'_reveal_bottom',a,b,c,c+t,-din,0);
+  ex(0,-E,()=>{if(ground)bx(name+'_reveal_bottom',a,b,c,c+t,-din,type==='hs'?-din+.125:0);
    else{pr(name+'_sill',a,b,[[-din,sill(-din)],[0,sill(0)],[0,sill(0)-t],[-din,sill(-din)-t]]);pr(name+'_box_bottom',a,b,[[0,sill(0)],[P,sill(P)],[P,bot],[0,bot]]);
     for(const u of [a,b-.003])bx(name+'_sill_end',u,u+.003,sill(P),sill(-din)+.03,-din,P);}});
   if(X){const st=[.74,.75,.77],q=.004;   // corner brackets of a box built from profiles
@@ -1991,11 +1991,13 @@ function lightTube(){if(!$('lightTube').checked)return;
   mesh('Sun_tunnel_reflection','roof',[.38,.46,.49],[[a,y(a),w0],[b,y(b),w0],[b,y(b),w0+L*.35],[a,y(a),w0+L*.8]],[[0,1,2,3]]);}}
 // Terrace: floating deck almost level with the HS threshold, 140 mm boards parallel to the facade with staggered butt joints,
 // recessed dark base (shadow gap), one long floating step with LED, steel planters with grasses and a multi-stem tree, furniture.
-const TERRACE_TOP=.20;
+const TERRACE_TOP=.22;   // 2 cm under the finished floor, as in section D1.6
 function terrace(z0,len){const top=TERRACE_TOP,z1=z0+len,depth=terraceDepth(),xe=8.2+depth,extra=depth-Elektro.TERRACE.originalDepth,dark=[.14,.14,.13],steel=[.17,.18,.19],glow=[1,.86,.62],deck=i=>oakSlat(i).map(c=>c*.92+.02);
  box('Terrace_shadow','site',dark,8.2,G0,z0+.06,xe-8.2-.09,top-.028-G0,len-.12);
  box('Terrace','site',[.30,.25,.2],8.2,top-.05,z0,xe-8.2,.022,len);
  for(let i=0,x=8.2;x<xe-.006;i++,x+=.146){const board=Math.min(.14,xe-x);let z=z0,seg=1.1+(i*1.37)%2.6;while(z<z1-.01){const l=Math.min(seg,z1-z);box('Deck_board','site',deck(i+Math.round((z-z0)*3)),x,top-.028,z,board,.028,l-.005);parts[parts.length-1].fin=41;z+=l;seg=3.6;}}
+ // One board runs into the reveal of the HS up to its threshold, so no sheet-metal strip is left between the deck and the door.
+ box('Deck_board','site',deck(5),8.054,top-.024,hsOffset+.008,.14,.028,2.984);parts[parts.length-1].fin=41;
  box('Deck_fascia','site',deck(2),xe-.025,top-.11,z0,.025,.082,len);box('Deck_fascia','site',deck(3),8.2,top-.11,z0,xe-8.2,.082,.025);if(len<10)box('Deck_fascia','site',deck(4),8.2,top-.11,z1-.025,xe-8.2,.082,.025);
  box('Deck_edge_led','site',glow,xe-.06,top-.125,z0+.08,.03,.01,len-.16);
  const sz0=z0+.55,sz1=Math.min(z1,z0+7)-1.25;{box('Deck_step_base','site',dark,xe,-.16,sz0+.05,.32,.15,sz1-sz0-.1);
