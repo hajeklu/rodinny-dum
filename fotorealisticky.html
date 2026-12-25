@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotorealisticky · Dům Hájek</title>
+<meta name="description" content="Dům zvenku ze všech stran a obývák jako na fotkách, všechno ze 3D modelu. K tomu dvě živé stránky, kde se dá domem projít a spočítat vlastní fotku.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2016L16%205l12%2011v12H4z%22%20fill%3D%22%23264b39%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26352f;background:#f1f4f0;--accent:#264b39;--line:#cad6cc}
+*{box-sizing:border-box}body{margin:0}a{color:#24533d}img{display:block;width:100%;height:auto}
+header{background:#fff;border-bottom:1px solid #d8dfd9;padding:18px clamp(16px,4vw,46px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#64766b}h1{font-size:clamp(25px,4vw,38px);line-height:1.13;margin:7px 0;color:#1f332a}header p{color:#69776f;margin:0;font-size:13px}
+.home{text-decoration:none;border:1px solid var(--line);background:#fff;color:#284638;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.2}.home:hover{background:#eef4ef}
+main{max-width:1500px;margin:auto;padding:clamp(12px,2.4vw,32px)}
+h2{font-size:clamp(19px,2.4vw,25px);margin:38px 0 4px;color:#23382d}h2+p{margin:0 0 14px;color:#5c6c62;max-width:70ch}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:#c9d2cb;border-radius:12px;overflow:hidden;cursor:zoom-in;font:inherit;text-align:left;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}.shot:hover img{transform:scale(1.015)}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;color:#fff;background:linear-gradient(#0000,#0009);font-size:13px;line-height:1.35}
+.shot b{display:block;font-size:15px;font-weight:650}
+.shot:focus-visible,.live a:focus-visible,.home:focus-visible,dialog button:focus-visible,dialog a:focus-visible{outline:3px solid #b98530;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);margin-top:clamp(8px,1.2vw,16px)}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px)}
+.live a{display:block;background:#fff;border:1px solid #dce4dd;border-radius:12px;padding:16px 18px;color:inherit;text-decoration:none}
+.live a:hover{border-color:#8fa796;background:#fbfdfb}.live b{display:block;font-size:17px;color:#1f332a;margin-bottom:3px}.live span{color:#5c6c62}.live i{display:block;margin-top:8px;font-style:normal;font-weight:600;color:#24533d}
+.note{border-left:3px solid #75917b;background:#fff;padding:14px 18px;border-radius:0 10px 10px 0;margin:38px 0 10px;color:#4d5c53;max-width:90ch}.note p{margin:0}.note p+p{margin-top:8px}.note strong{color:#30463a}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d110f;color:#e9efe9}
+dialog::backdrop{background:#0d110f}dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#big{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px clamp(12px,2vw,22px) max(10px,env(safe-area-inset-bottom));font-size:13.5px}
+.bar p{margin:0;flex:1 1 220px;min-width:0}.bar p b{font-weight:650}.bar p span{color:#a9b8ae}
+dialog button,dialog .go{font:inherit;color:#e9efe9;background:#ffffff14;border:1px solid #ffffff2e;border-radius:8px;padding:8px 13px;cursor:pointer;text-decoration:none}dialog button:hover,dialog .go:hover{background:#ffffff26}
+@media(max-width:760px){.grid,.grid.three,.live{grid-template-columns:1fr}.shot span{padding:28px 12px 9px}}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">Krásný Les · rodinný dům Hájek</div><h1>Fotorealisticky</h1><p>Dům zvenku i obývák jako na fotkách, všechno ze 3D modelu</p></div>
+  <a class="home" href="index.html">3D model</a>
+</header>
+<main>
+  <div id="hero"></div>
+  <h2>Projdi si to sám</h2>
+  <p>Obě stránky potřebují počítač se slušnou grafikou. Na telefonu stačí fotky.</p>
+  <div class="live">
+    <a href="exterier.html"><b>Dům zvenku</b><span>Obejdeš dům, nastavíš den a hodinu a z kteréhokoli místa si necháš spočítat vlastní fotku.</span><i>Otevřít dům zvenku →</i></a>
+    <a href="obyvak.html"><b>Obývák s jídelnou a kuchyní</b><span>Skutečné výrobky s cenami, výběr materiálů, oheň v krbu a slunce podle data.</span><i>Otevřít obývák →</i></a>
+  </div>
+  <h2>Zvenku</h2>
+  <p>Kliknutím se fotka zvětší, šipkami se listuje.</p>
+  <div class="grid" id="out"></div>
+  <h2>Uvnitř</h2>
+  <p>Krb, jídelna a kuchyň, snímky z živé stránky obýváku. Bez kulatých lamel u houpacího křesla.</p>
+  <div class="grid three" id="in"></div>
+  <div class="note">
+    <p><strong>Z modelu je</strong> dům se všemi rozměry, terasa, plot, příjezd, terén i sousední domy. Slunce stojí tam, kde v uvedený den a hodinu opravdu bude.</p>
+    <p><strong>Dokreslené jsou</strong> kresba dřeva a omítky, tvar tašek a hřebenáče, lemování střešních oken, tráva, listí, mraky a zahradní nábytek. Odstín tašky, dřeva a omítky proto vybírej podle vzorníku, ne podle fotky.</p>
+  </div>
+</main>
+<dialog id="box" aria-label="Zvětšená fotka"><img id="big" alt=""><div class="bar"><p><b id="bt"></b> <span id="bd"></span></p><a class="go" id="go">Otevřít živě</a><button type="button" id="prev" aria-label="Předchozí fotka">←</button><button type="button" id="next" aria-label="Další fotka">→</button><button type="button" id="close">Zavřít</button></div></dialog>
+<script>
+(function(){
+  'use strict';
+  // file name in foto/, title, what and when; `obyvak-<view>` comes from obyvak.html, the rest from exterier.html (see tools/fotky.py)
+  const P=[
+    ['terasa','Terasa a přední štít','5. září, 15:30'],
+    ['vecer','Večer u terasy','21. června, 21:58'],
+    ['roh','Prosklený roh obýváku','5. září, 15:30'],
+    ['zahrada','Ze zahrady','5. září, 14:00'],
+    ['prijezd','Od příjezdu','21. června, 19:25'],
+    ['prujezd','Průjezd mezi domem a technickou částí','21. června, 18:30'],
+    ['drevo','Dřevěný štít','21. června, 9:30'],
+    ['ulice','Z ulice','21. června, 17:30'],
+    ['dron','Z dronu','5. září, 15:30'],
+    ['obyvak-krb','Krb',''],['obyvak-jidelna','Jídelní stůl',''],['obyvak-kuchyn','Kuchyň','']
+  ];
+  const $=i=>document.getElementById(i),box=$('box');let at=0;
+  P.forEach(([f,t,d],i)=>{
+    const b=document.createElement('button'),im=new Image(),s=document.createElement('span'),n=document.createElement('b');b.type='button';b.className='shot';
+    if(i>1)im.loading='lazy';im.alt=t;im.width=1920;im.height=1200;im.sizes=i===0?'100vw':i>8?'(max-width:760px) 100vw, 33vw':'(max-width:760px) 100vw, 50vw';im.srcset=`foto/${f}-m.webp 960w, foto/${f}.webp 1920w`;im.src=`foto/${f}.webp`;
+    n.textContent=t;s.append(n,d);b.append(im,s);b.onclick=()=>show(i);$(i===0?'hero':f.startsWith('obyvak-')?'in':'out').append(b);
+  });
+  function show(i){at=(i+P.length)%P.length;const [f,t,d]=P[at],v=f.replace('obyvak-','');$('big').src=`foto/${f}.webp`;$('big').alt=t;$('bt').textContent=t;$('bd').textContent=d;$('go').href=(v===f?'exterier':'obyvak')+'.html?pohled='+v;if(!box.open)box.showModal();}
+  $('prev').onclick=()=>show(at-1);$('next').onclick=()=>show(at+1);$('close').onclick=()=>box.close();$('big').onclick=()=>box.close();
+  box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);else if(e.key==='ArrowRight')show(at+1);});
+  let x0=null;box.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
+  box.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)show(at+(d<0?1:-1));},{passive:true});
+})();
+</script>
+</body>
+</html>
