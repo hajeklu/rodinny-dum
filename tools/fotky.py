@@ -236,5 +236,5 @@ async def main():
         if awake:
             awake.terminate()
 
-
-asyncio.run(main())
+if __name__ == '__main__':
+    asyncio.run(main())
