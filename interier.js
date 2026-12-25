@@ -200,6 +200,23 @@ const Interior=(()=>{
   rod(G,'Drain',trim,[a,v,u],[a,v+.003,u],metal?.044:.025,24);
   rod(G,'Drain_cap',steel,[a,v+.003,u],[a,v+.006,u],metal?.034:.02,24);
  }
+ // Terrace, facing out from the HS wall. The console hides the trap. Services are not routed in this study.
+ function terraceBasin(spec,top){
+  const {wall:x,basinZ:z,basinWidth:w,basinDepth:d}=spec,G='site',rim=top+.88,bottom=rim-.16,start=parts.length;
+  const bowl=profile(G,'Bowl',white,PORCELAIN,0,bottom,0,w,d,.039,[
+   [0,.025],[.012,.022],[.104,.001],[.152,0],[.16,.007],[.16,.032,.032,.043,.070],
+   [.151,.039,.039,.043,.070],[.066,.054,.054,.040,.070],[.047,.070,.070,.043,.070],[.039,.094,.094,.051,.070]],6);
+  orient(bowl,([u,y,v])=>[x+v,y,z+w/2-u]);
+  const drain=x+d/2+.035;
+  rod(G,'Drain',trim,[drain,bottom+.039,z],[drain,bottom+.042,z],.027,24);
+  rod(G,'Stopper',steel,[drain,bottom+.042,z],[drain,bottom+.045,z],.021,24);
+  mixer(G,x+.055,rim,z,1,0);
+  block(G,'Mount',trim,MATT,x,top+.275,z-w/2+.035,.075,.43,w-.07);
+  rounded(G,'Console',trim,MATT,x+.022,top+.245,z-w/2+.024,d-.061,.475,w-.048,.014,.006);
+  const pitch=(w-.056)/14;
+  for(let i=0;i<14;i++)block(G,'Slat',shade(oak,.83+.08*cos(i*4)),OAK,x+d-.039,top+.25,z-w/2+.028+i*pitch,.015,.443,pitch-.004);
+  for(let i=start;i<parts.length;i++)parts[i].name='Terrace_basin_'+parts[i].name;
+ }
  // Leave a real opening below the inset sinks, with a narrow overlap under the rim.
  function worktop(G,n,c,b,s){
   const {x,y,z,X,Z,w,h,d}=b,{x:a,X:A,z:q,Z:Q}=s,t=.012;
@@ -488,7 +505,7 @@ const Interior=(()=>{
    }else if(/^(Basin|.*_basin|Laundry_sink|Utility_sink)$/.test(n)){
     replace();vessel(G,n,b,c);
     if(n==='Bath207_basin')mixer(G,x-.034,y,cz,1,0);
-    else if(n==='WC206_basin'){mixer(G,x+.026,Y-.015,cz,1,0);block(G,'WC206_support',c,PORCELAIN,x-.046,y+.008,z+.038,.079,.075,d-.076);}
+    else if(n==='WC206_basin'){mixer(G,cx,Y-.015,Z-.026,0,-1);block(G,'WC206_support',c,PORCELAIN,x+.038,y+.008,Z-.033,w-.076,.075,.079);}
     else if(n==='Ensuite_basin')mixer(G,cx,y,Z+.026,0,-1);
     else if(n!=='WC_basin')mixer(G,cx,n==='Laundry_sink'?Y-.01:y,z-.032,0,1,n.endsWith('_sink'));
    }else if(/^(WC_bowl|WC206|.*_WC)$/.test(n)){replace();toilet(G,n,b,c)}
@@ -591,7 +608,7 @@ const Interior=(()=>{
   gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,texture||dummyTex);
   gl.uniform1i(uniform.roomField,3);gl.uniform1f(uniform.furnished,enabled?1:0);gl.activeTexture(gl.TEXTURE0);
  }
- return {dress,door,bella,bake,bind,bridge,pane:p=>p.fin===GLASS||p.fin===AMBER_GLASS,
+ return {dress,door,bella,terraceBasin,bake,bind,bridge,pane:p=>p.fin===GLASS||p.fin===AMBER_GLASS,
   opacity:p=>p.fin===GLASS?.126:p.fin===AMBER_GLASS?.57:0};
 })();
 
@@ -625,7 +642,7 @@ if(finish>=41.&&finish<=56.){
  vec3 c=color;
  if(finish==41.||finish==42.||finish==52.){
   vec2 wood=finish==41.?uv:uv.yx;
-  if(abs(n.y)>.6)wood=p.z>6.18&&p.z<9.3&&p.x>5.1&&p.y<1.17?p.xz:p.zx;
+  if(abs(n.y)>.6)wood=p.x<-.19||(p.z>6.18&&p.z<9.3&&p.x>5.1&&p.y<1.17)?p.xz:p.zx;   // deck and dining boards run along z
   float line=wood.x+.024*vnoise(wood*vec2(7.,1.24))+.007*sin(17.*wood.x+2.25*wood.y);
   float annual=vnoise(vec2(line*68.,wood.y*1.7)),fine=vnoise(vec2(line*252.,wood.y*13.));
   float pore=vnoise(vec2(wood.x*435.,wood.y*54.));

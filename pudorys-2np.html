@@ -137,7 +137,7 @@ const ROOMS={
   ['2.09','Šatna',[[300,3490,11630,14140]],[],'dub',[1950,13250],2.4,'7 m²'],
   ['2.08','Pokoj',[[300,8000,14270,18200]],[],'dub',[3150,16850],3.0,'29 m² · ložnice'],
   ['2.05','Prádelna',[[4900,8000,7380,9850]],[],'dlažba',[6400,9550],2.4,'7 m² · koupelna'],
-  ['2.06','WC',[[4900,8000,10000,11200]],[],'dlažba',[6150,10920],2.2,'3 m²'],
+  ['2.06','WC',[[4900,8000,10000,11200]],[],'dlažba',[6950,10760],2.2,'3 m²'],
   ['2.07','Koupelna',[[4900,8000,11350,14140]],[],'dlažba',[6100,13250],2.4,'7 m²'],
   ['2.01','Chodba',[[3640,4750,7230,14140],[3640,8000,4440,7230]],STAIR,'dub',[4195,12650],2.2,'14 m²']],
  compact:[R02,R03,
@@ -229,8 +229,8 @@ function draw(){
   R(600,1550,8800,10850,F,gIn);R(650,1500,10400,10800,F,gIn);R(1550,2250,7000,8400,F,gIn);cross(2870,3470,9350,11450,F,gIn);   // 2.04 (from s 9 350, so the kitchen extract P9 rises inside it)
   R(350,850,11680,14080,F,gIn);cross(2890,3490,11680,14080,F,gIn);                                      // 2.09
   R(5980,7980,15250,16950,F,gIn);L([[7470,15250],[7470,16950]],F,gIn);cross(3450,4850,17600,18200,F,gIn);R(4870,6070,17600,18200,F,gIn);R(750,1550,16100,16900,F,gIn);L([[950,16100],[950,16900]],F,gIn);   // 2.08
-  R(6770,7530,11550,13250,F,gIn);el('rect',{x:X(6850),y:Y(13170),width:6,height:15.4,rx:2.6,...F},gIn);R(4900,5400,11550,12950,F,gIn);basin(4970,5330,11750,12200,gIn);basin(4970,5330,12450,12900,gIn);wc(7485,13700,[7750,8000,13400,14000],gIn);   // 2.07
-  wc(7485,10600,[7750,8000,10200,11000],gIn);basin(4930,5150,10100,10500,gIn);                         // 2.06
+  R(6770,7530,11550,13250,F,gIn);el('rect',{x:X(6850),y:Y(13170),width:6,height:15.4,rx:2.6,...F},gIn);R(4900,5400,11550,12950,F,gIn);basin(4970,5330,11750,12200,gIn);basin(4970,5330,12450,12900,gIn);R(7600,8000,11350,14140,FS,gIn);R(4900,7600,11350,11470,FS,gIn);wc(7335,13700,[7600,8000,13400,14000],gIn);   // 2.07
+  R(7600,8000,10000,11200,FS,gIn);wc(7335,10600,[7600,8000,10200,11000],gIn);basin(5950,6400,10950,11200,gIn);R(7800,8000,7380,9850,FS,gIn);for(const [a,b] of [[9690,9850],[11350,11510]]){R(6220,7600,a,b,{fill:'none',stroke:'#1d4f2b','stroke-width':W.hair,'stroke-dasharray':'.8 .5'},gIn);mark(6300,(a+b)/2,'#1d4f2b','#fff',gIn);}                         // 2.06
   R(4930,7230,7380,8030,F,gIn);for(const x of [5450,6070])el('circle',{cx:X(x),cy:Y(7700),r:2.1,...F},gIn);basin(6550,7050,7450,7900,gIn);cross(4930,5530,9150,9830,F,gIn);   // 2.05 laundry
  }else{
   machine(2100,2700,6600,7200,gIn);R(2750,3300,6600,7050,F,gIn);basin(2850,3200,6650,6980,gIn);R(350,2000,6600,7550,F,gIn);   // utility
@@ -250,8 +250,8 @@ function draw(){
   for(let i=0;i<cuts.length-1;i+=2){const [a,b]=[cuts[i],cuts[i+1]];if(alongX)R(a,b,p.s0,p.s1,{fill:'url(#pP)',stroke:'#111','stroke-width':W.mid},gIn);else R(p.x0,p.x1,a,b,{fill:'url(#pP)',stroke:'#111','stroke-width':W.mid},gIn);}}
  if(cmp){for(const [a,b] of [[300,3800],[4600,8000]])R(a,b,13050,13170,{fill:'url(#pI)',stroke:'#111','stroke-width':W.thin},gIn);
   R(3810,4590,12920,13020,{fill:'#fff',stroke:'#111','stroke-width':W.mid},gIn);}
- R(3640,3770,9800,10650,{fill:'url(#pP)',stroke:'#111','stroke-width':W.mid},gIn);R(3650,3770,9820,10620,{fill:'#3b4a42',stroke:'#111','stroke-width':W.thin},gIn);
- TR(3710,10220,'R2',-90,{'font-size':1.05,fill:'#fff','dy':.35},gIn);
+ R(3640,3770,9800,10800,{fill:'url(#pP)',stroke:'#111','stroke-width':W.mid},gIn);R(3650,3770,9820,10770,{fill:'#3b4a42',stroke:'#111','stroke-width':W.thin},gIn);
+ TR(3710,10295,'R2',-90,{'font-size':1.05,fill:'#fff','dy':.35},gIn);
  // Doors: leaf at the hinge, swing arc from the closed position.
  const doorTags=[];
  for(const p of walls)for(const [a,b,sw,hg,id,,at] of p.doors||[]){const alongX=(p.x1-p.x0)>(p.s1-p.s0);
@@ -306,6 +306,7 @@ function draw(){
  small(4450,5150,'FC 620 × 620',{'font-size':.9,fill:FC});small(4200,8400,'revizní otvor',{'font-size':.85});small(4200,8230,'VZT 700 × 800',{'font-size':.85});
  small(3850,10220,'rozdělovač',{'font-size':.8,'text-anchor':'start',fill:'#b8402f'});small(3850,10080,'topení',{'font-size':.8,'text-anchor':'start',fill:'#b8402f'});
  small(660,5960,'S2',{'font-size':1.0,'font-weight':700,fill:'#b8402f','text-anchor':'start'});
+ if(!cmp)for(const [q,t] of [[9710,'odv. K2'],[11370,'odv. K1']])small(6120,q,t,{'font-size':.85,'text-anchor':'end',fill:'#1d4f2b'});
  small(7630,10500,'K2',{'font-size':1.0,'font-weight':700,fill:'#1d4f2b','text-anchor':'end'});small(7630,11500,'K1',{'font-size':1.0,'font-weight':700,fill:'#1d4f2b','text-anchor':'end'});
  small(2830,10950,'B, V3, E2',{'font-size':.85,fill:'#b8402f','text-anchor':'end'});small(2880,9400,'P9',{'font-size':.85,fill:'#b8402f','text-anchor':'end'});small(3850,17750,'V1, C',{'font-size':.85,fill:'#b8402f'});
  for(const [id,s,posts] of FRAMES)small(id==='R3'?4195:posts[1][1]+60,id==='R3'?13960:s+(id==='R2'?260:170),'rám '+id,{'font-size':.85,'font-weight':700,fill:'#3c474f','text-anchor':id==='R3'?'middle':'start'});
@@ -390,7 +391,7 @@ function sidePanel(){const cmp=V==='compact',rooms=ROOMS[V],warm=rooms.filter(r=
   `Úklid a prádelna (pračka a sušička nad sebou, výlevka) u stoupaček vedle 2.03, koupelna dětí nad koupelnou 1.05 (sprcha, umyvadlo, WC pod šikminou do K2), dětský pokoj 1 pod severní a 2 pod jižní šikminou, komora z chodby. Čísla místností zatím nejsou.`]:[
   `<b>2.05 je prádelna</b> místo koupelny: pračka a sušička pod pracovní deskou, výlevka, vysoká skříň. V koupelně 1.05 pračka není.`,
   `<b>Koupelna 2.07 z chodby</b> dveřmi DP6 na konci chodby (D1.3: z ložnice 2.08). Pokoj 2.08 (D1.3 ložnice) se šatnou 2.09 zůstává.`]),
-  `Chodba 1 110 mezi příčkami, pokoje na straně příjezdu 3 190, na straně HS 3 100 až k nadezdívce, WC na předstěnách 250 (D1.3: 1 100, 3 000 a 2 700 + instalační předstěna 300).`,
+  `Chodba 1 110 mezi příčkami, pokoje na straně příjezdu 3 190, na straně HS 3 100 až k nadezdívce, předstěna ${cmp?'WC 250':'ve 2.06 a 2.07 400 kvůli stoupačkám K1 a K2'} (D1.3: 1 100, 3 000 a 2 700 + instalační předstěna 300).`,
   `<b>Podlaha ${lv(FLOOR)}</b>, schodiště 18 × 170 (D1.3: +3,000 a 18 × 166,7). <b>Rovný podhled ${lv(CEIL)}</b>, světlá výška ${nb(CLEAR)} (DSP strop ve 3,0 m), kleštiny na každé vazbě (Krov).`,
   `Dubové zábradlí v. 1 000 kolem otvoru končí na omítnutém komíně, přední běh pokračuje podél horních stupňů ke střední stěně. Lavice podél zábradlí, průchod od schodů do chodby zůstává volný.`,
   `<b>Střešní okna VELUX FK08 66 × 140</b>: ${RW[V].t.length} na jižní straně (HS), ${RW[V].k.length} na severní (D1.3: 4 + 4 okna 800 × 1 200 souměrně). Mimo příčky nejméně 150 mm${cmp?'':' a mezi krokvemi podle Krovu. Pokoj 2.04 má dvě okna S2 a S3 jako v DSP, s jedním by nesplnil 1/10 podlahové plochy'}.`,
@@ -406,11 +407,11 @@ function sidePanel(){const cmp=V==='compact',rooms=ROOMS[V],warm=rooms.filter(r=
   ['warn',`Podlaha ${lv(FLOOR)} odpovídá modelu a schodišti 18 × 170. Výškový řez ve variantě A (panely +2 925) dává s podlahou 150 mm +3,085 – ověřit a sladit se schodištěm.`],
   ['',`Šikmina podle modelu: na líci nadezdívky světlá výška ${nb(HKNEE)}, čára 1 200 je ${L12-WALL} mm od líce (x ${L12} a ${nb(WID-L12)}), rovný podhled x ${nb(LF)}–${nb(WID-LF)}. Plocha „nad 1,2 m“ je bez pásu pod 1 200. D1.3 kreslí v = 1 200 na líci nadezdívky. Skladbu střechy a podhledu ověřit (Krov).`],
   ['','Střešní okna čárkovaně jako otvor v podhledu podle modelu (x 500–1 450 a 6 850–7 800), spodní hrana asi 1 320 nad podlahou. Rám, výměny a ostění ověřit podle Krovu a typu ostění.'],
-  ['warn','Stojky rámů R1–R3 (2U140) stojí na stropních panelech, roznesení potvrdit statikem a výrobcem panelů. Stojka R2 v západní příčce chodby je v místě skříně rozdělovače R2 (s 9 800–10 650): ověřit, že se vejdou vedle sebe.'],
+  ['warn','Stojky rámů R1–R3 (2U140) stojí na stropních panelech, roznesení potvrdit statikem a výrobcem panelů. Stojka R2 v západní příčce chodby je v místě skříně rozdělovače R2 (s 9 800–10 800, 12 vývodů): ověřit, že se vejdou vedle sebe.'],
   ['',cmp?'Stoupačky K1, K2 (ZTI) vedou dětským pokojem 2 v nízké šachtě pod šikminou, S2 v předstěně WC koupelny 2.03. B, V3 a P9 jsou ve skříni dětského pokoje 1, V1 (VZT 2× Ø 180) a C (topení, voda) vycházejí na půdě.'
-   :'S2 je v předstěně WC koupelny 2.03, K2 v předstěně WC 2.06. B, V3 a P9 jsou ve skříni pokoje 2.04, V1 (VZT 2× Ø 180) a C (topení, voda) ve skříni pokoje 2.08 mezi okny.'],
+   :'S2 je v předstěně WC koupelny 2.03, K2 v předstěně WC 2.06, K1 v předstěně koupelny 2.07 (v. asi 1 150). Odvětrání K2 uhne do prádelny (s 9 770) a s K1 (s 11 420) jde v kastlíku pod šikminou do rovného stropu u x 6 300, mimo střešní okna (Kanalizace). B, V3 a P9 jsou ve skříni pokoje 2.04, V1 (VZT 2× Ø 180) a C (topení, voda) ve skříni pokoje 2.08 mezi okny.'],
   ...(cmp?[['warn','Půda je nevytápěná: příčka s izolací a dveře DP8 jsou hranice vytápěného prostoru. Topení a voda na půdě v izolačním boxu (Topení). Skladbu příčky a dveří ověřit podle PENB.']]
-   :[['warn','K1 vychází v koupelně 2.07 v rohu u vany (s 11 350), obložit. K1 a K2 jsou teď asi 300 od vnitřního líce nadezdívky (dřív 150). Polohu ověřit na stropě.'],['warn','Podlaha 2.07, 2.09 a 2.08 nad průjezdem (s 12 100–15 900) je nad exteriérem: zateplení zespodu ověřit podle PENB.']]),
+   :[['warn','K1 a K2 jsou asi 300 od vnitřního líce nadezdívky (dřív 150), proto je předstěna hluboká 400. Po osazení stoupaček polohu ověřit na stropě, než se předstěny postaví.'],['warn','Podlaha 2.07, 2.09 a 2.08 nad průjezdem (s 12 100–15 900) je nad exteriérem: zateplení zespodu ověřit podle PENB.']]),
   ['','Revizní otvor VZT podle modelu 700 × 800 (Rekuperace uvádí 600 × 800). Otvory ve štítech: překlady a kotvení francouzského zábradlí ověřit, v modelu nejsou.'],
   ['','Změny proti D1.3 projednat se stavebním úřadem (změna stavby před dokončením).']];
  side.innerHTML=`<style>
@@ -457,7 +458,7 @@ function sidePanel(){const cmp=V==='compact',rooms=ROOMS[V],warm=rooms.filter(r=
  <h3>Vytyčení příček</h3>
  <table><tr><th>Ozn.</th><th>Mezi</th><th class="n">x</th><th class="n">s</th><th class="n">Tl.</th><th>Kontrola</th><th>Otvory</th></tr>
  ${WALLS[V].map(p=>`<tr><td><b>${p.id}</b></td><td>${esc(p.between)}</td><td class="n">${nb(p.x0)}–${nb(p.x1)}</td><td class="n">${nb(p.s0)}–${nb(p.s1)}</td><td class="n">150</td><td>${esc(p.check)}</td><td>${(p.doors||[]).map(d=>d[4]+' '+(d[1]-d[0])).join(', ')}</td></tr>`).join('')}</table>
- <div class="muted" style="margin-top:6px">x od vnějšího líce zdiva na straně příjezdu, s od vnějšího líce zdiva předního štítu, jako na Půdorysu 1NP. PP4 je u rozdělovače R2 zesílená o 130 do chodby (s 9 800–10 650, Topení). Příčky končí na šikminách a na rovném podhledu.</div>
+ <div class="muted" style="margin-top:6px">x od vnějšího líce zdiva na straně příjezdu, s od vnějšího líce zdiva předního štítu, jako na Půdorysu 1NP. PP4 je u rozdělovače R2 zesílená o 130 do chodby (s 9 800–10 800, Topení). Příčky končí na šikminách a na rovném podhledu.</div>
  <h3>Legenda</h3>
  <div class="lg"><div>${sw('<rect x=".05" y=".05" width="5.9" height="2.1" fill="url(#pM)" stroke="#111" stroke-width=".12"/>')}štíty a nadezdívka SOLBET 300</div><div>${sw('<rect x=".05" y=".05" width="5.9" height="2.1" fill="url(#pE)" stroke="#111" stroke-width=".12"/>')}šedý EPS 200 (fasáda)</div><div>${sw('<rect x=".05" y=".05" width="5.9" height="2.1" fill="url(#pP)" stroke="#111" stroke-width=".12"/>')}příčka 150</div>${cmp?`<div>${sw('<rect x=".05" y=".05" width="5.9" height="2.1" fill="url(#pI)" stroke="#111" stroke-width=".12"/>')}izolace příčky k půdě 120</div>`:''}<div>${sw('<rect x=".05" y=".05" width="5.9" height="2.1" fill="#ececec" stroke="#111" stroke-width=".12"/>')}předstěna, kastlík (SDK)</div><div>${sw('<rect x=".05" y=".05" width="5.9" height="2.1" fill="url(#pZ)" stroke="#111" stroke-width=".12"/>')}komín (omítnutý)</div><div>${sw('<rect x="2" y=".3" width="1.4" height="1.6" fill="#3c474f"/><path d="M3.4 1.1H5.8" stroke="#3c474f" stroke-width=".13" stroke-dasharray=".7 .45"/>')}stojky rámů krovu 2U140</div><div>${sw('<path d="M.2 1.1H5.8" stroke="#c0661a" stroke-width=".14" stroke-dasharray="1.4 .7"/>')}světlá výška 1 200 (plocha)</div><div>${sw('<path d="M.2 1.1H5.8" stroke="#3d6db3" stroke-width=".14" stroke-dasharray="2 .5 .3 .5"/>')}hrana rovného podhledu</div><div>${sw('<path d="M.2 1.1H5.8" stroke="#555" stroke-width=".1" stroke-dasharray="1.6 .4 .3 .4 .3 .4"/>')}hřeben, vaznice nad podhledem</div><div>${sw('<rect x=".4" y=".3" width="5.2" height="1.6" fill="#eef4f8" stroke="#1d3d7a" stroke-width=".12" stroke-dasharray="1 .5"/>')}střešní okno (otvor v podhledu)</div><div>${sw('<path d="M.2 1.1H5.8" stroke="#111" stroke-width=".12" stroke-dasharray="1.2 .6"/>')}${cmp?'v podhledu nebo skládací schody':'v podhledu (revizní otvor)'}</div><div>${sw('<path d="M.2 1.1H5.8" stroke="#8d8d8d" stroke-width=".1" stroke-dasharray="2.4 .8 .4 .8"/>')}obrys průjezdu pod podlahou</div><div>${sw('<circle cx="1.2" cy="1.1" r=".6" fill="#2f7a43" stroke="#1d4f2b" stroke-width=".12"/><circle cx="3" cy="1.1" r=".6" fill="#fff" stroke="#b8402f" stroke-width=".12"/><rect x="4.3" y=".4" width="1.4" height="1.4" fill="#3b4a42"/>')}K1, K2 · nové prostupy · R2</div></div>
 </div>
@@ -465,7 +466,7 @@ function sidePanel(){const cmp=V==='compact',rooms=ROOMS[V],warm=rooms.filter(r=
  <table class="tb">
   <tr><td style="width:26%">Stavba</td><td colspan="3"><b>Novostavba rodinného domu Hájek</b> · p. p. č. 49/5, k. ú. Krásný Les u Frýdlantu</td></tr>
   <tr><td>Investor</td><td>Ing. Luboš Hájek</td><td>Měřítko</td><td>1 : 100 (A3)</td></tr>
-  <tr><td>Podklady</td><td>D1.3 DSP (Ing. Dávid Jurčo, 02/2024), 3D studie v09, Výškový řez, Krov, Topení, Rekuperace, Kanalizace</td><td>Datum</td><td>3. 11. 2026</td></tr>
+  <tr><td>Podklady</td><td>D1.3 DSP (Ing. Dávid Jurčo, 02/2024), 3D studie v09, Výškový řez, Krov, Topení, Rekuperace, Kanalizace</td><td>Datum</td><td>22. 12. 2026</td></tr>
   <tr><td>Zpracoval</td><td>— Claude (AI asistent)</td><td>Výkres</td><td><span class="big">Půdorys 2NP</span><br>varianta „${esc(name)}“</td></tr>
  </table>
 </div>`;}

@@ -43,19 +43,19 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <nav data-nav="vytapeni"></nav>
 </header>
 <main>
-  <div class="eyebrow">Podklad: DSP 2024 – vytápění D.1.4 (tepelné ztráty ČSN EN 12831), stavební část (skladby podlah, řezy), statika, elektro, PENB · dispozice z 3D modelu (přízemí „optimalizovaná“, podkroví „zadní část neobytná“) · rozměry podle skutečné desky 8,3 × 11,9 m · návrh k předání topenáři, stav 10/2026</div>
-  <p class="desc"><a href="./index.html?teplo"><strong>Otevřít 3D mapu úniků tepla ↗</strong></a> · Mapa používá celé vytápěné podkroví D1.3. Návrh okruhů níže pracuje s menší vytápěnou plochou.</p>
-  <p class="lead">Projekt počítá s tepelným čerpadlem vzduch–voda, podlahovkou v obou podlažích, jedním rozdělovačem na patro a spádem 40/32 °C. Tepelná ztráta je 13,6 kW, z toho 2,6 kW připadá na garáž, která odpadla. <strong>Bez garáže a s neobytnou zadní částí podkroví vychází dům asi na 9 kW, s rekuperací odhadem na 7–7,5 kW.</strong> PENB dává třídu B s potřebou tepla na vytápění 17,4 MWh za rok a upozorňuje na riziko letního přehřívání. Počítá s přirozeným větráním, dům ale bude mít rekuperaci, takže ztráta větráním (v PENB asi 30 % všech ztrát) z velké části odpadne a podlahovka bude mít rezervu. Návrh níže z projektu vychází, ale je vyladěný na co nejnižší teplotu vody (vyšší COP), krátké rozvody a regulaci po místnostech, kterou půjde ovládat z Home Assistantu, a přitom bude fungovat i bez něj.</p>
+  <div class="eyebrow">Podklad: DSP 2024 – vytápění D.1.4 (tepelné ztráty ČSN EN 12831), stavební část (skladby podlah, řezy), statika, elektro, PENB · dispozice z 3D modelu (přízemí „optimalizovaná“, podkroví podle D1.3 s obytným pokojem 2.08) · rozměry podle skutečné desky 8,3 × 11,9 m · návrh k předání topenáři, stav 12/2026</div>
+  <p class="desc"><a href="./index.html?teplo"><strong>Otevřít 3D mapu úniků tepla ↗</strong></a> · Mapa i okruhy níže počítají s celým vytápěným podkrovím včetně pokoje 2.08.</p>
+  <p class="lead">Projekt počítá s tepelným čerpadlem vzduch–voda, podlahovkou v obou podlažích, jedním rozdělovačem na patro a spádem 40/32 °C. Tepelná ztráta je 13,6 kW, z toho 2,6 kW připadá na garáž, která odpadla. Bez garáže je to 11 kW. <strong>Se zateplením podle dnešního návrhu a s rekuperací vychází celý dům i s pokojem 2.08 asi na 4,4 kW při −15 °C (mapa úniků tepla).</strong> PENB dává třídu B s potřebou tepla na vytápění 17,4 MWh za rok a upozorňuje na riziko letního přehřívání. Počítá s přirozeným větráním, dům ale bude mít rekuperaci, takže ztráta větráním (v PENB asi 30 % všech ztrát) z velké části odpadne a podlahovka bude mít rezervu. Návrh níže z projektu vychází, ale je vyladěný na co nejnižší teplotu vody (vyšší COP), krátké rozvody a regulaci po místnostech, kterou půjde ovládat z Home Assistantu, a přitom bude fungovat i bez něj.</p>
 
-  <div class="notice"><strong>Co je potřeba rozhodnout hned, dokud je jen deska:</strong> prostupy stropními panely (stoupačka topení R2 → R1, chráničky pro kabely, S2 z kanalizace, prostup z technické místnosti do půdy nad průjezdem). Stropy jsou předpjaté dutinové panely 250 mm, které vedou přes celou šířku domu a leží na podélných obvodových zdech. Otvory se vrtají dutinami podle výrobního výkresu dodavatele panelů, takže je musí znát předem. Druhé rozhodnutí: <strong>potěr</strong>. Projekt má 50 mm betonu i s trubkami, což je pro podlahovku málo (viz skladba podlahy).</div>
+  <div class="notice"><strong>Co je potřeba rozhodnout hned, dokud je jen deska:</strong> prostupy stropními panely (stoupačka topení R2 → R1, chráničky pro kabely, S2 z kanalizace, prostup z technické místnosti do podlahy pokoje 2.08). Stropy jsou předpjaté dutinové panely 250 mm, které vedou přes celou šířku domu a leží na podélných obvodových zdech. Otvory se vrtají dutinami podle výrobního výkresu dodavatele panelů, takže je musí znát předem. Druhé rozhodnutí: <strong>potěr</strong>. Projekt má 50 mm betonu i s trubkami, což je pro podlahovku málo (viz skladba podlahy).</div>
 
   <div class="verdict">
     <div class="fact"><b>1 · Nízká teplota 35/30 °C místo 40/32 °C</b><span>Hustší pokládka (10 cm u prosklení a v koupelnách, jinak 15 cm) a dubová podlaha s tepelným odporem do 0,10 m²K/W. Každý stupeň vody dolů je zhruba +2,5 % účinnosti TČ.</span></div>
-    <div class="fact"><b>2 · Rozdělovače nad sebou</b><span>R2 v chodbě podkroví u dětského pokoje 1, R1 ve vestavěné skříni v předsíni přímo pod ním. Stoupačka mezi nimi má jen 3 m a páteřní trubky v tenké podlaze podkroví (150 mm) vedou jen kousek podél stěny chodby.</span></div>
-    <div class="fact"><b>3 · Přívod vrchem, rovnou do R2</b><span>Jako v projektu: z technické místnosti pod stropem nahoru a půdou nad průjezdem přímo k R2, odtud stoupačkou dolů do R1. Neobytná půda je studená, a tak tam trubky vedou v zatepleném boxu (aspoň 150 mm) spolu s vodou a chráničkou pro data. Topení v boxu drží vodu nad nulou.</span></div>
-    <div class="fact"><b>4 · 6 zón, zbytek otevřený</b><span>Dole obytná část, koupelna a WC, nahoře ložnice a dva dětské pokoje. Předsíň, koupelny v podkroví, úklid a chodba jsou trvale otevřené, takže TČ má vždy průtok a necykluje. Teplotu drží ekvitermní křivka, zóny jen dolaďují.</span></div>
+    <div class="fact"><b>2 · Rozdělovače nad sebou</b><span>R2 v chodbě podkroví u pokoje 2.04, R1 ve vestavěné skříni v předsíni přímo pod ním. Stoupačka mezi nimi má jen 3 m a páteřní trubky v tenké podlaze podkroví (150 mm) vedou jen kousek podél stěny chodby.</span></div>
+    <div class="fact"><b>3 · Přívod vrchem, rovnou do R2</b><span>Jako v projektu: z technické místnosti pod stropem nahoru a podlahou pokoje 2.08 a chodby přímo k R2, odtud stoupačkou dolů do R1. Vede v drážkách v EPS 50, vedle vody a chráničky pro data. Pokoj je vytápěný a průjezd pod ním má zateplený podhled, takže trubky nemůžou zamrznout.</span></div>
+    <div class="fact"><b>4 · 6 zón, zbytek otevřený</b><span>Dole obytná část, koupelna a WC, nahoře ložnice 2.02 a pokoje 2.04 a 2.08. Předsíň, koupelny v podkroví, WC, prádelna a šatna jsou trvale otevřené, takže TČ má vždy průtok a necykluje. Teplotu drží ekvitermní křivka, zóny jen dolaďují.</span></div>
     <div class="fact"><b>5 · Koupelny: podlaha, stěna a elektrický žebřík</b><span>Na 24 °C podlaha s 35 °C vodou nestačí. Doplní ji stěnové topení na jedné stěně a elektrický žebřík, který ráno a večer přitopí a v létě suší ručníky.</span></div>
-    <div class="fact"><b>6 · Kabel všude, čidla jen v zónách</b><span>Cat6 z každé místnosti k rozdělovači (levné, na později), osazených 6 čidel: obývák, koupelna, WC, ložnice a dětské pokoje. Regulátory na ESPHome (lokálně, bez cloudu), TČ přes Modbus, elektroměr a kalorimetr pro skutečný COP.</span></div>
+    <div class="fact"><b>6 · Kabel všude, čidla jen v zónách</b><span>Cat6 z každé místnosti k rozdělovači (levné, na později), osazených 6 čidel: obývák, koupelna, WC, ložnice a pokoje 2.04 a 2.08. Regulátory na ESPHome (lokálně, bez cloudu), TČ přes Modbus, elektroměr a kalorimetr pro skutečný COP.</span></div>
   </div>
 
   <section class="card">
@@ -72,14 +72,14 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><svg id="ground" viewBox="0 0 1200 744" role="img" aria-label="Půdorys přízemí s okruhy podlahového topení"></svg></div>
     <div class="notes" style="margin-top:12px">
       <div class="note"><strong>A · R1 v předsíni</strong><br>Stejné místo jako v projektu: příčka ke komoře, kde je vývod 230 V pro rozdělovač. Na příčce R1 (10 vývodů: 8 okruhů + 2 rezerva, s průtokoměry), nad ním zónový regulátor. Vedle za zadní stěnou sedací niky (servisní dvířka) je kabelová šachta, kudy vedou kabely z technické místnosti. Rozvaděč i SLP (HA, router, switch, UPS) jsou od 9. 12. 2026 v technické místnosti (<a href="./elektro.html">Elektro</a>), regulátor R1 tam vede Cat6 šachtou a chráničkami E3 přes průjezd. Vše schová vestavěná skříň.</div>
-      <div class="note"><strong>B a C · stoupačka a přívod z technické místnosti</strong><br><strong>B:</strong> stoupačka R2 → R1 (2× 26×3 v izolaci) a 2 chráničky Ø 32 pro kabely, prostup stropem v instalačním pásu Z2 u zadní stěny, asi 2,76 m od líce stěny u kuchyně a 0,6 m od líce stěny u vstupu. <strong>C:</strong> přívod z TČ jde v technické místnosti pod strop a prostupem u štítu nahoru do půdy nad průjezdem (topení 2× 32, voda, chránička pro data), dál viz podkroví. Prostup C je ve stejném instalačním poli IP jako prostup rekuperace P1, viz výkresy P-01 a V-04 níže.</div>
+      <div class="note"><strong>B a C · stoupačka a přívod z technické místnosti</strong><br><strong>B:</strong> stoupačka R2 → R1 (2× 26×3 v izolaci) a 2 chráničky Ø 32 pro kabely, prostup stropem v instalačním pásu Z2 u zadní stěny, asi 2,76 m od líce stěny u kuchyně a 0,6 m od líce stěny u vstupu. <strong>C:</strong> přívod z TČ jde v technické místnosti pod strop a prostupem u štítu nahoru do skříně v pokoji 2.08 (topení 2× 32, voda, chránička pro data), dál viz podkroví. Prostup C je ve stejném instalačním poli IP jako prostup rekuperace P1, viz výkresy P-01 a V-04 níže.</div>
       <div class="note"><strong>Stěnové topení nad vanou a nika</strong><br>Na příčce P5 ke WC po celé délce vany (x 5,35–7,05), od okraje vany do asi 2,0 m. Smyčky obcházejí niku 800 × 320 mm (x 5,85–6,65, 1,10–1,42 m nad podlahou) s odstupem asi 5 cm, takže stěna topí na 2,0 m² místo 2,4 m² (asi o 30 W méně). Trubky vedou pod nikou i nad ní, do jejího okolí nevrtat. Před omítkou trasy vyfotit a okótovat.</div>
     </div>
   </section>
 
   <section class="card">
     <h2>Podkroví · okruhy, rozdělovač R2 a čidla</h2>
-    <p class="desc">Varianta „zadní část neobytná“. R2 je zapuštěný do příčky chodby u dětského pokoje 1, přímo nad R1. Chodbou a podestou vedou připojovací trubky k pokojům, a ty je zároveň vytápějí, takže tam vlastní šnek není. Pod vestavnými skříněmi, ostrůvkem v šatně, sprchovými vaničkami a pračkou se nepokládá.</p>
+    <p class="desc">Dispozice podle D1.3: vzadu nad průjezdem a technickou místností je obytný pokoj 2.08. R2 je zapuštěný do příčky chodby u pokoje 2.04, přímo nad R1. Chodbou a podestou vedou připojovací trubky k pokojům, a ty je zároveň vytápějí, takže tam vlastní šnek není. Vývody na R2 jdou zleva v pořadí 2.5, 2.4, 2.3, 2.2, 2.1, 2.6, 2.7, 2.8, 2.11, 2.10, 2.9, aby se trubky na chodbě nekřížily. Pod vestavnými skříněmi, ostrůvkem v šatně, sprchou, vanou a linkou v prádelně se nepokládá. V pokojích 2.04 a 2.08 zůstává bez trubek i pruh u nadezdívky, jinak by okruhy měly přes 100 m.</p>
     <div class="switch" role="group" aria-label="Zobrazení"><button type="button" data-mode="lay" aria-pressed="true">Pokládka trubek (šneky)</button><button type="button" data-mode="zones" aria-pressed="false">Okruhy, čidla a kabely</button></div>
     <div class="wrap"><svg id="attic" viewBox="0 0 1200 744" role="img" aria-label="Půdorys podkroví s okruhy podlahového topení"></svg></div>
   </section>
@@ -115,7 +115,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     </table></div>
     <div class="notes" style="margin-top:12px">
       <div class="note"><strong>Nahoře v potěru: jen podlahovka</strong><br>Smyčky 17×2 a jejich připojení k rozdělovači leží na systémové desce a zalijí se potěrem. Jiné trubky ani kabely do potěru nepatří, protože by ubraly krytí a potěr by nad nimi praskal.</div>
-      <div class="note"><strong>Dole v EPS: všechno ostatní</strong><br>Hlavní trubky topení (32×3 z půdy k R2), voda, odpad S2 pod linkou, chráničky pro kabely a sondy. <strong>Přízemí</strong> (EPS 150): trubky položit na desku přes ochrannou vrstvu (nesmí poškodit protiradonové pásy), spodní vrstvu EPS vyříznout kolem nich a navrch dát celistvou vrstvu aspoň 30–50 mm, aby systémová deska ležela rovně. <strong>Podkroví</strong> (EPS 50): jen hlavní trubky v chodbě do drážky v EPS, s tenkou izolací 6 mm. Chodbu stejně vytápějí.</div>
+      <div class="note"><strong>Dole v EPS: všechno ostatní</strong><br>Hlavní trubky topení (32×3 z prostupu C k R2), voda, odpad S2 pod linkou, chráničky pro kabely a sondy. <strong>Přízemí</strong> (EPS 150): trubky položit na desku přes ochrannou vrstvu (nesmí poškodit protiradonové pásy), spodní vrstvu EPS vyříznout kolem nich a navrch dát celistvou vrstvu aspoň 30–50 mm, aby systémová deska ležela rovně. <strong>Podkroví</strong> (EPS 50): jen hlavní trubky v pokoji 2.08 a v chodbě do drážky v EPS, s tenkou izolací 6 mm. Obojí stejně vytápějí.</div>
     </div>
   </section>
 
@@ -132,7 +132,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 
   <section class="card">
     <h2>Okruhy a nastavení průtoků</h2>
-    <p class="desc"><strong>Okruh není zóna.</strong> Okruhů je 17, protože jedna trubka může mít nejvýš asi 100 m a každá místnost potřebuje vlastní nastavení průtoku. Samostatně se ale reguluje jen 6 zón (dole obytná část, koupelna a WC, nahoře ložnice a dva dětské pokoje), ostatní okruhy jsou jednou provždy nastavené na rozdělovači. Trubka PE-Xa 17×2 s kyslíkovou bariérou, okruh nejvýš asi 100 m. Výkon je při venkovní teplotě −15 °C a vodě 35/30 °C. Průtok je nastavení průtokoměru na rozdělovači (ΔT 5 K). Plocha je skutečně vytápěná plocha bez nábytku na podlaze. Délky jsou spočítané z nakreslené pokládky včetně připojení k rozdělovači, přesné je spočítá topenář v prováděcím projektu.</p>
+    <p class="desc"><strong>Okruh není zóna.</strong> Okruhů je 19, protože jedna trubka může mít nejvýš asi 100 m a každá místnost potřebuje vlastní nastavení průtoku. Samostatně se ale reguluje jen 6 zón (dole obytná část, koupelna a WC, nahoře ložnice a pokoje 2.04 a 2.08), ostatní okruhy jsou jednou provždy nastavené na rozdělovači. Trubka PE-Xa 17×2 s kyslíkovou bariérou, okruh nejvýš asi 100 m. Výkon je při venkovní teplotě −15 °C a vodě 35/30 °C. Průtok je nastavení průtokoměru na rozdělovači (ΔT 5 K). Plocha je skutečně vytápěná plocha bez nábytku na podlaze. Délky jsou spočítané z nakreslené pokládky včetně připojení k rozdělovači, přesné je spočítá topenář v prováděcím projektu.</p>
     <div class="wrap"><table class="tbl" id="circuits"></table></div>
     <p class="desc" style="margin-top:10px">Podlaha v tomto rozložení dá při 35/30 °C asi 6,5 kW a přívody v chodbách a na podestě asi dalších 0,5 kW. Ustálená ztráta domu při −15 °C je asi 7,5 kW (bez zátopové přirážky). Rozdíl pokryjí ložnice na 19–20 °C, elektrické žebříky v koupelnách a v největších mrazech o 2 K vyšší voda (−15 °C → 37 °C), což ekvitermní křivka udělá sama a týká se to jen pár dní v roce.</p>
   </section>
@@ -143,7 +143,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><svg id="hydro" viewBox="0 0 1000 525" role="img" aria-label="Hydraulické schéma vytápění"></svg></div>
     <div class="notes" style="margin-top:14px">
       <div class="note"><strong>Akumulace 100 l sériově ve zpátečce</strong><br>Projekt ji má jako oddělovač se samostatným čerpadlem. Pokud to zvolené TČ dovolí, je lepší zapojit ji sériově do zpátečky jako objem pro odtávání. Jedno čerpadlo (v TČ), žádné míchání výstupu se zpátečkou, a tím o 1–2 K nižší teplota výstupu. Musí to potvrdit dodavatel TČ. Když zůstane paralelní zapojení, průtok do domu musí být aspoň stejný jako průtok z TČ.</div>
-      <div class="note"><strong>Velikost TČ</strong><br>Projekt vytápění uvádí jako příklad jednotku 11,7 kW (A7/W35) s elektrokotlem 9 kW, stavební část jednotku třídy 8 kW. Elektro projekt počítá s kompresorem do 5,5 kW příkonu a elektrokotlem 9 kW (jistič 32 A). Bez garáže vychází ztráta asi 9 kW, takže dává smysl třída 8–10 kW. Důležitější než jmenovitý výkon je nízký minimální výkon (ideálně do 3 kW), aby jednotka v přechodném období necyklovala. Pohlídej si také <strong>otevřené rozhraní (Modbus RTU/TCP nebo místní API)</strong>, jinak ji do HA nepřipojíš bez cloudu.<br><strong>Rozhodnutí 13. 12. 2026:</strong> LG Therma V R290 Monobloc 7–9 kW ve verzi Control, bez vestavěného dohřevu. Podle bilance z 11. 12. má dům při −15 až −18 °C ztrátu asi 4,4–4,7 kW, takže 12 kW by bylo zbytečně velké a v přechodném období by víc cyklovalo.</div>
+      <div class="note"><strong>Velikost TČ</strong><br>Projekt vytápění uvádí jako příklad jednotku 11,7 kW (A7/W35) s elektrokotlem 9 kW, stavební část jednotku třídy 8 kW. Elektro projekt počítá s kompresorem do 5,5 kW příkonu a elektrokotlem 9 kW (jistič 32 A). Bez garáže vychází ztráta podle projektu asi 11 kW, ten ale počítá se slabší obálkou a s větráním bez rekuperace. Důležitější než jmenovitý výkon je nízký minimální výkon (ideálně do 3 kW), aby jednotka v přechodném období necyklovala. Pohlídej si také <strong>otevřené rozhraní (Modbus RTU/TCP nebo místní API)</strong>, jinak ji do HA nepřipojíš bez cloudu.<br><strong>Rozhodnutí 13. 12. 2026:</strong> LG Therma V R290 Monobloc 7–9 kW ve verzi Control, bez vestavěného dohřevu. Podle bilance z 11. 12. má dům při −15 až −18 °C ztrátu asi 4,4–4,7 kW, takže 12 kW by bylo zbytečně velké a v přechodném období by víc cyklovalo.</div>
     </div>
   </section>
 
@@ -158,7 +158,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <li>Když HA spadne, dům topí dál podle křivky.</li></ul></div>
       <div class="note"><strong>Home Assistant (dolaďuje)</strong><ul>
         <li>Posouvá křivku TČ o ±1–2 K podle referenční místnosti (obývák), pomalu, v hodinách. Kompresor nevypíná.</li>
-        <li>Zóny: <strong>obytná část</strong> (obývák, jídelna, kuchyň; když hoří krb nebo svítí slunce do HS, čidlo v obýváku ji samo zavře), <strong>koupelna</strong> 23–24 °C, <strong>WC</strong>, <strong>ložnice</strong> 19–20 °C, <strong>dětský pokoj 1</strong> a <strong>2</strong> po 20–21 °C. Koupelny v podkroví hřejí víc díky hustší pokládce a stěně, ráno a večer přitopí žebřík.</li>
+        <li>Zóny: <strong>obytná část</strong> (obývák, jídelna, kuchyň; když hoří krb nebo svítí slunce do HS, čidlo v obýváku ji samo zavře), <strong>koupelna</strong> 23–24 °C, <strong>WC</strong>, <strong>ložnice</strong> 19–20 °C, <strong>pokoje 2.04</strong> a <strong>2.08</strong> po 20–21 °C. Koupelny v podkroví hřejí víc díky hustší pokládce a stěně, ráno a večer přitopí žebřík.</li>
         <li>Termopohony jsou na 12 okruzích. HA nikdy nezavře všechny zóny naráz a na R1 je přepouštěcí ventil, takže TČ má vždy průtok.</li>
         <li>Zóny jsou jen nastavení v HA. Rozdělovače mají ventily připravené na termopohony a kabel vede do každé místnosti, takže další zónu (třeba koupelnu) přidáš nasazením hlavice a čidla, bez bourání.</li>
         <li>Celý dům v noci neutlumuje. U podlahovky útlum stojí víc, než ušetří.</li>
@@ -175,9 +175,9 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><table class="tbl">
       <thead><tr><th>#</th><th>Co</th><th>Odkud → kam</th><th>Kabel</th><th>Poznámka</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td><strong>Prostorové čidlo teploty a vlhkosti</strong> (6 ks + kabely do rezervy)</td><td>krabice v místnosti → regulátor R1 / R2</td><td>Cat6 U/UTP</td><td>Hluboká krabice KU 68 ve výšce 1,5 m na vnitřní stěně, mimo slunce, krb, dveře a lampy. Osadit: obytná část (referenční čidlo pro TČ, na stěně schodiště u jídelny), koupelna 1.05, WC, ložnice, dětský 1, dětský 2. Kabel s krabicí natáhnout i do koupelen v podkroví, úklidu a předsíně (vlhkost pro ventilátor nebo zóna později). Cat6 unese i PoE pro pozdější displej.</td></tr>
+        <tr><td>1</td><td><strong>Prostorové čidlo teploty a vlhkosti</strong> (6 ks + kabely do rezervy)</td><td>krabice v místnosti → regulátor R1 / R2</td><td>Cat6 U/UTP</td><td>Hluboká krabice KU 68 ve výšce 1,5 m na vnitřní stěně, mimo slunce, krb, dveře a lampy. Osadit: obytná část (referenční čidlo pro TČ, na stěně schodiště u jídelny), koupelna 1.05, WC, ložnice a pokoje 2.04 a 2.08. Kabel s krabicí natáhnout i do koupelen v podkroví, prádelny a předsíně (vlhkost pro ventilátor nebo zóna později). Cat6 unese i PoE pro pozdější displej.</td></tr>
         <tr><td>2</td><td><strong>Podlahová sonda</strong> (2 ks)</td><td>potěr → krabice čidla v místnosti</td><td>chránička 16 mm + čidlo NTC / DS18B20</td><td>V obýváku u HS, konec chráničky mezi trubkami 0,5–1 m od stěny, čidlo vyměnitelné. Hlídá přehřátí podlahy od slunce. Druhá v koupelně 1.05 na teplotu podlahy.</td></tr>
-        <tr><td>3</td><td><strong>Termopohony</strong> 24 V NC (7 + 5 ks)</td><td>rozdělovač → svorkovnice regulátoru</td><td>dodaný kabel 2×0,75</td><td>Obytná část 1.1–1.5, koupelna 1.6, WC 1.7, ložnice 2.1–2.3, dětské pokoje 2.6 a 2.8. Ostatní vývody ručně, rozdělovač ale s ventily připravenými na termopohony.</td></tr>
+        <tr><td>3</td><td><strong>Termopohony</strong> 24 V NC (7 + 6 ks)</td><td>rozdělovač → svorkovnice regulátoru</td><td>dodaný kabel 2×0,75</td><td>Obytná část 1.1–1.5, koupelna 1.6, WC 1.7, ložnice 2.1–2.3, pokoj 2.04 (okruh 2.5) a pokoj 2.08 (okruhy 2.10 a 2.11). Ostatní vývody ručně, rozdělovač ale s ventily připravenými na termopohony.</td></tr>
         <tr><td>4</td><td><strong>Napájení regulátorů R1 a R2</strong></td><td>rozvaděč → krabice R1, krabice R2</td><td>CYKY-J 3×1,5</td><td>Elektro projekt už má u obou rozdělovačů vývod 230 V na samostatném jističi 16 A. Vývod pro R2 jen přesunout z chodby u WC 2.06 na nové místo. V krabici zdroj 24 V, elektroniku nad rozdělovač, ne pod něj.</td></tr>
         <tr><td>5</td><td><strong>Propojení regulátorů s HA</strong></td><td>R1 → SLP, R2 → SLP</td><td>Cat6 + chránička 25 mm rezerva</td><td>R2 vede stejným prostupem jako stoupačka topení.</td></tr>
         <tr><td>6</td><td><strong>TČ → HA</strong> (Modbus, síť)</td><td>řídicí jednotka TČ v technické místnosti → SLP</td><td>Cat6 venkovní (PE) + J-Y(St)Y 2×2×0,8 (RS-485)</td><td>SLP je od 9. 12. 2026 ve stejné místnosti vedle rozvaděče, takže jen pár metrů žlabem pod stropem. Elektro projekt žádnou datovou kabeláž neobsahuje, tohle je doplněk.</td></tr>
@@ -186,7 +186,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <tr><td>9</td><td><strong>Elektroměr TČ</strong> s Modbusem na DIN liště</td><td>rozvaděč → SLP</td><td>J-Y(St)Y 2×2×0,8</td><td>Měří příkon TČ včetně elektrokotle. Bez něj nepoznáš skutečnou účinnost.</td></tr>
         <tr><td>10</td><td><strong>Kalorimetr</strong> na výstupu TČ (M-Bus / Modbus)</td><td>technická místnost → SLP</td><td>sdílí kabel z bodu 6</td><td>Vyrobené teplo. Spolu s elektroměrem dává COP v HA a ukáže, jestli úpravy křivky pomáhají.</td></tr>
         <tr><td>11</td><td><strong>Teploměry na potrubí</strong> (1-Wire DS18B20)</td><td>výstup a zpátečka TČ, akumulace, TV nahoře a dole, přívod R1 a R2</td><td>pár v Cat6</td><td>Levná kontrola celé soustavy na jednom grafu.</td></tr>
-        <tr><td>12</td><td><strong>Elektrické žebříky</strong> v koupelnách (3 ks, 300–500 W)</td><td>rozvaděč → krabice za žebříkem</td><td>CYKY-J 3×1,5</td><td>Elektro projekt má zásuvky pro žebříky v koupelnách 2.05 a 2.07 (původní dispozice). Přesunout do koupelny 1.05, koupelny u ložnice a koupelny dětí, napájet pevně přes relé nebo stykač v rozvaděči řízený z HA, ne Wi-Fi relé v koupelně. Dodržet zóny koupelny.</td></tr>
+        <tr><td>12</td><td><strong>Elektrické žebříky</strong> v koupelnách (3 ks, 300–500 W)</td><td>rozvaděč → krabice za žebříkem</td><td>CYKY-J 3×1,5</td><td>Elektro projekt má zásuvky pro žebříky v koupelnách 2.05 a 2.07. V 2.07 zůstává, z 2.05 (teď prádelna) ji přesunout do koupelny 2.03 u ložnice a přidat koupelnu 1.05, napájet pevně přes relé nebo stykač v rozvaděči řízený z HA, ne Wi-Fi relé v koupelně. Dodržet zóny koupelny.</td></tr>
         <tr><td>13</td><td><strong>HDO (nízký tarif)</strong></td><td>rozvaděč → TČ a SLP</td><td>J-Y(St)Y 2×2×0,8</td><td>HDO jde podle elektro projektu z elektroměrového pilíře do rozvaděče vytápění na relé KA1 a jeho kontakt blokuje TČ. Druhý (rozpínací) kontakt KA1 je volný, takže stačí dovést pár do SLP a HA ví, kdy je nízký tarif.</td></tr>
         <tr><td>14</td><td><strong>Krb</strong> – teplota</td><td>kouřovod / plášť vložky → krabice čidla obývacího prostoru</td><td>silikonový kabel u krbu, dál Cat6</td><td>HA pozná, že se topí, a ubere obývák i křivku. Pokud bude mít krb klapku přívodu vzduchu, stejná trasa.</td></tr>
         <tr><td>15</td><td><strong>Okenní kontakty</strong> (volitelně, s EZS)</td><td>HS, fix, balkonové dveře, střešní okna → SLP</td><td>sdělovací kabel podle EZS</td><td>Při otevření HA pozastaví zónu.</td></tr>
@@ -207,8 +207,8 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <tr><td>Chlazení</td><td>není, PENB upozorňuje na letní přehřívání</td><td>kazetový fancoil z TČ ve stropě chodby v podkroví, podlaha přes směšovací ventil (přízemí chladí jen ona), markýzy na jižních střešních oknech</td><td>LG chladí bez další venkovní jednotky a bez technika na chladivo a nepřidá hluk k hranici 25 dB. Kazeta na chodbě je mimo ložnice a do přízemí nic nevede.</td></tr>
         <tr><td>Teplota vody</td><td>40/32 °C</td><td>35/30 °C</td><td>Vyšší COP. Podlaha je při ztrátě ~50 W/m² teplá jen do 26 °C, takže je i příjemnější.</td></tr>
         <tr><td>Rozdělovače</td><td>1 na patro, v přízemí v předsíni u rozvaděče, v podkroví v koupelně 2.05 u WC 2.06</td><td>R1 na stejném místě, R2 v chodbě podkroví přímo nad ním</td><td>Krátká stoupačka, žádné páteřní trubky v podlaze podkroví (150 mm), obojí přístupné bez bourání.</td></tr>
-        <tr><td>Přívod z technické místnosti</td><td>pod stropem t. m. a podlahou podkroví nad průjezdem k R2, dál do 1.NP</td><td>stejně, prostupem C u štítu (společně s rekuperací) přímo k R2 v chodbě podkroví, stoupačka R2 → R1 v předsíni</td><td>Nejkratší trasa. Neobytná půda je ale studená, proto zateplený box spolu s vodou (viz rizika).</td></tr>
-        <tr><td>Odbočka ke kazetě a směšovací ventil</td><td>dřívější návrh: v boxu na půdě u příčky</td><td>ve skříňce R2 v chodbě podkroví</td><td>Na studené půdě by v zimě stála voda ve větvi ke kazetě a hrozilo by zamrznutí. U R2 je teplo a ventil je po ruce. Skříňka R2 musí být o kus větší.</td></tr>
+        <tr><td>Přívod z technické místnosti</td><td>pod stropem t. m. a podlahou podkroví nad průjezdem k R2, dál do 1.NP</td><td>stejně, prostupem C u štítu (společně s rekuperací) přímo k R2 v chodbě podkroví, stoupačka R2 → R1 v předsíni</td><td>Nejkratší trasa. Vede ve vytápěné podlaze pokoje 2.08, stačí izolace 6 mm v drážce EPS.</td></tr>
+        <tr><td>Odbočka ke kazetě a směšovací ventil</td><td>není</td><td>ve skříňce R2 v chodbě podkroví</td><td>U R2 je teplo, voda ve větvi ke kazetě tam v zimě nezamrzne a ventil je po ruce. Skříňka R2 musí být o kus větší.</td></tr>
         <tr><td>Potěr</td><td>beton 50 mm včetně trubek</td><td>litý anhydrit 50 mm</td><td>Beton potřebuje aspoň 45 mm nad trubkou, 50 mm celkem je málo a praská. Anhydrit stejné tloušťky vyhoví, je rovný pod lepený dub a lépe vede teplo.</td></tr>
         <tr><td>Větrání</td><td>přirozené (PENB), ventilátory v koupelnách</td><td>rekuperace s jednotkou v technické místnosti (viz <a href="./rekuperace.html">Rekuperace</a>)</td><td>Menší ztráta větráním, čerstvý vzduch bez otevírání oken, intenzitu řídí HA podle vlhkosti a CO₂.</td></tr>
         <tr><td>Akumulace</td><td>oddělovač s druhým čerpadlem</td><td>sériově ve zpátečce (ověřit s dodavatelem TČ)</td><td>Bez míchání výstupu se zpátečkou, jedno čerpadlo.</td></tr>
@@ -216,7 +216,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <tr><td>Předsíň</td><td>podlahovka</td><td>podlahovka 10 cm + dlažba</td><td>Ztráta je kvůli dveřím vysoká. Dlažba přenese víc tepla a hodí se na mokré boty.</td></tr>
         <tr><td>Spíž</td><td>nevytápěná (12 °C)</td><td>zůstává nevytápěná, rozvody přes ni izolované</td><td>Chladná spíž je výhoda.</td></tr>
         <tr><td>Garáž</td><td>desková tělesa, samostatná větev</td><td>odpadá</td><td>Garáž v návrhu není.</td></tr>
-        <tr><td>Regulace</td><td>ekvitermní, prostorový regulátor volitelně</td><td>ekvitermní + 6 zón (dole obytná část, koupelna, WC; nahoře ložnice a 2 dětské pokoje), HA lokálně (ESPHome, Modbus)</td><td>Ložnice chladnější, děti si nastaví svoje, ochrana před přehřátím od slunce a krbu, měření COP. Další zóny jdou přidat bez bourání.</td></tr>
+        <tr><td>Regulace</td><td>ekvitermní, prostorový regulátor volitelně</td><td>ekvitermní + 6 zón (dole obytná část, koupelna, WC; nahoře ložnice a pokoje 2.04 a 2.08), HA lokálně (ESPHome, Modbus)</td><td>Ložnice chladnější, děti si nastaví svoje, ochrana před přehřátím od slunce a krbu, měření COP. Další zóny jdou přidat bez bourání.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -224,9 +224,9 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <section class="card">
     <h2>Postup</h2>
     <ol class="steps">
-      <li><strong>Teď (deska):</strong> v zemi se kvůli topení nic nedělá. Rozhodnout polohu R1 a R2, trasu přes půdu a potěr (anhydrit 50 mm). Pokud mají data jít s elektřinou výkopem podél průjezdu, přidat do něj chráničku hned při výkopu pro silový kabel.</li>
-      <li><strong>Před objednáním stropních panelů:</strong> předat výrobci seznam prostupů. Stoupačka topení R2 → R1 (2× Ø 80 nebo 1× Ø 160) a 2 chráničky Ø 32 v předsíni nad sedací nikou vedle vestavěné skříně, asi 2,76 m od líce stěny u kuchyně a 0,6 m od líce stěny u vstupu (bod B v plánku). Je v instalačním pásu Z2, betonu na stavbě u zadní stěny, takže chránička se osadí před betonáží a do panelu se nevrtá. K tomu S2 z kanalizace (Ø 130) a prostup C ze stropu technické místnosti do půdy (asi Ø 200 pro topení, vodu a chráničky) v instalačním poli IP u štítu spolu s P1 rekuperace. Vedle stoupačky B přidat prostup P3 rekuperace a v obýváku P2 rekuperace (výkres P-01, <a href="./rekuperace.html">Rekuperace</a>). Otvory jen dutinami podle výkresu dodavatele, mimo sloupky na koncích chodby.</li>
-      <li><strong>Hrubá stavba a elektro:</strong> elektrikáři předat změny proti elektro projektu (vývod 230 V pro R2 na nové místo, žebříky do 1.05 a obou koupelen v podkroví přes relé, volný kontakt HDO relé do SLP, ventilátory přes relé). Krabice čidel KU 68 ve výšce 1,5 m, Cat6 hvězdou do R1 a R2, venkovní čidlo, kabely v technické místnosti. Skříně rozdělovačů: R1 ve vestavěné skříni předsíně (min. 80 cm šířka), R2 zapuštěný do zesílené příčky chodby (hloubka 120 mm).</li>
+      <li><strong>Teď (deska):</strong> v zemi se kvůli topení nic nedělá. Rozhodnout polohu R1 a R2, trasu podlahou pokoje 2.08 a potěr (anhydrit 50 mm). Pokud mají data jít s elektřinou výkopem podél průjezdu, přidat do něj chráničku hned při výkopu pro silový kabel.</li>
+      <li><strong>Před objednáním stropních panelů:</strong> předat výrobci seznam prostupů. Stoupačka topení R2 → R1 (2× Ø 80 nebo 1× Ø 160) a 2 chráničky Ø 32 v předsíni nad sedací nikou vedle vestavěné skříně, asi 2,76 m od líce stěny u kuchyně a 0,6 m od líce stěny u vstupu (bod B v plánku). Je v instalačním pásu Z2, betonu na stavbě u zadní stěny, takže chránička se osadí před betonáží a do panelu se nevrtá. K tomu S2 z kanalizace (Ø 130) a prostup C ze stropu technické místnosti do pokoje 2.08 (asi Ø 200 pro topení, vodu a chráničky) v instalačním poli IP u štítu spolu s P1 rekuperace. Vedle stoupačky B přidat prostup P3 rekuperace a v obýváku P2 rekuperace (výkres P-01, <a href="./rekuperace.html">Rekuperace</a>). Otvory jen dutinami podle výkresu dodavatele, mimo sloupky na koncích chodby.</li>
+      <li><strong>Hrubá stavba a elektro:</strong> elektrikáři předat změny proti elektro projektu (vývod 230 V pro R2 na nové místo, žebříky do 1.05 a obou koupelen v podkroví přes relé, volný kontakt HDO relé do SLP, ventilátory přes relé). Krabice čidel KU 68 ve výšce 1,5 m, Cat6 hvězdou do R1 a R2, venkovní čidlo, kabely v technické místnosti. Skříně rozdělovačů: R1 ve vestavěné skříni předsíně (min. 80 cm šířka), R2 zapuštěný do zesílené příčky chodby (hloubka 120 mm, délka asi 1 m pro 12 vývodů, za ním je v příčce stojka rámu krovu).</li>
       <li><strong>Před potěrem:</strong> nejdřív rozvody v EPS (voda, odpad, chráničky, případně vzduch ke krbu), pak pokládka podle plánku (10/15/20 cm), i pod linkou a ostrůvkem, ne pod vestavnými skříněmi a vanou. Chráničky podlahových sond, tlaková zkouška, vše vyfotit a okótovat, ať víš, kam pak nevrtat. Anhydrit lít pod tlakem v trubkách.</li>
       <li><strong>Chlazení, než se zavře strop podkroví:</strong> odbočka a směšovací ventil ve skříňce R2, trubky ke kazetě 20×2 odtud nad rovný strop v pryžové izolaci s lepenými spoji, položené na kleštinách tak, aby je izolace stropu kryla aspoň 200 mm, kazeta zavěšená nad stropem chodby v krabici obalené parozábranou, kondenzát z jejího čerpadla se spádem do sifonu umyvadla v koupelně u ložnice. Tlaková zkouška, pak <strong>zkouška orosení</strong>: pár teplých dní chladit na 10 °C a projít všechny spoje, ventily a objímky. Teprve potom zavřít strop a foukat izolaci.</li>
       <li><strong>Uvedení do provozu:</strong> natápěcí protokol podle typu potěru (anhydrit / beton), vyvážení průtokoměrů podle tabulky, startovní ekvitermní křivka a pak týdenní snižování. HA nejdřív jen měří, zóny zapínat až po první zimě.</li>
@@ -239,19 +239,19 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><table class="tbl">
       <thead><tr><th>Položka</th><th>Množství</th><th>Poznámka</th></tr></thead>
       <tbody>
-        <tr><td>Trubka PE-Xa (nebo PE-RT) 17×2 s kyslíkovou bariérou</td><td class="n">~1 090 m → 2 role po 600 m</td><td>každý okruh z jednoho kusu, bez spojek v podlaze</td></tr>
-        <tr><td>Systémová deska s výstupky 32 mm</td><td class="n">~87 m² přízemí + 14 m² tech. m., ~82 m² podkroví</td><td>i pod linkou a ostrůvkem, pod vestavné skříně jen deska bez trubek</td></tr>
-        <tr><td>Okrajový pásek 8–10 mm s fólií</td><td class="n">~170 m</td><td>po obvodu všech místností a kolem sloupků, krbu a schodiště</td></tr>
-        <tr><td>Rozdělovač nerez s průtokoměry a ventily pro termopohony</td><td class="n">2× 10 vývodů</td><td>R1 nástěnný ve vestavné skříni, R2 podomítková skříň v zesílené příčce</td></tr>
-        <tr><td>Termopohony 24 V NC</td><td class="n">12 ks (+ 2 rezerva)</td><td>obytná část 5, koupelna, WC, ložnice 3, dětské pokoje 2</td></tr>
+        <tr><td>Trubka PE-Xa (nebo PE-RT) 17×2 s kyslíkovou bariérou</td><td class="n">~1 290 m → 3 role po 500 m</td><td>každý okruh z jednoho kusu, bez spojek v podlaze</td></tr>
+        <tr><td>Systémová deska s výstupky 32 mm</td><td class="n">~87 m² přízemí + 14 m² tech. m., ~121 m² podkroví</td><td>i pod linkou a ostrůvkem, pod vestavné skříně jen deska bez trubek</td></tr>
+        <tr><td>Okrajový pásek 8–10 mm s fólií</td><td class="n">~200 m</td><td>po obvodu všech místností a kolem sloupků, krbu a schodiště</td></tr>
+        <tr><td>Rozdělovač nerez s průtokoměry a ventily pro termopohony</td><td class="n">10 + 12 vývodů</td><td>R1 nástěnný ve vestavné skříni, R2 podomítková skříň v zesílené příčce</td></tr>
+        <tr><td>Termopohony 24 V NC</td><td class="n">13 ks (+ 2 rezerva)</td><td>obytná část 5, koupelna, WC, ložnice 3, pokoj 2.04 jeden, pokoj 2.08 dva</td></tr>
         <tr><td>Ochranné trubky (husí krk) a dilatační profily</td><td class="n">~40 m trubky, ~10 profilů</td><td>u rozdělovačů, přes dveře a dilatační spáry</td></tr>
-        <tr><td>Vícevrstvé potrubí 32×3 + izolace, 26×3 na stoupačku</td><td class="n">~15 m + ~5 m</td><td>technická místnost → půda → R2, R2 → R1</td></tr>
+        <tr><td>Vícevrstvé potrubí 32×3 + izolace, 26×3 na stoupačku</td><td class="n">~15 m + ~5 m</td><td>technická místnost → podlaha 2.08 → R2, R2 → R1</td></tr>
         <tr><td>Kazetový fancoil 4cestný 600 × 600 s EC motorem, ventilem a čerpadlem kondenzátu</td><td class="n">1 ks</td><td>ve stropě chodby v podkroví u schodiště, panel 620 × 620, tělo 250–300 mm nad rovným stropem v krabici obalené parozábranou a zasypané izolací stropu. Asi 2 kW při vodě 10–12 °C, orientačně 18–25 tis. Kč.</td></tr>
         <tr><td>Vícevrstvé potrubí 20×2 ke kazetě</td><td class="n">~14 m</td><td>z odbočky u R2 nad rovný strop a po kleštinách podél stěny chodby ke kazetě, v izolaci stropu</td></tr>
         <tr><td>Pryžová izolace Armaflex AF nebo K-Flex ST, lepidlo 520, objímky s vložkou</td><td class="n">~60 m (13 mm), ~15 m (19 mm nad stropem)</td><td>celá studená trasa od TČ, akumulace a oddělovač parotěsně</td></tr>
         <tr><td>Směšovací ventil 3cestný se servem 24 V (0–10 V)</td><td class="n">1</td><td>ve skříňce R2 za odbočkou ke kazetě, drží podlahu nad rosným bodem</td></tr>
         <tr><td>Sifon umyvadla s přípojkou kondenzátu, čidla zaplavení</td><td class="n">1 + 2</td><td>čerpadlo kondenzátu je v kazetě, dál samospádem do koupelny u ložnice</td></tr>
-        <tr><td>Anhydritový litý potěr 50 mm</td><td class="n">~9 m³</td><td>včetně technické místnosti</td></tr>
+        <tr><td>Anhydritový litý potěr 50 mm</td><td class="n">~11 m³</td><td>včetně technické místnosti</td></tr>
         <tr><td>Čidla teploty a vlhkosti, podlahové sondy</td><td class="n">6 + 2</td><td>krabice KU 68 i do místností bez čidla</td></tr>
         <tr><td>Zónové regulátory (ESP32, relé 24 V, zdroj)</td><td class="n">2</td><td>jeden u každého rozdělovače</td></tr>
         <tr><td>Cat6 U/UTP, J-Y(St)Y, chráničky</td><td class="n">~300 m, ~60 m, ~80 m</td><td>podle seznamu kabelů</td></tr>
@@ -295,8 +295,8 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Rizika a poznámky</h2>
     <div class="notes">
       <div class="note risk"><strong>Dubová podlaha</strong><br>Projekt má dub 10 mm celoplošně lepený (~0,07 m²K/W), to je pro podlahovku ideální. Nezaměnit za plovoucí podlahu s podložkou nebo tlustší dřevo nad 0,10 m²K/W, žádné silné koberce v zóně u HS, nábytek na nožičkách. Lepit až po natápění a změření vlhkosti potěru.</div>
-      <div class="note risk"><strong>Varianta podkroví podle D1.3</strong><br>Pokud zůstanou pokoje 2.07–2.09 nad průjezdem, přibudou na R2 tři okruhy (rozdělovač na 12 vývodů). Podlaha nad průjezdem pak potřebuje silnou izolaci pod podlahovkou, protože pod ní je venkovní prostor.</div>
-      <div class="note risk"><strong>Trasa přes studenou půdu</strong><br>Projekt měl střechu zateplenou po celé délce, takže půda nad průjezdem byla v obálce. Od 10. 11. 2026 se střecha zateplí jen po rovný strop podkroví (kvůli ocelové hřebenové vaznici), a půda tak bude v mrazu skoro jako venku. Trubky proto vést <strong>nahoře na stropních panelech v zatepleném boxu</strong>: aspoň 150 mm minerální vaty nebo EPS kolem dokola, nebo předizolovaná dvojtrubka jako k venkovní jednotce TČ. Voda patří do stejného boxu jako topení, které ji v zimě drží nad nulou, nikdy sama. Na obou koncích úseku dát vypouštěcí ventily: při delším výpadku proudu v mrazu se úsek vypustí stejně jako přípojka venkovní jednotky. Trasa uprostřed šířky průjezdu, mimo uložení panelů a ocelové překlady u podélných zdí, ne v 400 mm EPS podhledu průjezdu. Kdyby se střecha nad půdou přece jen zateplila ve sklonu, je půda zase v obálce a stačí původní izolace 13 mm v podlaze půdy. Od studeného prostoru nad stropem podkroví ji ale pak musí oddělit zateplená vzduchotěsná stěna až pod hřeben.</div>
+      <div class="note risk"><strong>Podlaha nad průjezdem</strong><br>Pokoj 2.08, koupelna 2.07, šatna 2.09 a konec chodby jsou nad venkovním prostorem (s 12 100–15 900). Drží je zateplený podhled průjezdu, mapa úniků tepla počítá s U 0,10. Izolace musí bez mezery navázat na fasádu a na stěny k průjezdu, jinak bude podlaha u stěn studená i s topením.</div>
+      <div class="note risk"><strong>Trasa v podlaze pokoje 2.08</strong><br>Od prostupu C vedou k R2 vedle sebe dvě trubky topení 32×3, studená voda, teplá voda, vratka a chránička pro data. Každá má vlastní drážku v EPS 50. Topení má izolaci 6 mm, s ní měří 44 mm, takže se pod systémovou desku vejde. <strong>Dveřmi do pokoje 2.08 (80 cm) a kolem stojek rámu R3 je to těsné</strong>: trasu rozměřit a vyfotit před EPS a do podlahy tam nic nekotvit. Prostup C a kastlík rekuperace V1 jsou schované ve skříni mezi okny, ve skříni nechat revizní dvířka.</div>
       <div class="note risk"><strong>Stropní panely a prostupy</strong><br>Panely 250 mm vedou přes celou šířku domu a leží na podélných obvodových zdech. Otvory vrtat dutinami podle výrobního výkresu dodavatele. Nevrtat u ocelových sloupků 2U140 na koncích chodby v podkroví, které nesou hřebenovou vaznici. Stoupačka B není v panelu: vede chráničkou v instalačním pásu Z2 u zadní stěny spolu s odvodem rekuperace P3 a elektrem E2. S2 z kanalizace je 0,2 m od podélné zdi ve výřezu na hraně panelu 06, který musí odsouhlasit dodavatel panelů (viz stránka Stropní panely).</div>
       <div class="note risk"><strong>Letní přehřívání</strong><br>PENB na něj upozorňuje. Nejvíc pomůže stínění zvenku: venkovní žaluzie (v projektu Z90) řízené z HA podle slunce a teploty a markýzy VELUX MHL na čtyřech jižních střešních oknech. K tomu noční bypass rekuperace, chlazení podlahou a kazetový fancoil z TČ na chodbě v podkroví. Přízemí chladí jen podlaha, takže žaluzie na fixu a HS musí HA stahovat sám.</div>
       <div class="note risk"><strong>Rosení trubek chlazení</strong><br>Voda 10–12 °C se na holé trubce rosí. Celá studená trasa od TČ po kazetu musí mít pryžovou izolaci s uzavřenými buňkami. Spoje lepit lepidlem výrobce, ne jen páskou, objímky s izolační vložkou, ventily a tvarovky obalit. Akumulaci a oddělovač v chlazení izolovat parotěsně. Jinak se voda sráží pod izolací, kape na sádrokarton a ten plesniví. Před zavřením stropu udělat zkoušku orosení a do krabice kazety dát čidlo zaplavení do HA.</div>
@@ -304,7 +304,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
       <div class="note risk"><strong>Koupelny na 24 °C</strong><br>Z vody spolehlivě 22–23 °C, zbytek ráno a večer přitopí elektrický žebřík (krátce, ~1 kWh denně na koupelnu v zimě). Kdo chce 24 °C nonstop jen z vody, potřebuje vyšší teplotu pro celý dům, a to se nevyplatí.</div>
       <div class="note risk"><strong>Předsíň při −15 °C</strong><br>I s dlažbou a roztečí 10 cm vyjde při extrémním mrazu spíš 17–18 °C, protože ztráta dveřmi je velká. Pro předsíň je to v pořádku.</div>
       <div class="note"><strong>Krb</strong><br>Krbová vložka v otevřeném prostoru dá víc, než je ztráta obýváku. Bez regulace se přetopí. HA podle čidla krbu a čidla v obýváku zavře okruhy obýváku a jídelny 1.1–1.4 a sníží křivku a TČ díky otevřeným okruhům jinde dál bezpečně běží.</div>
-      <div class="note"><strong>Hluk venkovní jednotky</strong><br>Jednotka stojí za technickou místností, daleko od ložnic. Výfuk směrovat od sousedů a od oken dětského pokoje 2, na pružné podložky, s odvodem kondenzátu vyhřívaným kabelem do nezámrzné hloubky (podle projektu).<br><strong>Ochranné pásmo R290.</strong> Propan je hořlavý a těžší než vzduch. V pásmu kolem jednotky (u výrobců zhruba 1 m do stran a nad jednotku, přesné rozměry podle montážního návodu LG) nesmí být otevíravé okno, dveře, světlík, vpusť, šachta ani otvor větrání. Proto je okno O6 nad jednotkou pevné, neotvíravé. O7 je od kraje jednotky asi 1,2 m. V návodu LG ověřit, že pevné zasklení v pásmu vadit nebude.</div>
+      <div class="note"><strong>Hluk venkovní jednotky</strong><br>Jednotka stojí za technickou místností, <strong>skoro pod oknem O11 pokoje 2.08</strong> (asi 2 m nad jejím vrškem). Při akustickém výkonu kolem 49 dB(A) vychází před oknem odhadem 32–35 dB(A) (stěna zvuk odráží), při plném výkonu víc. Se zavřeným oknem to v pokoji vadit nebude, s otevřeným v noci ano. V noci přesto nastavit tichý režim. Jednotku ani konzoli nekotvit do stěny, chvění by šlo do pokoje. Výfuk směrovat od sousedů a od okna O11, na pružné podložky, s odvodem kondenzátu vyhřívaným kabelem do nezámrzné hloubky (podle projektu).<br><strong>Ochranné pásmo R290.</strong> Propan je hořlavý a těžší než vzduch. V pásmu kolem jednotky (u výrobců zhruba 1 m do stran a nad jednotku, přesné rozměry podle montážního návodu LG) nesmí být otevíravé okno, dveře, světlík, vpusť, šachta ani otvor větrání. Proto je okno O6 nad jednotkou pevné, neotvíravé. O7 je od kraje jednotky asi 1,2 m, O11 v podkroví asi 2 m nad ní. V návodu LG ověřit, že pevné zasklení v pásmu vadit nebude.</div>
     </div>
   </section>
 
@@ -351,17 +351,22 @@ const R1=[
  {id:'1.8',room:'Předsíň 1.03 (dlažba)',s:10,q:100,ctl:'ručně, otevřeno',lab:[10.9,4.6],lay:[{r:[3.35,5.17,10.44,11.35],e:'x0',c:'lo',t:'s'}],fw:[[10.52,3.1]]}
 ];
 const R2=[
- {id:'2.1',room:'Ložnice – u štítové stěny a terasy',s:10,q:60,ctl:'Ložnice · termopohon, 19–20 °C',lab:[1.6,7.0],lay:[{r:[6.05,8.0,.3,4.29],e:'z1',c:'lo',t:'s'}],fw:[[9.88,4.15],[4.75,4.2],[4.52,4.65],[4.52,6.15]]},
- {id:'2.2',room:'Ložnice – u postele',s:15,q:52,ctl:'Ložnice · termopohon, 19–20 °C',lab:[1.6,5.15],lay:[{r:[4.22,6.05,.3,4.29],e:'z1',c:'lo',t:'s'}],fw:[[9.96,4.25],[4.6,4.3]]},
- {id:'2.3',room:'Šatna v ložnici (mimo skříně a ostrůvek)',s:15,q:52,ctl:'Ložnice · termopohon (stejné čidlo)',lab:[2.45,2.35],lay:[{r:[.85,3.45,3.1,4.29],e:'x1',c:'hi',t:'s'},{r:[.85,3.45,.3,1.8],e:'x1',c:'hi',t:'s'}],fw:[[10.05,4.07],[4.6,4.07],[4.3,3.75]],lk:[[[3.0,3.7],[1.9,3.7]]]},
- {id:'2.4',room:'Koupelna u ložnice – podlaha + stěna',s:10,q:60,wall:1.7,ctl:'ručně, otevřeno · hustší pokládka + stěna + elektrický žebřík',lab:[5.85,1.45],lay:[{r:[.9,3.49,4.44,5.3],e:'x1',c:'lo',t:'s'},{r:[.9,2.49,5.3,6.4],e:'z0',c:'lo',t:'s'}],fw:[[10.13,4.1],[4.7,4.1],[4.57,3.75]],lk:[[[5.12,2.15]]],wh:[3.42,3.49,4.5,5.25]},
- {id:'2.5',room:'Úklid a prádelna (mimo pračku a dřez)',s:10,q:85,ctl:'ručně, otevřeno',lab:[7.32,1.0],lay:[{r:[.3,3.49,7.05,7.6],e:'x1',c:'hi',t:'m'}],fw:[[10.22,4.1],[7.62,4.1],[7.5,3.7]]},
- {id:'2.6',room:'Dětský pokoj 1 (mimo šatní skříň)',s:15,q:52,ctl:'Dětský 1 · termopohon, 20–21 °C',lab:[10.6,1.55],lay:[{r:[.3,3.49,7.75,9.5],e:'x1',c:'hi',t:'s'},{r:[.3,2.87,9.5,11.8],e:'z0',c:'hi',t:'s'}],fw:[[10.3,4.01],[9.65,4.01],[9.35,3.75]],lk:[[[9.38,3.05]]]},
- {id:'2.7',room:'Koupelna děti – podlaha + stěna',s:10,q:60,wall:2.2,ctl:'ručně, otevřeno · hustší pokládka + stěna + elektrický žebřík',lab:[7.9,6.5],lay:[{r:[4.9,7.3,7.38,8.45],e:'x0',c:'hi',t:'s'},{r:[4.9,5.7,8.45,9.4],e:'x0',c:'lo',t:'m'}],fw:[[10.39,4.1],[9.0,4.35],[8.45,4.65]],wh:[4.9,4.97,7.42,8.38]},
- {id:'2.8',room:'Dětský pokoj 2 (mimo skříň a šachtu)',s:15,q:52,ctl:'Dětský 2 · termopohon, 20–21 °C',lab:[11.2,6.35],lay:[{r:[4.9,7.45,9.55,12.28],e:'x0',c:'lo',t:'s'}],fw:[[10.47,4.1],[10.1,4.55],[9.6,4.65]]},
- {id:'2.9',room:'Konec chodby a komora',s:20,q:45,ctl:'ručně, otevřeno',lab:[12.1,4.2],lay:[{r:[3.9,4.75,10.7,12.9],e:'z0',c:'lo',t:'m'},{r:[.3,3.49,11.95,12.9],e:'x1',c:'lo',t:'s'}],fw:[[10.56,4.05]],lk:[[[12.0,3.77]]]}
+ {id:'2.1',room:'Ložnice – u štítové stěny a terasy',s:10,q:60,ctl:'Ložnice · termopohon, 19–20 °C',lab:[1.6,7.0],lay:[{r:[6.05,8.0,.3,4.29],e:'z1',c:'lo',t:'s'}],fw:[[10.22,4.47],[4.75,4.47],[4.52,4.7],[4.52,6.15]]},
+ {id:'2.2',room:'Ložnice – u postele',s:15,q:52,ctl:'Ložnice · termopohon, 19–20 °C',lab:[1.6,5.15],lay:[{r:[4.22,6.05,.3,4.29],e:'z1',c:'lo',t:'s'}],fw:[[10.135,4.36],[4.6,4.36]]},
+ {id:'2.3',room:'Šatna v ložnici (mimo skříně a ostrůvek)',s:15,q:52,ctl:'Ložnice · termopohon (stejné čidlo)',lab:[2.45,2.35],lay:[{r:[.85,3.45,3.1,4.29],e:'x1',c:'hi',t:'s'},{r:[.85,3.45,.3,1.8],e:'x1',c:'hi',t:'s'}],fw:[[10.05,4.25],[4.6,4.25],[4.2,3.8]],lk:[[[3.0,3.7],[1.9,3.7]]]},
+ {id:'2.4',room:'Koupelna u ložnice – podlaha + stěna',s:10,q:60,wall:1.7,ctl:'ručně, otevřeno · hustší pokládka + stěna + elektrický žebřík',lab:[5.85,1.45],lay:[{r:[.9,3.49,4.44,5.3],e:'x1',c:'lo',t:'s'},{r:[.9,2.49,5.3,6.4],e:'z0',c:'lo',t:'s'}],fw:[[9.965,4.14],[4.75,4.14],[4.54,3.85]],lk:[[[5.12,2.15]]],wh:[3.42,3.49,4.5,5.25]},
+ {id:'2.5',room:'Pokoj 2.04 (mimo skříň a pruh u nadezdívky)',s:15,q:52,ctl:'Pokoj 2.04 · termopohon, 20–21 °C',lab:[7.9,1.1],lay:[{r:[.6,3.49,6.55,9.3],e:'x1',c:'hi',t:'s'},{r:[.6,2.87,9.3,11.48],e:'z0',c:'hi',t:'s'}],fw:[[9.88,4.03],[9.25,4.03]],lk:[[[9.2,3.05]]]},
+ {id:'2.6',room:'Prádelna 2.05 (mimo linku a skříň)',s:10,q:85,ctl:'ručně, otevřeno',lab:[8.95,6.6],lay:[{r:[5.55,7.7,8.05,9.85],e:'x0',c:'lo',t:'s'}],fw:[[10.305,4.6],[8.8,4.6],[8.6,4.95],[8.25,5.2]]},
+ {id:'2.7',room:'WC 2.06',s:10,q:85,ctl:'ručně, otevřeno',lab:[10.75,6.3],lay:[{r:[5.2,7.4,10.0,11.2],e:'x0',c:'lo',t:'s'}],fw:[[10.39,4.75]]},
+ {id:'2.8',room:'Koupelna 2.07 – podlaha + stěna k pokoji 2.08',s:10,q:60,wall:2.0,ctl:'ručně, otevřeno · hustší pokládka + stěna + elektrický žebřík',lab:[12.4,6.1],lay:[{r:[4.9,7.4,13.25,14.14],e:'x0',c:'lo',t:'s'},{r:[5.4,6.77,11.35,13.25],e:'x0',c:'hi',t:'s'}],fw:[[10.475,4.57],[13.2,4.57]],lk:[[[13.18,5.0]]],wh:[5.65,7.1,14.07,14.14]},
+ {id:'2.9',room:'Šatna 2.09 (mimo police a skříň)',s:20,q:45,ctl:'ručně, otevřeno',lab:[13.3,1.85],lay:[{r:[.9,2.85,11.63,14.14],e:'x1',c:'lo',t:'s'}],fw:[[10.73,4.12],[11.75,4.12],[11.83,3.8]]},
+ {id:'2.10',room:'Pokoj 2.08 – u příjezdu a okna O11',s:15,q:52,ctl:'Pokoj 2.08 · termopohon, 20–21 °C',lab:[15.9,2.0],lay:[{r:[.6,3.42,14.27,18.12],e:'x1',c:'lo',t:'s'}],fw:[[10.645,4.27],[13.75,4.27],[14.1,3.86],[14.4,3.8]]},
+ {id:'2.11',room:'Pokoj 2.08 – střed a postel',s:15,q:52,ctl:'Pokoj 2.08 · termopohon, stejné čidlo',lab:[15.9,5.65],lay:[{r:[3.85,7.5,14.27,17.5],e:'z0',c:'lo',t:'s'}],fw:[[10.56,4.42],[13.85,4.42],[14.08,4.02]]}
 ];
-R1.forEach((c,i)=>{c.col=pal[i];c.port=[9.98+i*.105,2.93];});R2.forEach((c,i)=>{c.col=pal[i];c.port=[9.88+i*.085,3.95];});
+R1.forEach((c,i)=>{c.col=pal[i];c.port=[9.98+i*.105,2.93];});
+// R2 ports in the order that keeps the connections from crossing in the corridor: to the front on the left, to the back on the right.
+const R2_ORDER=['2.5','2.4','2.3','2.2','2.1','2.6','2.7','2.8','2.11','2.10','2.9'];
+R2.forEach((c,i)=>{c.col=pal[i];c.port=[9.88+R2_ORDER.indexOf(c.id)*.085,3.95];});
 
 // ---------- loop geometry ----------
 const ST=.12;                                             // stub length outside the heated rectangle
@@ -391,19 +396,19 @@ function drawFeeds(svg,list,w){for(const c of list){pair(svg,feedPts(c),c.col,w)
 function drawLabels(svg,list){for(const c of list){const [z,x]=c.lab;el(svg,'circle',{cx:X(z),cy:Y(x),r:14,fill:c.col,stroke:'#fff','stroke-width':2.5});el(svg,'text',{x:X(z),y:Y(x)+4.5,'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:'#fff'},c.id);}}
 let MODE='lay';
 
-// Heating mains from the plant room: up through C in the gable strip (shared with the MVHR penetration P1), along the loft floor in an
-// insulated box to R2, down the riser B to R1.
+// Heating mains from the plant room: up through C in the gable strip (shared with the MVHR penetration P1), in the floor of room 2.08 (grooves in
+// the EPS 50, over the insulated passage soffit) and of the corridor to R2, down the riser B to R1.
 const C_PEN=[18.0,3.5];
-const MAINS_A={sup:[[18.0,3.45],[17.15,3.45],[17.15,3.7],[12.9,3.7],[10.7,3.7],[10.62,3.81]],ret:[[18.0,3.57],[17.3,3.57],[17.3,3.85],[12.9,3.85],[10.7,3.85],[10.62,3.89]]};
+const MAINS_A={sup:[[18.0,3.45],[17.5,3.5],[14.45,3.5],[14.2,3.8],[14.0,3.8],[13.85,3.7],[11.0,3.7],[10.77,3.81]],ret:[[18.0,3.57],[17.5,3.64],[14.6,3.64],[14.35,3.92],[14.0,3.92],[13.85,3.85],[11.0,3.85],[10.77,3.89]]};
 // Cooling: one cassette fan coil FC in the flat ceiling over the landing at the stair head (panel 620 × 620 [x0,x1,z0,z1]), 20×2 from
 // the tee and mixing valve in the R2 cabinet up over the flat attic ceiling (inside its insulation, the attic above is cold) and along
 // the corridor wall (drawn apart from the mains), condensate by
 // gravity to the trap of the en-suite basin. Points [z,x].
 const FC=[4.14,4.76,5.29,5.91],FCC='#1f6b8c';
 const FC_SUP=[[10.35,3.86],[10.35,3.55],[5.45,3.55],[5.45,4.14]],FC_RET=[[5.75,4.14],[5.75,3.63],[10.2,3.63],[10.2,3.86]],FC_COND=[[5.6,4.14],[5.6,2.05],[6.47,2.05]];
-const LEG_HEAT=()=>[{k:'line',c:pal[0],w:1.5,t:'trubka okruhu (barva podle okruhu)'},{k:'line',c:pal[0],w:5,t:'připojení okruhu k rozdělovači'},{k:'line',c:C.sup,w:3,t:'hlavní přívod'},{k:'line',c:C.ret,w:3,t:'hlavní zpátečka'},
+const LEG_HEAT=ground=>[{k:'line',c:pal[0],w:1.5,t:'trubka okruhu (barva podle okruhu)'},{k:'line',c:pal[0],w:5,t:'připojení okruhu k rozdělovači'},{k:'line',c:C.sup,w:3,t:'hlavní přívod'},{k:'line',c:C.ret,w:3,t:'hlavní zpátečka'},
  {k:'fill',c:'#a9b3ad',f:'#eef1ee',t:'nevytápí se (skříně, vana, schodiště)'},{k:'disc',c:C.sen,t:'čidlo teploty a vlhkosti (1,5 m)'},{k:'dash',c:C.sen,w:1.6,t:'Cat6 k regulátoru'},{k:'line',c:'#e0b04a',w:4,t:'stěnové topení v koupelně'},
- {k:'riser',c:C.sup,s:'↕',t:'stoupačka B / prostup C'},{k:'fill',c:'#c79a5a',f:'#f2d9b6',t:'zateplený box na studené půdě'},{k:'tag',c:'#263a30',s:'A',t:'poznámky A–C pod výkresem'}];
+ {k:'riser',c:C.sup,s:'↕',t:'stoupačka B / prostup C'},{k:'fill',c:'#c79a5a',f:'#f2d9b6',t:ground?'instalační pole IP ve stropě technické m.':'hlavní trubky v EPS podlahy, pod okruhy'},{k:'tag',c:'#263a30',s:'A',t:'poznámky A–C pod výkresem'}];
 
 function drawGround(){const s=document.getElementById('ground'),lay=MODE==='lay';
  const g=Dum.plan(s,{title:'Přízemí · podlahové topení',sub:'Pohled shora · nahoře strana příjezdu, dole terasa (HS), vlevo přední štít · '+(lay?'pokládka trubek v měřítku, šneky po 10 a 15 cm':'okruhy, čidla a kabely k regulátoru'),code:'T-01'});
@@ -421,7 +426,7 @@ function drawGround(){const s=document.getElementById('ground'),lay=MODE==='lay'
  g.rect(3.305,4.995,16.4,18.2,{fill:'#f6e2c7','fill-opacity':.45,stroke:'#c79a5a','stroke-dasharray':'4 3'});
  line(s,[[19.0,1.71],[17.2,1.71],[17.2,3.43],[17.95,3.43]],C.sup,3);line(s,[[19.0,1.89],[17.36,1.89],[17.36,3.57],[17.95,3.57]],C.ret,3);
  el(s,'circle',{cx:X(C_PEN[0]),cy:Y(C_PEN[1]),r:8,fill:'#fff',stroke:C.sup,'stroke-width':2.5});small(s,C_PEN[0],C_PEN[1]+.06,'↑',{'font-size':10,fill:C.sup,'font-weight':700});
- g.text(14.0,3.0,'přívod vede vrchem',{'font-size':10.5,fill:'#8a5a17','font-weight':600});g.text(14.0,3.3,'přes půdu nad průjezdem',{'font-size':10,fill:'#8a5a17'});
+ g.text(14.0,3.0,'přívod vede vrchem',{'font-size':10.5,fill:'#8a5a17','font-weight':600});g.text(14.0,3.3,'v podlaze pokoje 2.08',{'font-size':10,fill:'#8a5a17'});
  line(s,[[10.85,2.85],[11.0,3.06]],C.sup,3);
  drawFeeds(s,R1,lay?4.2:3.4);
  manifold(s,2.75,2.93,9.92,10.85,'R1');
@@ -435,24 +440,25 @@ function drawGround(){const s=document.getElementById('ground'),lay=MODE==='lay'
   line(s,[[16.85,2.2],[17.8,3.45]],C.sen,1.6,'4 3');}
  drawLabels(s,R1);
  Dum.roomTags(g,'g',{over:{'1.05':[9.2,6.35],'1.04':[11.25,5.9],'1.03':[11.2,3.9],'1.08':[10.6,1.5],'1.02':[16.85,6.75]},stack:['1.03','1.02']});
- Dum.finish(g,[...LEG_HEAT(),{k:'disc',c:C.sen,t:'K čidlo krbu · ◇ podlahová sonda'}],{title:'Přízemí · podlahové topení',sub:'R1, 8 okruhů, rozdělovač v předsíni',code:'T-01'});}
+ Dum.finish(g,[...LEG_HEAT(true),{k:'disc',c:C.sen,t:'K čidlo krbu · ◇ podlahová sonda'}],{title:'Přízemí · podlahové topení',sub:'R1, 8 okruhů, rozdělovač v předsíni',code:'T-01'});}
 
 function drawAttic(){const s=document.getElementById('attic'),lay=MODE==='lay';
- const g=Dum.plan(s,{title:'Podkroví · podlahové topení',sub:'Pohled shora, varianta „zadní část neobytná“ · '+(lay?'pokládka trubek v měřítku':'okruhy, čidla a kabely k regulátoru'),code:'T-02'});
- Dum.atticBase(g,'compact',{flat:false,under:()=>{
+ const g=Dum.plan(s,{title:'Podkroví · podlahové topení',sub:'Pohled shora, vzadu obytný pokoj 2.08 nad průjezdem a technickou místností · '+(lay?'pokládka trubek v měřítku':'okruhy, čidla a kabely k regulátoru'),code:'T-02'});
+ Dum.atticBase(g,'d13',{flat:false,under:()=>{
   drawZones(s,R2,lay?.06:.17);
-  no(s,'attic-h',.3,.9,4.75,6.4,'');no(s,'attic-h',2.49,3.49,5.3,6.4,'');no(s,'attic-h',7.45,8.0,10.05,11.6,'');no(s,'attic-h',7.3,8.0,7.85,8.5,'');no(s,'attic-h',5.7,6.6,8.45,9.4,'');
-  no(s,'attic-h',3.45,4.05,1.15,3.35,'');no(s,'attic-h',.35,.85,1.2,4.1,'');no(s,'attic-h',1.9,2.8,1.8,3.1,'');no(s,'attic-h',2.1,3.3,6.6,7.05,'');no(s,'attic-h',2.87,3.47,9.35,11.45,'');no(s,'attic-h',4.95,6.55,12.28,12.9,'');
+  no(s,'attic-h',.3,.9,4.75,6.4,'');no(s,'attic-h',2.49,3.49,5.3,6.4,'');no(s,'attic-h',3.45,4.05,1.15,3.35,'');no(s,'attic-h',.35,.85,1.2,4.1,'');no(s,'attic-h',1.9,2.8,1.8,3.1,'');
+  no(s,'attic-h',2.87,3.47,9.35,11.45,'');no(s,'attic-h',4.93,7.23,7.38,8.03,'');no(s,'attic-h',4.93,5.53,9.15,9.83,'');no(s,'attic-h',7.4,8.0,10.2,11.0,'');
+  no(s,'attic-h',6.77,7.53,11.55,13.25,'');no(s,'attic-h',4.9,5.4,11.55,12.95,'');no(s,'attic-h',7.45,8.0,13.4,14.0,'');no(s,'attic-h',.35,.85,11.68,14.08,'');no(s,'attic-h',2.89,3.49,11.68,14.08,'');no(s,'attic-h',3.45,4.85,17.6,18.2,'');
+  g.line([[17.95,3.51],[17.5,3.57],[14.5,3.57],[14.25,3.86],[14.0,3.86],[13.85,3.775],[10.95,3.775]],'#f2d9b6',20,{'stroke-opacity':.75});
   if(lay)drawLoops(s,R2);}});
- rect(s,3.64,3.77,9.8,10.65,{fill:C.part,stroke:C.wallEdge,'stroke-width':.6});
- // mains from the plant room: up through C, along the loft floor in an insulated box, through the loft wall and the corridor floor to R2
- g.line(MAINS_A.sup,'#f2d9b6',24,{'stroke-opacity':.75});g.line(MAINS_A.sup,'#c79a5a',1,{'stroke-dasharray':'5 4'});
+ rect(s,3.64,3.77,9.8,10.8,{fill:C.part,stroke:C.wallEdge,'stroke-width':.6});
+ // mains from the plant room: up through C, in the floor of room 2.08 and of the corridor to R2
  line(s,MAINS_A.sup,C.sup,3.2);line(s,MAINS_A.ret,C.ret,3.2);
  el(s,'circle',{cx:X(C_PEN[0]),cy:Y(C_PEN[1]),r:8,fill:'#fff',stroke:C.sup,'stroke-width':2.5});small(s,C_PEN[0],C_PEN[1]+.06,'↑',{'font-size':10,fill:C.sup,'font-weight':700});
- g.text(15.2,2.75,'přívod z technické místnosti v zatepleném boxu',{'font-size':10,fill:'#8a5a17','font-weight':600});g.text(15.2,3.05,'(studená půda, + TV/SV a chránička pro data)',{'font-size':9.5,fill:'#8a5a17'});
+ g.text(17.9,4.2,'skříň',{'font-size':9,fill:'#8a5a17'});g.text(17.9,4.45,'C + V1',{'font-size':9,fill:'#8a5a17'});
  line(s,[[11.0,3.06],[11.0,3.45],[10.55,3.64]],C.sup,3);el(s,'circle',{cx:X(11.0),cy:Y(3.06),r:7,fill:'#fff',stroke:C.sup,'stroke-width':2.5});small(s,11.0,3.11,'↕',{'font-size':10,fill:C.sup,'font-weight':700});
  drawFeeds(s,R2,lay?4.2:3.4);
- manifold(s,3.77,3.95,9.82,10.62,'R2');
+ manifold(s,3.77,3.95,9.82,10.77,'R2');
  // cassette FC in the ceiling: closed flap on the corridor-wall side, slots towards the bedroom, the corridor and the stairwell
  const [f0,f1,f2,f3]=FC;g.rect(f0,f1,f2,f3,{fill:'#fff','fill-opacity':.85,stroke:FCC,'stroke-width':1.6,'stroke-dasharray':'4 3'});
  for(const p of [[[f2+.07,f1-.07],[f3-.07,f1-.07]],[[f2+.07,f0+.14],[f2+.07,f1-.07]],[[f3-.07,f0+.14],[f3-.07,f1-.07]]])g.line(p,FCC,2);
@@ -461,13 +467,13 @@ function drawAttic(){const s=document.getElementById('attic'),lay=MODE==='lay';
  for(const p of [FC_SUP[0],FC_RET[3]])g.circle(...p,3.2,{fill:FCC});g.circle(...FC_COND[2],3.2,{fill:'#7d8b83'});
  g.text((f2+f3)/2,f1+.3,'kazeta ve stropě',{'font-size':9.5,fill:FCC});
  if(!lay){const cab=(pts)=>line(s,pts,C.sen,1.6,'4 3');
-  cab([[2.6,4.3],[4.36,4.3],[9.75,4.2],[10.0,4.0]]);cab([[9.6,3.4],[9.6,3.65],[9.9,3.77]]);cab([[10.9,4.97],[10.9,4.65],[10.6,4.0]]);
-  sensor(s,2.6,4.3);sensor(s,9.6,3.4);sensor(s,10.9,4.97);}
+  cab([[2.6,4.3],[4.36,4.3],[9.75,4.2],[10.0,4.0]]);cab([[8.5,3.4],[8.5,3.75],[9.9,3.9]]);cab([[14.37,5.0],[14.37,4.62],[13.95,4.62],[10.95,4.62],[10.6,4.0]]);
+  sensor(s,2.6,4.3);sensor(s,8.5,3.4);sensor(s,14.4,5.0);}
  drawLabels(s,R2);
- Dum.roomTags(g,'compact',{over:{'2.02':[3.35,7.0],'2.03':[5.85,3.0],'Úklid':[7.0,2.35],'Dětský pokoj 1':[8.9,1.55],'Koupelna dětí':[8.65,7.2],'Dětský pokoj 2':[12.1,7.3]},hide:['2.01']});
- Dum.finish(g,[...LEG_HEAT(),{k:'dash',c:FCC,w:2.2,t:'chlazení z R2: kazeta FC, 20×2'},{k:'dash',c:'#7d8b83',w:1.4,t:'kondenzát do sifonu umyvadla'}],{title:'Podkroví · podlahové topení',sub:'R2, 9 okruhů, rozdělovač v chodbě',code:'T-02'});}
+ Dum.roomTags(g,'d13',{over:{'2.02':[3.35,7.0],'2.03':[5.85,3.0],'2.04':[10.6,1.45],'2.05':[9.15,7.35],'2.06':[10.6,7.0],'2.07':[12.4,7.15],'2.09':[12.3,1.45],'2.08':[17.05,2.35]},hide:['2.01']});
+ Dum.finish(g,[...LEG_HEAT(),{k:'dash',c:FCC,w:2.2,t:'chlazení z R2: kazeta FC, 20×2'},{k:'dash',c:'#7d8b83',w:1.4,t:'kondenzát do sifonu umyvadla'}],{title:'Podkroví · podlahové topení',sub:'R2, 11 okruhů, rozdělovač v chodbě',code:'T-02'});}
 
-// Exploded oblique view of the heating: circuits as coloured floor zones, manifolds, mains from the heat pump through C and the loft to R2,
+// Exploded oblique view of the heating: circuits as coloured floor zones, manifolds, mains from the heat pump through C and room 2.08 to R2,
 // riser B down to R1.
 function drawIso(){const s=document.getElementById('iso'),E1=1.7,lev=y=>y<=2.95?y:y+E1;
  const I=Dum.iso(s,{W:1110,H:420,K:40,OX:165,OY:378,cx:.42,cy:.3,lev}),P=I.P,A=Dum.PAL;
@@ -486,13 +492,12 @@ function drawIso(){const s=document.getElementById('iso'),E1=1.7,lev=y=>y<=2.95?
  I.line([[1.71,.45,19.0],[1.71,.45,17.2],[3.43,.45,17.2],[3.43,.45,17.95],[3.43,2.9,17.95]],C.sup,3.2);I.line([[1.89,.32,19.0],[1.89,.32,17.36],[3.57,.32,17.36],[3.57,.32,17.95],[3.57,2.9,17.95]],C.ret,3.2);
  ids(R1,.02);
  // attic
- I.plate(-.2,8.5,-.2,18.7,3.06,{fill:'#eef1ed','fill-opacity':.8,stroke:'#c3ccc5'});I.plate(.3,8.0,.3,12.9,3.06,{fill:'#fbfcfa','fill-opacity':.88,stroke:'#a8b3ac'});
- I.plate(.3,8.0,13.17,18.2,3.06,{fill:'#f3efe3','fill-opacity':.88,stroke:'#cfc6ac'});I.line([[.3,3.06,13.03],[8.0,3.06,13.03]],'#cfc6ac',4);
- zones(R2,3.07);I.walls(Dum.PARTS.compact,3.06);
- for(const [x,z,t] of [[4.15,15.7,'půda – neobytná'],[6.55,6.3,'schodiště']])room(x,3.06,z,t);
- I.line(MAINS_A.sup.map(([z,x])=>[x,3.1,z]),'#f2d9b6',16,{opacity:.8});
+ I.plate(-.2,8.5,-.2,18.7,3.06,{fill:'#eef1ed','fill-opacity':.8,stroke:'#c3ccc5'});I.plate(.3,8.0,.3,18.2,3.06,{fill:'#fbfcfa','fill-opacity':.88,stroke:'#a8b3ac'});
+ zones(R2,3.07);I.walls(Dum.PARTS.d13,3.06);
+ for(const [x,z,t] of [[5.7,18.0,'pokoj 2.08'],[6.55,6.3,'schodiště']])room(x,3.06,z,t);
+ I.line(MAINS_A.sup.map(([z,x])=>[x,3.1,z]),'#f2d9b6',12,{opacity:.8});
  I.line([[3.43,2.9,17.95],[3.45,3.12,18.0],...MAINS_A.sup.slice(1).map(([z,x])=>[x,3.12,z])],C.sup,3.2);I.line([[3.57,2.9,17.95],[3.57,3.14,18.0],...MAINS_A.ret.slice(1).map(([z,x])=>[x,3.14,z])],C.ret,3.2);
- feeds(R2,3.08);I.box(3.77,3.95,3.36,4.2,9.82,10.62,'#263a30');
+ feeds(R2,3.08);I.box(3.77,3.95,3.36,4.2,9.82,10.77,'#263a30');
  // cooling: the cassette FC in the flat ceiling over the landing, drawn on the floor under it (dashed) with its 20×2 from the tee at R2
  {const up=([z,x])=>[x,3.1,z];for(const p of [FC_SUP,FC_RET])I.line(p.map(up),FCC,2.2,{'stroke-dasharray':'6 4'});
   I.plate(FC[0],FC[1],FC[2],FC[3],3.1,{fill:'#d8ebf2',stroke:FCC,'stroke-width':1.4,'stroke-dasharray':'4 3'});}
@@ -503,12 +508,12 @@ function drawIso(){const s=document.getElementById('iso'),E1=1.7,lev=y=>y<=2.95?
  I.mark([1.92,.96,19.2],36,8,1,A.ink,'<strong>TČ vzduch–voda</strong> venku za štítem technické místnosti, na konzoli na betonovém základu.');
  I.mark([1.75,1.4,17.5],-36,-20,2,A.ink,'<strong>Technická místnost</strong>: zásobník TV 300 l, akumulace 100 l sériově ve zpátečce, podlahovka místnosti přes RTL.');
  I.mark([3.5,2.66,17.98],36,-18,3,C.sup,'<strong>Prostup C</strong> ve stropě technické místnosti u štítu, ve stejném instalačním poli IP jako prostup rekuperace P1.');
- I.mark([3.7,3.12,14.9],0,-34,4,'#8a5a17','<strong>Přívod přes studenou neobytnou půdu</strong> po stropních panelech v zatepleném boxu, aspoň 150 mm (topení 2× 32, voda, chránička pro data).');
- I.mark([3.86,4.2,10.2],30,-30,5,C.sup,'<strong>R2</strong> zapuštěný v příčce chodby u dětského pokoje 1, 9 okruhů + rezerva. Ve skříňce je i odbočka ke kazetě a směšovací ventil.');
+ I.mark([3.7,3.12,14.9],0,-34,4,'#8a5a17','<strong>Přívod v podlaze pokoje 2.08 a chodby</strong>: drážky v EPS 50 pod systémovou deskou (topení 2× 32, vedle voda a chránička pro data). Pod panely je zateplený podhled průjezdu.');
+ I.mark([3.86,4.2,10.2],30,-30,5,C.sup,'<strong>R2</strong> zapuštěný v příčce chodby u pokoje 2.04, 11 okruhů + rezerva. Ve skříňce je i odbočka ke kazetě a směšovací ventil.');
  I.mark([3.06,2.2,11.0],-34,-8,6,C.sup,'<strong>Stoupačka B</strong> R2 → R1 z vestavěné skříně do skříňky nad sedací nikou a stropem v pásu Z2, vedle šachty rekuperace V3 (prostupy B a P3).');
  I.mark([2.84,.9,10.4],-34,22,7,A.ink,'<strong>R1</strong> ve vestavěné skříni v předsíni u rozvaděče, 8 okruhů + 2 rezervy.');
  I.mark([4.15,.02,2.2],-30,26,8,pal[1],'<strong>Okruhy přízemí 1.1–1.8</strong>: barevné plochy jsou vytápěné plochy, tenké čáry připojení k R1.');
- I.mark([4.15,3.07,2.2],-30,-26,9,pal[0],'<strong>Okruhy podkroví 2.1–2.9</strong>: chodba a podesta se vytápějí připojovacími trubkami.');
+ I.mark([4.15,3.07,2.2],-30,-26,9,pal[0],'<strong>Okruhy podkroví 2.1–2.11</strong>: chodba a podesta se vytápějí připojovacími trubkami.');
  I.mark([6.35,.02,8.4],34,26,10,'#e0b04a','<strong>Koupelny</strong>: podlaha po 10 cm + stěnové topení + elektrický žebřík.');
  I.mark([4.45,3.1,5.6],-30,-34,11,FCC,'<strong>Kazetový fancoil FC</strong> ve stropě chodby u schodiště (kreslený pod ním), jediná klimatizace v domě. Voda z TČ trubkami 20×2 z odbočky u R2 nad rovný strop, v izolaci stropu. Tělo kazety je v krabici obalené parozábranou, kondenzát do sifonu umyvadla v koupelně u ložnice.');
  I.marks(document.getElementById('isoList'));}
@@ -540,7 +545,7 @@ function table(){const t=document.getElementById('circuits');
  const sum=(list,name)=>{const W=list.reduce((s,c)=>s+c.W,0),A=list.reduce((s,c)=>s+c.area,0),L=list.reduce((s,c)=>s+len(c),0);return `<tr class="sum"><td colspan="2">${name}</td><td class="n">${A.toFixed(1).replace('.',',')}</td><td></td><td class="n">~${Math.round(L/10)*10} m</td><td class="n">${W}</td><td class="n">${flow(W).toFixed(1).replace('.',',')}</td><td></td></tr>`;};
  t.innerHTML='<thead><tr><th>Okruh</th><th>Místnost</th><th>Plocha m²</th><th>Rozteč</th><th>Délka</th><th>Výkon W</th><th>l/min</th><th>Regulace</th></tr></thead><tbody>'
   +'<tr><td colspan="8" style="background:#eef3ee;font-weight:700;color:#2b4236">R1 · přízemí · 10 vývodů (8 + 2 rezerva), vestavěná skříň v předsíni</td></tr>'+R1.map(row).join('')+sum(R1,'Celkem R1')
-  +'<tr><td colspan="8" style="background:#eef3ee;font-weight:700;color:#2b4236">R2 · podkroví · 10 vývodů (9 + 1 rezerva), příčka chodby u dětského pokoje 1</td></tr>'+R2.map(row).join('')+sum(R2,'Celkem R2')
+  +'<tr><td colspan="8" style="background:#eef3ee;font-weight:700;color:#2b4236">R2 · podkroví · 12 vývodů (11 + 1 rezerva), příčka chodby u pokoje 2.04</td></tr>'+R2.map(row).join('')+sum(R2,'Celkem R2')
   +`<tr class="sum"><td colspan="5">Dům celkem (bez technické místnosti ~0,6 kW a elektrických žebříků)</td><td class="n">${R1.concat(R2).reduce((s,c)=>s+c.W,0)}</td><td class="n">${flow(R1.concat(R2).reduce((s,c)=>s+c.W,0)).toFixed(1).replace('.',',')}</td><td>trubky: hlavní přívod 32×3 k R2, stoupačka R2 → R1 26×3</td></tr></tbody>`;
 }
 
@@ -552,7 +557,7 @@ function drawHydro(){const s=document.getElementById('hydro');s.replaceChildren(
  // zones
  R(20,40,150,440,{fill:'#eef0ec',stroke:'#c9d1cb',rx:10});T(95,62,'venku',{'text-anchor':'middle',fill:C.sub});
  R(185,40,395,440,{fill:'#f6f8f5',stroke:'#c9d1cb',rx:10});T(382,62,'technická místnost 1.02',{'text-anchor':'middle',fill:C.sub});
- R(592,40,52,440,{fill:'#eef2f5',stroke:'#c5d0d8',rx:10,'stroke-dasharray':'5 4'});T(618,62,'studená',{'text-anchor':'middle','font-size':10.5,fill:'#4f6f82'});T(618,78,'půda',{'text-anchor':'middle','font-size':10.5,fill:'#4f6f82'});
+ R(592,40,52,440,{fill:'#f3f6f2',stroke:'#c9d1cb',rx:10,'stroke-dasharray':'5 4'});T(618,62,'pokoj',{'text-anchor':'middle','font-size':10.5,fill:C.sub});T(618,78,'2.08',{'text-anchor':'middle','font-size':10.5,fill:C.sub});
  R(652,40,328,440,{fill:'#f3f6f2',stroke:'#c9d1cb',rx:10});T(816,62,'dům',{'text-anchor':'middle',fill:C.sub});
  // heat pump
  R(40,150,110,110,{fill:'#dfe3e0',stroke:'#7d8b83',rx:8});T(95,185,'TČ LG 12 kW',{'text-anchor':'middle','font-weight':700,'font-size':12});T(95,203,'topí i chladí',{'text-anchor':'middle','font-size':11,fill:C.sub});T(95,221,'+ elektrokotel 9 kW',{'text-anchor':'middle','font-size':10.5,fill:C.sub});
@@ -576,7 +581,7 @@ function drawHydro(){const s=document.getElementById('hydro');s.replaceChildren(
  // plant room UFH via RTL
  L([[540,180],[540,120],[565,120]],C.sup,2);R(560,108,16,24,{fill:'#fff',stroke:'#26352f'});T(572,100,'RTL',{'text-anchor':'end','font-size':9.5,fill:C.sub});
  // trench
- R(597,170,42,75,{fill:'#f2d9b6','fill-opacity':.6,stroke:'#c79a5a','stroke-dasharray':'5 4',rx:6});T(618,224,'zatepl.',{'text-anchor':'middle','font-size':9,fill:'#8a5a17'});T(618,236,'box',{'text-anchor':'middle','font-size':9,fill:'#8a5a17'});
+ R(597,170,42,75,{fill:'#f2d9b6','fill-opacity':.6,stroke:'#c79a5a','stroke-dasharray':'5 4',rx:6});T(618,224,'v EPS',{'text-anchor':'middle','font-size':9,fill:'#8a5a17'});T(618,236,'podlahy',{'text-anchor':'middle','font-size':9,fill:'#8a5a17'});
  // cooling, in the R2 cabinet: tee to the cassette fan coil, then the mixing valve for the floor (bypass from the return); the cassette FC below
  const dot=(x,y,c)=>el(s,'circle',{cx:x,cy:y,r:3.6,fill:c});
  L([[668,180],[668,418],[790,418]],C.sup,3);dot(668,180,C.sup);
@@ -593,7 +598,7 @@ function drawHydro(){const s=document.getElementById('hydro');s.replaceChildren(
  // house: supply bus x 745, return bus x 728; R2 above R1
  L([[728,195],[780,195]],C.ret);L([[728,375],[780,375]],C.ret);L([[728,195],[728,375]],C.ret);L([[728,250],[700,250]],C.ret);
  L([[700,180],[745,180]],C.sup);L([[745,105],[745,285]],'#fff',8);L([[745,105],[745,285]],C.sup);L([[745,105],[780,105]],C.sup);L([[745,285],[780,285]],C.sup);
- man(780,90,10,'R2','podkroví · 9 okruhů + 1 rezerva');man(780,270,10,'R1','přízemí · 8 okruhů + 2 rezerva');
+ man(780,90,12,'R2','podkroví · 11 okruhů + 1 rezerva');man(780,270,10,'R1','přízemí · 8 okruhů + 2 rezerva');
  T(739,140,'stoupačka',{'font-size':9.5,fill:C.sup,'text-anchor':'end'});T(739,152,'R2 → R1',{'font-size':9.5,fill:C.sup,'text-anchor':'end'});
  sen(890,300,'T');sen(890,125,'T');T(905,304,'přívod R1',{'font-size':9.5,fill:C.sen});T(905,129,'přívod R2',{'font-size':9.5,fill:C.sen});
  T(812,236,'termopohony 24 V NC + průtokoměry',{'font-size':10,fill:C.sub});
@@ -606,9 +611,9 @@ function drawHA(){const s=document.getElementById('ha');s.replaceChildren();
  const box=(x,y,w,h,title,lines,fill='#fff',stroke='#9aa79f')=>{el(s,'rect',{x,y,width:w,height:h,rx:10,fill,stroke,'stroke-width':1.4});T(x+12,y+21,title,{'font-weight':700,'font-size':12.5});lines.forEach((l,i)=>T(x+12,y+39+i*15,l,{'font-size':10.5,fill:C.sub}));};
  const link=(pts,t,tx,ty,col='#6d4bb3',dash='')=>{el(s,'polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:col,'stroke-width':2,'stroke-dasharray':dash});if(t)T(tx,ty,t,{'font-size':10,fill:col,'font-weight':600});};
  box(380,160,240,96,'Home Assistant',['mini-PC v SLP v technické m., UPS','Modbus, ESPHome API, M-Bus','bez cloudu, vzdáleně přes VPN'],'#eef5ef','#264b39');
- box(20,30,270,108,'Zónový regulátor R2 (podkroví)',['ESP32 + relé 24 V, zdroj 24 V','5 termopohonů, 3 čidla (ložnice, děti)','místní termostaty, když HA nejede','čidlo kondenzace (chlazení)']);
+ box(20,30,270,108,'Zónový regulátor R2 (podkroví)',['ESP32 + relé 24 V, zdroj 24 V','6 termopohonů, 3 čidla (2.02, 2.04, 2.08)','místní termostaty, když HA nejede','čidlo kondenzace (chlazení)']);
  box(20,280,270,108,'Zónový regulátor R1 (přízemí)',['ESP32 + relé 24 V, zdroj 24 V','7 termopohonů, 3 čidla, 2 podlahové sondy, krb','výstup „požadavek topení“ do TČ','1-Wire: přívod R1 a R2']);
- box(710,20,270,92,'Tepelné čerpadlo',['Modbus RTU/TCP nebo místní API','Cat6 + RS-485 přes půdu nad průjezdem','kontakty: SG Ready, porucha, chlazení']);
+ box(710,20,270,92,'Tepelné čerpadlo',['Modbus RTU/TCP nebo místní API','Cat6 + RS-485 do SLP v technické m.','kontakty: SG Ready, porucha, chlazení']);
  box(710,128,270,60,'Měření',['elektroměr TČ (Modbus), kalorimetr (M-Bus)']);
  box(710,204,270,60,'Teploty v technické místnosti',['1-Wire: výstup/zpátečka TČ, AKU, TV']);
  box(710,280,270,52,'Elektrické žebříky 3×',['relé / stykač v rozvaděči']);

@@ -36,12 +36,12 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 </head>
 <body>
 <header>
-  <div><div class="brand">Krásný Les · rodinný dům Hájek</div><h1>Schéma kanalizace</h1><p>Koupelna u ložnice v podkroví · napojení na vývody realizované pod deskou podle ZTI</p></div>
+  <div><div class="brand">Krásný Les · rodinný dům Hájek</div><h1>Schéma kanalizace</h1><p>Odpady z obou pater · napojení na vývody realizované pod deskou podle ZTI</p></div>
   <nav data-nav="kanalizace"></nav>
 </header>
 <main>
-  <div class="eyebrow">Podklad: ZTI ZT02–ZT04 (DSP 02/2024) a skutečné provedení desky · polohy odečtené z výkresu 1:100 a přepočtené na skutečnou desku 8,30 × 11,90 m · přesnost asi ±10 cm</div>
-  <p class="lead">Pod deskou jsou tři vývody podle ZTI. <strong>K1</strong> a <strong>K2</strong> jsou u stěny na straně koupelny 1.05 a WC 1.04, <strong>K3</strong> u kuchyňského dřezu pod oknem kuchyně. <strong>Skutečně je pod deskou položené KG 160 a vývody jsou DN 110</strong>, takže na K3 se smí napojit i WC. Koupelna u ložnice (bývalá šatna 2.03) je nad jídelnou na straně kuchyně a nejbližší vývod pro ni je K3.</p>
+  <div class="eyebrow">Podklad: ZTI ZT02–ZT04 (DSP 02/2024) a skutečné provedení desky, podkroví podle D1.3 s pokojem 2.08 · polohy odečtené z výkresu 1:100 a přepočtené na skutečnou desku 8,30 × 11,90 m · přesnost asi ±10 cm · stav 12/2026</div>
+  <p class="lead">Pod deskou jsou tři vývody podle ZTI. <strong>K1</strong> a <strong>K2</strong> jsou u stěny na straně koupelny 1.05 a WC 1.04, <strong>K3</strong> u kuchyňského dřezu pod oknem kuchyně. <strong>Skutečně je pod deskou položené KG 160 a vývody jsou DN 110</strong>, takže na K3 se smí napojit i WC. Koupelna u ložnice (bývalá šatna 2.03) je nad jídelnou na straně kuchyně a nejbližší vývod pro ni je K3. <strong>Prádelna 2.05 a WC 2.06 jdou do K2, koupelna 2.07 do K1</strong>, všechno v předstěně podél nadezdívky jako v ZTI.</p>
 
   <div class="notice"><strong>Stav stavby: zatím jen základová deska.</strong> Teď je nejlepší chvíle rozhodnout trasu. Šachtu v pilíři, potrubí ve skladbě podlahy i prostup stropními panely jde naplánovat předem. Pozor na dimenze: po proudu se potrubí nesmí zužovat, takže za KG 160 pod deskou nesmí jít ven do ČOV menší trubka.</div>
 
@@ -55,9 +55,9 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Prostorové schéma odpadů</h2>
     <p class="desc">Pohled od předního štítu: vlevo strana kuchyně (příjezd), vpravo strana koupelny 1.05 a terasy. Dům pokračuje šikmo dozadu k průjezdu. Podkroví je pro přehlednost odsunuté nahoru. Čísla odpovídají seznamu pod obrázkem a tlačítka přepínají variantu ve všech výkresech na stránce.</p>
     <div class="switch" role="group" aria-label="Varianta"><button type="button" data-v="A" aria-pressed="true">Varianta A · pilíř + K3</button><button type="button" data-v="B" aria-pressed="false">Varianta B · podhled do K2</button></div>
-    <svg id="iso" viewBox="0 0 1000 900" role="img" aria-label="Axonometrické schéma kanalizace v domě"></svg>
+    <svg id="iso" viewBox="0 0 1000 935" role="img" aria-label="Axonometrické schéma kanalizace v domě"></svg>
     <ol class="isolist" id="isoList"></ol>
-    <div class="legend"><span><i style="border-color:#2f8a4c"></i>pod deskou KG 160 a vývody (hotovo)</span><span><i style="border-color:#a8461f"></i>DN 110 (WC, stoupačky)</span><span><i class="thin" style="border-color:#e08a2e"></i>DN 50 (umyvadla, sprchy, pračka, dřez)</span><span><i style="border-color:#5f7ea0"></i>stoupačky K1, K2 odvětrané nad střechu</span></div>
+    <div class="legend"><span><i style="border-color:#2f8a4c"></i>pod deskou KG 160 a vývody (hotovo)</span><span><i style="border-color:#a8461f"></i>DN 110 (WC, stoupačky)</span><span><i class="thin" style="border-color:#e08a2e"></i>DN 50 a 75 (umyvadla, sprcha, vana, pračka, dřez)</span><span><i style="border-color:#5f7ea0"></i>stoupačky K1, K2 odvětrané nad střechu</span></div>
   </section>
 
   <section class="card">
@@ -70,10 +70,36 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   </section>
 
   <section class="card">
-    <h2>Podkroví · varianta „Zadní část neobytná“</h2>
-    <p class="desc">Koupelna pro děti je na místě původní koupelny 2.05, takže se napojí přímo do K2 jako v ZTI a další stoupačka nebude potřeba. K1 a K2 vedou dál nahoru k odvětrání nad střechu, v dětském pokoji 2 proto bude pod šikminou nízká šachta.</p>
+    <h2>Podkroví · podle D1.3</h2>
+    <p class="desc">Vlevo nahoře koupelna 2.03 u ložnice, dole na straně terasy prádelna 2.05, WC 2.06 a koupelna 2.07. K1 a K2 vycházejí v předstěně WC a koupelny, takže žádná stoupačka nevede pokojem. Pokoje 2.04 a 2.08, šatny a chodba jsou bez odpadů.</p>
     <svg id="attic" viewBox="0 0 1000 540" role="img" aria-label="Půdorys podkroví s rozvody odpadů zvolené varianty"></svg>
-    <div class="legend"><span><i style="border-color:#a8461f"></i>DN 100/110 (WC)</span><span><i class="thin" style="border-color:#e08a2e"></i>DN 50 (umyvadlo, sprcha, pračka, výlevka)</span><span><i class="dash thin" style="border-color:#7d8b83"></i>výška 2,3 m pod šikminou</span></div>
+    <div class="legend"><span><i style="border-color:#a8461f"></i>DN 100/110 (WC)</span><span><i class="thin" style="border-color:#e08a2e"></i>DN 50 a 75 (umyvadla, sprcha, vana, pračka, výlevka)</span><span><i class="dash thin" style="border-color:#7d8b83"></i>výška 2,3 m pod šikminou</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Detail · prádelna 2.05, WC 2.06 a koupelna 2.07</h2>
+    <p class="desc">Všechny trubky vedou nad podlahou v předstěnách, protože v podlaze (150 mm) na ně výška není. K1 a K2 stojí 0,30 m od líce nadezdívky, předstěna proto musí být hluboká 400 mm. WC se tím posune dál od šikminy a před mísou je přes 2 m výšky. Čísla odpovídají tabulce.</p>
+    <svg id="wet" viewBox="0 0 960 552" role="img" aria-label="Detail odpadů v prádelně 2.05, WC 2.06 a koupelně 2.07"></svg>
+    <div class="legend"><span><i style="border-color:#a8461f"></i>DN 110 (WC)</span><span><i style="border-color:#e08a2e"></i>DN 50 a 75</span><span><i class="dash" style="border-color:#4f74a0"></i>odvětrání pod šikminou</span><span><b style="border-color:#2f8a4c;background:#dcefe0"></b>stoupačka podle ZTI</span></div>
+    <div style="overflow-x:auto"><table class="levels" id="brTable" style="min-width:680px"></table></div>
+    <div class="notes" style="margin-top:14px">
+      <div class="note"><strong>Pračka patří vedle výlevky</strong><br>Hadice pračky i sušičky pak končí v sifonu výlevky a za spotřebiči žádná trubka nevede. Větev do K2 má 3,9 m. Kdyby začínala až u kraje linky, měla by přes 5 m a potřebovala by přivzdušňovací ventil: bez odvětrání se doporučuje nejvýš 4 m.</div>
+      <div class="note"><strong>Umyvadlo ve WC 2.06</strong><br>Je na příčce ke koupelně 2.07 jako v D1.3. Dřív bylo v našem půdorysu i v modelu zakreslené ve dveřích. Odpad projde příčkou rovnou do předstěny koupelny.</div>
+      <div class="note"><strong>Pořadí na stoupačkách</strong><br>Do K1 nejníž vana, nad ní WC a nejvýš umyvadla. Do K2 dole WC a nad ním prádelna. Odbočky, které přicházejí proti sobě, nesmí být ve stejné výšce, jinak splachování vytáhne vodu ze sifonu. Vana vychází jen asi 10 cm pod WC, proto ji napojit z boku, ne proti němu. Tvarovky a odstup potvrdí projektant ZTI.</div>
+      <div class="note risk"><strong>Vana</strong><br>Sifon a spád potřebují místo pod vanou: výtok aspoň 10 cm nad podlahou, nízký sifon a vana na nožkách nebo na soklu. Před koupí ověřit výšku výtoku konkrétní vany.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Odvětrání K1 a K2 mimo střešní okna</h2>
+    <p class="desc">K2 stojí přesně mezi krokví (končí na 10 200) a oknem J3 ve WC (začíná na 10 350). Trubka má 110 mm a mezera 150 mm, takže svisle nahoru by vyšla v lemování okna. Vyústění navíc má být aspoň 3 m vedle okna nebo 1 m nad jeho horní hranou, jinak zápach potáhne do otevřeného okna. To platí i pro K1.</p>
+    <svg id="vent" viewBox="0 0 1000 580" role="img" aria-label="Řez a pohled na odvětrání stoupaček K1 a K2 pod šikminou a nad střechu"></svg>
+    <div class="notes" style="margin-top:14px">
+      <div class="note"><strong>K2 · uhnout ke stěně prádelny</strong><br>Nad poslední odbočkou dvě kolena 45° o 0,5 m směrem ke schodišti, příčkou PP8 do prádelny (osa 9 770, pole mezi krokvemi 9 250 a 10 140). Dál v kastlíku asi 16 × 16 cm pod šikminou.</div>
+      <div class="note"><strong>K1 · rovně nahoru</strong><br>Osa 11 420 je v poli mezi krokvemi 11 100 a 12 030. Kastlík vede pod šikminou v rohu u příčky k WC, za hlavou vany.</div>
+      <div class="note"><strong>Oba · přes studenou půdu</strong><br>Trubky projdou rovným stropem asi 1,7 m od nadezdívky (x 6,30) a střechou tamtéž, hlavice asi 0,4 m nad taškami. Prostup parozábranou utěsnit manžetou a trubku na studené půdě obalit izolací, jinak se v ní bude srážet voda. Spád všude zpátky ke stoupačce.</div>
+      <div class="note risk"><strong>Rozhodnout před krytinou</strong><br>Prostupové tašky pro DN 110 objednat spolu se střechou a polohu vyznačit na bednění. ZTI kreslí stoupačky jen v půdorysu a střešní okna neřeší, takže tohle dát odsouhlasit projektantovi.</div>
+    </div>
   </section>
 
   <section class="card">
@@ -93,18 +119,18 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
       Deska je o 0,3 m širší, než počítala ZTI, a vnitřní dispozice zůstala podle projektu. K1 a K2 proto končí asi 0,30 m od vnitřního líce stěny na straně terasy místo 0,15 m. Polohy vývodů jsou přepočtené, před návrhem předstěn je zaměř na stavbě.<br>
       Pod deskou vede KG 160 z K3 napříč domem, pak podél stěny u terasy do K2 a K1, do lomové šachty LŠ a odtud do ČOV. Stoupačky K1 a K2 jsou odvětrané nad střechu.</div>
       <div class="note"><strong>Společné pro obě varianty</strong><br>
-      Koupelna pro děti (podkroví nad koupelnou 1.05) se napojí do K2 jako v ZTI. WC je na předstěně pod šikminou a odpad DN 110 vede asi 2,1 m v předstěně přes příčku do K2. Umyvadlo a sprcha mají DN 50. Stoupačky K1 a K2 vedou dětským pokojem 2 v nízké šachtě pod šikminou.<br>
-      Všechna připojovací potrubí v podkroví vedou v předstěnách nad podlahou, protože podlaha má jen 150 mm. Sprchy mají stěnovou vpust.<br>
+      Prádelna 2.05 a WC 2.06 se napojí do K2, koupelna 2.07 do K1 (délky a dimenze jsou v tabulce u detailu). Stoupačky vedou předstěnou WC 2.06 a koupelny 2.07, hlubokou 400 mm a vysokou asi 1,15 m. Proti ZTI jde WC 2.06 do K2, protože stojí hned vedle něj.<br>
+      Všechna připojovací potrubí v podkroví vedou v předstěnách nad podlahou, protože podlaha má jen 150 mm. Spád aspoň 3 % podle ZTI. Sprcha má stěnovou vpust.<br>
       K1, K2, vývody a venkovní DN 150 zůstávají podle ZTI. Stropem jde K1 chráničkou v instalačním pásu Z2 u zadní stěny (beton na stavbě, 0,18 m od líce zdi, od vývodu ji přesadí odskok 70 mm v předstěně WC) a K2 jádrovým vrtem Ø ~130 mm v panelu 10, 0,3 m od líce zdi u terasy. Vrt K2 je u uložení a musí ho odsouhlasit výrobce panelů a statik před výrobou panelů (viz stránka <a href="./stropni-panely.html#svazky">Stropní panely</a>).</div>
       <div class="note"><strong>Varianta 1 (A) · stoupačka S2 v pilíři, napojení na K3</strong><br>
       <em>Podmínka:</em> splněno, pod deskou je KG 160 a vývod K3 je DN 110.<br>
-      <em>Podkroví:</em> WC je na předstěně pod šikminou u stěny na straně příjezdu. S2 DN 110 je v předstěně asi 0,2 m od líce obvodové stěny a 5,75 m od líce stěny u vstupu. WC (DN 110) má asi 0,8 m, umyvadlo (DN 50) asi 0,75 m, sprcha přes stěnovou vpust (DN 50) asi 2,45 m v předstěně zadní stěny. Pračka a výlevka z prádelny (DN 50) vedou přes příčku.<br>
+      <em>Podkroví:</em> WC je na předstěně pod šikminou u stěny na straně příjezdu. S2 DN 110 je v předstěně asi 0,2 m od líce obvodové stěny a 5,75 m od líce stěny u vstupu. WC (DN 110) má asi 0,8 m, umyvadlo (DN 50) asi 0,75 m, sprcha přes stěnovou vpust (DN 50) asi 2,45 m v předstěně zadní stěny.<br>
       <em>Strop:</em> prostup asi 0,2 m od líce obvodové stěny ve výřezu z výroby na hraně panelu 06 (300 × 240, spolu s vodou V3). Výřez musí potvrdit výrobce panelů a statik.<br>
       <em>Přízemí:</em> S2 vede svisle v pilíři mezi oknem obýváku a kuchyně, asi 0,2 m od ostění kuchyňského okna. Zakryje ji předstěna hluboká 35 cm přes celý pilíř, obložená dubovými lamelami se zapuštěnou vitrínou (S2 za odnímatelným panelem lamel s čisticí tvarovkou), viz 3D model, přepínač Stoupačka S2. U podlahy přejde do DN 110 ve skladbě podlahy (240 mm) pod linkou, asi 2 m se spádem 2 %, do K3. Na vývod K3 se nasadí odbočka, do které se napojí i dřez a myčka.<br>
       <em>Odvětrání:</em> přivzdušňovací ventil DN 110 v předstěně WC s revizními dvířky.</div>
       <div class="note"><strong>Varianta 2 (B) · podhled do K2</strong><br>
       <em>Podmínka:</em> žádná. Kuchyň zůstane samostatně na K3.<br>
-      <em>Podkroví:</em> WC a umyvadlo jsou na předstěně u příčky do chodby (plná výška), sprcha se stěnovou vpustí na zadní stěně k prádelně a pod šikminou lavice. Odpady se sbíhají do jednoho svislého prostupu v rohu předstěny, asi 0,15 m od příčky do chodby a 0,2 m od zadní stěny koupelny (asi 5,4 m od líce stěny u vstupu, 3,0 m od líce stěny na straně příjezdu). WC (DN 110) má asi 0,4 m, umyvadlo a sprcha (DN 50) asi 1,2–1,3 m, pračka a výlevka přes příčku asi 1 m.<br>
+      <em>Podkroví:</em> WC a umyvadlo jsou na předstěně u příčky do chodby (plná výška), sprcha se stěnovou vpustí na zadní stěně k pokoji 2.04 a pod šikminou lavice. Odpady se sbíhají do jednoho svislého prostupu v rohu předstěny, asi 0,15 m od příčky do chodby a 0,2 m od zadní stěny koupelny (asi 5,4 m od líce stěny u vstupu, 3,0 m od líce stěny na straně příjezdu). WC (DN 110) má asi 0,4 m, umyvadlo a sprcha (DN 50) asi 1,2–1,3 m.<br>
       <em>Strop:</em> vrt uprostřed rozpětí panelu.<br>
       <em>Přízemí:</em> pod stropem vede DN 110 s izolací (vnější Ø ~150) v podhledu, celkem asi 7 m. Od prostupu na začátku chodby 1.06 u ostrůvku jde šikmo k chodbě a podél ní směrem ke vstupu asi 0,3 m od příčky koupelny. Mezi dveřmi do koupelny a předsíní prochází příčkou nad úrovní dveří do koupelny 1.05 a v podhledu koupelny šikmo do rohu ke K2, kde se napojí odbočkou 45° pod stropem.<br>
       <em>Spád a podhled:</em> spád nejméně 1 % (minimum potvrdí ZTI). Podhled asi 21 cm u prostupu a 28 cm u K2, při spádu 2 % asi 35 cm. Je jen v chodbě 1.06 a koupelně 1.05. Na začátku trasy a před K2 čisticí tvarovka s revizními dvířky. Odhlučněné potrubí, pryžové objímky, minerální vata.<br>
@@ -142,18 +168,18 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <section class="card">
     <h2>Doporučení a na co si dát pozor</h2>
     <div class="notes">
-      <div class="note"><strong>1 · K3 vyhovuje.</strong> Pod deskou je KG 160 a vývod K3 je DN 110, takže na něj smí jít i WC. Koupelna u ložnice, prádelna a kuchyň se mohou spojit do jedné větve. Při odvětrání je to v pořádku a splachování WC kuchyňskou větev proplachuje.</div>
+      <div class="note"><strong>1 · K3 vyhovuje.</strong> Pod deskou je KG 160 a vývod K3 je DN 110, takže na něj smí jít i WC. Koupelna u ložnice a kuchyň se mohou spojit do jedné větve. Při odvětrání je to v pořádku a splachování WC kuchyňskou větev proplachuje.</div>
       <div class="note"><strong>2 · Proč ne přímo nad K3.</strong> K3 je uprostřed kuchyňského okna (3 m), takže svislá stoupačka by vedla před sklem. Svislý odpad proto může jít jen v plném pilíři vedle okna (varianta A), nebo vůbec ne a vede se podhledem (varianta B).</div>
-      <div class="note"><strong>3 · Varianta B: přeskládat koupelnu u ložnice.</strong> WC a umyvadlo se přesunou na předstěnu u chodby, kde je plná výška, a otvor stropem bude v jejím rohu. Sprcha se stěnovou vpustí bude na zadní stěně a pod šikminou zůstane lavice a úložný prostor. Pračka a výlevka z prádelny se napojí do stejného otvoru přes příčku.</div>
+      <div class="note"><strong>3 · Varianta B: přeskládat koupelnu u ložnice.</strong> WC a umyvadlo se přesunou na předstěnu u chodby, kde je plná výška, a otvor stropem bude v jejím rohu. Sprcha se stěnovou vpustí bude na zadní stěně a pod šikminou zůstane lavice a úložný prostor.</div>
       <div class="note"><strong>4 · Varianta B: podhled.</strong> Trasa je dlouhá asi 7 m se spádem 1 %. S izolovanou trubkou DN 110 (vnější průměr ~150 mm), závěsy a SDK vychází podhled asi 21 cm u otvoru a asi 28 cm u K2, takže světlá výška bude asi 2,45 → 2,38 m. Chodba 1.06 a koupelna 1.05 nejsou obytné místnosti, nižší strop je tam v pořádku. Odhlučněná trubka (Skolan dB, AS+) s tenčí návlečkou ušetří asi 4 cm. Nad chodbou 1.06 může tvořit pás s LED a v koupelně 1.05 je snížený strop běžný. Napojení do K2 udělat odbočkou 45° pod stropem.</div>
-      <div class="note"><strong>5 · Koupelna pro děti → K2.</strong> Leží na místě původní 2.05. WC je na předstěně pod šikminou a odpad vede v předstěně asi 2,1 m přes příčku do K2, stejně jako v ZTI u koupelny 2.07. Stoupačka S3 není potřeba.</div>
-      <div class="note"><strong>6 · Odvětrání.</strong> K1 a K2 se vyvedou nad střechu podle ZTI (HT 110, větrací hlavice). Varianta B pod K2 další odvětrání nepotřebuje. Ve variantě A stačí na S2 přivzdušňovací ventil DN 110 v předstěně WC.</div>
-      <div class="note"><strong>7 · Dimenze.</strong> Pod deskou je KG 160 a vývody K1–K3 jsou DN 110. Nové potrubí (stoupačka S2, v podlaze i v podhledu) bude DN 110, stejně jako svislé odpady HT 110 v ZTI. Po proudu se nesmí zužovat, takže ven do ČOV musí vést aspoň stejná dimenze jako pod deskou.</div>
+      <div class="note"><strong>5 · Prádelna a WC → K2, koupelna 2.07 → K1.</strong> Obě stoupačky jsou přímo v těchto místnostech, nejdelší větev má 3,9 m. Další stoupačka není potřeba a prostupy stropem se proti dřívějšímu návrhu nemění.</div>
+      <div class="note"><strong>6 · Odvětrání.</strong> K1 a K2 se vyvedou nad střechu podle ZTI (HT 110, větrací hlavice), ale pod šikminou se posunou mimo střešní okna (karta Odvětrání). Varianta B pod K2 další odvětrání nepotřebuje. Ve variantě A stačí na S2 přivzdušňovací ventil DN 110 v předstěně WC.</div>
+      <div class="note"><strong>7 · Dimenze.</strong> Pod deskou je KG 160 a vývody K1–K3 jsou DN 110. Větev z prádelny je DN 75 kvůli pračce a výlevce dohromady, ostatní malé větve DN 50. Nové potrubí (stoupačka S2, v podlaze i v podhledu) bude DN 110, stejně jako svislé odpady HT 110 v ZTI. Po proudu se nesmí zužovat, takže ven do ČOV musí vést aspoň stejná dimenze jako pod deskou.</div>
       <div class="note risk"><strong>Riziko A · prostupy panely.</strong> Jádrový vrt asi Ø 130 mm (trubka 110 mm + ochranná a odhlučňovací návlečka) musí schválit výrobce panelů a statik, ideálně jako otvor už z výroby. Ve variantě B je ve středu rozpětí, ve variantě A u uložení. Polohu jim pošli před objednáním panelů.</div>
       <div class="note risk"><strong>Riziko B · hluk.</strong> Odpad z WC nad chodbou (B) nebo v jídelně (A) je potřeba udělat z odhlučněného potrubí (např. Wavin AS+, Geberit Silent-db20, Ostendorf Skolan dB), s pryžovými objímkami a minerální vatou v podhledu nebo šachtě.</div>
-      <div class="note risk"><strong>Riziko C · nevytápěná půda.</strong> Vodovod V1 z technické místnosti podle ZTI vede „v podlaze“ místností 2.08, tedy přes budoucí neobytnou půdu. Zateplení střechy a podhledu průjezdu je proto potřeba nechat, aby půda zůstala uvnitř tepelné obálky, a potrubí tam zaizolovat.</div>
+      <div class="note risk"><strong>Riziko C · hloubka předstěny.</strong> S K1 a K2 0,30 m od nadezdívky musí být předstěna ve WC 2.06 a koupelně 2.07 hluboká 400 mm, D1.3 počítala se 300 mm. Kdyby vývody vyšly blíž ke zdi, může být mělčí.</div>
       <div class="note risk"><strong>Riziko D · změna proti ZTI.</strong> Jakoukoli variantu je potřeba nechat odsouhlasit projektantovi ZTI (zpráva výslovně vyžaduje konzultovat podstatné změny) a zapsat ji do skutečného provedení.</div>
-      <div class="note risk"><strong>Riziko E · skutečná deska.</strong> Deska je zaměřená na 8,30 × 11,90 m (DSP: zdivo 8,00 × 11,83 m). Předpokládám, že narostla souměrně o 0,15 m na každou stranu a vývody jsou podle ZTI. K1 a K2 pak končí asi 0,30 m od líce stěny na straně terasy místo 0,15 m, předstěna WC 1.04 a šachta K1+K2 v podkroví budou hlubší. Vývody zaměř na stavbě.</div>
+      <div class="note risk"><strong>Riziko E · skutečná deska.</strong> Deska je zaměřená na 8,30 × 11,90 m (DSP: zdivo 8,00 × 11,83 m). Předpokládám, že narostla souměrně o 0,15 m na každou stranu a vývody jsou podle ZTI. K1 a K2 pak končí asi 0,30 m od líce stěny na straně terasy místo 0,15 m, předstěna WC 1.04 i předstěny v podkroví proto musí být hlubší. Vývody zaměř na stavbě.</div>
     </div>
   </section>
 
@@ -163,9 +189,9 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 // Plans use the model's pre-mirror coordinates (the same orientation as the DSP drawings): z along the house (0 = inside of the front gable),
 // x across (0.3 = inner face of the kitchen-side wall, 8.0 = inner face of the bathroom-side wall). As built: slab 8.3 × 11.9 m, interior
 // layout as designed 0.15 m further from the kitchen-side wall (cast stubs K1–K3 too), everything from z 9.7 on 0.1 m closer to the front gable.
-const NS='http://www.w3.org/2000/svg',S=50,OX=40,OY=70;
+const NS='http://www.w3.org/2000/svg';let S=50,OX=40,OY=70;
 const X=z=>OX+(z+.2)*S,Y=x=>OY+(x+.2)*S;
-const C={wall:'#c9d1cb',wallEdge:'#9aa79f',part:'#dfe5e0',fix:'#ffffff',fixEdge:'#8e9c93',dn100:'#a8461f',dn50:'#e08a2e',ex:'#2f8a4c',txt:'#2c3e34',sub:'#6b7a70',void:'#eef1ee',ceil:'#f6e7cf'};
+const C={wall:'#c9d1cb',wallEdge:'#9aa79f',part:'#dfe5e0',fix:'#ffffff',fixEdge:'#8e9c93',dn100:'#a8461f',dn50:'#e08a2e',vent:'#4f74a0',ex:'#2f8a4c',txt:'#2c3e34',sub:'#6b7a70',void:'#eef1ee',ceil:'#f6e7cf'};
 function el(svg,tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e;}
 const rect=(svg,x0,x1,z0,z1,a)=>el(svg,'rect',Object.assign({x:X(z0),y:Y(x0),width:(z1-z0)*S,height:(x1-x0)*S},a));
 const label=(svg,z,x,t,a={})=>el(svg,'text',Object.assign({x:X(z),y:Y(x),'text-anchor':'middle','font-size':13,fill:C.txt,'font-weight':600},a),t);
@@ -181,6 +207,22 @@ function walls(svg,zEnd,partitions){
 }
 const K1=[11.35,7.7],K2=[10.27,7.7],K3=[7.9,.6],LS=[11.35,9.05],D=[6.2,3.32],S2=[5.85,.5];
 let V='A';
+// Attic after D1.3: partitions [x0,x1,z0,z1,doors,axis], roof-window openings in the sloped lining, south side.
+const ATTIC=[[.3,8.0,4.29,4.44,[[1.7,2.5],[3.75,4.55]]],[.3,3.49,6.4,6.55],[3.49,3.64,4.44,14.14,[[6.8,7.6]],'z'],[.3,3.49,11.48,11.63],[4.75,4.9,7.38,14.14,[[8.5,9.2],[10.25,10.95],[13.3,14.0]],'z'],
+ [4.75,8.0,7.23,7.38],[4.9,8.0,9.85,10.0],[4.9,8.0,11.2,11.35],[.3,8.0,14.14,14.27,[[1.75,2.55],[3.75,4.55]]],[4.07,4.22,1.15,3.35,[],'z']];
+const JW=[['J1',4.84],['J2',7.55],['J3',10.35],['J4',12.2]],JX=[6.85,7.8],JD=.66;
+// K1 rises in the strip Z2 70 mm further back than its stub. Knee-wall casing 0.40 m deep (face x 7.60), because both stacks stand 0.30 m from the wall face.
+const K1A=[11.42,7.7],FACE=7.6;
+// Branch pipes of the wet rooms, [z,x] along the axis; lengths and the drop at 3 % are computed from these.
+const BR=[
+ {n:1,t:'Výlevka a pračka, kondenzát sušičky',r:'prádelna 2.05',to:'K2',dn:75,p:[[7.46,6.8],[7.46,7.9],[9.95,7.9],[10.2,7.74]],w:'začíná v sifonu výlevky (odbočka pro pračku), nízký sokl u nadezdívky'},
+ {n:2,t:'WC mísa',r:'WC 2.06',to:'K2',dn:110,p:[[10.6,7.6],[10.6,7.78],[10.36,7.74]],w:'v předstěně hned vedle stoupačky, pod odbočkou z prádelny'},
+ {n:3,t:'Umyvadlo',r:'WC 2.06',to:'potrubí 4',dn:50,p:[[11.1,6.17],[11.41,6.17]],w:'skrz příčku do předstěny koupelny 2.07'},
+ {n:4,t:'Dvě umyvadla',r:'koupelna 2.07',to:'K1',dn:50,p:[[12.67,4.97],[11.41,4.97],[11.41,7.62]],w:'za skříňkou a pak v předstěně 100 mm na příčce k WC, čisticí tvarovka ve skříňce'},
+ {n:5,t:'Vana',r:'koupelna 2.07',to:'K1',dn:50,p:[[11.85,7.15],[11.58,7.42],[11.46,7.62]],w:'nejnižší přípojka, vana na nožkách kvůli sifonu'},
+ {n:6,t:'WC mísa',r:'koupelna 2.07',to:'K1',dn:110,p:[[13.7,7.6],[13.7,7.8],[11.62,7.8],[11.49,7.73]],w:'v předstěně za vanou'}];
+const plen=q=>q.reduce((t,c,i)=>i?t+Math.hypot(c[0]-q[i-1][0],c[1]-q[i-1][1]):0,0),f1=n=>n.toFixed(1).replace('.',',');
+const col=dn=>dn>=100?C.dn100:C.dn50,wid=dn=>dn>=100?5:dn>=75?3.6:2.6;
 
 function drawGround(){const g=document.getElementById('ground');g.replaceChildren();
  walls(g,12.1,[[.3,2.59,9.87,10.02,[[1.7,2.4]]],[2.59,2.74,9.67,11.6,[],'z'],[2.74,5.17,9.67,9.82,[[3.5,4.4]]],[5.17,5.32,7.39,11.6,[[8.3,9.0],[10.85,11.55]],'z'],[5.32,8.0,10.33,10.48],[5.32,8.0,7.39,7.54]]);
@@ -202,30 +244,82 @@ function drawGround(){const g=document.getElementById('ground');g.replaceChildre
  if(V==='A'){fix(g,.3,.65,4.27,6.08,'');node(g,...S2,'S2','new',-.32,.55);line(g,[S2,[7.9,.5],K3],C.dn100,4,'9 5');small(g,6.9,1.12,'DN 110 v podlaze pod linkou',{fill:C.dn100,'font-size':10.5});small(g,4.15,.62,'lamelová předstěna 35 cm',{'font-size':10,'text-anchor':'end'});}
  else{node(g,...D,'↓ z koupelny','new',-.1,-.36);line(g,[D,[6.9,4.85],[9.45,4.85],[9.45,5.25],[10.1,7.5],K2],C.dn100,4,'9 5');small(g,6.95,4.65,'DN 110 izolovaná · 1 %',{fill:C.dn100,'font-size':10.5,'text-anchor':'end'});small(g,10.05,8.96,'↑ odbočka 45° do K2 pod stropem',{fill:C.dn100,'font-size':10.5});}
 }
+// Fixtures of 2.05–2.07; the basin of 2.06 hangs on the wall to 2.07 as in D1.3, clear of the door leaf.
+function wetFixtures(a,big){const f=big?11:0,F=(x0,x1,z0,z1,t)=>fix(a,x0,x1,z0,z1,big?t:'',f);
+ rect(a,FACE,8.0,10.0,11.2,{fill:'#e3e8e4',stroke:C.wallEdge});rect(a,FACE,8.0,11.35,14.14,{fill:'#e3e8e4',stroke:C.wallEdge});rect(a,7.8,8.0,7.38,9.85,{fill:'#e3e8e4',stroke:C.wallEdge});rect(a,4.9,FACE,11.35,11.47,{fill:'#e3e8e4',stroke:C.wallEdge});
+ F(4.93,7.23,7.38,8.03,'');F(4.93,5.53,9.15,9.83,'skříň');if(big){fix(a,5.15,5.75,7.55,8.0,'');fix(a,5.77,6.37,7.55,8.0,'');fix(a,6.55,7.05,7.55,7.95,'');}
+ F(7.07,FACE,10.42,10.78,'WC');F(5.95,6.4,10.95,11.2,'');F(6.77,7.53,11.55,13.25,'vana');F(4.9,5.4,11.55,12.95,'');if(big){fix(a,4.99,5.34,11.75,12.2,'');fix(a,4.99,5.34,12.45,12.9,'');}F(7.07,FACE,13.52,13.88,'WC');}
+function wetPipes(a,k=1){for(const b of BR)line(a,b.p,col(b.dn),wid(b.dn)*k);line(a,[[7.72,6.07],[7.46,6.8]],C.dn50,2*k,'4 4');}
 function drawAttic(){const a=document.getElementById('attic');a.replaceChildren();
- walls(a,13.4,[[.3,8.0,4.29,4.44,[[1.7,2.5],[3.75,4.55]]],[.3,3.49,6.4,6.55],[3.49,3.64,4.44,12.9,[[6.7,7.4],[8.4,9.2],[12.05,12.75]],'z'],
-  [.3,3.49,7.6,7.75],[.3,3.49,11.8,11.95],[4.75,4.9,7.38,12.9,[[8.4,9.1],[9.6,10.4]],'z'],[4.9,8.0,9.4,9.55],[4.75,8.0,7.23,7.38],[4.07,4.22,1.15,3.35,[],'z']]);
- rect(a,.3,8.0,12.9,13.17,{fill:'#e9e2c8',stroke:C.wallEdge});
- el(a,'rect',{x:X(12.9)+14,y:Y(-.2),width:(18.7-12.9)*S-14,height:8.7*S,fill:'#eef0ea',stroke:C.wallEdge});label(a,15.8,4.05,'Půda – neobytná',{fill:C.sub});small(a,15.8,4.5,'bez odpadů; vodovod V1 zaizolovat');
+ walls(a,18.7,ATTIC);
  rect(a,5.25,8.0,5.57,7.23,{fill:C.void,stroke:C.wallEdge,'stroke-dasharray':'3 3'});rect(a,6.25,8.0,4.45,5.57,{fill:C.void,stroke:C.wallEdge,'stroke-dasharray':'3 3'});small(a,6.35,6.7,'schodiště');rect(a,5.27,5.65,5.2,5.6,{fill:'#b8bfba'});
- for(const x of [1.48,6.82])line(a,[[.3,x],[12.9,x]],'#7d8b83',1,'5 5');
- label(a,2.2,6.25,'Ložnice 2.02');label(a,2.2,1.95,'Šatna');label(a,9.8,1.7,'Dětský pokoj 1');label(a,11.5,5.75,'Dětský pokoj 2');label(a,12.38,1.3,'Komora',{'font-size':11});
- label(a,10.5,4.27,'Chodba',{'font-size':11,transform:`rotate(-90 ${X(10.5)} ${Y(4.2)})`});label(a,7.1,1.15,'Úklid +',{'font-size':10.5});label(a,7.1,1.42,'prádelna',{'font-size':10.5});label(a,8.3,5.1,'Koupelna děti',{'font-size':11});
- fix(a,2.1,2.7,6.6,7.2,'pračka');fix(a,2.75,3.3,6.6,7.05,'výlevka');
- // kids' bathroom → K2 along the knee wall (as bathroom 2.07 → K1 in the ZTI)
- fix(a,5.15,6.25,7.38,7.85,'umyv.');fix(a,5.7,6.6,8.45,9.4,'sprcha');fix(a,7.3,8.0,7.85,8.5,'');fix(a,6.75,7.3,7.99,8.35,'WC');
- rect(a,7.5,8.0,10.05,11.6,{fill:'#e3e8e4',stroke:C.wallEdge});small(a,10.85,7.35,'šachta K1+K2 pod šikminou',{'font-size':9.5});
- line(a,[[8.17,7.3],[8.17,7.6],[K2[0],7.6]],C.dn100,5);line(a,[[7.62,5.7],[7.62,7.6]],C.dn50,2.6);line(a,[[9.3,6.15],[9.3,7.45]],C.dn50,2.6);
- node(a,...K2,'K2','ex',0,-.34);node(a,...K1,'K1','ex',0,-.34);
+ for(const x of [1.48,6.82])line(a,[[.3,x],[18.2,x]],'#7d8b83',1,'5 5');
+ for(const [,z] of JW)rect(a,...JX,z,z+JD,{fill:'#e3eef3',stroke:'#8fb2c2','stroke-dasharray':'4 3'});
+ label(a,2.2,6.25,'Ložnice 2.02');label(a,2.2,1.95,'Šatna');label(a,9.0,2.1,'Pokoj 2.04');label(a,12.9,2.1,'Šatna 2.09',{'font-size':12});label(a,16.2,4.2,'Pokoj 2.08');small(a,16.2,4.55,'bez odpadů');label(a,9.0,4.32,'Chodba 2.01',{'font-size':11});
+ label(a,8.98,6.45,'Prádelna 2.05',{'font-size':11});label(a,10.6,5.45,'WC 2.06',{'font-size':10.5});label(a,12.55,5.95,'Koupelna 2.07',{'font-size':11});
+ wetFixtures(a,false);wetPipes(a);
+ node(a,...K2,'K2','ex',-.02,.62);node(a,...K1A,'K1','ex',.42,.62);
  if(V==='B'){label(a,4.9,1.7,'Koupelna',{'font-size':10.5});label(a,4.9,1.95,'u ložnice',{'font-size':10.5});
   rect(a,3.15,3.49,4.6,6.4,{fill:'#eef0ec',stroke:'#9aa79f'});fix(a,2.65,3.15,4.65,5.35,'umyv.');fix(a,2.6,3.15,5.62,5.98,'WC');fix(a,1.5,2.5,5.5,6.4,'sprcha');rect(a,.35,1.25,4.6,6.3,{fill:'#f4efe6',stroke:'#c9bda5'});small(a,5.45,.85,'lavice / úložný prostor',{'font-size':9});
   line(a,[[5.8,3.1],[5.8,3.32],D],C.dn100,5);line(a,[[5.0,3.1],[5.0,3.32],D],C.dn50,2.6);line(a,[[6.3,2.0],[6.3,3.25],D],C.dn50,2.6);el(a,'rect',{x:X(6.25),y:Y(1.85),width:.12*S,height:.3*S,fill:C.dn50});
-  line(a,[[6.62,2.15],[6.62,3.25],D],C.dn50,2.6);node(a,...D,'↓','new',.0,-.34);small(a,6.2,-.42,'otvor stropem → podhled nad chodbou 1.06 → K2',{fill:C.dn100,'text-anchor':'middle'});}
- else{label(a,4.95,2.35,'Koupelna',{'font-size':10.5});label(a,4.95,2.61,'u ložnice',{'font-size':10.5});
+  node(a,...D,'↓','new',.0,-.34);small(a,6.2,-.42,'otvor stropem → podhled nad chodbou 1.06 → K2',{fill:C.dn100,'text-anchor':'middle'});}
+ else{label(a,5.05,1.8,'Koupelna',{'font-size':10.5});label(a,5.05,2.06,'2.03',{'font-size':10.5});
   rect(a,.3,.9,4.75,6.4,{fill:'#eef0ec',stroke:'#9aa79f'});fix(a,.9,1.45,4.92,5.28,'WC');fix(a,1.2,2.4,5.92,6.39,'umyv.');fix(a,2.49,3.49,5.3,6.4,'sprcha');
   line(a,[[5.1,.95],[5.1,.7],S2],C.dn100,5);line(a,[[6.3,1.8],[6.3,.75],S2],C.dn50,2.6);line(a,[[6.3,3.25],[6.3,1.8]],C.dn50,2.6);el(a,'rect',{x:X(6.25),y:Y(3.1),width:.12*S,height:.3*S,fill:C.dn50});
-  line(a,[[6.62,3.05],[6.62,.75],S2],C.dn50,2.6);node(a,...S2,'S2','new',.0,-.38);small(a,6.2,-.42,'S2 ↓ do pilíře mezi okny → podlaha pod linkou → K3',{fill:C.dn100,'text-anchor':'middle'});}
- el(a,'text',{x:X(-.2),y:OY-26,'font-size':11,fill:C.sub},'← přední štít');el(a,'text',{x:X(12.9),y:OY-26,'font-size':11,fill:C.sub},'↑ strana kuchyně');el(a,'text',{x:X(1.0),y:Y(8.5)+20,'font-size':11,fill:C.sub},'strana terasy (HS)');
+  node(a,...S2,'S2','new',.0,-.38);small(a,6.2,-.42,'S2 ↓ do pilíře mezi okny → podlaha pod linkou → K3',{fill:C.dn100,'text-anchor':'middle'});}
+ el(a,'text',{x:X(-.2),y:OY-26,'font-size':11,fill:C.sub},'← přední štít');el(a,'text',{x:X(15.6),y:OY-26,'font-size':11,fill:C.sub},'↑ strana kuchyně');el(a,'text',{x:X(1.0),y:Y(8.5)+20,'font-size':11,fill:C.sub},'strana terasy (HS)');
+}
+// Detail of the wet rooms, 1 m = 116 px. The number of every branch matches the table under the drawing.
+function drawWet(){const w=document.getElementById('wet');w.replaceChildren();const keep=[S,OX,OY];S=116;OX=46-7.3*S+S*.2;OY=44-4.72*S;
+ rect(w,8.0,8.5,7.1,14.45,{fill:C.wall,stroke:C.wallEdge});rect(w,4.7,8.0,7.1,14.45,{fill:'#fbfcfa'});
+ for(const [x0,x1,z0,z1,doors=[],axis] of ATTIC){if(x1<4.8||z1<7.2)continue;const c=axis==='z'?[z0,...doors.flat(),z1]:[Math.max(x0,4.75),...doors.flat().filter(v=>v>4.75),x1];
+  for(let i=0;i<c.length;i+=2)axis==='z'?rect(w,x0,x1,c[i],c[i+1],{fill:C.part,stroke:C.wallEdge}):rect(w,c[i],c[i+1],z0,z1,{fill:C.part,stroke:C.wallEdge});}
+ for(const [h,e,d] of [[8.5,9.2,1],[10.95,10.25,-1],[13.3,14.0,1]]){const L=.7*S;el(w,'path',{d:`M${X(h)} ${Y(4.9)} V${Y(5.6)} A${L} ${L} 0 0 ${d>0?0:1} ${X(e)} ${Y(4.9)}`,fill:'none',stroke:'#b9c3bc','stroke-width':1});}
+ wetFixtures(w,true);small(w,7.78,5.45,'suš.',{'font-size':10});small(w,7.78,5.94,'pračka',{'font-size':10});small(w,7.78,6.84,'výl.',{'font-size':10});small(w,10.9,6.36,'umyv.',{'font-size':10,'text-anchor':'end'});small(w,11.98,5.2,'umyv.',{'font-size':10});small(w,12.68,5.2,'umyv.',{'font-size':10});
+ for(const [t,z] of JW.slice(1)){rect(w,...JX,z,z+JD,{fill:'#cfe3ee','fill-opacity':.12,stroke:'#6fa0b5','stroke-dasharray':'5 4'});small(w,z+JD/2,t==='J3'?7.0:7.73,'okno '+t,{'font-size':10,fill:'#4a7d94'});}
+ label(w,8.75,6.0,'Prádelna 2.05');label(w,10.42,5.75,'WC 2.06');label(w,12.75,6.2,'Koupelna 2.07');
+ wetPipes(w,1.7);
+ line(w,[K2,[9.77,7.7],[9.77,6.3]],C.vent,4,'7 5');line(w,[K1A,[11.42,6.3]],C.vent,4,'7 6');
+ for(const [q,t,dx] of [[[9.77,6.3],'odvětrání K2',-.1],[[11.42,6.3],'odvětrání K1',.1]]){el(w,'circle',{cx:X(q[0]),cy:Y(q[1]),r:8,fill:'#fff',stroke:C.vent,'stroke-width':2.4});small(w,q[0]+(dx<0?-.1:.1),q[1]-.02,t,{fill:C.vent,'font-weight':600,'text-anchor':dx<0?'end':'start'});}
+ for(const [k,t,dz] of [[K2,'K2',-.17],[K1A,'K1',.0]]){el(w,'circle',{cx:X(k[0]),cy:Y(k[1]),r:11,fill:'#dcefe0',stroke:C.ex,'stroke-width':3});label(w,k[0]+dz,8.26,t,{fill:C.ex,'font-size':15});line(w,[[k[0],7.8],[k[0]+dz,8.1]],C.ex,1);}
+ const at=[[8.9,7.9],[10.62,7.7],[11.275,6.17],[11.41,5.55],[11.7,7.3],[12.9,7.8]];
+ BR.forEach((b,i)=>{el(w,'circle',{cx:X(at[i][0]),cy:Y(at[i][1]),r:11,fill:col(b.dn),stroke:'#fff','stroke-width':2});label(w,at[i][0],at[i][1]+.04,String(b.n),{fill:'#fff','font-size':12,'font-weight':700});});
+ const dim=(z0,z1,t)=>{line(w,[[z0,8.62],[z1,8.62]],'#7d8b83',1);for(const z of [z0,z1])line(w,[[z,8.57],[z,8.67]],'#7d8b83',1);small(w,(z0+z1)/2,8.77,t,{'font-size':10.5});};
+ dim(7.38,9.85,'2 470');dim(10.0,11.2,'1 200');dim(11.35,14.14,'2 790');
+ line(w,[[14.32,7.6],[14.32,8.0]],'#7d8b83',1);small(w,14.4,7.84,'400',{'font-size':10.5,'text-anchor':'start'});small(w,9.85,4.68,'chodba 2.01',{'font-size':10.5});
+ [S,OX,OY]=keep;
+ document.getElementById('brTable').innerHTML='<thead><tr><th>Č.</th><th>Odkud</th><th>Kam</th><th>Potrubí</th><th>Délka</th><th style="white-space:nowrap">Klesne (3 %)</th><th>Kudy</th></tr></thead><tbody>'+BR.map(b=>{const l=plen(b.p);return `<tr><td>${b.n}</td><td><strong>${b.t}</strong>, ${b.r}</td><td>${b.to}</td><td>DN ${b.dn}</td><td class="n">${f1(l)} m</td><td class="n">${Math.max(1,Math.round(l*3))} cm</td><td>${b.w}</td></tr>`;}).join('')+'</tbody>';}
+// Vents: left a cross-section at the knee wall, right the terrace-side slope seen from the rooms. Heights above the attic floor (+3,060).
+function drawVent(){const s=document.getElementById('vent');s.replaceChildren();
+ const T=(x,y,t,a={})=>el(s,'text',Object.assign({x,y,'font-size':11.5,fill:C.txt},a),t),k=96,base=520,Yv=h=>base-h*k;
+ const pl=(q,c,w,d)=>el(s,'polyline',{points:q.map(p=>p.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':d||'','stroke-linecap':'round','stroke-linejoin':'round'});
+ const pg=(q,a)=>el(s,'polygon',Object.assign({points:q.map(p=>p.join(',')).join(' ')},a));
+ const lin=x=>Math.min(2.6,9.118-x),out=x=>9.92-x;                       // underside of the lining, top of the tiles
+ {const Xc=x=>30+(x-5.3)*k,P=(x,h)=>[Xc(x),Yv(h)];
+  pg([P(5.3,2.6),P(6.518,2.6),P(8.0,1.118),P(8.5,.618),P(8.5,out(8.5)-.12),P(6.55,out(6.55)-.12),P(6.55,3.2),P(5.3,3.2)],{fill:'#f8efd6',stroke:'#e2c98a'});
+  pg([P(8.0,-.4),P(8.5,-.4),P(8.5,.618),P(8.0,1.118)],{fill:C.wall,stroke:C.wallEdge});pg([P(5.3,-.4),P(8.0,-.4),P(8.0,-.15),P(5.3,-.15)],{fill:'#bfc6c1',stroke:C.wallEdge});pg([P(5.3,-.15),P(8.0,-.15),P(8.0,0),P(5.3,0)],{fill:'#ece7da',stroke:'#c9c1ae'});
+  pl([P(5.3,out(5.3)),P(8.95,out(8.95))],'#3b4440',7);
+  pg([P(6.85,lin(6.85)),P(7.8,lin(7.8)),P(8.305,out(8.305)),P(7.315,out(7.315))],{fill:'#dcebf2',stroke:'#8fb2c2','stroke-dasharray':'5 4'});pl([P(7.315,out(7.315)+.05),P(8.305,out(8.305)+.05)],'#5c8ba0',6);
+  T(Xc(7.62),Yv(1.95),'okno J3 / J4',{'font-size':11,fill:'#4a7d94','text-anchor':'middle'});
+  pg([P(FACE,0),P(8.0,0),P(8.0,1.118),P(7.96,1.158),P(FACE,1.158)],{fill:'#e3e8e4',stroke:C.wallEdge});pg([P(7.07,.4),P(FACE,.4),P(FACE,.28),P(7.17,.28)],{fill:'#fff',stroke:C.fixEdge});T(Xc(7.05),Yv(.5),'WC',{'font-size':10.5,fill:C.sub});
+  pl([P(7.62,1.158),P(7.62,1.27),P(6.29,2.6)],'#9aa69f',1.6);
+  const v=[P(7.7,-.4),P(7.7,1.305),P(6.3,2.705),P(6.3,out(6.3)+.45)];pl(v,C.vent,11);pl(v,'#dfe8f2',6);pl([P(6.17,out(6.3)+.47),P(6.43,out(6.3)+.47)],C.vent,5);
+  pl([P(FACE,.2),P(7.7,.17)],C.dn100,8);
+  const top=2.61;pl([P(7.35,top),P(8.35,top)],'#7d8b83',1,'4 4');pl([P(6.4,top+1),P(8.35,top+1)],'#7d8b83',1,'4 4');pl([P(8.2,top),P(8.2,top+1)],'#a33224',1.6);T(Xc(8.26),Yv(top+.45),'≥ 1 m',{fill:'#a33224','font-weight':700});
+  T(Xc(7.62),Yv(top)+14,'horní hrana okna',{'font-size':10,fill:C.sub});T(Xc(5.35),Yv(2.85),'izolace stropu',{'font-size':10,fill:'#8a6a20'});T(Xc(5.35),Yv(3.33),'studená půda',{'font-size':10,fill:C.sub});T(Xc(6.5),Yv(1.35),'kastlík',{'font-size':10.5,fill:C.sub,'text-anchor':'middle'});T(Xc(6.5),Yv(1.35)+13,'pod šikminou',{'font-size':10.5,fill:C.sub,'text-anchor':'middle'});
+  T(Xc(FACE)-8,Yv(.85),'předstěna',{'font-size':10.5,fill:C.sub,'text-anchor':'end'});T(Xc(FACE)-8,Yv(.85)+13,'400 mm',{'font-size':10.5,fill:C.sub,'text-anchor':'end'});T(30,26,'Řez u nadezdívky na straně terasy',{'font-weight':700,'font-size':13});
+  T(Xc(6.55),Yv(out(6.3)+.45)+4,'DN 110 s větrací hlavicí',{fill:C.vent,'font-weight':600});}
+ {const Xe=z=>440+(z-7.3)*k,P=(z,h)=>[Xe(z),Yv(h)],R=(z0,z1,h0,h1,a)=>el(s,'rect',Object.assign({x:Xe(z0),y:Yv(h1),width:(z1-z0)*k,height:(h1-h0)*k},a));
+  R(7.3,13.0,0,1.118,{fill:'#eef1ee',stroke:C.wallEdge});R(7.3,13.0,1.118,2.6,{fill:'#fbfcfa',stroke:C.wallEdge});R(7.3,13.0,2.6,3.2,{fill:'#f8efd6',stroke:'#e2c98a'});R(7.3,13.0,-.15,0,{fill:'#ece7da',stroke:'#c9c1ae'});R(7.3,13.0,-.4,-.15,{fill:'#bfc6c1',stroke:C.wallEdge});
+  for(const z of [7.46,8.36,9.25,10.14,11.1,12.03,12.95])R(z-.06,Math.min(13,z+.06),1.118,2.6,{fill:'#d8b98f','fill-opacity':.5,stroke:'#b8925c','stroke-width':.7});
+  for(const [t,z] of JW.slice(1)){const z1=Math.min(13,z+JD);R(z,z1,1.318,2.268,{fill:'#dcebf2',stroke:'#5c8ba0','stroke-width':1.6});T((Xe(z)+Xe(z1))/2,Yv(1.85),t,{'font-size':12,'font-weight':700,fill:'#4a7d94','text-anchor':'middle'});}
+  R(7.23,7.38,0,2.6,{fill:C.part,stroke:C.wallEdge});R(9.85,10.0,0,2.6,{fill:C.part,stroke:C.wallEdge});R(11.2,11.35,0,2.6,{fill:C.part,stroke:C.wallEdge});R(10.0,11.2,0,1.15,{fill:'#e3e8e4',stroke:C.wallEdge});R(11.35,13.0,0,1.15,{fill:'#e3e8e4',stroke:C.wallEdge});R(7.38,9.85,0,.45,{fill:'#e3e8e4',stroke:C.wallEdge});
+  const bad=[P(10.27,1.05),P(10.27,3.2)];pl(bad,'#c0392b',3,'5 5');T(Xe(10.27)+7,Yv(2.98),'takhle ne:',{fill:'#a33224','font-weight':600,'font-size':10.5});T(Xe(10.27)+7,Yv(2.98)+15,'mezera 15 cm',{fill:'#a33224','font-size':10.5});
+  for(const v of [[P(10.27,-.4),P(10.27,.5),P(9.77,1.0),P(9.77,4.07)],[P(11.42,-.4),P(11.42,4.07)]]){pl(v,C.vent,11);pl(v,'#dfe8f2',6);const e=v[v.length-1];pl([[e[0]-13,e[1]],[e[0]+13,e[1]]],C.vent,5);}
+  pl([P(7.3,3.61),P(13.0,3.61)],'#a33224',1.2,'6 4');T(Xe(7.36),Yv(3.61)-6,'aspoň sem, 1 m nad okny (+6,67)',{fill:'#a33224','font-size':11});
+  T(Xe(10.27)+9,Yv(.55),'K2',{fill:C.ex,'font-weight':700,'font-size':13});T(Xe(11.42)+10,Yv(.55),'K1',{fill:C.ex,'font-weight':700,'font-size':13});T(Xe(8.95),Yv(.78),'dvě kolena 45°',{fill:C.vent,'font-size':11,'text-anchor':'middle'});
+  T(Xe(8.6),Yv(.18),'prádelna 2.05',{'font-size':11,'text-anchor':'middle',fill:C.sub});T(Xe(10.75),Yv(.18),'WC 2.06',{'font-size':11,'text-anchor':'middle',fill:C.sub});T(Xe(12.3),Yv(.18),'koupelna 2.07',{'font-size':11,'text-anchor':'middle',fill:C.sub});
+  T(440,26,'Pohled z místností na šikminu, vlevo přední štít',{'font-weight':700,'font-size':13});T(Xe(13)-4,Yv(2.72),'rovný strop +2,60',{'font-size':10,fill:'#8a6a20','text-anchor':'end'});T(Xe(8.8),Yv(2.4),'hnědě krokve',{'font-size':10,fill:'#8a6530','text-anchor':'middle'});}
 }
 function drawSection(){const s=document.getElementById('section');s.replaceChildren();
  const T=(x,y,t,a={})=>el(s,'text',Object.assign({x,y,'font-size':12,fill:C.txt},a),t);
@@ -274,7 +368,7 @@ function drawSection(){const s=document.getElementById('section');s.replaceChild
 // Same coordinates as the DSP drawings (x across, z along the house, y up), seen from the front gable: x to the right,
 // z receding up-right (no mirror), attic lifted by EX so both storeys read separately.
 function drawIso(){const s=document.getElementById('iso');s.replaceChildren();
- const K=54,O=[150,832],EX=1.4,U=3.3,kx=.42,ky=.36;
+ const K=54,O=[150,866],EX=1.4,U=3.3,kx=.42,ky=.36;
  const P=(x,y,z)=>{const yy=y>3.2?y+EX:y;return [O[0]+(x+z*kx)*K,O[1]-(yy+z*ky)*K];};
  const pts=a=>a.map(q=>P(...q).map(n=>n.toFixed(1)).join(',')).join(' ');
  const poly=(a,at)=>el(s,'polygon',Object.assign({points:pts(a)},at));
@@ -302,8 +396,8 @@ function drawIso(){const s=document.getElementById('iso');s.replaceChildren();
  const ghost={stroke:'#c6cec8','stroke-width':1.1};
  for(const [x,z] of [[-.2,-.2],[8.5,-.2],[-.2,12.1],[8.5,12.1]])pl([[x,0,z],[x,4.418,z]],ghost);
  pl([[-.2,4.418,-.2],[4.15,8.65,-.2],[8.5,4.418,-.2],[8.5,0,-.2],[-.2,0,-.2],[-.2,4.418,-.2]],ghost);
- pl([[-.2,4.418,-.2],[-.2,4.418,12.9]],ghost);pl([[8.5,4.418,-.2],[8.5,4.418,12.9]],ghost);pl([[4.15,8.65,-.2],[4.15,8.65,12.9]],ghost);
- pl([[-.2,4.418,12.9],[4.15,8.65,12.9],[8.5,4.418,12.9]],Object.assign({'stroke-dasharray':'6 5'},ghost));
+ pl([[-.2,4.418,-.2],[-.2,4.418,14.27]],ghost);pl([[8.5,4.418,-.2],[8.5,4.418,14.27]],ghost);pl([[4.15,8.65,-.2],[4.15,8.65,14.27]],ghost);
+ pl([[-.2,4.418,14.27],[4.15,8.65,14.27],[8.5,4.418,14.27]],Object.assign({'stroke-dasharray':'6 5'},ghost));
  // ground floor
  outline(.24,11.6);
  walls(.24,[[[5.25,7.39],[5.25,11.6]],[[5.32,7.46],[8.0,7.46]],[[5.32,10.4],[8.0,10.4]],[[5.25,4.45],[8.0,4.45]],[[5.25,4.45],[5.25,7.23]],[[.3,9.75],[5.17,9.75]]]);
@@ -322,51 +416,57 @@ function drawIso(){const s=document.getElementById('iso');s.replaceChildren();
   const path=[[3.32,6.2],[4.85,6.9],[4.85,9.45],[5.25,9.45],[7.5,10.15],[7.7,10.27]];let L=0;const len=[0];for(let i=1;i<path.length;i++){L+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);len.push(L);}
   pipe(path.map(([x,z],i)=>[x,2.805-.07*len[i]/L,z]),R1,10);}
  // attic
- outline(U,12.9);
- walls(U,[[[.3,4.36],[8.0,4.36]],[[.3,6.47],[3.49,6.47]],[[3.55,4.44],[3.55,12.9]],[[.3,7.67],[3.49,7.67]],[[4.83,7.38],[4.83,12.9]],[[4.9,9.47],[8.0,9.47]],[[4.75,7.3],[8.0,7.3]]]);
- name(5.95,U,2.0,'ložnice');name(1.95,U,10.1,'dětský pokoj 1');name(6.35,U,11.3,'dětský pokoj 2');
+ outline(U,14.2);
+ walls(U,[[[.3,4.36],[8.0,4.36]],[[.3,6.47],[3.49,6.47]],[[3.55,4.44],[3.55,14.2]],[[.3,11.55],[3.49,11.55]],[[4.83,7.38],[4.83,14.2]],[[4.9,9.92],[8.0,9.92]],[[4.9,11.27],[8.0,11.27]],[[4.75,7.3],[8.0,7.3]]]);
+ for(const [,z] of JW)poly([[6.85,U+2.268,z],[7.8,U+1.318,z],[7.8,U+1.318,z+JD],[6.85,U+2.268,z+JD]],{fill:'#cfe3ee',stroke:'#8fb2c2',opacity:.75});
+ name(5.95,U,2.0,'ložnice 2.02');name(1.95,U,9.0,'pokoj 2.04');name(1.95,U,12.9,'šatna 2.09');
  if(V==='A'){box(.3,.75,U,4.3,4.75,6.4,'#e8ebe8',.85);box(.9,1.45,U+.4,U+.52,4.92,5.28,WH);box(1.2,2.4,U+.4,U+.82,5.92,6.39,WOOD);box(2.49,3.49,U,U+.04,5.3,6.4,TRAY);}
  else{box(3.15,3.49,U,U+1.2,4.6,6.4,'#e8ebe8',.85);box(2.6,3.15,U+.4,U+.52,5.62,5.98,WH);box(2.65,3.15,U+.4,U+.82,4.65,5.35,WOOD);box(1.5,2.5,U,U+.04,5.5,6.4,TRAY);}
- box(2.1,2.7,U,U+1.7,6.6,7.2,WH);box(2.75,3.3,U,U+.8,6.6,7.05,WOOD);
- box(5.15,6.25,U+.4,U+.82,7.38,7.85,WOOD);box(5.7,6.6,U,U+.04,8.45,9.4,TRAY);box(7.3,8.0,U,U+1.0,7.85,8.5,'#e8ebe8',.85);box(6.75,7.3,U+.4,U+.52,7.99,8.35,WH);
+ box(4.93,7.23,U,U+.88,7.38,8.0,WH);box(FACE,8.0,U,U+1.12,10.0,11.2,'#e8ebe8',.8);box(7.07,FACE,U+.4,U+.52,10.42,10.78,WH);box(5.95,6.4,U+.75,U+.87,10.95,11.2,WH);
+ box(4.9,FACE,U,U+.5,11.35,11.47,'#e8ebe8',.8);box(4.9,5.4,U+.4,U+.82,11.55,12.95,WOOD);box(6.77,7.53,U,U+.55,11.55,13.25,WH,.85);box(FACE,8.0,U,U+1.12,11.35,14.14,'#e8ebe8',.7);box(7.07,FACE,U+.4,U+.52,13.52,13.88,WH);
  if(V==='A'){pipe([[.9,U+.22,5.1],[.5,U+.2,5.1],[.5,U+.18,5.8]],R1,8);pipe([[1.8,U+.45,6.3],[1.8,U+.15,6.3],[.55,U+.12,6.3],[.53,U+.12,5.85]],R2,5);
-  pipe([[3.15,U+.05,6.33],[3.15,U+.1,6.3],[.85,U+.06,6.3]],R2,5);pipe([[3.05,U+.5,6.65],[3.05,U+.1,6.62],[.85,U+.06,6.62],[.85,U+.05,6.3]],R2,5);
+  pipe([[3.15,U+.05,6.33],[3.15,U+.1,6.3],[.85,U+.06,6.3]],R2,5);
   pipe([[.5,.12,5.8],[.5,U+.85,5.8]],R1,9);el(s,'circle',{cx:P(.5,U+.95,5.8)[0],cy:P(.5,U+.95,5.8)[1],r:7,fill:'#fff',stroke:R1,'stroke-width':2.4});}
  else{pipe([[2.6,U+.22,5.8],[3.27,U+.2,5.8],[3.32,U+.18,6.2]],R1,8);pipe([[2.9,U+.45,5.0],[2.9,U+.15,5.0],[3.25,U+.12,5.0],[3.27,U+.12,6.15]],R2,5);
-  pipe([[2.0,U+.05,6.35],[2.0,U+.1,6.3],[3.25,U+.07,6.3]],R2,5);pipe([[3.05,U+.5,6.65],[3.05,U+.1,6.62],[3.27,U+.06,6.62],[3.3,U+.05,6.25]],R2,5);
+  pipe([[2.0,U+.05,6.35],[2.0,U+.1,6.3],[3.25,U+.07,6.3]],R2,5);
   pipe([[3.32,U+.2,6.2],[3.32,2.805,6.2]],R1,9);}
- pipe([[6.75,U+.22,8.17],[7.6,U+.2,8.17],[7.6,U+.12,10.2],[7.7,U+.1,10.27]],R1,8);pipe([[5.7,U+.45,7.6],[7.58,U+.18,7.6],[7.6,U+.17,8.12]],R2,5);pipe([[6.15,U+.05,9.3],[7.58,U+.13,9.3]],R2,5);
- for(const z of [10.27,11.35]){pipe([[7.7,.3,z],[7.7,5.75,z]],ST,9);box(7.61,7.79,5.75,5.92,z-.09,z+.09,'#6f7d74');}
+ // wet rooms on the terrace side: every branch falls 3 % towards its stack
+ const end={1:.35,2:.2,3:.36,4:.3,5:.06,6:.16};for(const b of BR){const L=plen(b.p);let d=0;pipe(b.p.map(([z,x],i)=>{if(i)d+=Math.hypot(z-b.p[i-1][0],x-b.p[i-1][1]);return [x,U+end[b.n]+.03*(L-d),z];}),b.dn>=100?R1:R2,b.dn>=100?8:b.dn>=75?6:5);}
+ pipe([[7.7,.3,11.35],[7.7,.7,11.35],[7.7,.8,11.42],[7.7,U+1.305,11.42],[6.3,U+2.705,11.42],[6.3,U+4.06,11.42]],ST,9);
+ pipe([[7.7,.3,10.27],[7.7,U+.5,10.27],[7.7,U+1.0,9.77],[7.7,U+1.305,9.77],[6.3,U+2.705,9.77],[6.3,U+4.06,9.77]],ST,9);
+ for(const z of [9.77,11.42])box(6.21,6.39,U+4.06,U+4.2,z-.09,z+.09,'#6f7d74');
  // numbered callouts
  mark([.6,.3,7.9],-30,10,1,G,'<strong>K3</strong> – vývod DN 110 u kuchyňského dřezu (hotovo)');
  mark([4.15,yU,7.9],0,30,2,G,'<strong>KG 160 pod deskou</strong> (hotovo): K3 → napříč domem → K2 → K1');
- mark([7.7,1.6,10.27],32,-4,3,ST,'<strong>K1, K2</strong> – vývody DN 110 a stoupačky odvětrané nad střechu');
+ mark([7.7,1.6,10.27],32,-4,3,ST,'<strong>K1, K2</strong> – vývody DN 110 a stoupačky podle ZTI');
  mark([9.25,-.3,13.5],30,10,4,G,'<strong>LŠ</strong> – lomová šachta, dál do ČOV');
  mark([.6,.95,8.6],-30,-14,5,R2,'<strong>Kuchyňský dřez a myčka</strong> → K3 (DN 50)');
  if(V==='A'){mark([.5,1.6,5.8],-34,0,6,R1,'<strong>S2</strong> – stoupačka DN 110 v pilíři mezi okny, schovaná v lamelové předstěně 35 cm (vedle okna, ne před ním)');
   mark([.5,.08,6.8],-34,22,7,R1,'<strong>DN 110 ve skladbě podlahy</strong> pod linkou, asi 2 m, spád 2 % → K3');
   mark([.5,3.0,5.8],-34,-6,8,GR,'<strong>Prostup stropem</strong> Ø ~130 mm, asi 0,2 m od obvodové zdi ve výřezu na hraně panelu 06 (výrobce panelů, statik)');
   mark([.5,U+.95,5.8],-34,-10,9,R1,'<strong>Přivzdušňovací ventil DN 110</strong> v předstěně WC s revizními dvířky');}
- else{mark([3.32,3.9,6.2],-36,-4,6,R1,'<strong>Svislý odpad DN 110</strong> v rohu předstěny u chodby (WC, umyvadlo, sprcha, prádelna)');
+ else{mark([3.32,3.9,6.2],-36,-4,6,R1,'<strong>Svislý odpad DN 110</strong> v rohu předstěny u chodby (WC, umyvadlo, sprcha)');
   mark([4.85,2.77,8.0],-36,-10,7,R1,'<strong>DN 110 s izolací v podhledu</strong>, asi 7 m, spád ≥ 1 %, odbočka 45° do K2');
   mark([3.32,2.95,6.2],-36,12,8,GR,'<strong>Prostup panelem</strong> Ø ~130 mm, uprostřed rozpětí (výrobce panelů, statik)');
   mark([6.75,2.64,9.0],34,16,9,'#b08a4a','<strong>Podhled</strong> 21–28 cm jen v chodbě 1.06 a koupelně 1.05');}
- mark([1.55,U+.6,5.0],-30,-24,10,R2,'<strong>Koupelna u ložnice</strong> – WC, umyvadlo, sprcha se stěnovou vpustí; potrubí v předstěnách');
- mark([2.4,U+1.7,6.9],-26,-24,11,R2,'<strong>Prádelna</strong> – pračka, sušička, výlevka; DN 50 přes příčku do stejné větve');
- mark([7.0,U+.55,8.2],-6,-34,12,R1,'<strong>Koupelna děti</strong> → K2: WC v předstěně pod šikminou, asi 2,1 m');
+ mark([1.55,U+.6,5.0],-30,-24,10,R2,'<strong>Koupelna u ložnice</strong> – WC, umyvadlo, sprcha se stěnovou vpustí; potrubí v předstěnách, → S2 (A) nebo podhled (B)');
+ mark([6.6,U+.88,7.9],-46,-30,11,R2,'<strong>Prádelna 2.05</strong> → K2: výlevka, pračka a sušička do jednoho sifonu, DN 75, 3,9 m v soklu u nadezdívky');
+ mark([7.3,U+.5,10.6],54,26,12,R1,'<strong>WC 2.06</strong> → K2 hned vedle, umyvadlo skrz příčku do větve koupelny');
+ mark([7.3,U+.5,13.7],44,10,13,R1,'<strong>Koupelna 2.07</strong> → K1: dvě umyvadla, vana a WC v předstěně hluboké 400 mm');
+ mark([6.3,U+3.8,9.77],-40,-22,14,ST,'<strong>Odvětrání K1 a K2</strong> pod šikminou mimo střešní okna, hlavice aspoň 1 m nad jejich horní hranou');
  for(const m of marks){const [x,y]=P(...m.q),cx=x+m.dx,cy=y+m.dy;if(m.dx||m.dy)el(s,'line',{x1:x,y1:y,x2:cx,y2:cy,stroke:'#5f6d65','stroke-width':1.1});
   el(s,'circle',{cx:x,cy:y,r:2.6,fill:'#5f6d65'});el(s,'circle',{cx,cy,r:11,fill:m.col,stroke:'#fff','stroke-width':2});el(s,'text',{x:cx,y:cy+4.2,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#fff'},String(m.n));}
  for(const [y,t] of [[.3,'přízemí'],[2.95,'strop'],[U+.05,'podkroví']]){const [x,yy]=P(-.2,y,-.2);el(s,'text',{x:x-10,y:yy+4,'font-size':12,'font-weight':700,fill:'#8a978e','text-anchor':'end'},t);}
  const [fx,fy]=P(4.15,0,-.2);el(s,'text',{x:fx,y:fy+26,'font-size':11.5,fill:'#8a978e','text-anchor':'middle'},'přední štít (obývák)');
  const [kx2,ky2]=P(-.2,0,6.5);el(s,'text',{x:kx2-8,y:ky2+18,'font-size':11.5,fill:'#8a978e','text-anchor':'end'},'strana kuchyně');
  const [tx,ty]=P(8.5,0,3.0);el(s,'text',{x:tx+10,y:ty+18,'font-size':11.5,fill:'#8a978e'},'strana terasy (HS)');
- const [cxp,cyp]=P(4.15,8.65,12.9);el(s,'text',{x:cxp+10,y:cyp-6,'font-size':11,fill:'#98a49c'},'střecha pokračuje nad průjezdem');
+ const [cxp,cyp]=P(4.15,8.65,14.27);el(s,'text',{x:cxp+10,y:cyp-6,'font-size':11,fill:'#98a49c'},'dům pokračuje pokojem 2.08');
  el(s,'text',{x:20,y:28,'font-size':12,fill:C.sub},'Bez měřítka · zdi průhledné · podkroví odsunuté nahoru');
  document.getElementById('isoList').innerHTML=marks.sort((a,b)=>a.n-b.n).map(m=>`<li><b style="background:${m.col}">${m.n}</b><span>${m.text}</span></li>`).join('');
 }
-const VD={B:'<strong>Varianta B (alternativa bez šachty v jídelně):</strong> WC, umyvadlo a sprcha z koupelny u ložnice a pračka s výlevkou z prádelny odtékají do jednoho otvoru stropem u chodby. Pod stropem vede izolovaná DN 110 v podhledu nad chodbou 1.06 a koupelnou 1.05 až do stoupačky K2. Kuchyň zůstane samostatně na K3 a v kuchyni ani jídelně nebude vidět žádné potrubí.',
+const VD={B:'<strong>Varianta B (alternativa bez šachty v jídelně):</strong> WC, umyvadlo a sprcha z koupelny u ložnice odtékají do jednoho otvoru stropem u chodby. Pod stropem vede izolovaná DN 110 v podhledu nad chodbou 1.06 a koupelnou 1.05 až do stoupačky K2. Kuchyň zůstane samostatně na K3 a v kuchyni ani jídelně nebude vidět žádné potrubí.',
  A:'<strong>Varianta A (doporučená):</strong> stoupačka S2 sejde v plném pilíři mezi okny kuchyně a obýváku. Pod linkou pak vede asi 2 m DN 110 ve skladbě podlahy do vývodu K3 (DN 110 na KG 160). Okno nepřekáží a kuchyňský dřez se napojí do stejné větve.'};
-function render(){document.getElementById('vdesc').innerHTML=VD[V];drawIso();drawGround();drawAttic();drawSection();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===V)));}
+function render(){document.getElementById('vdesc').innerHTML=VD[V];drawIso();drawGround();drawAttic();drawWet();drawVent();drawSection();document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===V)));}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{V=b.dataset.v;render();});
 render();
 </script>

@@ -174,7 +174,7 @@ function finish(g,items,tb){const svg=g.svg,y0=PX.H-112;
  for(const yy of [24,62,82])el(svg,'line',{x1:bx,y1:by+yy,x2:bx+bw,y2:by+yy,stroke:PAL.ink,'stroke-width':.7});
  el(svg,'text',{x:bx+10,y:by+16,'font-size':9.5,'font-weight':700,fill:PAL.sub,'letter-spacing':'.06em'},'RD HÁJEK · KRÁSNÝ LES 49/5');
  el(svg,'text',{x:bx+10,y:by+41,'font-size':13.5,'font-weight':800,fill:PAL.ink},tb.title);el(svg,'text',{x:bx+10,y:by+56,'font-size':10,fill:PAL.sub},tb.sub||'');
- el(svg,'text',{x:bx+10,y:by+76,'font-size':10,fill:PAL.txt},`výkres ${tb.code} · stav 10/2026`);
+ el(svg,'text',{x:bx+10,y:by+76,'font-size':10,fill:PAL.txt},`výkres ${tb.code} · stav 12/2026`);
  el(svg,'text',{x:bx+10,y:by+94,'font-size':9,fill:PAL.sub},'pracovní podklad, souřadnice z 3D modelu ±10 cm');}
 
 // ---------------------------------------------------------------- exploded oblique projection

@@ -54,13 +54,13 @@ const BOARDS=[
 const CIRCUITS=[
  // ---- house, mains lights (relays and dimmers in HR, push-buttons on Cat6)
  {id:'L1',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5 do místnosti (3 spínané vývody)',t:'Světla přízemí · obývák, jídelna, kuchyň',
-  n:'Bodovky v pásu u TV a u HS, římsy (zdroj 24 V v podhledu), LED2 Bella Slim 78 nad sedačkou, lamelová stěna, vajíčko, Sofian nad stolem, vitrína, bodovky a LED nad linkou, koule a římsa nad ostrůvkem.'},
+  n:'Bodovky v pásu u TV a u HS, římsy (zdroj 24 V v podhledu), LED2 Bella Slim 78 nad sedačkou, lamelová stěna, Sofian nad stolem, vitrína, bodovky a LED nad linkou, koule a římsa nad ostrůvkem.'},
  {id:'L2',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla přízemí · předsíň, chodba, schodiště, koupelna, WC, komora',n:'Bodovky v podhledech 2,40 m, nika v předsíni, nástěnné nad schody, zrcadlo a nika nad vanou.'},
  {id:'L3',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 5×1,5',t:'Světla podkroví · ložnice, šatna, koupelna u ložnice, pokoje 2.04 a 2.08, šatna 2.09',n:'Strop, nástěnná u postele, LED nad lamelami, zrcadlo.'},
  {id:'L4',b:'HR',cat:'light',brk:'B10',cab:'CYKY-J 3×1,5',t:'Světla podkroví · chodba, podesta, prádelna, WC, koupelna 2.07',n:'Bodovky v chodbě, zrcadlo v koupelně.'},
  // ---- house, night lights 24 V (SELV)
  {id:'N1',b:'HR',cat:'night',brk:'B6',cab:'2×1,5 (24 V), dvoubarevný pásek 3×1,5',t:'Noční světlo přízemí · zdroj 24 V + stmívač ESPHome',
-  n:'Světla ve stěně 30 cm nad podlahou v chodbě a předsíni, LED pod schody, soklem linky a ostrůvku, stolkem TV, květináčem, komodou, v liště vajíčka, pod umyvadlem a WC.'},
+  n:'Světla ve stěně 30 cm nad podlahou v chodbě a předsíni, LED pod schody, soklem linky a ostrůvku, stolkem TV, květináčem, komodou, pod umyvadlem a WC.'},
  {id:'N2',b:'HR',cat:'night',brk:'B6',cab:'2×1,5 (24 V)',t:'Noční světlo podkroví · zdroj 24 V + stmívač ESPHome',
   n:'Světla ve stěnách chodby a ložnice, LED pod postelí, pod umyvadly a WC, příprava pod postelemi v pokojích.'},
  // ---- house, sockets
@@ -156,8 +156,10 @@ const JUNCTIONS=[
 // Kinds: ceil, spot, pend, wall, strip, step, sock, sock2, btn, pir, appl, motor, rez, tech, up, boll, gate, re, cov, ret, ev.
 const DEVICES=[];
 const D=(c,k,p,o={})=>DEVICES.push(Object.assign({c,k,p},o));
-// Reading egg in front of the fix (it moves with the fix and the terrace-side wall).
+// Slats round the hanging chair in front of the fix (they move with the fix and the terrace-side wall). Optional and off in the 3D model since
+// 24. 12. 2026, so their two LED strips are kept in PODLED, outside DEVICES: only the model draws them, with the slats on.
 const arc=(y,s=1,n=7)=>Array.from({length:n},(_,i)=>{const t=1.8*i/(n-1);return [6.78-1.15*s*Math.cos(t),y,.3+1.35*s*Math.sin(t)];});
+const PODLED=[{c:'L1',k:'strip',p:null,pts:arc(2.62,.97),j:'Jband',t:'LED v podhledu kopíruje oblouk lamel'},{c:'N1',k:'strip',p:null,pts:arc(.27,.95),t:'LED v liště v podlaze, nasvítí kulaté lamely zespodu'}];
 
 // ---------------- ground floor
 // L1 living, dining, kitchen
@@ -166,7 +168,6 @@ for(const z of [1.975,2.975,3.975])D('L1','spot',[6.2,PY,z],{j:'Jband',t:'Bodovk
 D('L1','strip',null,{pts:[[.35,2.62,1.7],[5.72,2.62,1.7],[5.72,2.62,4.15]],j:'Jband',t:'Osvětlená římsa obýváku, LED 24 V, zdroj a stmívač v podhledu'});
 D('L1','strip',null,{pts:[[1.23,.32,.33],[1.23,2.6,.33]],j:'Jband',t:'LED profil na boku lamelové stěny'});
 D('L1','strip',null,{pts:[[3.87,.32,.33],[3.87,2.6,.33]],j:'Jband',t:'LED profil na boku lamelové stěny'});
-D('L1','strip',null,{pts:arc(2.62,.97),j:'Jband',t:'LED v podhledu kopíruje oblouk vajíčka'});
 D('L1','ceil',[2.55,Y1,2.75],{t:'LED2 Bella Slim 78 nad sedačkou (návrh, stmívání TRIAC)'});
 D('L1','pend',[3.025,Y1,5.25],{t:'Závěsné Sofian nad stolem'});
 D('L1','strip',null,{pts:[[1.3,2.88,3.83],[3.8,2.88,3.83]],t:'Lišta s LED pro rostliny nad přepážkou (časovač)'});
@@ -192,7 +193,6 @@ for(const x of [2.03,2.87])D('N1','strip',null,{pts:[[x,.27,6.75],[x,.27,8.65]],
 D('N1','strip',null,{pts:[[5.45,.45,7.05],[7.48,1.3,7.05],[7.6,1.95,5.6],[7.2,2.6,4.7],[6.25,3.2,4.85]],t:'LED pod hranou každého schodu'});
 D('N1','strip',null,{pts:[[1.65,.36,.55],[3.45,.36,.55]],t:'LED pod televizním stolkem'});
 D('N1','strip',null,{pts:[[1.35,.27,3.62],[3.75,.27,3.62]],t:'LED pod soklem květináče'});
-D('N1','strip',null,{pts:arc(.27,.95),t:'LED v liště vajíčka, nasvítí lamely zespodu'});
 D('N1','strip',null,{pts:[[.95,.3,4.8],[.95,.3,5.8]],t:'LED pod plovoucí komodou'});
 D('N1','strip',null,{pts:[[5.5,.63,8.02],[7.0,.63,8.02]],t:'LED pod umyvadlovou skříňkou'});
 D('N1','strip',null,{pts:[[7.68,.5,10.88],[7.68,.5,11.2]],t:'LED pod závěsným WC'});
@@ -218,7 +218,7 @@ D('Z1','sock2',[2.55,1.15,.31],{n:[0,1],t:'Za televizí (2× + data)'});
 D('Z1','sock2',[1.95,.42,.31],{n:[0,1],t:'V televizním stolku'});
 D('Z1','sock2',[2.55,.33,3.67],{n:[0,-1],t:'V soklu květináče za sedačkou (+ USB)'});
 D('Z1','sock',[.31,Y0+.3,2.0],{n:[1,0],t:'Pod oknem obýváku'});
-D('Z1','sock',[5.72,Y0+.3,.31],{n:[0,1],t:'Ve vajíčku (lampa na čtení)'});
+D('Z1','sock',[5.72,Y0+.3,.31],{n:[0,1],t:'U houpacího křesla (lampa na čtení)'});
 D('Z1','sock',[7.99,Y0+.3,3.75],{n:[-1,0],t:'U HS'});
 D('Z1','sock2',[.66,Y0+.3,4.55],{n:[1,0],t:'U komody v jídelně'});
 D('Z2','sock2',[.5,1.29,6.19],{n:[0,1],t:'Linka u pilíře'});
@@ -265,8 +265,8 @@ for(const z of [7.95,12.1])D('N2','step',[4.74,U0+.3,z],{fl:'a',n:[-1,0],t:'Orie
 D('N2','step',[5.05,U0+.3,4.45],{fl:'a',n:[0,1],t:'Orientační světlo nahoře u schodů'});
 D('N2','strip',null,{fl:'a',pts:[[.6,U0+.28,4.94],[.6,U0+.28,5.26]],t:'LED pod WC v koupelně u ložnice'});
 D('N2','strip',null,{fl:'a',pts:[[5.37,U0+.39,11.6],[5.37,U0+.39,12.9]],t:'LED pod umyvadly 2.07'});
-D('N2','strip',null,{fl:'a',pts:[[7.7,U0+.28,13.54],[7.7,U0+.28,13.86]],t:'LED pod WC 2.07'});
-D('N2','strip',null,{fl:'a',pts:[[7.7,U0+.28,10.44],[7.7,U0+.28,10.76]],t:'LED pod WC 2.06'});
+D('N2','strip',null,{fl:'a',pts:[[7.55,U0+.28,13.54],[7.55,U0+.28,13.86]],t:'LED pod WC 2.07'});
+D('N2','strip',null,{fl:'a',pts:[[7.55,U0+.28,10.44],[7.55,U0+.28,10.76]],t:'LED pod WC 2.06'});
 D('N2','strip',null,{fl:'a',pts:[[1.38,U0+.03,8.85],[1.38,U0+.03,10.8]],t:'Pod postelí v pokoji 2.04 (příprava)'});
 D('N2','strip',null,{fl:'a',pts:[[6.0,U0+.03,16.93],[7.9,U0+.03,16.93]],t:'Pod postelí v pokoji 2.08 (příprava)'});
 // attic controls
@@ -302,8 +302,8 @@ D('Z7','sock',[3.65,U0+.3,12.5],{fl:'a',n:[1,0],t:'Chodba'});
 D('Z7','sock',[4.74,U0+.3,9.6],{fl:'a',n:[-1,0],t:'Chodba'});
 D('Z7','sock',[7.15,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Prádelna (žehlička)'});
 D('Z7','sock2',[4.91,U0+1.15,13.1],{fl:'a',n:[1,0],t:'U umyvadel 2.07 (IP44)'});
-D('S5','appl',[5.45,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Pračka'});
-D('S6','appl',[6.07,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Sušička'});
+D('S5','appl',[6.07,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Pračka'});
+D('S6','appl',[5.45,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Sušička'});
 D('S7','appl',[3.47,U0+1.1,4.8],{fl:'a',n:[-1,0],t:'Žebřík v koupelně u ložnice'});
 D('S7','appl',[4.92,U0+1.3,13.12],{fl:'a',n:[1,0],t:'Žebřík v koupelně 2.07'});
 // Ž2 attic blinds and the roof-window spares, from above the ceiling (roof windows as in schema.js ROOFWIN.d13, +0.33 to the middle)
@@ -327,8 +327,11 @@ for(const x of [1.15,3.15,5.15,7.15])for(const z of [13.0,15.0])D('V1','spot',[x
 for(const [x,z] of [[-.45,11.95],[8.75,11.95],[-.45,16.05],[8.75,16.05]])D('V1','up',[x,-.1,z],{fl:'o',t:'Zemní světlo, nasvítí dřevo na nároží'});
 // The first one stands at the bevel of the widened mouth by the wicket (8. 12. 2026), it lights the way from the wicket too.
 for(const [x,z] of [[-6.14,-4.37],[-5.45,0],[-5.45,5],[-5.45,9.9]])D('V2','boll',[x,-.095,z],{fl:'o',t:'Sloupkové světlo 60 cm u příjezdovky'});
-D('V2','strip',null,{fl:'o',pts:[[11.74,.08,.0],[11.74,.08,6.5]],t:'LED pod okrajem terasy'});
-D('V2','strip',null,{fl:'o',pts:[[12.14,-.03,.9],[12.14,-.03,5.4]],t:'LED pod plovoucím schodem terasy'});
+// The standard terrace in E-03 and the model. x is measured from the masonry on the driveway side.
+const TERRACE={wall:8.5,depth:4.2,originalDepth:3.3,basinZ:4.60,basinWidth:.60,basinDepth:.45};
+const edge=TERRACE.wall+TERRACE.depth;
+D('V2','strip',null,{fl:'o',terrace:true,pts:[[edge-.045,.08,0],[edge-.045,.08,6.5]],t:'LED pod okrajem terasy'});
+D('V2','strip',null,{fl:'o',terrace:true,pts:[[edge+.34,-.03,.9],[edge+.34,-.03,5.4]],t:'LED pod plovoucím schodem terasy'});
 for(const x of [8.87,9.29])D('V2','strip',null,{fl:'o',pts:[[x,.03,12.25],[x,.03,15.75]],t:'LED pod hranou schodů do zahrady'});
 D('V3','sock',[-.3,1.42,18.0],{fl:'t',n:[-1,0],drop:[.45,18.0],mode:'c',t:'Venkovní zásuvka na rohu u technické, na servisním panelu nad ventilem Z1 (IP44 s víčkem)'});
 D('V3','sock',[8.56,.45,3.7],{fl:'o',n:[1,0],t:'Venkovní zásuvka na terase (IP44)'});
@@ -391,5 +394,5 @@ const LINKS={
  g:[[2.75,2.15,16.5],[2.75,H.tC,16.58],[1.65,H.tC,16.58],[1.65,H.E3,16.4],[1.65,H.E3,11.6],[1.65,H.hub,11.3],[2.81,H.hub,11.3]],
  a:[[2.75,2.15,16.5],[2.75,H.tC,16.58],[4.68,H.tC,16.58],[4.68,H.tC,18.0],[4.68,H.aF,18.0]]};
 const hex=h=>h.match(/\w\w/g).map(v=>parseInt(v,16)/255);
-window.Elektro={H,CAT,BOARDS,CIRCUITS,TRUNKS,DONE,JUNCTIONS,DEVICES,PEN,WALLPEN,LINKS,circuit:byId,catOf,floorOf,modeOf,route,junctionRoute,color:d=>CAT[catOf(d)].c,rgb:k=>hex(CAT[k].c),hex};
+window.Elektro={H,TERRACE,CAT,BOARDS,CIRCUITS,TRUNKS,DONE,JUNCTIONS,DEVICES,PODLED,PEN,WALLPEN,LINKS,circuit:byId,catOf,floorOf,modeOf,route,junctionRoute,color:d=>CAT[catOf(d)].c,rgb:k=>hex(CAT[k].c),hex};
 })();

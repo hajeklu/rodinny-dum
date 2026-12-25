@@ -43,10 +43,10 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <nav data-nav="rekuperace"></nav>
 </header>
 <main>
-  <div class="eyebrow">Podklad: DSP 2024 (D.1.4 bez VZT, větrání okny), souhrnná technická zpráva B (měření hluku rekuperace a TČ ke kolaudaci), PENB, radonový průzkum, statika a krov (rovný strop podkroví 2,60 m na kleštinách, vata ve sklonu jen po rovný strop, na stropě asi 600 mm a nad ním studená půda, rozhodnutí z 10. 11. 2026), 3D model (přízemí „optimalizovaná“), topení a kanalizace · rozměry podle skutečné desky 8,3 × 11,9 m · návrh k předání dodavateli rekuperace, stav 11/2026</div>
+  <div class="eyebrow">Podklad: DSP 2024 (D.1.4 bez VZT, větrání okny), souhrnná technická zpráva B (měření hluku rekuperace a TČ ke kolaudaci), PENB, radonový průzkum, statika a krov (rovný strop podkroví 2,60 m na kleštinách, vata ve sklonu jen po rovný strop, na stropě asi 600 mm a nad ním studená půda, rozhodnutí z 10. 11. 2026), 3D model (přízemí „optimalizovaná“), topení a kanalizace · rozměry podle skutečné desky 8,3 × 11,9 m · návrh k předání dodavateli rekuperace, stav 12/2026</div>
   <p class="lead">Projekt rekuperaci nemá, technická zpráva B ale ke kolaudaci počítá s měřením hluku ze souběžného provozu rekuperační jednotky a tepelného čerpadla. Dům má asi 500 m³ vzduchu, čtyři obytné místnosti a šest až sedm mokrých provozů. <strong>Návrh: jedna centrální jednotka třídy 400–450 m³/h v technické místnosti, běžný chod 265 m³/h (asi 0,5 výměny za hodinu), hlavní rozvody nad rovným stropem podkroví, zasypané tepelnou izolací stropu, a odtud paprskově ke každému ventilu.</strong> Rozhoduje konstrukce domu. Stropy jsou dutinové panely bez podhledu a podlaha podkroví má jen 150 mm, takže vodorovně se potrubí vejde jen nad strop podkroví a v přízemí do podhledů. Do přízemí proto vedou jen dvě svislé trasy: přívod do obýváku kastlíkem v ložnici (je už v modelu) a společný odvod z komory, předsíně, koupelny a WC šachtou v předsíni hned vedle stoupačky topení. Kuchyň má ventil ve stropě a vlastní krátkou trubku svisle nahoru ke stejné šachtě.</p>
 
-  <div class="switch" role="group" aria-label="Varianta podkroví"><span>Podkroví:</span><button type="button" data-attic="compact" aria-pressed="true">Zadní část neobytná (jako topení)</button><button type="button" data-attic="d13" aria-pressed="false">Podle D1.3</button></div>
+  <div class="switch" role="group" aria-label="Varianta podkroví"><span>Podkroví:</span><button type="button" data-attic="d13" aria-pressed="true">Podle D1.3 s pokojem 2.08 (jako topení a voda)</button><button type="button" data-attic="compact" aria-pressed="false">Zadní část neobytná (dřívější návrh)</button></div>
 
   <div class="notice"><strong>Co rozhodnout teď, dokud se neobjednaly stropní panely a komín:</strong>
     <ol>
@@ -70,7 +70,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <section class="card">
     <h2>Prostorové schéma · celý dům</h2>
     <p class="desc">Rozložený pohled ze strany terasy: dole přízemí s technickou místností, nad ním podkroví a nahoře studená půda nad rovným stropem podkroví, kde hlavní rozvody leží v izolaci stropu. Patra jsou odsunutá od sebe, svislé trasy V1–V3 je spojují. Bez měřítka, čísla odkazují na seznam pod schématem.</p>
-    <div class="switch" role="group" aria-label="Varianta podkroví"><span>Podkroví:</span><button type="button" data-attic="compact" aria-pressed="true">Zadní část neobytná (jako topení)</button><button type="button" data-attic="d13" aria-pressed="false">Podle D1.3</button></div>
+    <div class="switch" role="group" aria-label="Varianta podkroví"><span>Podkroví:</span><button type="button" data-attic="d13" aria-pressed="true">Podle D1.3 s pokojem 2.08 (jako topení a voda)</button><button type="button" data-attic="compact" aria-pressed="false">Zadní část neobytná (dřívější návrh)</button></div>
     <div class="wrap"><svg id="iso" viewBox="0 0 1110 600" role="img" aria-label="Prostorové schéma rekuperace v domě"></svg></div>
     <ol class="isolist" id="isoList"></ol>
   </section>
@@ -87,12 +87,12 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 
   <section class="card">
     <h2>Bilance vzduchu</h2>
-    <p class="desc">Návrh pro čtyři osoby: dva v ložnici a v každém dětském pokoji jeden, výjimečně dva. Do obytných místností jde 25–40 m³/h na osobu, odvod z mokrých provozů je podle běžné praxe a ČSN EN 15665/Z1, boost je běžný chod + 40 %. Přívod a odvod jsou v rovnováze. Rychlost je v trubce při běžném chodu. Délka je trasa trubky od rozdělovače k ventilu a podle ní se nastaví kroužky na rozdělovači: delší trasa = víc otevřeno.</p>
+    <p class="desc">Návrh pro čtyři osoby: dva v ložnici a v každém dalším pokoji jeden, výjimečně dva. Do obytných místností jde 25–40 m³/h na osobu, odvod z mokrých provozů je podle běžné praxe a ČSN EN 15665/Z1, boost je běžný chod + 40 %. Přívod a odvod jsou v rovnováze. Rychlost je v trubce při běžném chodu. Délka je trasa trubky od rozdělovače k ventilu a podle ní se nastaví kroužky na rozdělovači: delší trasa = víc otevřeno.</p>
     <div class="kpis" id="kpis"></div>
     <div class="wrap"><table class="tbl" id="flows"></table></div>
     <div class="notes" style="margin-top:14px">
       <div class="note"><strong>Kudy vzduch teče</strong><br>Čerstvý vzduch přichází do obýváku a pokojů a odtud teče pod dveřmi a chodbami do kuchyně, koupelen a WC, kde se odsává. Předsíň, chodby, schodiště a šatny jsou přechodové. Dveře podříznout o 12–15 mm, při 70 m³/h je pak rychlost ve spáře pod 1,5 m/s. Podkroví má o 40 m³/h víc přívodu než odvodu a přebytek teče schodištěm dolů do přízemí, kde je víc odvodu (kuchyň). Rozložení ukáže pohled „Proudění vzduchu“ u půdorysů.</div>
-      <div class="note"><strong>Kolik je dost</strong><br>265 m³/h je asi 0,5 výměny za hodinu. Ložnice pro dva dostává 70 m³/h a má v noci kolem 850–900 ppm CO₂, dětský pokoj se 40 m³/h kolem 700 ppm (se dvěma dětmi ~950), tedy pod běžně doporučovanou hranicí 1 200 ppm (limit je 1 500 ppm). V zimě stačí 180–200 m³/h řízených podle CO₂ a vzduch méně vysychá, v létě a v přechodném období 265 m³/h. Když nikdo není doma, stačí útlum 120 m³/h.</div>
+      <div class="note"><strong>Kolik je dost</strong><br>265 m³/h je asi 0,5 výměny za hodinu. Ložnice pro dva dostává 70 m³/h a má v noci kolem 850–900 ppm CO₂, další pokoj se 40 m³/h kolem 700 ppm (se dvěma dětmi ~950), tedy pod běžně doporučovanou hranicí 1 200 ppm (limit je 1 500 ppm). V zimě stačí 180–200 m³/h řízených podle CO₂ a vzduch méně vysychá, v létě a v přechodném období 265 m³/h. Když nikdo není doma, stačí útlum 120 m³/h.</div>
       <div class="note"><strong>WC</strong><br>Ventil je v podhledu přímo nad mísou, kam zápach stoupá, a odsává trvale 30 m³/h (ČSN EN 15665/Z1 chce aspoň 25). Boost celého domu by WC přidal jen 6–12 m³/h a zbytek domu by točil zbytečně, proto rozhoduje vyšší trvalý odvod. Přes den spustí čidlo přítomnosti mírný boost na 10 min, v noci nic. Kdyby to nestačilo, doplní se do sběrné komory SK motorová klapka, která otevře jen WC na 50–60 m³/h. Kabel a místo pro ni jsou připravené. Ve variantě D1.3 platí totéž pro WC 2.06 s klapkou u RO. V neobytné variantě je WC v podkroví v koupelně dětí a její odvod 45 m³/h ho pokryje.</div>
     </div>
   </section>
@@ -114,7 +114,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <h2>Podkroví · rozdělovače a rozvody nad stropem</h2>
     <p class="desc">Všechny rozvody leží nad rovným stropem (2,60 m nad podlahou podkroví) na kleštinách a zasype je izolace stropu. Čárkované čáry jsou hrany rovného stropu, za nimi je šikmina a tam potrubí nevede. Rozdělovače RP (přívod) a RO (odvod) jsou vedle zatepleného poklopu ve stropě chodby. Čárkovaný čtverec u schodiště je kazeta klimatizace FC v rovném stropě chodby. Její tělo leží mezi kleštinami v krabici obalené parozábranou (viz Topení) a trubky Ø 90 ji míjejí. Tmavé příčky nad chodbou jsou ocelové rámy R1–R3 pod hřebenovou vaznicí, hlavní rozvody je obcházejí bokem.</p>
     <div class="switch" role="group" aria-label="Zobrazení podkroví"><button type="button" data-amode="ducts" aria-pressed="true">Rozvody</button><button type="button" data-amode="flow" aria-pressed="false">Proudění vzduchu</button></div>
-    <div class="switch" role="group" aria-label="Varianta podkroví"><span>Podkroví:</span><button type="button" data-attic="compact" aria-pressed="true">Zadní část neobytná (jako topení)</button><button type="button" data-attic="d13" aria-pressed="false">Podle D1.3</button></div>
+    <div class="switch" role="group" aria-label="Varianta podkroví"><span>Podkroví:</span><button type="button" data-attic="d13" aria-pressed="true">Podle D1.3 s pokojem 2.08 (jako topení a voda)</button><button type="button" data-attic="compact" aria-pressed="false">Zadní část neobytná (dřívější návrh)</button></div>
     <div class="wrap"><svg id="attic" viewBox="0 0 1200 744" role="img" aria-label="Půdorys podkroví s rozvody rekuperace nad stropem"></svg></div>
     <div class="notes" style="margin-top:12px">
       <div class="note"><strong>Rozdělovače nad chodbou</strong><br>Poklop 60 × 80 cm ve stropě chodby vede do studené půdy. Musí být zateplený (aspoň 100 mm), s těsněním a s rámem napojeným na parozábranu. Od poklopu k rozdělovačům vede lávka z prken na stojkách nad úrovní izolace, aby se izolace nešlapala. RP a RO mají po 8 vývodech Ø 90. Obsazených je 4–5, zbytek je rezerva a zaslepí se. Kroužky na vývodech se nastaví podle délek v tabulce bilance. Rozdělovače leží v izolaci a nad nimi stačí odnímatelná rohož z vaty, aby se k nim dalo kdykoli dostat.</div>
@@ -213,7 +213,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
       <thead><tr><th>Režim</th><th>Kdy</th><th class="n">Průtok</th><th>Poznámka</th></tr></thead>
       <tbody>
         <tr><td><strong>Útlum</strong></td><td>nikdo doma, dovolená</td><td class="n">120 m³/h</td><td>~0,25 h⁻¹, dům se větrá, nevysychá</td></tr>
-        <tr><td><strong>Zima</strong></td><td>topná sezóna</td><td class="n">180–265 m³/h</td><td>podle nejvyššího CO₂ z ložnice, dětských pokojů a obýváku: pod 800 ppm minimum, nad 1 100 ppm 265</td></tr>
+        <tr><td><strong>Zima</strong></td><td>topná sezóna</td><td class="n">180–265 m³/h</td><td>podle nejvyššího CO₂ z ložnice, pokojů 2.04 a 2.08 a obýváku: pod 800 ppm minimum, nad 1 100 ppm 265</td></tr>
         <tr><td><strong>Běžný chod</strong></td><td>jaro, podzim</td><td class="n">265 m³/h</td><td>návrhový stav, na který je vyvážené potrubí</td></tr>
         <tr><td><strong>Boost koupelny</strong></td><td>vlhkost v koupelně stoupne o 10 % za 5 min, nebo tlačítko</td><td class="n">370 m³/h</td><td>na 20–30 min, nebo dokud vlhkost neklesne</td></tr>
         <tr><td><strong>WC</strong></td><td>čidlo přítomnosti na WC, jen 6–22 h</td><td class="n">+20 % (~320 m³/h)</td><td>10 min po odchodu, ne v noci a v režimu krb. WC má trvale 30 m³/h, hlavní práci dělá ventil nad mísou. S klapkou WC (rezerva) se místo boostu otevře jen klapka na 50–60 m³/h a zbytek domu se nemění.</td></tr>
@@ -230,14 +230,14 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
       <tbody>
         <tr><td>1</td><td><strong>Napájení jednotky</strong></td><td>rozvaděč → technická místnost</td><td>CYKY-J 3×1,5, jistič B10</td><td>Samostatný okruh, předehřev ~1 kW. Zásuvka nebo pevné připojení podle výrobce.</td></tr>
         <tr><td>2</td><td><strong>Jednotka → HA</strong></td><td>technická místnost → SLP vedle rozvaděče</td><td>Cat6 (Modbus TCP) nebo J-Y(St)Y 2×2×0,8 (RS-485)</td><td>SLP je od 9. 12. 2026 ve stejné místnosti, jen pár metrů žlabem pod stropem.</td></tr>
-        <tr><td>3</td><td><strong>CO₂</strong> v obýváku, ložnici a dětských pokojích</td><td>krabice čidel topení</td><td>beze změny (Cat6 z topení)</td><td>Do ESPHome modulů termostatů přidat čidlo CO₂ (např. SCD41). Žádné další kabely.</td></tr>
+        <tr><td>3</td><td><strong>CO₂</strong> v obýváku, ložnici a pokojích 2.04 a 2.08</td><td>krabice čidel topení</td><td>beze změny (Cat6 z topení)</td><td>Do ESPHome modulů termostatů přidat čidlo CO₂ (např. SCD41). Žádné další kabely.</td></tr>
         <tr><td>4</td><td><strong>Vlhkost koupelen</strong></td><td>krabice čidel topení v koupelnách</td><td>beze změny</td><td>Krabice jsou v seznamu kabelů topení i v koupelnách bez zóny. Jednotka má navíc vlastní čidlo v odvodu.</td></tr>
         <tr><td>5</td><td><strong>Tlakový hlídač krbu</strong></td><td>u krbu → vstup jednotky</td><td>volný pár v Cat6 přes SLP, nebo J-Y(St)Y 2×2×0,8</td><td>Hadička k venkovní stěně. Kontakt rozpíná při podtlaku a vypne jednotku i bez HA.</td></tr>
         <tr><td>6</td><td><strong>Teplota kouřovodu</strong></td><td>krb → HA</td><td>už v seznamu topení (č. 14)</td><td>Pro režim krb.</td></tr>
         <tr><td>7</td><td><strong>Digestoř</strong></td><td>okruh digestoře v rozvaděči</td><td>měřicí modul na DIN liště</td><td>Odběr = vaření = boost kuchyně.</td></tr>
         <tr><td>8</td><td><strong>Tlačítko boost</strong> (volitelně)</td><td>koupelny</td><td>bezdrátové (Zigbee)</td><td>Bez kabelu, přes HA.</td></tr>
         <tr><td>9</td><td><strong>Čidlo přítomnosti WC</strong></td><td>WC 1.04, ve variantě D1.3 i WC 2.06</td><td>bezdrátové (Zigbee), na baterie</td><td>Spouští boost po použití WC. Bez kabelu, přes HA.</td></tr>
-        <tr><td>10</td><td><strong>Klapka WC</strong> (rezerva)</td><td>sběrná komora SK nad vestavěnou skříní → SLP v technické místnosti (šachtou za sedací nikou a E3)</td><td>Cat6 (24 V a ovládání z modulu ESPHome)</td><td>Jen kabel a místo na motorovou klapku Ø 90 na trubce WC. Klapka se dá doplnit kdykoli později. Ve variantě D1.3 totéž u RO nad chodbou pro WC 2.06.</td></tr>
+        <tr><td>10</td><td><strong>Klapka WC</strong> (rezerva)</td><td>sběrná komora SK nad vestavěnou skříní → SLP v technické místnosti (šachtou za sedací nikou a E3)</td><td>Cat6 (24 V a ovládání z modulu ESPHome)</td><td>Jen kabel a místo na motorovou klapku Ø 90 na trubce WC. Klapka se dá doplnit kdykoli později. Totéž u RO nad chodbou pro WC 2.06.</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -365,7 +365,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 // Heights are relative to the finished ground floor (±0).
 const $=id=>document.getElementById(id),A=Dum.PAL,el=Dum.el,f1=Dum.f1,f0=n=>String(Math.round(n)),fk=n=>Math.round(n).toLocaleString('cs-CZ');
 const C={sup:A.sup,ext:A.ext,oda:A.oda,eha:A.eha,air:A.air,txt:A.txt,sub:A.sub,steel:A.steel,warm:A.warm,vb:A.vb,wood:A.wood,drop:A.drop,dropEdge:A.dropEdge,wall:'#c9d1cb',wallEdge:'#9aa79f',part:'#dfe5e0',fc:'#1f6b8c'};
-let ATTIC='compact';const MODE={ground:'ducts',attic:'ducts'};
+let ATTIC='d13';const MODE={ground:'ducts',attic:'ducts'};
 const plen=p=>p.reduce((t,q,i)=>i?t+Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]):0,0);
 
 // ---------- data ----------
@@ -397,7 +397,7 @@ const A_VALVES={
   ENS,
   {id:'pra',room:'Prádelna 2.05',kind:'out',q:20,n:1,at:[8.85,6.05],qat:[0,.4],el:'talířový ventil Ø 100',r:[[8.85,6.05],[8.45,6.05],[8.45,5.5]]},
   {id:'wc206',room:'WC 2.06',kind:'out',q:30,n:1,at:[10.6,5.75],qat:[0,.4],el:'talířový ventil Ø 100 nad předstěnou',r:[[10.6,5.75],[10.6,5.35],[8.65,5.35]]},
-  {id:'k207',room:'Koupelna 2.07',kind:'out',q:25,n:1,at:[12.75,5.75],qat:[0,.4],el:'talířový ventil Ø 125 u sprchy',r:[[12.75,5.75],[12.75,5.45],[8.65,5.45]]}]};
+  {id:'k207',room:'Koupelna 2.07',kind:'out',q:25,n:1,at:[12.75,5.75],qat:[0,.4],el:'talířový ventil Ø 125 mezi umyvadly a vanou',r:[[12.75,5.75],[12.75,5.45],[8.65,5.45]]}]};
 // Living room: two Ø 90 pipes from RP down V2, each to its own 1.0 m slot diffuser with a plenum box in the dropped band (s = slot ends):
 // by the TV wall along the gable, by the HS along the HS.
 const LIVING=[{slot:'u TV',q:50,at:[1.4,2.55],s:[[1.4,2.05],[1.4,3.05]],r:[[1.4,3.05],[1.4,3.99],[1.32,3.99]]},{slot:'u HS',q:50,at:[2.45,6.5],s:[[1.95,6.5],[2.95,6.5]],r:[[1.95,6.5],[1.32,6.5],[1.32,3.99]]}],TECH=15;
@@ -588,7 +588,7 @@ function drawScheme(){const s=$('scheme');s.replaceChildren();const id='scheme';
  gSK.forEach((v,i)=>{const y=yg[i];H([[848,y],[828,y]],C.ext,v.n);R(848,y-13,137,26,{fill:'#fff',stroke:C.ext,'stroke-width':1.4,rx:5});T(856,y+4,v.room,{'font-size':11,fill:C.txt});T(977,y+4,v.q,{'text-anchor':'end','font-size':11.5,'font-weight':800,fill:C.ext});});
  const box2=(x,y,w,t,sub,col='#263a30')=>{R(x,y,w,46,{fill:'#fff',stroke:col,'stroke-width':1.6,rx:7});T(x+w/2,y+19,t,{'text-anchor':'middle','font-size':11.5,'font-weight':700,fill:col});T(x+w/2,y+35,sub,{'text-anchor':'middle','font-size':9.5,fill:C.sub});};
  box2(20,474,190,'tlakový hlídač krbu','při podtlaku vypne jednotku','#c0392b');box2(430,474,160,'Home Assistant','lokálně, bez cloudu');
- box2(610,474,180,'CO₂ + vlhkost (ESPHome)','obývák, ložnice, dětské pokoje',C.air);box2(800,474,190,'koupelny · digestoř · krb','vlhkost, vaření, režim krb',C.air);
+ box2(610,474,180,'CO₂ + vlhkost (ESPHome)','obývák, ložnice, pokoje',C.air);box2(800,474,190,'koupelny · digestoř · krb','vlhkost, vaření, režim krb',C.air);
  L([[140,392],[140,474]],'#c0392b',1.4,{'stroke-dasharray':'4 3'});L([[262,392],[262,497],[430,497]],C.sub,1.4,{'stroke-dasharray':'4 3'});T(346,490,'Modbus TCP',{'text-anchor':'middle','font-size':9.5,fill:C.sub});
  L([[590,497],[610,497]],C.sub,1.4,{'stroke-dasharray':'4 3'});L([[700,474],[700,462],[895,462],[895,474]],C.sub,1.4,{'stroke-dasharray':'4 3'});}
 
