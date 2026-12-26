@@ -637,7 +637,7 @@ function cladding(name,axis,pos,lo,hi,y0,y1,holes=[],taper=0,style='flat',edge='
   if(fh>.012){rhombus(name+'_course_fill',timber(rows),lo,hi,fy,fh);prism(name+'_joint_fill','ground',[.20,.16,.12],[[lo,top-.004],[hi,top-.004],[hi,fy+.004],[lo,fy+.004]],axis,pos+.008,.016);}}
 }
 // Plinth: top at the HS / fix threshold, XPS 100 mm against the 200 mm EPS above, so its face sits 100 mm behind the facade.
-const PLINTH=.24,PREC=.1;
+const PLINTH=0,PREC=.1;
 const FLOOR=3.15,KNEE=.968,EAVE=FLOOR+KNEE+.30,RIDGE=EAVE+4;
 // Roof window positions along the house (pre-mirror; side 1 becomes the HS / south side).
 // Dropped living-room ceiling (pre-mirror plan): a perimeter frame at the window heads, 1.35 m wide along the whole front gable (TV wall,
@@ -2659,14 +2659,16 @@ for(const [zf,out] of [[-.30,-1],[18.90,1]])for(const x of [2.25,4.75]){const g=
   for(const u of [x0+.021,x1-.021])pipe('Juliet_post',g,col,[u,y0,zc],[u,y1-.021,zc],.021,12);
   const n=10,a=x0+.042,b=x1-.042,step=(b-a)/(n+1);for(let k=1;k<=n;k++)pipe('Juliet_rod',g,col,[a+k*step,y0+.03,zc],[a+k*step,y1-.042,zc],.007,8);
   for(const u of [x0+.021,x1-.021])for(const y of [y0+.08,y1-.1])pipe('Juliet_bracket',g,col,[u,y,zc],[u,y,wall],.009,8);}}
-// Low, quiet grey plinth; openings start above this level.
-// Low dark plinth; its top line runs exactly at the HS / fix threshold (+0.24) and all timber sits on it.
-{const pc=[.24,.26,.27],py0=-.15,ph=.39,t=.012,run=(n,axis,out,lo,hi,holes=[])=>{let spans=[[lo,hi]];for(const [a,b] of holes)spans=spans.flatMap(([l,r])=>b<=l||a>=r?[[l,r]]:[[l,a],[b,r]].filter(([x,y])=>y-x>.01));const piece=(l,r,hh)=>axis==='x'?box(n,'ground',pc,out,py0,l,t,hh,r-l):box(n,'ground',pc,l,py0,out,r-l,hh,t);for(const [l,r] of spans)piece(l,r,ph);for(const [a,b] of holes)piece(a,b,.24-py0);};
+// Low dark plinth up to the top of the slab, where the glued XPS ends; the facade insulation keeps its full 200 mm down to it.
+{const pc=[.24,.26,.27],py0=-.15,ph=.15,t=.012,run=(n,axis,out,lo,hi,holes=[])=>{let spans=[[lo,hi]];for(const [a,b] of holes)spans=spans.flatMap(([l,r])=>b<=l||a>=r?[[l,r]]:[[l,a],[b,r]].filter(([x,y])=>y-x>.01));const piece=(l,r,hh)=>axis==='x'?box(n,'ground',pc,out,py0,l,t,hh,r-l):box(n,'ground',pc,l,py0,out,r-l,hh,t);for(const [l,r] of spans)piece(l,r,ph);for(const [a,b] of holes)piece(a,b,.24-py0);};
 run('Dark_plinth_left','x',-.1-t,-.1-t,12.1);run('Dark_plinth_left_technical','x',-.1-t,16.1,18.7+t);
 run('Dark_plinth_right','x',8.1,-.1-t,12.1,[]);run('Dark_plinth_right_technical','x',8.1,16.1,18.7+t);
 run('Dark_plinth_front','z',-.1-t,-.1,8.1);run('Dark_plinth_back','z',18.7,-.1,8.1);
-// The plinth line continues through the passage, so timber everywhere starts on the same +0.24 edge.
-run('Dark_plinth_passage_main','z',12.1,-.1,8.1);run('Dark_plinth_passage_technical','z',16.1-t,-.1,8.1);}
+// The plinth line continues through the passage.
+run('Dark_plinth_passage_main','z',12.1,-.1,8.1);run('Dark_plinth_passage_technical','z',16.1-t,-.1,8.1);
+// Under the timber of the plant room the strip slab -> timber is flush with the facade, only dark.
+const st=(l,z,x,w,d)=>box('Dark_strip_'+l,'ground',pc,x,0,z,w,.24,d);
+st('technical_left',16,-.2-t,t,2.8);st('technical_right',16,8.2,t,2.8);st('technical_back',18.8,-.2-t,8.4+2*t,t);st('technical_passage',16-t,-.2-t,8.4+2*t,t);}
 // Passage walls are clad edge to edge; the boards wrap the corners and stop on the side facades. At the four corners the boards end
 // as the corner variant asks (cladCorner).
 const cr=CLAD_R[cladCornerMode()],WP=woodPlan(),ST=3.172;
