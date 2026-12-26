@@ -45,8 +45,12 @@ class Tab:
         self.port, self.n, self.wait, self.log = port, 0, {}, []
 
     async def open(self, url, w, h):
-        req = urllib.request.Request(f'http://127.0.0.1:{self.port}/json/new?about:blank', method='PUT')
-        self.ws = await websockets.connect(json.load(urllib.request.urlopen(req))['webSocketDebuggerUrl'], max_size=None, ping_interval=None)
+        # the tab Chrome started with: opening another one never answers while the display is asleep
+        try:
+            tabs = json.load(urllib.request.urlopen(f'http://127.0.0.1:{self.port}/json/list', timeout=10))
+        except OSError:
+            raise Stalled('Chrome') from None
+        self.ws = await websockets.connect(next(t for t in tabs if t['type'] == 'page')['webSocketDebuggerUrl'], max_size=None, ping_interval=None)
         self.task = asyncio.create_task(self._read())
         await self.call('Runtime.enable')
         await self.call('Emulation.setDeviceMetricsOverride', width=w, height=h, deviceScaleFactor=1, mobile=False)
@@ -70,10 +74,10 @@ class Tab:
     async def call(self, method, **params):
         self.n += 1
         f = self.wait[self.n] = asyncio.get_running_loop().create_future()
-        await self.ws.send(json.dumps({'id': self.n, 'method': method, 'params': params}))
         try:
+            await self.ws.send(json.dumps({'id': self.n, 'method': method, 'params': params}))
             d = await asyncio.wait_for(f, 60)
-        except asyncio.TimeoutError:                  # the answer gets lost when the display goes to sleep during a screenshot
+        except (asyncio.TimeoutError, websockets.ConnectionClosed):   # the display goes to sleep during a screenshot, or Chrome is gone
             raise Stalled(method) from None
         if 'error' in d:
             raise RuntimeError(f"{method}: {d['error']}")
@@ -197,14 +201,18 @@ async def with_chrome(url, api, names, w, h, count, out):
         try:
             for _ in range(60):
                 try:
-                    urllib.request.urlopen(f'http://127.0.0.1:{dev}/json/version')
+                    urllib.request.urlopen(f'http://127.0.0.1:{dev}/json/version', timeout=2)
                     break
                 except OSError:
                     await asyncio.sleep(.5)
             await shoot(dev, url, api, names, w, h, count, out)
         finally:
             chrome.terminate()
-            chrome.wait()
+            try:
+                chrome.wait(10)
+            except subprocess.TimeoutExpired:         # asleep display again: Chrome does not close by itself
+                chrome.kill()
+                chrome.wait()
 
 
 async def main():
