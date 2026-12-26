@@ -158,7 +158,7 @@ function surface(p,bx){const n=p.name,g=p.group;
 const R0=rng(5);
 function addPart(p){if(!p.vertices||p.vertices.length<3||!p.faces||!p.faces.length)return;const V=p.vertices,bx={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9};
  for(const v of V){bx.x0=Math.min(bx.x0,v[0]);bx.x1=Math.max(bx.x1,v[0]);bx.y0=Math.min(bx.y0,v[1]);bx.y1=Math.max(bx.y1,v[1]);bx.z0=Math.min(bx.z0,v[2]);bx.z1=Math.max(bx.z1,v[2]);}
- const S=surface(p,bx),B=buf(S.s),dims=[bx.x1-bx.x0,bx.y1-bx.y0,bx.z1-bx.z0],off=S.t?[R0()*7,R0()*7]:[0,0],sink=/^Cobble/.test(p.name)?.022:/^Gravel/.test(p.name)?.015:p.name==='Terrace'?.012:0;
+ const S=surface(p,bx),B=buf(S.s),dims=[bx.x1-bx.x0,bx.y1-bx.y0,bx.z1-bx.z0],off=S.t?[R0()*7,R0()*7]:[0,0],sink=/^Cobble/.test(p.name)?.022:/^Gravel/.test(p.name)?Math.min(.015,Math.max(.002,bx.y1-G0-.003)):p.name==='Terrace'?.012:0;
  const tone=S.t>0?1+S.t*(R0()-.5)*2:1,warm=S.t>0?S.t*(R0()-.5)*.5:0,base=lin(S.c),col=[base[0]*tone*(1+warm),base[1]*tone,base[2]*tone*(1-warm)];
  const FN=[],vf=S.smooth&&p.faces.length>6?new Map():null;
  for(const f of p.faces){let x=0,y=0,z=0;for(let i=0;i<f.length;i++){const a=V[f[i]],b=V[f[(i+1)%f.length]];x+=(a[1]-b[1])*(a[2]+b[2]);y+=(a[2]-b[2])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[1]+b[1]);}

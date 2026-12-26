@@ -2534,7 +2534,10 @@ if(siteMode==='level'){const prof=d=>[[-7,G0-.06],[18.8,G0-.06],[18.8,PP+d],[DRV
  // Gravel eaves strip on the driveway side as well: 0.5 m between the facade and the setts, 2 cm under the rising driveway, with a concrete
  // kerb to the setts; in front of the passage the setts run up to the facade line.
  {const gp=(z0,z1,d)=>[[z0,G0-.06],[z1,G0-.06],[z1,driveY(z1)+d],...(z0<DRV_Z&&z1>DRV_Z?[[DRV_Z,PP+d]]:[]),[z0,driveY(z0)+d]];
-  for(const [z0,z1] of [[-.1,12.2],[16,18.8]]){prism('Gravel_eaves','site',[.66,.65,.62],gp(z0,z1,-.02),'x',-.7,.5);parts[parts.length-1].fin=25;
+  // With the low plinth the boards of the plant room end at the slab, so the strip under them lies 15 cm lower, level with the one along
+  // the back gable (the water runs out that way) and about 37 cm under the setts; the kerb then holds the edge of the driveway.
+  const sunk=z0=>z0>15&&!PLINTH&&woodPlan()==='tech';
+  for(const [z0,z1] of [[-.1,12.2],[16,18.8]]){if(sunk(z0))box('Gravel_eaves','site',[.66,.65,.62],-.7,G0-.06,z0,.5,.067,z1-z0);else prism('Gravel_eaves','site',[.66,.65,.62],gp(z0,z1,-.02),'x',-.7,.5);parts[parts.length-1].fin=25;
    prism('Kerb_eaves','site',[.62,.62,.6],gp(z0,z1,.005),'x',-.712,.05);parts[parts.length-1].fin=14;}   // concrete kerb flush with the setts
   for(const z of [12.15,16])box('Kerb_eaves','site',[.62,.62,.6],-.662,G0-.06,z,.462,PP+.005-G0+.06,.05),parts[parts.length-1].fin=14;
   box('Kerb_eaves','site',[.62,.62,.6],-.712,G0-.06,-.6,.05,driveY(-.1)+.005-G0+.06,.5);parts[parts.length-1].fin=14;}driveKerb(z=>driveY(z)+.01,G0-.06);driveMouth(driveY,G0-.06,z=>driveY(z)+.01,G0-.06);
