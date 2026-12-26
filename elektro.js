@@ -48,7 +48,7 @@ const BOARDS=[
  {id:'HR',fl:'t',t:'Rozvaděč HR',where:'technická místnost 1.02, stěna k průjezdu',box:[2.35,3.15,1.05,2.15,16.4,16.565],
   note:'Jediný rozvaděč domu: velká nástěnná skříň Hager FW, tři pole × 7 řad (FWB73N, asi 800 × 1 100 × 165 mm, 180 modulů na přístroje a 72 na svorky), s větráním. Hlavní vypínač, svodiče přepětí T1+T2, relé HDO, chrániče a jističe všech okruhů, relé a stmívače hlavních světel, ovladače žaluzií, dva zdroje 24 V se záložní baterií, moduly ESPHome pro tlačítka a čidla. Kabely vedou po zdi a pod stropem v žlabech, nic se nesekají, takže každá pozdější změna je na jednom místě.'},
  {id:'SLP',fl:'t',t:'Slaboproud SLP',where:'technická místnost 1.02, nástěnný rack vedle HR',box:[3.45,4.05,1.465,2.1,16.4,16.85],
-  note:'Menší nástěnný rack 19″ 12U, 600 × 450 mm, výška 635 mm, se skleněnými dvířky: patch panel, switch s PoE, router, na polici mini-PC s Home Assistantem a Zigbee, dole UPS 2U. Sem vede Cat6 z tlačítek, čidel, regulátorů R1 a R2, TČ, rekuperace a tabla u branky.'}];
+  note:'Menší nástěnný rack 19″ 12U, 600 × 450 mm, výška 635 mm, se skleněnými dvířky: patch panel, switch s PoE, router, na polici mini-PC s Home Assistantem a Zigbee, dole UPS 2U. Sem vede Cat6 z tlačítek, čidel, tabletů na stěně, regulátorů R1 a R2, TČ, rekuperace a tabla u branky.'}];
 
 // Circuits: board, category, breaker, cable, description. Lighting is two systems: L (mains) and N (24 V night lights).
 const CIRCUITS=[
@@ -153,7 +153,7 @@ const JUNCTIONS=[
 
 // Devices: id, circuit, kind, position, options {n:[nx,nz] facing, t label, j junction, via [[x,z]] waypoints, drop [x,z] where the cable
 // turns vertical, pts for strips, r explicit 3D route, far + g for remote equipment reached by a ground route, mode 'f'|'c'|'g' override}.
-// Kinds: ceil, spot, pend, wall, strip, step, sock, sock2, btn, pir, appl, motor, rez, tech, up, boll, gate, re, cov, ret, ev.
+// Kinds: ceil, spot, pend, wall, strip, step, sock, sock2, btn, tab, pir, appl, motor, rez, tech, up, boll, gate, re, cov, ret, ev.
 const DEVICES=[];
 const D=(c,k,p,o={})=>DEVICES.push(Object.assign({c,k,p},o));
 // Slats round the hanging chair in front of the fix (they move with the fix and the terrace-side wall). Optional and off in the 3D model since
@@ -211,6 +211,11 @@ D('ctl','btn',[7.99,1.44,3.737],{n:[-1,0],keys:[2,2],does:'bodovky · římsa ·
 D('ctl','btn',[5.16,1.44,7.53],{n:[-1,0],mode:'p',keys:[2],does:'schodiště · chodba v podkroví',t:'U schodů: schodiště, chodba v podkroví'});
 D('ctl','btn',[5.16,1.44,8.09],{n:[-1,0],mode:'p',keys:[2],does:'koupelna: bodovky · zrcadlo a nika nad vanou',t:'Koupelna 1.05 (u dveří zvenku)'});
 D('ctl','btn',[5.16,1.44,10.637],{n:[-1,0],mode:'p',keys:[1],does:'WC: bodovka',t:'WC 1.04 (u dveří zvenku)'});
+// Wall tablets with Home Assistant (26. 12. 2026, Luboš: one place to control the house from, in the living room for sure). Each hangs over the
+// switches that are already there, its middle 1.5 m above the floor, on one Cat6 from the PoE switch in SLP to a deep 68 mm box behind it.
+// The switches keep working without it. He confirmed both places the same day and wants no more.
+D('ctl','tab',[7.99,Y0+1.5,3.62],{n:[-1,0],does:'Home Assistant: celý dům',t:'Tablet v obýváku nad vypínači u HS: Home Assistant, celý dům na jednom místě'});
+D('ctl','tab',[5.16,Y0+1.5,10.52],{n:[-1,0],mode:'p',does:'Home Assistant: odchod, okna, branka',t:'Tablet v předsíni nad panelem u vchodu: Home Assistant, co zůstalo otevřené a zapnuté, obraz od branky'});
 D('ctl','pir',[4.25,PY,10.65],{mode:'p',t:'Čidlo pohybu · předsíň'});
 D('ctl','pir',[4.55,Y1,7.6],{mode:'c',t:'Čidlo pohybu · chodba a schody'});
 D('ctl','pir',[1.55,Y1,7.75],{mode:'c',t:'Čidlo pohybu · kuchyň'});
