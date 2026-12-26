@@ -640,6 +640,9 @@ function cladding(name,axis,pos,lo,hi,y0,y1,holes=[],taper=0,style='flat',edge='
 // to it; switched on it takes XPS 100 mm up to the HS / fix threshold. Its face sits 100 mm behind the facade.
 let PLINTH=0;const PREC=.1;
 function plinthTop(){return $('plinthHigh').checked?.24:0;}
+// Driveway side with the low plinth: the gravel strip lies under the plinth line, not at the setts, so neither the white plaster nor the
+// boards stand in wet gravel and snow and the plinth shows as on the other sides. z along the house, the passage has no strip.
+const eavesSunk=z=>!PLINTH&&(z<12.2||z>=16&&woodPlan()==='tech');
 const FLOOR=3.15,KNEE=.968,EAVE=FLOOR+KNEE+.30,RIDGE=EAVE+4;
 // Roof window positions along the house (pre-mirror; side 1 becomes the HS / south side).
 // Dropped living-room ceiling (pre-mirror plan): a perimeter frame at the window heads, 1.35 m wide along the whole front gable (TV wall,
@@ -661,7 +664,7 @@ function hrvSlot(G,kind,x0,z0,x1,z1,y){const hi=$('hrv').checked,w=hi?.12:.02,al
 // driveway, terrace deck or lawn), so it reads from above in every view.
 function terraceDepth(){return terraceMode==='wide'?Elektro.TERRACE.depth:Elektro.TERRACE.originalDepth;}
 function trench(name,col,pl,w,yOff=0){const full=terraceMode==='full',wall=name==='Elek_trench'?Elektro.TERRACE.wall:8.2,
-  ySurf=(x,z)=>x>-.2&&x<8.2&&z>12.2&&z<16?(siteMode==='level'?.215:P0):x>driveEdge(z)&&x<-.2&&z<18.8||onMouth(x,z)||onCarport(x,z)?driveY(Math.min(z,18.8)):x>wall&&x<wall+terraceDepth()&&z>-.25&&z<(full?18.8:6.75)?.2:G0;
+  ySurf=(x,z)=>x>-.2&&x<8.2&&z>12.2&&z<16?(siteMode==='level'?.215:P0):siteMode==='level'&&x>-.7&&x<-.2&&z>-.1&&z<18.8&&eavesSunk(z)?G0:x>driveEdge(z)&&x<-.2&&z<18.8||onMouth(x,z)||onCarport(x,z)?driveY(Math.min(z,18.8)):x>wall&&x<wall+terraceDepth()&&z>-.25&&z<(full?18.8:6.75)?.2:G0;
  for(let i=1;i<pl.length;i++){const a=pl[i-1],b=pl[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
   for(let s=0;s<L-.01;s+=.45){const q=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],p0=q(s/L),p1=q(Math.min(1,(s+.3)/L));groundStrip(name,'ground',col,p0,p1,w,ySurf((p0[0]+p1[0])/2,(p0[1]+p1[1])/2)+.004+yOff);}}}
 // Electrical installation from elektro.js (page elektro.html), shown with the "Elektro" toggle like the MVHR highlight: grey bundles in
@@ -2534,12 +2537,12 @@ if(siteMode==='level'){const prof=d=>[[-7,G0-.06],[18.8,G0-.06],[18.8,PP+d],[DRV
  // Gravel eaves strip on the driveway side as well: 0.5 m between the facade and the setts, 2 cm under the rising driveway, with a concrete
  // kerb to the setts; in front of the passage the setts run up to the facade line.
  {const gp=(z0,z1,d)=>[[z0,G0-.06],[z1,G0-.06],[z1,driveY(z1)+d],...(z0<DRV_Z&&z1>DRV_Z?[[DRV_Z,PP+d]]:[]),[z0,driveY(z0)+d]];
-  // With the low plinth the boards of the plant room end at the slab, so the strip under them lies 15 cm lower, level with the one along
-  // the back gable (the water runs out that way) and about 37 cm under the setts; the kerb then holds the edge of the driveway.
-  const sunk=z0=>z0>15&&!PLINTH&&woodPlan()==='tech';
-  for(const [z0,z1] of [[-.1,12.2],[16,18.8]]){if(sunk(z0))box('Gravel_eaves','site',[.66,.65,.62],-.7,G0-.06,z0,.5,.067,z1-z0);else prism('Gravel_eaves','site',[.66,.65,.62],gp(z0,z1,-.02),'x',-.7,.5);parts[parts.length-1].fin=25;
+  // With the low plinth the strip lies 15 cm under the plinth line (eavesSunk), level with the strips along both gables, where the water
+  // runs out; the setts rise from 19 cm over it at the front corner to 37 cm by the passage, so the kerb holds the edge of the driveway.
+  for(const [z0,z1] of [[-.1,12.2],[16,18.8]]){if(eavesSunk(z0))box('Gravel_eaves','site',[.66,.65,.62],-.7,G0-.06,z0,.6,.067,z1-z0);else prism('Gravel_eaves','site',[.66,.65,.62],gp(z0,z1,-.02),'x',-.7,.5);parts[parts.length-1].fin=25;
    prism('Kerb_eaves','site',[.62,.62,.6],gp(z0,z1,.005),'x',-.712,.05);parts[parts.length-1].fin=14;}   // concrete kerb flush with the setts
-  for(const z of [12.15,16])box('Kerb_eaves','site',[.62,.62,.6],-.662,G0-.06,z,.462,PP+.005-G0+.06,.05),parts[parts.length-1].fin=14;
+  for(const z of [12.15,16]){box('Kerb_eaves','site',[.62,.62,.6],-.662,G0-.06,z,.462,PP+.005-G0+.06,.05);parts[parts.length-1].fin=14;
+   if(eavesSunk(z<14?0:z)){box('Kerb_eaves','site',[.62,.62,.6],-.2,G0-.06,z<14?z-.05:z,.12,.06-G0,.1);parts[parts.length-1].fin=14;}}   // on under the facade to the recessed plinth
   box('Kerb_eaves','site',[.62,.62,.6],-.712,G0-.06,-.6,.05,driveY(-.1)+.005-G0+.06,.5);parts[parts.length-1].fin=14;}driveKerb(z=>driveY(z)+.01,G0-.06);driveMouth(driveY,G0-.06,z=>driveY(z)+.01,G0-.06);
  // Near the gate the raised edge is low and a short grass bank takes it down to the lawn; from SV_Z0 on svahovky hold it.
  const SV_D=.4,SV_ZE=18.92,SV_L=SV_ZE+.2-(11-.2361*.12)+Math.hypot(2.5,5),   // top course: from the corner pot to the lower bend of the edge

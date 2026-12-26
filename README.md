@@ -26,7 +26,7 @@ Umyvadlo 60 × 45 cm je v modelu na zdi mezi zásuvkou V3 a sáním krbu, v ose 
 
 ### Sokl a výška terasy (26. 12. 2026, návrh)
 
-Nalepené XPS končí u vršku desky, podlaha bude o 24 cm výš. Výchozí je proto nízký sokl v jedné lince kolem celého domu: fasáda, dřevo technické části i izolace 200 mm jdou až k desce a pruh nad ní je XPS 200. Přepínač **Zobrazení → Černý sokl** ukáže i černý sokl s XPS 100 až po podlahu. Terasa je 2 cm pod podlahou a její prkna jdou až k prahu HS. Tmavý roh mezi HS a FIX stojí také až na linii soklu. U příjezdu leží kačírek pod dřevem technické části 15 cm pod prkny, tedy asi 35 cm pod dlažbou, ve stejné výšce jako u zadního štítu. Řezy a postup jsou na stránce [Terasa a nízký sokl](./terasa-navrh.html). Hydroizolaci, lepidlo a práh HS musí potvrdit projektant.
+Nalepené XPS končí u vršku desky, podlaha bude o 24 cm výš. Výchozí je proto nízký sokl v jedné lince kolem celého domu: fasáda, dřevo technické části i izolace 200 mm jdou až k desce a pruh nad ní je XPS 200. Přepínač **Zobrazení → Černý sokl** ukáže i černý sokl s XPS 100 až po podlahu. Terasa je 2 cm pod podlahou a její prkna jdou až k prahu HS. Tmavý roh mezi HS a FIX stojí také až na linii soklu. U příjezdu leží kačírek podél celého domu 15 cm pod linkou soklu, ve stejné výšce jako u štítů, aby bílá omítka ani prkna nestály v mokrém štěrku a sněhu. Dlažba je nad ním 19 cm u předního rohu a 37 cm u průjezdu. Řezy a postup jsou na stránce [Terasa a nízký sokl](./terasa-navrh.html). Hydroizolaci, lepidlo a práh HS musí potvrdit projektant.
 
 ## Výkresy a podklady
 
