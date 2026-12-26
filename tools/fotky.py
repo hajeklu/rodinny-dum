@@ -7,7 +7,7 @@ rychlého náhledu z obyvak.html (v uzavřené místnosti by čistá fotka z pat
   python3 tools/fotky.py --vzorku 100             rychlejší a zrnitější
   python3 tools/fotky.py terasa --stit 0.8 --vystup /tmp/x   jiný přesah střechy ve štítu (m), jen dům zvenku
 
-Uloží foto/<pohled>.webp (1920 × 1200) a zmenšeninu foto/<pohled>-m.webp. Jedna fotka zvenku trvá na Macu dvě až tři minuty. Potřebuje Google Chrome, internet (three.js
+Uloží foto/<pohled>.webp (1920 × 1200) a zmenšeninu foto/<pohled>-m.webp. Jedna fotka zvenku trvá na Macu dvě až tři minuty; nespouštět dvakrát najednou, Chromu pak spadne grafika. Potřebuje Google Chrome, internet (three.js
 z CDN) a balíčky websockets, numpy a opencv-python.
 """
 import argparse, asyncio, base64, functools, http.server, json, os, pathlib, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request
@@ -25,7 +25,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 
 class Stalled(Exception):
-    """No new sample for a while: macOS stops the frames of a running Chrome when the display goes to sleep."""
+    """No new sample for a while (macOS stops the frames of a running Chrome when the display goes to sleep) or a lost WebGL context."""
 
 
 def free_port():
@@ -174,6 +174,9 @@ async def shoot(dev, url, api, names, w, h, count, out):
             if n != last:
                 last, since = n, time.time()
             elif time.time() - since > 40:
+                raise Stalled(name)
+            # two computations at once (or another heavy page) can take the graphics away from Chrome: the page goes white and counts on
+            if await t.js(f'{api}.renderer.getContext().isContextLost()'):
                 raise Stalled(name)
             if half is None and n >= need / 2:
                 half = await t.image()
