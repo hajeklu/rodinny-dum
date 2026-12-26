@@ -35,28 +35,11 @@ Výkresy se kreslí v prohlížeči ze stejných dat jako model (`schema.js`, `e
 <tr><td colspan="2"><a href="https://hajeklu.github.io/rodinny-dum/vytapeni.html"><img src="screenshots/topeni-schema.webp" alt="Topení: okruhy podlahového topení v obou patrech"></a><br><sub>Topení: okruhy podlahového topení v obou patrech</sub></td></tr>
 </table>
 
-## Zatížení 3D
-
-[Mapa zatížení ve 3D](./index.html?zatizeni) se otevírá z hlavního modelu ve **Vrstvy a nástroje → Zatížení 3D** nebo z nabídky **Podklady → Stavba**. Výchozí stav je v09, podkroví D1.3, schodiště S-01 A a technická místnost bez zkušební příčky. Nastavení jiných variant v běžném pohledu nemění výpočty.
-
-- **Stěny** zobrazují svislé napětí v MPa na 31 částech stěn. Vyber patro a detail stěny nebo klikni na její název v seznamu maxim. Kladné hodnoty znamenají tlak, fialová tah. U lehkých příček je stupnice jemnější. Oba líce ukazují stejný výsledek rovinného řezu.
-- **Pata stěn** ukazuje průměr svislé reakce po úsecích do 0,50 m v kN/m. Štíty A a F mají společný řez přes obě podlaží a patu v přízemí. Další vrstvy zobrazují průměrné přímé zatížení panelů a síly ve stojkách krovu.
-- `zatizeni-data.js` je uložený výpočet dvou podélných stěn B a C, panelů a krovu. Pro zdi vychází z `tools/zdi_statika.py` (PyNiteFEA 2.0.2) s exportem napětí ve středu prvků, reakcí uzlů v patě a dvou kombinací samotného G. Model A používá výchozí nastavení stěny k, model B pro k a t používá `--no_arch --bear third`. Sníh na zemi je 1,0 nebo 2,0 kN/m² podle dvojice `tools/krov_sk*_v2.json`.
-- `python3 tools/zatizeni_sten.py` s NumPy a SciPy přepočítá zbylých 29 částí do `zatizeni-steny.js`. Kontroluje rovnováhu sil a momentů i součet reakcí po úsecích. Při změnách geometrie nebo zatížení je třeba aktualizovat vstupy i oba soubory výsledků. Prohlížeč je načítá pouze v režimu mapy.
-
-Jde o studii samostatných rovinných řezů. Maxima z různých kombinací ani reakce společných rohů a různých podlaží nelze sčítat. Běžné příčky nesou vlastní tíhu s omítkou. U P7 a P9 jsou navíc odhadnuté reakce výměn bez tíhy výměn a samotného schodiště. Barvy nevyjadřují využití únosnosti. Rozdíl mezi ručním a numerickým výpočtem pilíře O2–O3 musí prověřit statik.
-
-## Úniky tepla ve 3D
-
-[Mapa tepelné obálky](./index.html?teplo) je v hlavním modelu pod **Vrstvy a nástroje → Úniky tepla** a v nabídce **Podklady → Stavba**. Používá WebGL z hlavního modelu a vlastní zjednodušenou geometrii podle P-01 a P-02 pro v09 bez garáže s vytápěným podkrovím D1.3. Mapa rozlišuje 41 ploch včetně 23 výplní otvorů. Zobrazuje tok ve W/m² nebo ztrátu plochy ve W. Klepnutím na plochu zobrazíš její rozměry a výsledek, bilanci můžeš uložit do CSV.
-
-Soubor `teplo.js` sestaví plochy po odečtení otvorů a při změně parametrů přepočítá ztrátu prostupem, přirážku tepelných vazeb a větrání. Podklad tvoří PENB str. 6–7, zpráva vytápění D.1.4, aktuální stěna SOLBET 300 + šedý EPS 200 (λ 0,032) a návrh rekuperace. Šedá půda nad rovným stropem je mimo obálku. Teplota zeminy 5 °C je odhad. Netěsnosti jsou bez měření nastavené na nulu. Postup a další předpoklady jsou přímo v mapě. Jde o orientační ustálenou bilanci, bez lokalizace tepelných mostů a bez dimenzování vytápění. Stránka vytápění používá jinou variantu podkroví.
-
 ## Zateplení a dolní věnec (17. 12. 2026)
 
-- **Fasáda:** šedý EPS 200 (λ 0,031–0,032) místo bílého (0,039), konečné rozhodnutí až před fasádou. Jde jen pod omítku (asi 155 m²), dřevěný konec má vatu 160. U stěny pod omítkou klesne z 0,138 na asi 0,120 a dům ušetří asi 250–290 kWh tepla za rok. Šedý EPS se lepí jen pod sítí na lešení, ne na přímém slunci. Mapa úniků tepla bere výchozí λ 0,032.
+- **Fasáda:** šedý EPS 200 (λ 0,031–0,032) místo bílého (0,039), konečné rozhodnutí až před fasádou. Jde jen pod omítku (asi 155 m²), dřevěný konec má vatu 160. U stěny pod omítkou klesne z 0,138 na asi 0,120 a dům ušetří asi 250–290 kWh tepla za rok. Šedý EPS se lepí jen pod sítí na lešení, ne na přímém slunci.
 - **Dolní věnec:** beton 240 × 240 a venku pás XPS 60 vložený do bednění z prken. Věncovka se nedává. Panely leží celou délkou uložení 125 na betonu a nad HS a FIX pás navazuje na izolaci před IPE. Stěna domu a stěna technické místnosti k průjezdu mají věnec celý betonový 300, protože na jejich straně k průjezdu leží panely průjezdu 100 mm. Projektant v řezu F kreslí 270 + XPS 30, šířku 240 musí potvrdit. Úspora je jen asi 25–30 kWh za rok, cenou vyjde XPS zhruba stejně jako ušetřený beton.
-- Změněno: model (hrubá stavba, výztuž věnce s Rentgenem), `zdeni.html` krok 8, `rez-vyska.html`, detaily D1 a D2 na `stropni-panely.html`, legendy půdorysů a `teplo.js`. PDF půdorysů a stropních panelů nejsou přetištěné. Horní věnec má na stránce Stropní panely pořád věncovku 50.
+- Změněno: model (hrubá stavba, výztuž věnce s Rentgenem), `zdeni.html` krok 8, `rez-vyska.html`, detaily D1 a D2 na `stropni-panely.html` a legendy půdorysů. PDF půdorysů a stropních panelů nejsou přetištěné. Horní věnec má na stránce Stropní panely pořád věncovku 50.
 
 ## Spuštění na počítači
 

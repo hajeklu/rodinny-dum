@@ -4,7 +4,7 @@
 (function(){
   'use strict';
   const GROUPS=[
-    {name:'Stavba',pages:[['pudorys-1np','Půdorys 1NP'],['pudorys-2np','Půdorys 2NP'],['zdeni','Průvodce zděním'],['zalozeni-zdiva','První řada zdiva'],['nakup-zdeni','Nákup na zdění'],['rez-vyska','Výškový řez'],['preklady','Překlady a věnec'],['stropni-panely','Stropní panely'],['krov','Krov'],['zatizeni','Zatížení 3D'],['teplo','Úniky tepla 3D']]},
+    {name:'Stavba',pages:[['pudorys-1np','Půdorys 1NP'],['pudorys-2np','Půdorys 2NP'],['zdeni','Průvodce zděním'],['zalozeni-zdiva','První řada zdiva'],['nakup-zdeni','Nákup na zdění'],['rez-vyska','Výškový řez'],['preklady','Překlady a věnec'],['stropni-panely','Stropní panely'],['krov','Krov']]},
     {name:'Instalace',pages:[['kanalizace','Kanalizace'],['vytapeni','Topení'],['voda','Voda'],['rekuperace','Rekuperace'],['elektro','Elektro']]},
     {name:'Peníze',pages:[['finance','Financování stavby']]}
   ];
@@ -36,7 +36,7 @@
   const det=document.createElement('details'),sum=document.createElement('summary'),panel=document.createElement('div');
   sum.textContent='Podklady';panel.className='hnav-panel';
   for(const g of GROUPS){const b=document.createElement('b');b.textContent=g.name;panel.appendChild(b);
-    for(const [id,label] of g.pages){const a=document.createElement('a');a.href=['zatizeni','teplo'].includes(id)?'./index.html?'+id:`./${id}.html`;a.textContent=label;if(id===cur)a.setAttribute('aria-current','page');panel.appendChild(a)}}
+    for(const [id,label] of g.pages){const a=document.createElement('a');a.href=`./${id}.html`;a.textContent=label;if(id===cur)a.setAttribute('aria-current','page');panel.appendChild(a)}}
   if(cur==='index'){const hide=document.createElement('button');hide.type='button';hide.textContent='Skrýt podklady v tomto prohlížeči';hide.addEventListener('click',()=>{store(null);nav.hidden=true});panel.appendChild(hide)}
   det.append(sum,panel);nav.appendChild(det);
   // The panel hangs from the button's right edge; on a phone the button can sit anywhere, so shift it back inside the screen.
