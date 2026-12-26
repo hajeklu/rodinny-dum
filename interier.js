@@ -418,7 +418,9 @@ const Interior=(()=>{
    if(/^Globe_glass|^Amber_globe/.test(n)){
     p.fin=AMBER_GLASS;
     p.vn=p.vertices.map(([u,v,t])=>NORM([cx-u,v-(Y-w*.5),t-cz]));
-   }else if(/^(Pendant_(neck|canopy|shade)|Globe_gallery|Door_(lining|architrave)|Hood_filter|Stair_handrail|Towel_rail|Hall_hook|Bath_.*(arm|rail|head|mixer)|Switch_rocker|Switch_frame)/.test(n))p.fin=METAL;
+   }else if(/^(Pendant_(neck|canopy|shade)|Globe_gallery|Door_(lining|architrave)|Hood_filter|Stair_handrail|Towel_rail|Hall_hook|Bath_.*(arm|rail|head|mixer)|Switch_steel)/.test(n))p.fin=METAL;
+   else if(n==='Switch_oak')p.fin=BOARD;   // real oak frame
+   else if(n==='Switch_black')p.fin=MATT;
    else if(/^(Spot_lens|Downlight_lens|Ceiling_line_diffuser|Hood_light_strip)$/.test(n))p.fin=OPAL;
    else if(n==='Bath_accent_slat'&&backing&&x>=backing.x&&X<=backing.X){
     // Stop behind the mirror carrier to avoid thin slat edges bleeding through on mobile GPUs.

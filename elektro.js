@@ -197,38 +197,43 @@ D('N1','strip',null,{pts:[[.95,.3,4.8],[.95,.3,5.8]],t:'LED pod plovoucí komodo
 D('N1','strip',null,{pts:[[5.5,.63,8.02],[7.0,.63,8.02]],t:'LED pod umyvadlovou skříňkou'});
 D('N1','strip',null,{pts:[[7.68,.5,10.88],[7.68,.5,11.2]],t:'LED pod závěsným WC'});
 // controls on the ground floor (Cat6 to HR / SLP, no route drawn)
-// keys: rockers per gang of the frame (86 mm, 71 mm pitch), drawn in the 3D model; does: what the keys switch, for its labels.
+// keys: buttons per gang of the frame (85 mm, 71 mm pitch), drawn in the 3D model; does: what the keys switch, for its labels; blind: a panel
+// for blinds only, in each gang left = up, right = down (short press tilts the slats, long press runs the whole way).
 // p is 1 cm in front of the wall face. Next to the entrance door there is only the oak seat niche and the sidelight, so the entrance panel
-// sits on the hall side of the WC partition beside the WC button (17. 12. 2026); the living-room panel on the pier between the HS and the
+// sits on the hall side of the WC partition beside the WC button (17. 12. 2026); the living-room panels on the pier between the HS and the
 // stair, where the HS socket is (the old place in front of the firewood niche had no wall).
-D('ctl','btn',[5.16,1.44,10.5],{n:[-1,0],mode:'p',keys:[2,2],does:'předsíň · chodba · Odchod (vše vypnout, žaluzie) · Noc',t:'Panel u vchodu: předsíň, chodba, Odchod (vše vypnout, žaluzie), Noc'});
-D('ctl','btn',[4.6,1.44,9.665],{n:[0,-1],mode:'p',keys:[2,1],does:'chodba · kuchyň · jídelna',t:'Panel u dveří z předsíně: chodba, kuchyň, jídelna'});
-D('ctl','btn',[7.99,1.44,3.62],{n:[-1,0],keys:[2,2,2],does:'bodovky · římsa · lustr · scény · žaluzie HS a fixu · terasa',t:'Panel v obýváku u HS: bodovky, římsa, lustr, scény, žaluzie HS a fixu, terasa'});
-D('ctl','btn',[5.16,1.44,7.72],{n:[-1,0],mode:'p',keys:[2],does:'schodiště · chodba v podkroví',t:'U schodů: schodiště, chodba v podkroví'});
-D('ctl','btn',[5.16,1.44,8.18],{n:[-1,0],mode:'p',keys:[2],does:'koupelna: bodovky · zrcadlo a nika nad vanou',t:'Koupelna 1.05 (u dveří zvenku)'});
-D('ctl','btn',[5.16,1.44,10.72],{n:[-1,0],mode:'p',keys:[1],does:'WC: bodovka',t:'WC 1.04 (u dveří zvenku)'});
+// 26. 12. 2026: every switch hangs on the handle side of its door, 10 cm from the architrave (4,5 cm where the wall is narrower), and two
+// frames next to each other are 8 cm apart. The blinds of the HS and of the fix have their own panel nearest to the HS.
+D('ctl','btn',[5.16,1.44,10.435],{n:[-1,0],mode:'p',keys:[2,2],does:'předsíň · chodba · Odchod (vše vypnout, žaluzie) · Noc',t:'Panel u vchodu: předsíň, chodba, Odchod (vše vypnout, žaluzie), Noc'});
+D('ctl','btn',[3.2,1.44,9.66],{n:[0,-1],mode:'p',keys:[2,1],does:'chodba · kuchyň · jídelna',t:'Panel u dveří z předsíně: chodba, kuchyň, jídelna'});
+D('ctl','btn',[7.99,1.44,3.5],{n:[-1,0],keys:[2,2],blind:true,does:'HS nahoru a dolů · fix nahoru a dolů',t:'Žaluzie u HS: HS nahoru a dolů, fix nahoru a dolů'});
+D('ctl','btn',[7.99,1.44,3.737],{n:[-1,0],keys:[2,2],does:'bodovky · římsa · lustr · terasa (dvojklik scény)',t:'Světla v obýváku u HS: bodovky, římsa, lustr, terasa, dvojklikem scény'});
+D('ctl','btn',[5.16,1.44,7.53],{n:[-1,0],mode:'p',keys:[2],does:'schodiště · chodba v podkroví',t:'U schodů: schodiště, chodba v podkroví'});
+D('ctl','btn',[5.16,1.44,8.09],{n:[-1,0],mode:'p',keys:[2],does:'koupelna: bodovky · zrcadlo a nika nad vanou',t:'Koupelna 1.05 (u dveří zvenku)'});
+D('ctl','btn',[5.16,1.44,10.637],{n:[-1,0],mode:'p',keys:[1],does:'WC: bodovka',t:'WC 1.04 (u dveří zvenku)'});
 D('ctl','pir',[4.25,PY,10.65],{mode:'p',t:'Čidlo pohybu · předsíň'});
 D('ctl','pir',[4.55,Y1,7.6],{mode:'c',t:'Čidlo pohybu · chodba a schody'});
 D('ctl','pir',[1.55,Y1,7.75],{mode:'c',t:'Čidlo pohybu · kuchyň'});
 D('ctl','pir',[6.85,PY,9.15],{mode:'p',t:'Čidlo pohybu · koupelna'});
 D('ctl','pir',[7.05,PY,11.05],{mode:'p',t:'Čidlo přítomnosti · WC'});
 D('ctl','pir',[8.55,2.72,3.65],{mode:'c',j:'Jband',via:[[7.9,1.3],[7.9,3.65]],drop:[8.25,3.65],t:'Čidlo větru pro žaluzie (fasáda u konce HS, Cat6 s kabelem motoru HS chráničkou Ø 25 v patce)'});
-// Z sockets and S appliances, through the floor
-D('Z1','sock2',[2.55,1.15,.31],{n:[0,1],t:'Za televizí (2× + data)'});
-D('Z1','sock2',[1.95,.42,.31],{n:[0,1],t:'V televizním stolku'});
-D('Z1','sock2',[2.55,.33,3.67],{n:[0,-1],t:'V soklu květináče za sedačkou (+ USB)'});
+// Z sockets and S appliances, through the floor. plain: hidden in furniture or in a utility room, so an ordinary white one is enough;
+// tone 'dark': by the kitchen counter, matt black frame (one hangs on oak, one on black); ip: IP44 with a lid (bathrooms). The rest is Busch-art linear, oak and matt black.
+D('Z1','sock2',[2.2,1.42,.33],{n:[0,1],plain:true,t:'Za televizí (2× + data), plochá zástrčka, za TV je asi 5 cm'});
+D('Z1','sock2',[1.95,.62,.33],{n:[0,1],plain:true,t:'V televizním stolku'});
+D('Z1','sock2',[3.81,.42,3.81],{n:[1,0],does:'čelo květináče vedle sedačky (+ USB)',t:'Čelo květináče vedle sedačky, pod vložkou se zeminou (+ USB)'});
 D('Z1','sock',[.31,Y0+.3,2.0],{n:[1,0],t:'Pod oknem obýváku'});
-D('Z1','sock',[5.72,Y0+.3,.31],{n:[0,1],t:'U houpacího křesla (lampa na čtení)'});
-D('Z1','sock',[7.99,Y0+.3,3.75],{n:[-1,0],t:'U HS'});
-D('Z1','sock2',[.66,Y0+.3,4.55],{n:[1,0],t:'U komody v jídelně'});
-D('Z2','sock2',[.5,1.29,6.19],{n:[0,1],t:'Linka u pilíře'});
-D('Z2','sock2',[.62,1.29,9.19],{n:[0,-1],t:'Linka u lednice'});
+D('Z1','sock',[5.62,Y0+.3,.31],{n:[0,1],t:'U houpacího křesla (lampa na čtení)'});
+D('Z1','sock',[7.99,Y0+.3,3.737],{n:[-1,0],t:'U HS'});
+D('Z1','sock2',[.475,Y0+.3,4.305],{n:[0,-1],t:'Bok pilíře vedle komody'});
+D('Z2','sock2',[.475,1.29,6.295],{n:[0,1],tone:'dark',t:'Linka u pilíře'});
+D('Z2','sock2',[.62,1.29,9.19],{n:[0,-1],tone:'dark',does:'linka u lednice',t:'Linka u lednice (v boku vysoké skříně, krabice do dutiny)'});
 D('Z3','sock2',[2.77,1.15,8.45],{up:true,t:'Výsuvná zásuvka v desce ostrůvku'});
 D('Z3','appl',[2.525,PY,7.7],{j:'Jisl',mode:'c',t:'Digestoř v podhledu nad ostrůvkem'});
 D('Z4','sock',[5.16,Y0+.3,9.95],{n:[-1,0],t:'Předsíň'});
-D('Z4','sock',[5.16,Y0+.3,7.5],{n:[-1,0],t:'Chodba (vysavač)'});
-D('Z4','sock',[2.58,Y0+.3,10.25],{n:[-1,0],t:'Komora (robotický vysavač, nabíječky)'});
-D('Z4','sock2',[7.2,1.44,7.555],{n:[0,1],t:'U umyvadla v koupelně (IP44, mimo zóny)'});
+D('Z4','sock',[5.16,Y0+.3,7.53],{n:[-1,0],t:'Chodba (vysavač)'});
+D('Z4','sock',[2.58,Y0+.3,10.25],{n:[-1,0],plain:true,t:'Komora (robotický vysavač, nabíječky)'});
+D('Z4','sock2',[7.348,1.44,7.55],{n:[0,1],ip:true,t:'U umyvadla v koupelně (IP44, mimo zóny)'});
 D('S1','appl',[2.45,.75,7.7],{t:'Varná deska 400 V v ostrůvku'});
 D('S2','appl',[2.55,.3,8.2],{t:'Trouba pod varnou deskou'});
 D('S3','appl',[.33,.45,7.75],{n:[1,0],t:'Myčka (vývod ve skříňce dřezu)'});
@@ -270,19 +275,19 @@ D('N2','strip',null,{fl:'a',pts:[[7.55,U0+.28,10.44],[7.55,U0+.28,10.76]],t:'LED
 D('N2','strip',null,{fl:'a',pts:[[1.38,U0+.03,8.85],[1.38,U0+.03,10.8]],t:'Pod postelí v pokoji 2.04 (příprava)'});
 D('N2','strip',null,{fl:'a',pts:[[6.0,U0+.03,16.93],[7.9,U0+.03,16.93]],t:'Pod postelí v pokoji 2.08 (příprava)'});
 // attic controls
-D('ctl','btn',[4.7,U0+1.2,4.28],{fl:'a',n:[0,-1],keys:[2],does:'strop · LED nad lamelami',t:'Ložnice u dveří'});
+D('ctl','btn',[3.54,U0+1.2,4.28],{fl:'a',n:[0,-1],keys:[2],does:'strop · LED nad lamelami',t:'Ložnice u dveří'});
 // by the bed on the oak slats, 12 cm in from the ends of the free-standing wall so the frame does not overhang it
-for(const z of [1.27,3.23])D('ctl','btn',[4.29,U0+.85,z],{fl:'a',n:[1,0],keys:[2,1],does:'nástěnné světlo · Noc (vše vypnout) · žaluzie',t:'U postele: světlo, Noc (vše vypnout), žaluzie'});
+for(const z of [1.27,3.23])D('ctl','btn',[4.29,U0+.85,z],{fl:'a',n:[1,0],keys:[2,2],does:'nástěnné světlo · Noc (vše vypnout) · žaluzie nahoru a dolů',t:'U postele: světlo, Noc (vše vypnout), žaluzie nahoru a dolů'});
 D('ctl','btn',[4.145,U0+1.2,3.36],{fl:'a',n:[0,1],keys:[1],does:'šatna: strop',t:'Šatna v ložnici (čelo volně stojící stěny u průchodu)'});
-D('ctl','btn',[2.65,U0+1.2,4.45],{fl:'a',n:[0,1],keys:[2],does:'koupelna: strop · zrcadlo',t:'Koupelna u ložnice'});
+D('ctl','btn',[1.49,U0+1.2,4.45],{fl:'a',n:[0,1],keys:[2],does:'koupelna: strop · zrcadlo',t:'Koupelna u ložnice'});
 D('ctl','btn',[3.65,U0+1.2,6.0],{fl:'a',n:[1,0],keys:[2],does:'chodba · schodiště',t:'Nahoře u schodů: chodba, schodiště'});
 D('ctl','btn',[3.65,U0+1.2,13.85],{fl:'a',n:[1,0],keys:[1],does:'chodba',t:'Chodba u pokoje 2.08 (druhý konec)'});
-D('ctl','btn',[3.48,U0+1.2,7.75],{fl:'a',n:[-1,0],keys:[1],does:'pokoj: strop',t:'Pokoj 2.04'});
-D('ctl','btn',[2.65,U0+1.2,14.13],{fl:'a',n:[0,-1],keys:[1],does:'šatna: strop',t:'Šatna 2.09'});
-D('ctl','btn',[4.7,U0+1.2,14.28],{fl:'a',n:[0,1],keys:[1],does:'pokoj: strop',t:'Pokoj 2.08'});
-D('ctl','btn',[4.91,U0+1.2,8.38],{fl:'a',n:[1,0],keys:[1],does:'prádelna: strop',t:'Prádelna'});
-D('ctl','btn',[4.74,U0+1.2,11.1],{fl:'a',n:[-1,0],keys:[1],does:'WC: strop',t:'WC 2.06 (zvenku)'});
-D('ctl','btn',[4.74,U0+1.2,13.15],{fl:'a',n:[-1,0],keys:[2],does:'koupelna: strop · zrcadlo',t:'Koupelna 2.07 (zvenku)'});
+D('ctl','btn',[3.48,U0+1.2,6.64],{fl:'a',n:[-1,0],keys:[1],does:'pokoj: strop',t:'Pokoj 2.04'});
+D('ctl','btn',[2.715,U0+1.2,14.13],{fl:'a',n:[0,-1],keys:[1],does:'šatna: strop',t:'Šatna 2.09'});
+D('ctl','btn',[3.505,U0+1.2,14.28],{fl:'a',n:[0,1],keys:[2,1],does:'pokoj: strop · žaluzie nahoru a dolů',t:'Pokoj 2.08: strop, žaluzie nahoru a dolů'});
+D('ctl','btn',[4.74,U0+1.2,9.41],{fl:'a',n:[-1,0],keys:[1],does:'prádelna: strop',t:'Prádelna (zvenku, uvnitř je u kliky skříň)'});
+D('ctl','btn',[4.74,U0+1.2,10.04],{fl:'a',n:[-1,0],keys:[1],does:'WC: strop',t:'WC 2.06 (zvenku)'});
+D('ctl','btn',[4.74,U0+1.2,13.09],{fl:'a',n:[-1,0],keys:[2],does:'koupelna: strop · zrcadlo',t:'Koupelna 2.07 (zvenku)'});
 for(const [p,t] of [[[4.05,Uc,6.2],'podesta'],[[4.2,Uc,12.5],'chodba'],[[4.45,Uc,3.9],'ložnice u dveří'],[[2.05,Uc,5.7],'koupelna u ložnice'],[[6.15,Uc,13.5],'koupelna 2.07'],[[6.55,Uc,10.6],'WC 2.06']])
  D('ctl','pir',p,{fl:'a',t:'Čidlo pohybu · '+t});
 // sockets, appliances
@@ -290,18 +295,18 @@ for(const z of [1.3,3.2])D('Z5','sock2',[4.29,U0+.35,z],{fl:'a',n:[1,0],t:'U pos
 D('Z5','sock',[1.45,U0+.3,4.28],{fl:'a',n:[0,-1],t:'U dveří do koupelny'});
 D('Z5','sock',[7.05,U0+.3,4.28],{fl:'a',n:[0,-1],t:'U lavice'});
 D('Z5','sock',[4.15,U0+.3,.31],{fl:'a',n:[0,1],t:'Mezi balkonovými dveřmi'});
-D('Z5','sock',[1.15,U0+1.1,6.37],{fl:'a',n:[0,-1],t:'U umyvadla (IP44)'});
+D('Z5','sock',[1.15,U0+1.1,6.382],{fl:'a',n:[0,-1],ip:true,t:'U umyvadla (IP44)'});
 D('Z6','sock2',[1.9,U0+.3,6.56],{fl:'a',n:[0,1],t:'Pokoj 2.04 · u stolu'});
 D('Z6','sock',[.31,U0+.3,8.75],{fl:'a',n:[1,0],t:'Pokoj 2.04 · u postele'});
 D('Z6','sock',[3.48,U0+.3,8.2],{fl:'a',n:[-1,0],t:'Pokoj 2.04 · u dveří'});
 D('Z6','sock',[1.95,U0+.3,11.64],{fl:'a',n:[0,1],t:'Šatna 2.09'});
 for(const z of [15.15,17.05])D('Z6','sock',[7.99,U0+.3,z],{fl:'a',n:[-1,0],t:'Pokoj 2.08 · u postele'});
-D('Z6','sock2',[6.15,U0+.3,18.19],{fl:'a',n:[0,-1],t:'Pokoj 2.08 · u stolu'});
+D('Z6','sock2',[6.2,U0+.3,18.19],{fl:'a',n:[0,-1],t:'Pokoj 2.08 · u stolu'});
 D('Z6','sock',[.31,U0+.3,16.5],{fl:'a',n:[1,0],t:'Pokoj 2.08 · u křesla'});
 D('Z7','sock',[3.65,U0+.3,12.5],{fl:'a',n:[1,0],t:'Chodba'});
 D('Z7','sock',[4.74,U0+.3,9.6],{fl:'a',n:[-1,0],t:'Chodba'});
 D('Z7','sock',[7.15,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Prádelna (žehlička)'});
-D('Z7','sock2',[4.91,U0+1.15,13.1],{fl:'a',n:[1,0],t:'U umyvadel 2.07 (IP44)'});
+D('Z7','sock2',[5.2,U0+1.35,11.36],{fl:'a',n:[0,1],ip:true,t:'U umyvadel 2.07, nad předstěnou (IP44)'});
 D('S5','appl',[6.07,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Pračka'});
 D('S6','appl',[5.45,U0+1.05,7.39],{fl:'a',n:[0,1],t:'Sušička'});
 D('S7','appl',[3.47,U0+1.1,4.8],{fl:'a',n:[-1,0],t:'Žebřík v koupelně u ložnice'});
