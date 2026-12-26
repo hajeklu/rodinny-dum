@@ -25,7 +25,7 @@ function ask(fr,msg,timeout){return new Promise((res,rej)=>{const id=Math.random
  const on=e=>{const d=e.data;if(e.source!==fr.contentWindow||!d||d.obyvak!==msg.obyvak||d.id!==id)return;removeEventListener('message',on);clearTimeout(t);res(d);};
  const t=setTimeout(()=>{removeEventListener('message',on);rej(new Error('3D studie neodpověděla (index.html ve stejné složce?).'));},timeout);
  addEventListener('message',on);fr.contentWindow.postMessage(Object.assign({id},msg),'*');});}
-async function loadSource(){const fr=$('src');fr.src='index.html';await new Promise(r=>{fr.onload=r;});
+async function loadSource(){const fr=$('src');fr.src='index.html'+(Q.has('stit')?'?stit='+encodeURIComponent(Q.get('stit')):'');await new Promise(r=>{fr.onload=r;});
  const {parts}=await ask(fr,{obyvak:'parts'},120000);if(!parts||!parts.length)throw new Error('Model domu se nenačetl.');
  return {parts,sun:(day,min)=>ask(fr,{obyvak:'sun',day,min},15000)};}
 const script=u=>new Promise(ok=>{const s=document.createElement('script');s.src=u;s.onload=()=>ok(true);s.onerror=()=>ok(false);document.head.append(s);});

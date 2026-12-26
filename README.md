@@ -8,7 +8,7 @@ Interaktivní 3D studie a pracovní podklady ke stavbě rodinného domu: model, 
 
 ## 3D model · varianta v09
 
-Interaktivní 3D studie bez garáže. Zachovává dohodnutou stranově převrácenou orientaci, střechu 45°, okapní přesah 1,00 m (dříve 1,20 m) a štítový 0,80 m. Střešní okna: VELUX FK08 66 × 140 cm, čtyři na jižní a tři na severní straně.
+Interaktivní 3D studie bez garáže. Zachovává dohodnutou stranově převrácenou orientaci, střechu 45°, okapní přesah 1,00 m (dříve 1,20 m) a štítový 0,37 m (návrh z 26. 12. 2026, dřív 0,80 m; posuvník Střecha · zkoušení přesahu, odkaz `index.html?stit=0.8` i `exterier.html?stit=0.8`). Stránka `krov.html` zatím počítá s 0,80 m. Střešní okna: VELUX FK08 66 × 140 cm, čtyři na jižní a tři na severní straně.
 
 <table>
 <tr><td width="50%"><a href="https://hajeklu.github.io/rodinny-dum/"><img src="screenshots/model-interier-prizemi.webp" alt="Přízemí bez střechy: kuchyň, obývák s krbem a schodiště"></a><br><sub>Přízemí bez střechy: kuchyň, obývák s krbem a schodiště</sub></td><td width="50%"><a href="https://hajeklu.github.io/rodinny-dum/"><img src="screenshots/model-interier-podkrovi.webp" alt="Podkroví: ložnice se šatnou, dva pokoje, koupelny a prádelna"></a><br><sub>Podkroví: ložnice se šatnou, dva pokoje, koupelny a prádelna</sub></td></tr>
@@ -26,7 +26,7 @@ Umyvadlo 60 × 45 cm je v modelu na zdi mezi zásuvkou V3 a sáním krbu, v ose 
 
 ### Sokl a výška terasy (26. 12. 2026, návrh)
 
-Nalepené XPS končí u vršku desky, podlaha bude o 24 cm výš. Výchozí je proto nízký sokl v jedné lince kolem celého domu: fasáda, dřevo technické části i izolace 200 mm jdou až k desce a pruh nad ní je XPS 200. Přepínač **Zobrazení → Černý sokl** ukáže i černý sokl s XPS 100 až po podlahu. Terasa je 2 cm pod podlahou a její prkna jdou až k prahu HS. U příjezdu leží kačírek pod dřevem technické části 15 cm pod prkny, tedy asi 35 cm pod dlažbou, ve stejné výšce jako u zadního štítu. Řezy a postup jsou na stránce [Terasa a nízký sokl](./terasa-navrh.html). Hydroizolaci, lepidlo a práh HS musí potvrdit projektant.
+Nalepené XPS končí u vršku desky, podlaha bude o 24 cm výš. Výchozí je proto nízký sokl v jedné lince kolem celého domu: fasáda, dřevo technické části i izolace 200 mm jdou až k desce a pruh nad ní je XPS 200. Přepínač **Zobrazení → Černý sokl** ukáže i černý sokl s XPS 100 až po podlahu. Terasa je 2 cm pod podlahou a její prkna jdou až k prahu HS. Tmavý roh mezi HS a FIX stojí také až na linii soklu. U příjezdu leží kačírek pod dřevem technické části 15 cm pod prkny, tedy asi 35 cm pod dlažbou, ve stejné výšce jako u zadního štítu. Řezy a postup jsou na stránce [Terasa a nízký sokl](./terasa-navrh.html). Hydroizolaci, lepidlo a práh HS musí potvrdit projektant.
 
 ## Výkresy a podklady
 

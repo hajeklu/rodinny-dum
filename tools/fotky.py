@@ -5,8 +5,9 @@ rychlého náhledu z obyvak.html (v uzavřené místnosti by čistá fotka z pat
   python3 tools/fotky.py                          dům zvenku ze všech stran a tři fotky obýváku
   python3 tools/fotky.py terasa obyvak-krb        jen vybrané pohledy (obyvak-<pohled> je z obyvak.html)
   python3 tools/fotky.py --vzorku 100             rychlejší a zrnitější
+  python3 tools/fotky.py terasa --stit 0.8 --vystup /tmp/x   jiný přesah střechy ve štítu (m), jen dům zvenku
 
-Uloží foto/<pohled>.webp (1920 × 1200) a zmenšeninu foto/<pohled>-m.webp. Jedna fotka zvenku trvá na Macu dvě až tři minuty. Potřebuje Google Chrome, internet (three.js
+Uloží foto/<pohled>.webp (1920 × 1200) a zmenšeninu foto/<pohled>-m.webp. Jedna fotka zvenku trvá na Macu dvě až tři minuty; nespouštět dvakrát najednou, Chromu pak spadne grafika. Potřebuje Google Chrome, internet (three.js
 z CDN) a balíčky websockets, numpy a opencv-python.
 """
 import argparse, asyncio, base64, functools, http.server, json, os, pathlib, shutil, socket, subprocess, sys, tempfile, threading, time, urllib.request
@@ -24,7 +25,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
 
 class Stalled(Exception):
-    """No new sample for a while: macOS stops the frames of a running Chrome when the display goes to sleep."""
+    """No new sample for a while (macOS stops the frames of a running Chrome when the display goes to sleep) or a lost WebGL context."""
 
 
 def free_port():
@@ -174,6 +175,9 @@ async def shoot(dev, url, api, names, w, h, count, out):
                 last, since = n, time.time()
             elif time.time() - since > 40:
                 raise Stalled(name)
+            # two computations at once (or another heavy page) can take the graphics away from Chrome: the page goes white and counts on
+            if await t.js(f'{api}.renderer.getContext().isContextLost()'):
+                raise Stalled(name)
             if half is None and n >= need / 2:
                 half = await t.image()
             if n >= need:
@@ -209,6 +213,7 @@ async def main():
     ap.add_argument('--vzorku', type=int, default=160)
     ap.add_argument('--sirka', type=int, default=1920)
     ap.add_argument('--vystup', default=str(ROOT / 'foto'))
+    ap.add_argument('--stit', type=float)
     a = ap.parse_args()
     out = pathlib.Path(a.vystup)
     out.mkdir(parents=True, exist_ok=True)
@@ -219,7 +224,7 @@ async def main():
     awake = subprocess.Popen(['caffeinate', '-i', '-w', str(os.getpid())]) if shutil.which('caffeinate') else None      # no sleep while it runs
     jobs = a.pohledy or OUTSIDE + list(INSIDE)
     try:
-        for page, api, names in (('exterier.html?cisty&obloha=8192', '__exterier', [j for j in jobs if not j.startswith('obyvak-')]),
+        for page, api, names in (('exterier.html?cisty&obloha=8192' + (f'&stit={a.stit}' if a.stit else ''), '__exterier', [j for j in jobs if not j.startswith('obyvak-')]),
                                  ('obyvak.html?znacky=ne', '__obyvak', [j for j in jobs if j.startswith('obyvak-')])):
             tries = 0
             while names:                              # shoot() takes finished pictures off the list
