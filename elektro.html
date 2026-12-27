@@ -37,7 +37,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 </style>
 <meta name="robots" content="noindex,nofollow">
 <script src="./schema.js"></script>
-<script src="./elektro.js?v=terasa42"></script>
+<script src="./elektro.js?v=tablet1"></script>
 <script src="./nav.js" defer></script>
 <script src="./navstevy.js" defer></script>
 </head>
@@ -80,7 +80,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 
   <section class="card">
     <h2>Přízemí · E-01</h2>
-    <p class="desc">Plné čáry vedou v podlaze (chráničky v EPS 150 pod potěrem s topením), čárkované shora: žlabem v podhledech 2,40 m z kabelové šachty, v podlaze podkroví s vývrtem do dutiny panelu a v pásu podhledu v obýváku. Tečkovaně jsou kabely v zemi. Zásuvky a tlačítka jsou nakreslené na líci stěny, krabice 10 cm od zárubně.</p>
+    <p class="desc">Plné čáry vedou v podlaze (chráničky v EPS 150 pod potěrem s topením), čárkované shora: žlabem v podhledech 2,40 m z kabelové šachty, v podlaze podkroví s vývrtem do dutiny panelu a v pásu podhledu v obýváku. Tečkovaně jsou kabely v zemi. Zásuvky a tlačítka jsou nakreslené na líci stěny. Tlačítko je vždy u kliky, ne u pantů, rámeček 10 cm od obložky dveří (kde je stěna užší, asi 5 cm).</p>
     <div class="switch" role="group" aria-label="Zobrazit"><span>Zobrazit:</span><button type="button" data-show="all" aria-pressed="true">Vše</button><button type="button" data-show="light" aria-pressed="false">Světla a ovládání</button><button type="button" data-show="power" aria-pressed="false">Zásuvky a spotřebiče</button><button type="button" data-show="other" aria-pressed="false">Žaluzie, technika, venku</button></div>
     <div class="wrap"><svg id="ground" viewBox="0 0 1200 744" role="img" aria-label="Půdorys přízemí s elektroinstalací"></svg></div>
     <div class="legend syms" id="legSym"></div>
@@ -98,7 +98,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><svg id="attic" viewBox="0 0 1200 744" role="img" aria-label="Půdorys podkroví s elektroinstalací"></svg></div>
     <div class="notes" style="margin-top:12px">
       <div class="note"><strong>Kabely podkroví z E1</strong><br>Z HR žlabem pod stropem technické místnosti k prostupu E1 (2× Ø 110) a nahoru do vestavěné skříně pokoje 2.08 (stejný kastlík jako rekuperace V1). Odtud zásuvky a spotřebiče v podlaze, světla a žaluzie nad rovným stropem podél páteře. E2 v předsíni nese jen kabely ke stropním světlům přízemí, druhá chránička je rezerva. <span id="feedLen"></span></div>
-      <div class="note"><strong>Ložnice</strong><br>Jedna krabice nad stropem napájí strop, šatnu, obě nástěnná u postele a LED nad lamelami. U postele jsou po obou stranách dvojzásuvka a tlačítka Světlo a Noc. Pod plovoucí postelí a u dveří je noční světlo, čidlo pohybu míří na podlahu u dveří, ne na postel.</div>
+      <div class="note"><strong>Ložnice</strong><br>Jedna krabice nad stropem napájí strop, šatnu, obě nástěnná u postele a LED nad lamelami. U postele jsou po obou stranách dvojzásuvka a čtyři tlačítka: Světlo, Noc a žaluzie nahoru a dolů. Pod plovoucí postelí a u dveří je noční světlo, čidlo pohybu míří na podlahu u dveří, ne na postel.</div>
       <div class="note"><strong>Koupelny a prádelna</strong><br>Pračka a sušička mají vlastní okruhy, zásuvky nad pracovní deskou. Zrcadla jsou na okruhu světel, žebříky na S7. V koupelnách IP44 a zásuvky mimo zóny 0–2. LED pod umyvadly a WC jsou noční světlo, rozsvítí je pohyb.</div>
       <div class="note"><strong>Střešní okna</strong><br>K horní hraně všech šesti střešních oken vede rezerva CYKY-J 4×1,5 z okruhu Ž2. Hodí se na elektrické otevírání nebo markýzu. Se solární markýzou zůstane kabel zaizolovaný v krabici.</div>
     </div>
@@ -132,12 +132,19 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="notes">
       <div class="note"><strong>A · Hlavní světlo 230 V (L1–L4)</strong><br>Z HR vede do každé místnosti CYKY-J 5×1,5 nebo 3×1,5 do krabice u svítidel. Na DIN liště jsou relé a stmívače (fázová regulace pro LED, nebo DALI). Bodovky a římsy se stmívají. Nad sedačkou návrh počítá se svítidlem LED2 Bella Slim 78 (1271773DT) se stmíváním TRIAC. Ostatní světla se jen spínají. Večerní scény (římsy, Sofian, koule nad ostrůvkem, LED u lamel) jsou na stejných okruzích.</div>
       <div class="note"><strong>B · Noční a orientační světlo 24 V (N1, N2)</strong><br>Dva zdroje 24 V (přízemí a podkroví, po 60–100 W) za DIN UPS s baterií, PWM kanály na ESPHome a ke každé zóně kabel 2×1,5 (SELV, vedený odděleně od 230 V nebo s izolací na 230 V). Pásky a světla mají 2200 K nebo jantar. Při výpadku proudu svítí z baterie několik hodin na pár procent jako nouzové orientační světlo.</div>
-      <div class="note"><strong>Ovládání</strong><br>U dveří tlačítka (krátce světlo, dlouze vše v místnosti vypnout, dvojklik jen noční světlo). U vchodu panel s Odchodem a Nocí, v obýváku scény a žaluzie HS a fixu, u postele Světlo a Noc. Čidla pohybu jsou drátová (Cat6, 12–24 V) a vedou do stejného modulu jako noční světlo, takže noční režim funguje i bez HA.</div>
+      <div class="note"><strong>Ovládání</strong><br>U dveří tlačítka (krátce světlo, dlouze vše v místnosti vypnout, dvojklik jen noční světlo). U vchodu panel s Odchodem a Nocí, v obýváku u HS jeden panel na světla (dvojklik jsou scény) a vedle něj druhý jen na žaluzie HS a fixu, u postele Světlo, Noc a žaluzie, v pokoji 2.08 světlo a žaluzie. <strong>Žaluzie</strong> mají vždy dvě tlačítka: levé nahoru, pravé dolů, krátce naklopí lamely, dlouze jedou celé. Blokování proti současnému chodu nahoru a dolů dělá relé v HR, ne vypínač. <strong>Vzhled v přízemí:</strong> <a href="https://www.busch-jaeger.de/en/products/switch-ranges/busch-art-linear" target="_blank" rel="noopener noreferrer">ABB Busch-art linear</a>, dubový rámeček (1721-4083, dvojitý 1722-4083) a matně černé klapky (1785-45M dvojitá, 1786-45M jednoduchá, 1785 JA-45M se šipkami na žaluzie). Pod nimi musí být tlačítko, které se samo vrací: 2020 US nebo dvojité 2020 US-205-101, na žaluzie žaluziové tlačítko. Zásuvka s kolíkem je 20-1 MUCB-45M. Česká ABB řadu v nabídce nemá, kupuje se v Německu. Před nákupem ověřit dodání do Česka a zeptat se, jestli tlačítka na 250 V spolehlivě sepnou i malý proud vstupů ESPHome (24 V). Čidla pohybu jsou drátová (Cat6, 12–24 V) a vedou do stejného modulu jako noční světlo, takže noční režim funguje i bez HA.</div>
       <div class="note"><strong>Noční režim</strong><br>Od 22:00 do 6:30, nebo po stisku Noc: pohyb rozsvítí jantarová světla v dané zóně na 5–10 % na 2–3 minuty. Hlavní světla se v noci samy nikdy nerozsvítí. Koule nad ostrůvkem (L1) zůstanou ztlumené jako noční světlo kuchyně. Večer svítí noční světla na chodbách a schodech na 30 %, než se zhasne.</div>
+    </div>
+    <h3>Tablety s Home Assistantem</h3>
+    <div class="notes">
+      <div class="note"><strong>Kde visí</strong><br><strong>Obývák:</strong> na bílém pilíři mezi HS a dřevem u krbu, nad vypínači světel a žaluzií, střed 1,5 m nad podlahou. Ovládání obýváku je tak na jednom místě, z boku displeje je sklo HS, ale okno mu nesvítí přímo do obrazu. <strong>Předsíň:</strong> na stěně k WC nad panelem u vchodu. Při odchodu ukáže otevřená okna, zapnuté spotřebiče a bránu, při zvonění obraz z tabla u branky.</div>
+      <div class="note"><strong>Co v nich bude</strong><br>1. Dům: půdorys se světly, scény Večer, Noc a Odchod, otevřená okna. 2. Světla a žaluzie po místnostech. 3. Klima: podlahové topení a chlazení, rekuperace, teplá voda. 4. Energie: odběr, nízký tarif, TČ. 5. Branka a brána: obraz a otevření. V noci displej zhasne, rozsvítí ho dotyk.</div>
+      <div class="note"><strong>Výrobek</strong><br><a href="https://www.samsung.com/cz/tablets/galaxy-tab-a/galaxy-tab-a11-plus-gray-256gb-sm-x230nzapeue" target="_blank" rel="noopener noreferrer">Samsung Galaxy Tab A11+</a> 11″, 257 × 169 × 6,9 mm, <a href="https://www.datart.cz/samsung-galaxy-tab-a11-plus" target="_blank" rel="noopener noreferrer">128 GB za 5 990 Kč</a>, na magnetickém držáku <a href="https://modoco.io/product/modo-tab-mount-smart-poe/" target="_blank" rel="noopener noreferrer">Modo Tab Mount Smart PoE</a> (asi 120–125 €) do běžné kulaté krabice 68 mm. Tablet jde sundat a stojí asi 5 mm od zdi. Držák je v ESPHome, takže HA hlídá nabíjení (třeba 20–80 %), aby se baterie stálým napájením neničila. Ceny jsou z 26. 12. 2026, držák byl zrovna vyprodaný a dodání do Česka výrobce neuvádí.</div>
+      <div class="note"><strong>Co připravit ve zdi</strong><br>Ke každému tabletu jeden Cat6 z PoE switche v SLP (802.3af) a hluboká krabice 68 mm se středem 1,5 m nad podlahou. Žádných 230 V ani adaptér. Po kabelu jde jistě napájení, data přes USB-C výrobce ještě neměl spolehlivě ověřená, proto počítat s Wi-Fi. Tablet se koupí až na konci, do omítek musí být jen kabel a krabice. Vypínače fungují dál i bez tabletu a bez HA.</div>
     </div>
     <h3>Zóny nočního světla</h3>
     <div class="wrap"><table class="tbl" id="tblNight"></table></div>
-    <h3>Tlačítka a čidla</h3>
+    <h3>Tlačítka, tablety a čidla</h3>
     <div class="wrap"><table class="tbl" id="tblCtl"></table></div>
     <h3>Situace</h3>
     <div class="wrap"><table class="tbl">
@@ -203,7 +210,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
       <li><strong>Průjezd před zateplením podhledu:</strong> trubky E3 mezi věnci, nad ně i pod ně izolace. Kotvit do roštu podhledu, ne do předpjatých panelů.</li>
       <li><strong>Podkroví po parozábraně stropu, před SDK a před foukáním izolace:</strong> páteř nad stropem, krabice světel a rezervy ke střešním oknům. Každý kabel dolů do stropu projde parozábranou vzduchotěsně.</li>
       <li><strong>Podlahy:</strong> v podlaze podkroví kabely ke stropním světlům přízemí s vývrty do dutin, pak chráničky zásuvek a spotřebičů v obou podlažích. Teprve potom topení a potěr.</li>
-      <li><strong>Stěny:</strong> drážky v instalačních zónách, hluboké krabice s N, Cat6 k tlačítkům a čidlům. Každý kabel popsat na obou koncích, vše vyfotit a zaměřit od rohů, než přijde omítka.</li>
+      <li><strong>Stěny:</strong> drážky v instalačních zónách, hluboké krabice s N, Cat6 k tlačítkům, čidlům a tabletům (střed krabice tabletu 1,5 m nad podlahou). Každý kabel popsat na obou koncích, vše vyfotit a zaměřit od rohů, než přijde omítka.</li>
       <li><strong>HR a SLP:</strong> zapojit rozvaděč, ucpat konce chrániček E3, výchozí revize, pak kompletace vypínačů, zásuvek a svítidel.</li>
       <li><strong>Ovládání:</strong> moduly ESPHome (tlačítka, relé, noční světlo) nastavit tak, aby fungovaly samy, a teprve potom napojit Home Assistant.</li>
     </ol>
@@ -288,6 +295,7 @@ function sym(par,X,Y,d,sc=1){const c=E.color(d),k=d.k,n=d.n||[0,1],dx=n[1],dy=n[
  else if(k==='sock')semi(X,Y);
  else if(k==='sock2'){semi(X-tx*5*s,Y-ty*5*s);semi(X+tx*5*s,Y+ty*5*s);}
  else if(k==='btn'){R(X+dx*3*s,Y+dy*3*s,8*s,8*s,{fill:'#fff',stroke:c,'stroke-width':1.8,rx:1.5});C(X+dx*3*s,Y+dy*3*s,1.6*s,{fill:c});}
+ else if(k==='tab'){R(X+dx*17*s,Y+dy*17*s,17*s,12*s,{fill:c,stroke:'#fff','stroke-width':1,rx:2});T(X+dx*17*s,Y+dy*17*s,'HA',8*s,'#fff');}   // in front of the switches it hangs over
  else if(k==='pir')el(par,'polygon',{points:[[0,-5],[5,0],[0,5],[-5,0]].map(([a,b])=>(X+a*s).toFixed(1)+','+(Y+b*s).toFixed(1)).join(' '),fill:c,stroke:'#fff','stroke-width':1});
  else if(k==='motor'){const w=11*s,h=4*s;el(par,'polygon',{points:[[-w,-h],[w,-h],[w,h],[-w,h]].map(([a,b])=>(X+tx*a+dx*b).toFixed(1)+','+(Y+ty*a+dy*b).toFixed(1)).join(' '),fill:c,stroke:'#fff','stroke-width':1});T(X,Y,'M',6.5*s,'#fff');}
  else if(k==='rez')C(X,Y,4.2*s,{fill:'#fff',stroke:c,'stroke-width':1.6,'stroke-dasharray':'2 1.5'});
@@ -298,11 +306,11 @@ function sym(par,X,Y,d,sc=1){const c=E.color(d),k=d.k,n=d.n||[0,1],dx=n[1],dy=n[
  else if(k==='gate'){R(X,Y,14*s,10*s,{fill:'#fff',stroke:c,'stroke-width':2});T(X,Y,'M',8*s,c);}
  else if(k==='re'){R(X,Y,14*s,18*s,{fill:c,stroke:'#fff','stroke-width':1});T(X,Y,'RE',6.5*s,'#fff');}}
 const KIND_TXT=[['ceil','stropní svítidlo'],['spot','bodovka'],['pend','závěsné svítidlo'],['wall','nástěnné, zrcadlo'],['strip','LED pásek, profil'],['step','orientační světlo ve stěně'],
- ['sock','zásuvka'],['sock2','dvojzásuvka'],['appl','spotřebič (vývod)'],['motor','motor žaluzie'],['rez','rezerva (střešní okno)'],['tech','technika'],['btn','tlačítko, panel'],['pir','čidlo pohybu, větru']];
-function symLegend(){const cats={ceil:'light',spot:'light',pend:'light',wall:'light',strip:'night',step:'night',sock:'sock',sock2:'sock',appl:'appl',motor:'blind',rez:'blind',tech:'tech',btn:'ctl',pir:'ctl'};
+ ['sock','zásuvka'],['sock2','dvojzásuvka'],['appl','spotřebič (vývod)'],['motor','motor žaluzie'],['rez','rezerva (střešní okno)'],['tech','technika'],['btn','tlačítko, panel'],['tab','tablet s Home Assistantem'],['pir','čidlo pohybu, větru']];
+function symLegend(){const cats={ceil:'light',spot:'light',pend:'light',wall:'light',strip:'night',step:'night',sock:'sock',sock2:'sock',appl:'appl',motor:'blind',rez:'blind',tech:'tech',btn:'ctl',tab:'ctl',pir:'ctl'};
  $('legSym').innerHTML='';for(const [k,t] of KIND_TXT){const span=document.createElement('span'),s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 30 20');s.setAttribute('class','sym');
   const d={k,c:'',t:k==='appl'?'Pračka':k==='tech'?'Rekuperační':'',n:[1,0]},cat=cats[k];d.c=E.CIRCUITS.find(c=>c.cat===cat)?.id||'ctl';
-  if(k==='strip')el(s,'line',{x1:4,y1:10,x2:26,y2:10,stroke:col(cat),'stroke-width':3.2,'stroke-linecap':'round'});else sym(s,15,k==='sock'||k==='sock2'||k==='wall'||k==='step'||k==='btn'?6:10,d,.9);
+  if(k==='strip')el(s,'line',{x1:4,y1:10,x2:26,y2:10,stroke:col(cat),'stroke-width':3.2,'stroke-linecap':'round'});else sym(s,15,k==='sock'||k==='sock2'||k==='wall'||k==='step'||k==='btn'?6:k==='tab'?-5:10,d,.9);
   span.appendChild(s);span.appendChild(document.createTextNode(t));$('legSym').appendChild(span);}}
 
 // ---------- routes ----------
@@ -357,7 +365,7 @@ function drawPlan(svgId,fl){const ground=fl==='g',g=Dum.plan($(svgId),ground?
  Dum.roomTags(g,ground?'g':'d13',ground?{over:{'1.11':[3.0,4.55],'1.06':[7.6,4.2],'1.03':[11.05,4.2],'1.05':[8.9,6.75],'1.02':[16.85,6.7]},noArea:true}:{over:{'2.01':[10.9,4.2]},noArea:true});
  Dum.finish(g,[{k:'line',c:col('light'),w:2,t:'hlavní světlo 230 V'},{k:'line',c:col('night'),w:2,t:'noční světlo 24 V'},{k:'line',c:col('sock'),w:2,t:'zásuvky'},{k:'line',c:col('appl'),w:2,t:'spotřebiče'},{k:'line',c:col('blind'),w:2,t:'žaluzie, střešní okna'},
   {k:'line',c:col('tech'),w:2,t:'technika (TČ, VZT, R1/R2)'},{k:'line',c:col('out'),w:2,t:'venku'},{k:'line',c:TRUNK,w:6,t:ground?'svazek v podlaze':'svazek v podlaze podkroví'},{k:'dash',c:TRUNK,w:3,t:ground?'shora (podhled 2,40, podlaha podkroví)':'nad rovným stropem'},{k:'line',c:col('feed'),w:3,t:'svazek z HR: E3 přes průjezd, k E1'},{k:'fill',c:'#8a4300',f:SLV,t:'chráničky E3 věncem (7× Ø 63)'},
-  {k:'riser',c:col('feed'),s:'↕',t:'stoupačky E1, E2'},{k:'sq',c:'#3d4744',t:'krabice (odbočení v místnosti)'},{k:'sq',c:col('ctl'),t:'tlačítka, čidla: Cat6 do SLP'},{k:'fill',c:'#263a30',f:'#263a30',t:'rozvaděč HR a rack SLP'},{k:'dash',c:col('done'),w:2.4,t:'hotovo: přívod, HDO, brána'}],
+  {k:'riser',c:col('feed'),s:'↕',t:'stoupačky E1, E2'},{k:'sq',c:'#3d4744',t:'krabice (odbočení v místnosti)'},{k:'sq',c:col('ctl'),t:'tlačítka, čidla, tablety: Cat6 do SLP'},{k:'fill',c:'#263a30',f:'#263a30',t:'rozvaděč HR a rack SLP'},{k:'dash',c:col('done'),w:2.4,t:'hotovo: přívod, HDO, brána'}],
   {title:ground?'Elektro · přízemí':'Elektro · podkroví',sub:ground?'HR a SLP v technické m., E3 přes průjezd, světla, zásuvky, žaluzie':'světla nad stropem, zásuvky v podlaze',code:ground?'E-01':'E-02'});}
 
 // ---------- outdoors: own sheet with a smaller scale ----------
@@ -482,7 +490,7 @@ function tables(){boardTable('tblHR','HR',GRP_HR);
   '<tr><td></td><td><em>Navíc v noci: koule nad ostrůvkem ztlumené přes L1.</em></td></tr></tbody>';
  const fl={g:'přízemí',a:'podkroví',t:'technická m.',o:'venku'};
  $('tblCtl').innerHTML='<thead><tr><th>Patro</th><th>Prvek</th><th>Kde a co ovládá</th></tr></thead><tbody>'+E.DEVICES.filter(d=>d.c==='ctl').map(d=>{const [w,...r]=d.t.split(/: /);
-  return `<tr><td>${fl[E.floorOf(d)]}</td><td>${d.k==='btn'?'tlačítko / panel':'čidlo'}</td><td>${r.length?`<strong>${w}</strong>: ${r.join(': ')}`:d.t}</td></tr>`;}).join('')+'</tbody>';}
+  return `<tr><td>${fl[E.floorOf(d)]}</td><td>${d.k==='btn'?'tlačítko / panel':d.k==='tab'?'tablet':'čidlo'}</td><td>${r.length?`<strong>${w}</strong>: ${r.join(': ')}`:d.t}</td></tr>`;}).join('')+'</tbody>';}
 
 // Cable lengths from the drawn routes: each branch plus the run from HR to where it leaves the trunk, + 15 %. Ground floor and attic go
 // through their bundle (E.LINKS: E3 across the passage, E1 up), then rectilinear to the trunk; plant room and outdoors straight from HR.
@@ -499,7 +507,7 @@ function cableLengths(){const tot={},add=(t,m)=>{tot[t]=(tot[t]||0)+m;};
  let cat6=0;for(const d of E.DEVICES)if(d.c==='ctl'&&E.floorOf(d)!=='o')cat6+=fromHR(E.floorOf(d),d.p)+2;
  for(const k in tot)tot[k]*=1.15;return {tot,cat6:cat6*1.15+90};}   // + data from vytapeni/voda/rekuperace runs not drawn here
 function bomTable(){const {tot,cat6}=cableLengths(),m=t=>Math.round((tot[t]||0)/10)*10,sum=(...t)=>t.reduce((a,b)=>a+m(b),0);
- const nL=E.DEVICES.filter(d=>E.catOf(d)==='light'&&d.k!=='strip').length,nN=E.DEVICES.filter(d=>E.catOf(d)==='night').length,nM=E.DEVICES.filter(d=>d.k==='motor').length,nS=E.DEVICES.filter(d=>d.k==='sock'||d.k==='sock2').length,nB=E.DEVICES.filter(d=>d.k==='btn').length;
+ const nL=E.DEVICES.filter(d=>E.catOf(d)==='light'&&d.k!=='strip').length,nN=E.DEVICES.filter(d=>E.catOf(d)==='night').length,nM=E.DEVICES.filter(d=>d.k==='motor').length,nS=E.DEVICES.filter(d=>d.k==='sock'||d.k==='sock2').length,nB=E.DEVICES.filter(d=>d.k==='btn').length,nT=E.DEVICES.filter(d=>d.k==='tab').length;
  const items=[
   ['Rozvaděč HR: dvoupolová skříň asi 2 × 5 řad po 24 modulech s větráním, hlavní vypínač, svodič T1+T2, relé HDO, chrániče, jističe s chráničem','1 ks',[40,70]],
   ['Rack SLP 12U, žlaby po zdi a pod stropem technické místnosti','',[6,12]],
@@ -510,9 +518,10 @@ function bomTable(){const {tot,cat6}=cableLengths(),m=t=>Math.round((tot[t]||0)/
   [`Kabely CYKY-J 3×2,5 a 5×2,5 (zásuvky, spotřebiče, venku)`,`~${fk(sum('3×2,5','5×2,5'))} m`,[.02*sum('3×2,5','5×2,5'),.032*sum('3×2,5','5×2,5')]],
   ['Kabely 4×1,5 k žaluziím, 2×1,5 k nočnímu světlu',`~${fk(sum('4×1,5'))} + ${fk(sum('2×1,5'))} m`,[.012*sum('4×1,5','2×1,5'),.02*sum('4×1,5','2×1,5')]],
   ['Chráničky E3 7× Ø 63 věncem a podhledem průjezdu, E1 a E2 Ø 110, vzduchotěsné ucpávky; kabel na wallbox 5×6','~7 × 6 m + ~5 m',[4,8]],
-  ['Cat6 U/UTP k tlačítkům a čidlům (bez kabelů topení, vody a rekuperace)',`~${fk(Math.round(cat6/10)*10)} m`,[.009*cat6,.015*cat6]],
-  ['Krabice (hluboké, do SDK, přístrojové), chráničky 20–32 mm, protahovací dráty, svorky',`~${nS+nB+nL+40} krabic`,[12,20]],
-  ['Vypínače, tlačítka a zásuvky (běžná designová řada)',`${nB} tlačítek, ${nS} zásuvek`,[20,45]],
+  ['Cat6 U/UTP k tlačítkům, čidlům a tabletům (bez kabelů topení, vody a rekuperace)',`~${fk(Math.round(cat6/10)*10)} m`,[.009*cat6,.015*cat6]],
+  ['Krabice (hluboké, do SDK, přístrojové), chráničky 20–32 mm, protahovací dráty, svorky',`~${nS+nB+nT+nL+40} krabic`,[12,20]],
+  ['Vypínače, tlačítka a zásuvky: přízemí ABB Busch-art linear v dubu (asi 23 tis. bez dopravy), podkroví a technická místnost běžná bílá řada',`${nB} tlačítek, ${nS} zásuvek`,[31,48]],
+  ['Tablety na stěnu: Samsung Galaxy Tab A11+ (5 990 Kč) a držák Modo Tab Mount Smart PoE (asi 120–125 €), bez dopravy',`${nT} ks`,[8.9*nT,9.3*nT]],
   ['Venku: sloupková a zemní světla, LED pod terasou a schody, venkovní zásuvky, zemní kabely, Kopoflex, fólie',`${E.DEVICES.filter(d=>E.floorOf(d)==='o').length} prvků`,[25,50]],
   ['Svítidla v interiéru bez designových kusů: bodovky, profily, zdroje 24 V do podhledů',nL+' vývodů',[40,90]],
   ['Elektrikář: zapojení HR, připojení 400 V, dozor nad svépomocí','',[30,60]],
