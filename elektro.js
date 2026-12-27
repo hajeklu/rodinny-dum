@@ -226,7 +226,7 @@ D('ctl','pir',[8.55,2.72,3.65],{mode:'c',j:'Jband',via:[[7.9,1.3],[7.9,3.65]],dr
 // tone 'dark': by the kitchen counter, matt black frame (one hangs on oak, one on black); ip: IP44 with a lid (bathrooms). The rest is Busch-art linear, oak and matt black.
 D('Z1','sock2',[2.2,1.42,.33],{n:[0,1],plain:true,t:'Za televizí (2× + data), plochá zástrčka, za TV je asi 5 cm'});
 D('Z1','sock2',[1.95,.62,.33],{n:[0,1],plain:true,t:'V televizním stolku'});
-D('Z1','sock2',[3.81,.42,3.79],{n:[1,0],does:'bok skříňky vedle sedačky (+ USB)',t:'Bok skříňky vedle sedačky (+ USB), kabel z podlahy vede uvnitř skříňky'});
+D('Z1','sock2',[3.82,.42,3.79],{n:[1,0],does:'bok skříňky vedle sedačky (+ USB)',t:'Bok skříňky vedle sedačky (+ USB), kabel z podlahy vede uvnitř skříňky'});
 D('Z1','sock',[.31,Y0+.3,2.0],{n:[1,0],t:'Pod oknem obýváku'});
 D('Z1','sock',[5.62,Y0+.3,.31],{n:[0,1],t:'U houpacího křesla (lampa na čtení)'});
 D('Z1','sock',[7.99,Y0+.3,3.737],{n:[-1,0],t:'U HS'});
