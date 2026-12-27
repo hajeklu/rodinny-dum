@@ -428,9 +428,9 @@ const Interior=(()=>{
     block(G,n,c,OAK,x,y,z,w,backing.y-y+.003,d);
     block(G,n,c,OAK,x,backing.Y-.003,z,w,Y-backing.Y+.003,d);
    }
-   else if(/^(Door_leaf|TV_wall_slat|Stair_slat|Bath_accent_slat|Pier_slat|Screen_slat|Credenza_slat|Pod_slat|Attic_rail_slat|Hall_niche_(back|side)|Dining_leg|Chair_leg|Stool_leg|.*_shelf_(side|back))$/.test(n))p.fin=OAK;
+   else if(/^(Door_leaf|TV_wall_slat|Stair_slat|Bath_accent_slat|Pier_slat|Screen_slat|Pod_slat|Attic_rail_slat|Hall_niche_(back|side)|Dining_leg|Chair_leg|Stool_leg|.*_shelf_(side|back))$/.test(n))p.fin=OAK;
    else if(/^(Room204|Room208|Kid1|Kid2)_desk$/.test(n)){p.fin=BOARD;desk(G,b)}
-   else if(/^(Coffee_table.*|Chair_(back|rail)|Stool_rail|Kitchen_worktop_sill|Laundry_top|Credenza_(top|body)|Sideboard|Hall_niche_(seat|ceiling)|Landing_bench|Attic_rail_top|Bath_cabinet|Bath_shelf|Pantry_shelf|.*_shelf|.*_bed)$/.test(n))p.fin=BOARD;
+   else if(/^(Coffee_table.*|Chair_(back|rail)|Stool_rail|Kitchen_worktop_sill|Laundry_top|Credenza_top|Sideboard|Hall_niche_(seat|ceiling)|Landing_bench|Attic_rail_top|Bath_cabinet|Bath_shelf|Pantry_shelf|.*_shelf|.*_bed)$/.test(n))p.fin=BOARD;
    else if(n==='Stair_step')p.fin=STAIR;
    else if(/^Swing_(cushion|back_cushion|pillow)$/.test(n))p.fin=CLOTH;
    else if(/^(DHW_cylinder_300l|DHW_cylinder_cap|Buffer_100l|Buffer_cap|Sink|Sink_deck|DHW_cylinder_flange|HR_lock|Rack_handle)$/.test(n))p.fin=METAL;
@@ -494,7 +494,7 @@ const Interior=(()=>{
      for(const a of [z,z+1.3])F.panel('Island_drawer',joint,MATT,a,v,0,.7,.005,.002);
     }
    }else if(n==='Kitchen_island_top')soften(BOARD,.011,.004);
-   else if(/^(Kitchen_(filler|fridge|upper)|Pantry_cladding|Credenza_front|Wardrobe|Hall_niche_top|Surface_spot|Rack_door|HR_door|Hrv_unit_front)$/.test(n))p.fin=MATT;
+   else if(/^(Kitchen_(filler|fridge|upper)|Pantry_cladding|Credenza_body|Wardrobe|Hall_niche_top|Surface_spot|Rack_door|HR_door|Hrv_unit_front)$/.test(n))p.fin=MATT;
    else if(/^(Herb|Bath_plant)$/.test(n)){replace();leaves(G,b)}
    else if(/^(Bathtub_inside|Bath207_inside|WC_bowl_front|WC_seat|Ensuite_WC_seat|Basin_mixer|Basin_spout|Ensuite_mixer|Laundry_mixer|Utility_mixer)$/.test(n))replace();
    else if(n==='Bathtub'||n==='Bath207_tub'){
