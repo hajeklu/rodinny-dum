@@ -67,6 +67,39 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 #vymeny .vz-info .note{margin-bottom:14px}
 #vymeny .vz-info .desc{margin:0}
 #vymeny .vz-foot{border-top:1px solid #e1e8e2;padding-top:12px;margin:14px 0 0;color:#526359}
+#vzviews button[data-view="12"]:not([aria-pressed=true]){background:#edf5ee;border-color:#94b29e;font-weight:650}
+#vzopts{background:#f1f5f0;padding:8px;border-radius:10px}
+#vzstudy{border-top:1px solid #dce4dd;margin-top:16px;font-size:14px;color:#405849}
+#vzstudy .notes{margin-top:14px}
+#vzstudy details{border-top:1px solid #e1e8e2;margin-top:12px}
+#vzstudy summary{cursor:pointer;color:#274c38;font-weight:650;padding:10px 0 4px}
+#vzstudy p{margin:5px 0 10px}
+#vzstudy .tbl{font-variant-numeric:tabular-nums;margin:0}
+#vzstudy .tbl th:first-child{width:37%}
+#vzstudy td button{border:0;background:transparent;color:#274c38;text-align:left;padding:3px 0;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#vzstudy tr.chosen button{text-decoration:none}
+#vzstudy td b{display:block;font-size:15px}
+#vzstudy td small{display:block;font-size:12px}
+#vzstudy td.lift{color:#943d12}
+#vzstudy tr.chosen{background:#edf5ee;box-shadow:inset 3px 0 #347652}
+#vzforces{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+#vzsketch{background:#f7f9f6;padding:12px 12px 4px;border-radius:10px;overflow:hidden}
+#vzsketch .ends{display:flex;justify-content:space-between;font-size:12px;color:#566a5d}
+#vzspan{height:142px;position:relative;font-size:12px;margin:0 6px}
+#vzspan>*{position:absolute;text-align:center}
+#vzspan .piece{top:9px;line-height:24px;color:#22475a;background:#c9dde8;box-shadow:inset 0 0 0 1px #fff}
+#vzspan .strip{background:#e8d9c0;color:#53452f}
+#vzspan .idle{opacity:.42}
+#vzspan .result{top:34px;transform:translateX(-50%);color:#893662;font-weight:700;white-space:nowrap;line-height:19px}
+#vzspan .result::after{content:"";display:block;width:2px;height:13px;margin:auto;background:currentColor}
+#vzspan .result::before,#vzspan .bearing::before{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top:8px solid currentColor;border-bottom:0}
+#vzspan .cross{top:73px;height:7px;background:#36875f;border-radius:2px}
+#vzspan .bearing{top:94px;transform:translateX(-50%);font-weight:700;line-height:18px;white-space:nowrap}
+#vzspan .bearing::before{bottom:100%;border:8px solid transparent;border-top:0;border-bottom:12px solid currentColor}
+#vzspan .lift{color:#943d12}
+#vzspan .lift::before{border-top:12px solid currentColor;border-bottom:0}
+@media(max-width:850px){#vzforces{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:530px){#vzstudy .tbl th{font-size:10px;letter-spacing:0}#vzstudy td small{font-size:11px}#vzsketch{padding:9px 5px 0}#vzspan{font-size:11px}}
 @media(max-width:900px){.vz-layout{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:530px){#vymeny .seg button{padding:7px 9px}#vymeny .variants{font-size:13px}#vzkey{gap:6px 10px}#vymeny .vz-tools{gap:0 10px}}
 @media(pointer:coarse){#vymeny button,#vymeny label{min-height:44px}#vzorbit button{min-width:44px}}
@@ -79,7 +112,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 <meta name="robots" content="noindex,nofollow">
 <script src="./schema.js"></script>
 <script src="./nav.js" defer></script>
-<script src="./stropni-vymeny.js?v=3" defer></script>
+<script src="./stropni-vymeny.js?v=4" defer></script>
 <script src="./navstevy.js" defer></script>
 </head>
 <body>
@@ -101,6 +134,11 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="vz-layout">
       <div>
         <div class="seg" id="vzviews" role="group" aria-label="Pohled na konstrukci"></div>
+        <div class="seg" id="vzopts" role="group" aria-label="Podpory nosníku pod krátkými panely" hidden>
+          <button type="button" data-seat="2">Dva panely</button>
+          <button type="button" data-seat="1">Panel a zeď u krbu</button>
+          <button type="button" data-seat="0">Dvě zdi</button>
+        </div>
         <div class="vz-stage">
           <canvas id="vzdraw" role="img" aria-describedby="vzpath vznote">Výměna VM2 nad schodištěm mezi stěnami P6 a P7.</canvas>
           <div id="vzkey"></div>
@@ -127,6 +165,58 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
         <p id="vznote"></p>
         <p class="desc" id="vzhint">Model lze otáčet tažením. Zapnutím krátkých panelů uvidíš jejich uložení.</p>
       </div>
+    </div>
+    <div id="vzstudy" hidden>
+      <h3>Kam se přenese zatížení krátkých panelů?</h3>
+      <p class="desc">Přepni zatížení nebo vyber uložení v tabulce. Schéma sil má stejnou orientaci jako úvodní pohled od jídelny. Procenta udávají podíl síly od vybraných dílců. Únosnost je potřeba posoudit zvlášť.</p>
+      <div class="seg" role="group" aria-label="Porovnat příspěvky k zatížení nosníku">
+        <button type="button" data-case="0">Rovnoměrně</button>
+        <button type="button" data-case="5">Vlastní tíha · příklad v tunách</button>
+        <button type="button" data-case="1">Jen A05 u krbu</button>
+        <button type="button" data-case="2">Jen A06 u schodů</button>
+        <button type="button" data-case="3">Oba bez pásu</button>
+        <button type="button" data-case="4">Dvojnásobek na A06</button>
+      </div>
+      <p id="vzexample" class="note" hidden><strong>Ilustrační výpočet vlastní tíhy</strong><br>Uvažujeme dva prostě uložené dílce 5,00 × 1,16 m a plný železobetonový pás vysoký 320 mm. Každý panel zatíží výměnu polovinou své tíhy, asi 11,4 kN. Pás široký 380 mm přidá 7,6 kN, pás 435 mm přidá 8,7 kN. Jde o předpoklad po odstranění podepření bez zálivek spár, podlah, příček, provozu, oceli, schodů a krovu.</p>
+      <div id="vzforces">
+        <div id="vzsketch" aria-hidden="true">
+          <div class="ends"><span>← Koupelna</span><span>Krb →</span></div>
+          <div id="vzspan"></div>
+        </div>
+        <table class="tbl" aria-label="Podíly reakcí na podporách nosníku">
+          <thead><tr><th>Uložení</th><th>Blíž ke koupelně</th><th>Blíž ke krbu</th></tr></thead>
+          <tbody id="vzscores"></tbody>
+        </table>
+      </div>
+      <p id="vzout" role="status"></p>
+      <p class="desc" id="vzsource" hidden>Pro měřítko počítáme se 400 kg/m² podle <a href="https://stropsystem.cz/technicke-informace/spiroll-320/">GOLDBECK SPH 320</a> a <a href="https://eurocodes.jrc.ec.europa.eu/sites/default/files/2021-12/handbook4.pdf#page=92">25 kN/m³ pro železobeton</a>. Srovnávací panel má výrobní šířku 1 196 mm. Skutečná hmotnost kusů šířky 1 160 mm není doložená. Přepočet na tuny vyjadřuje tíhu odpovídající hmotnosti, nikoli rezervu únosnosti.</p>
+      <p class="desc"><strong>Záporný podíl</strong> znamená, že pro rovnováhu by podpora musela nosník přitáhnout dolů. Prosté položení to nezajistí. Kladné podíly samy o sobě neprokazují únosnost. Jednotlivé příspěvky ukazují citlivost na pořadí montáže, skutečné montážní stavy musí určit statik.</p>
+      <div class="notes">
+        <div class="note"><strong>Co bych poptal jako první</strong>
+          <p>Jednu výměnu od A04 k A08 pro otvor 2 810 mm. Schody s podestou zůstanou na zdi u krbu. Rohové sklo, čisticí dvířka a hrubá šířka schodů 1 190 mm zůstanou volné. Příčka u koupelny může zůstat 150 mm.</p>
+          <p>Porovnat cenu dvou nových krajních panelů navržených se závěsy s cenou dodatečného založení a kotvení dvou zdí. I u nových krajních panelů je třeba doložit typ a únosnost všech zbývajících kusů.</p>
+        </div>
+        <div class="note risk"><strong>Co rozhodne o proveditelnosti</strong>
+          <p>Dodavatel stropu musí potvrdit reakce závěsů, únosnost okrajů včetně kroucení, souběh s krovem a způsob montáže. U příčky v patře vychází líc podle modelu 15 mm do otvoru. Je třeba sladit její polohu se závěsem na A08. Statik musí dořešit průhyb, požární odolnost, podchodnou výšku a oddělení výměny od podesty a zdi.</p>
+          <p>Podesta se dál opírá o zeď u krbu až 320 mm za hranou patky. Je nutné zaměřit patku a ověřit zeď i desku se zásypem pro reakce schodiště. Kontakt patky s deskou tloušťky 150 mm sám o sobě nestačí.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Vejde se sem hotová výměna?</summary>
+        <p>Pro příklad má systém <a href="https://www.peikko.cz/vyrobky/vyrobek/petra/">Peikko PETRA®</a> při výšce krajního panelu 320 mm boční spáru 50–65 mm. Model předpokládá 55 mm. U podepíraného panelu stejné výšky uvádí výrobce maximální délku uložení 100 mm. V modelu je od hrany sedla k čelu krátkého panelu 97 mm před započtením tolerancí.</p>
+        <p>Pokud konkrétní panel vyžaduje minimálně 100 mm, tato skica už nestačí. Oba dodavatelé musí detail potvrdit před objednávkou a jakýmkoli řezáním. Číselné srovnání vychází z <a href="https://media.peikko.com/file/dl/i/TTEgOw/DF_du37YwNLtV2TBUjJW6Q/PETRA_PEIKKO_GROUP_04_Technical_Manual_Web.pdf?fv=72d1#page=7">technického listu, tabulky 1 a 2</a>. Neprokazuje vhodnost žádného katalogového dílu pro tento otvor.</p>
+      </details>
+      <details>
+        <summary>Kam se vejde voda a kanalizace mezi dvěma panely?</summary>
+        <p>V obou nových uspořádáních zbývá z otvoru 2 810 mm po odečtení dvou šířek 1 160 mm a dvou předběžných rezerv po 55 mm střední pás 380 mm. Pás A07 má vlastní statický návrh teprve před sebou. Je nutné vyřešit jeho výztuž, uložení na výměně i podepření při betonáži.</p>
+        <p>V pásu mezi souřadnicemi 5 650 a 6 030 mm zbývá u otvoru vody V3 jen 5 mm k hraně A05. Obálka původního výřezu dokonce zasahuje 5 mm do panelu. Posun obou prostupů o 55 mm ke koupelně by dal u samotných otvorů po 60 mm k oběma panelům. Mezi otvory zůstává jen 20 mm. Větší chráničky, návaznost na pilíř a trasy v obou podlažích je nutné ověřit. Projekt rozvodů se tím nemění.</p>
+      </details>
+      <details>
+        <summary>Jak se počítají síly a co schéma vynechává</summary>
+        <p>Každý dílec působí uprostřed své šířky. Základní porovnání předpokládá stejnou sílu na metr šířky, v poslední volbě je u A06 dvojnásobná. U vlastní tíhy se síla na metr liší podle materiálu. Podíl druhé reakce je vzdálenost výslednice od první podpory dělená vzdáleností podpor, se znaménkem. První reakce doplňuje součet do 100 %. Výpočet nezahrnuje vlastní tíhu oceli, dočasné podpory, zatížení schodů, ztužení ani spolupůsobení panelů.</p>
+        <p>U dvou zdí jsou osy podpor 6 075 a 7 510 mm. A05 začíná na 4 445 mm, A06 na 5 650 mm a pás A07 má šířku 435 mm u koupelny. Mezeru 45 mm mezi panely pro srovnání vynecháváme. U nových variant začínají A05 a A06 na 4 490 a 6 030 mm. Osy reakcí závěsů jsou odhadem na 4 342 a 7 339 mm. Rozměry jsou studijní. Konce dílců i skutečné osy určí dodavatel.</p>
+        <p><a href="https://engineeringstatics.org/distributed-loads.html">Princip nahrazení spojitého zatížení výslednicí</a> · <a href="https://www.peikko.cz/vyrobky/vyrobek/petra/">Příklad ocelové výměny PETRA®</a> · <a href="https://media.peikko.com/file/dl/i/TTEgOw/DF_du37YwNLtV2TBUjJW6Q/PETRA_PEIKKO_GROUP_04_Technical_Manual_Web.pdf?fv=72d1#page=7">Technický list, str. 7–9</a>. Závěs na dvou panelech je známý princip. Vhodnost pro tento otvor, dobetonávku i variantu s přesahem musí výrobce ověřit individuálně.</p>
+      </details>
     </div>
     <div id="vzreview" hidden>
       <h3>Stačí deska tloušťky 150 mm?</h3>
