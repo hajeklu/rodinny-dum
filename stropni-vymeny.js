@@ -588,7 +588,16 @@ function drawPlan(){
  fill(5950,6200,5100,6750,mix(A,light,.2))
  fill(7390,7630,5100,8000,mix(B,light,.2))
  fill(7390,7630,5100,5320,mix(B,shade,.16))
- if(!foundations){
+ if(foundations){
+  // P7 šíře 250 mm přechází přes hranu patky s=6130. Zobrazit ji i pod zdí.
+  fill(5950,6130,5100,5930,mix(A,shade,.17));
+  line(6130,4950,6130,5980,fg,[4,3],1.2);
+  line(5950,5930,6200,5930,fg,[4,3],1.2);
+  if(cast){
+   line(6010,5270,6010,6250,pal.mono,[],Math.max(3,scale*62));
+   mark(x(6010),y(5760),mix(pal.mono,shade,.5));
+  }
+ }else{
   if(cast){
    const pad=mix(pal.mono,light,.19);
    fill(4445,5150,5228,6250,pad,pad);
@@ -607,10 +616,18 @@ function drawPlan(){
  note(6075,cast&&!foundations?6475:6225,'P7');note(7510,6540,'P6');
  if(foundations){
   const {end,x:x0}=footingStrip();
-  note(5524,5580,small?'Patka':'Patka komína')
+  note(5515,5580,small?'Patka':'Patka komína')
   note(6700,5440,small?'Pás':'Krátký pás')
   note(6460,8150,'Obvodový pás')
   note(6790,7000,'Schodiště')
+  const edgeX=x(5850),edgeY=y(5930),tipY=y(6750);
+  segment([[edgeX,edgeY],[edgeX,tipY]],pal.dim);
+  for(const yy of [edgeY,tipY])segment([[edgeX-4,yy+3],[edgeX+4,yy-3]],pal.dim);
+  text('820 mm',edgeX+7,(edgeY+tipY)/2,'left',fs,fg,true);
+  if(!small){
+   segment([[x(6075),y(5168)],[x(5720),y(4950)],[x(5520),y(4950)]],pal.dim);
+   text('55 mm od hrany',x(5510),y(4950),'left',fs,fg,true);
+  }
   for(let [s,p] of [[end,x0],[7390,5100],[7510,5168]])line(s,p,s,4885,edge,[3,3])
   const yy=y(4800)+3;
   for(let [v,k,lab] of [[7390,yy,(7390-end)+' mm k líci P6'],[7510,yy+24,(7510-end)+' mm k ose P6']]){
@@ -749,7 +766,7 @@ const variants=[
   check:'Únosnost obou krajních panelů pro soustředěné reakce, vliv rámu R1 na A04 a návrh obou závěsů. Zvlášť je potřeba vyřešit podestu, její podpory a návaznost na schodiště.'
  },
  {
-  views:[10,0,1,3,2,11,4],
+  views:[10,4,0,1,3,2,11],
   head:'Jedna zeď pro podestu i nosník',
   path:'Na modré zdi mezi schody a krbem (P7) leží podesta se schody. Na předním konci téže zdi leží zelený nosník pod panely. Jeho druhou podporou je zeď u koupelny (P6). Krátká zeď za komínem (P9) tu podestu nenese.',
   check:'Když nosník dosáhne pod celé čelo A05, přesah za lícem zdi se prodlouží z 800 na 1 505 mm. Je třeba ověřit síly na obou podporách včetně možného nadzvednutí u koupelny, napojení a stabilitu podesty s otvorem i založení obou zdí.'
@@ -760,7 +777,7 @@ const views=[
  ['Interiér','Volný roh u krbu','Před rohovým sklem není sloup. V místě nástupu na schody je třeba zachovat průchod a přístup k čištění komína.'],
  ['Řez VM2','Proč je pod A08 mezera?','Líc P6 je v půdorysu 145 mm za hranou A08. VM2 musí dosáhnout pod panelem až na P6. Výšky i svislá vůle jsou schematické.'],
  ['Půdorys','Poloha stěn','P6 je prodloužená o 220 mm směrem k jídelně. Přerušovaná čára vyznačuje hranu A08. Dva body označují navržené podpory VM2.'],
- ['Základy','Kde končí krátký pás?',''],
+ ['Základy','Kolik zbývá k pásu u koupelny?',''],
  ['3D','Uložení v otvoru','Kratší VM1 nese podestu za komínem. VM2 přebírá konce krátkých dílců a pokračuje přes P7 až k výřezu v A05.'],
  ['Detail VM1','Podesta na VM1','Jeden konec výměny je zavěšený na A04, druhý leží na železobetonovém prahu zdi P9. Výřez u komína je zatím jen prostorový návrh.'],
  ['Detail VM2','Závěs na A08','Na straně koupelny je patka závěsu nad A08. Na opačné straně přesahuje VM2 o 800 mm za líc P7 směrem ke komínu.'],
@@ -787,6 +804,9 @@ function sync(){
  $('slider').hidden=!canToggle||!showPanels;
  $('case').hidden=!canToggle;
  $('bases').hidden=mode!==4;
+ $('review').hidden=mode!==4;
+ $('balance').hidden=variant!==3;
+ $('seat').hidden=variant!==3;
  $('sep').value=sep;
  $('percent').value=sep+' %';
  $('panels').checked=showPanels;
@@ -806,7 +826,10 @@ function sync(){
  if(variant===3&&mode===1)note='Sloup před rohovým sklem tu není. Zeď mezi krbem a schodištěm přebírá u čela nosník a dál za ním podestu. Přístup k čisticím dvířkům komína musí zůstat volný.';
  if(mode===4){
   const {end}=footingStrip();
-  note=(asModel?'V modelu podle fotek':'Ve výkresu D1.1')+' končí pás '+(7390-end)+' mm před lícem P6 a '+(7510-end)+' mm před její osou. Polohy konce pásu se liší o 80 mm. Ani jeden podklad nenahrazuje zaměření.';
+  $('head').textContent='Kde leží zeď u krbu?';
+  $('path').textContent='Tmavě modrá část zdi P7 leží v půdorysu nad patkou. Střed uložení nosníku vychází jen 55 mm od její hrany. Zadní konec zdi přesahuje patku o 820 mm.';
+  $('check').textContent='Skutečnou polohu a šířku základů přímo pod deskou, zatížení obou zdí a roznos sil přes desku do podloží.'+(variant===3?' U nosníku s přesahem 1 505 mm hrozí nadzvednutí na straně koupelny.':'');
+  note=(asModel?'V modelu podle fotek':'Ve výkresu D1.1')+' končí pás '+(7390-end)+' mm před lícem P6 a '+(7510-end)+' mm před její osou. Poloha podle fotek je odhad s přesností asi 100 mm.';
  }
  if(variant===2&&mode===5)note='Po skrytí krátkých panelů uvidíš obě patky výměny i samostatnou podestu. Komín zde prochází podestou mimo A05. Zeď P9 je zakreslená jako možná podpora podesty.';
  if(variant===2&&mode===8)note='Kroužky značí patky na dlouhých panelech. Mezi kratšími A05 a A06 je vložený pás A07. Jídelna je dole.';
@@ -814,7 +837,7 @@ function sync(){
  $('note').textContent=note;
  c.setAttribute('aria-label',v.head+' · '+title);
  $('hint').textContent=mode===11?'Šrafy označují místa střetu. Poloha čisticích dvířek je převzatá ze studie krbu.':
-  mode===4?'Přepnutím podkladu porovnáš výkres s polohou odvozenou z fotografií.':
+  mode===4?'Zelené body ukazují osy uložení nosníku.'+(variant===3?' Fialově je vyznačené uložení podesty na zdi.':''):
   mode===1||mode===3||mode===8?'Přepni variantu a porovnej stejný pohled.':
   flat()?'Kóty jsou v milimetrech.':canToggle&&showPanels?'Tažením otáčej. Při rozložení 0 % jsou panely usazené.':
   canToggle?'Tažením otáčej. Zapni krátké panely a posuvníkem je usaď na výměnu.':'Tažením změníš úhel pohledu.';
@@ -825,6 +848,7 @@ function sync(){
   items[0]=[2,'P6 · koupelna'];
   items[1]=[1,'P7 · společná zeď'];
   if(mode!==4)items[2]=[3,'VM2 · nosník'];
+  if(mode===4)items.push([5,'Podesta']);
   if(mode===3||mode===10||mode===0)items.push([5,'Schody a podesta']);
  }
  if(mode===1)items.splice(0,items.length,[3,variant===2?'Přímá výměna':'Nosník nad nástupem']);
@@ -883,6 +907,8 @@ c.onpointermove=e=>{
 };
 c.onlostpointercapture=()=>{drag=null;redraw()};
 theme();
-choose(new URLSearchParams(location.search).get('varianta')==='monolit'?3:0);
+const params=new URLSearchParams(location.search);
+choose(params.get('varianta')==='panel'?0:3);
+if(params.get('pohled')==='zaklady')selectView(4);
 new ResizeObserver(()=>{if(Math.round(c.getBoundingClientRect().width)!==w)size()}).observe(c.parentElement);
 })();

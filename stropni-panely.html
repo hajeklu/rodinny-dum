@@ -29,7 +29,18 @@ svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid #e2
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 4px}.flow div{background:#f3f6f2;border-radius:10px;padding:11px 13px;font-size:13px;color:#4f5f55;position:relative}.flow b{display:block;color:#264b39;margin-bottom:2px}.flow small{display:block;margin-top:4px;color:#7a877f;font-size:11.5px}
 footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#738078;font-size:12px}
 @media(max-width:760px){.notes,.verdict,.dgrid,.flow{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl{font-size:12px}.tbl th,.tbl td{padding:7px 6px}header{align-items:flex-start}}
-.vymeny-jump{display:inline-block;margin:0 0 10px;font-weight:650;text-underline-offset:4px}
+.vz-original{margin:28px 0 8px;line-height:1.3;font-size:clamp(18px,2.4vw,24px)}
+#vymeny{margin-top:0}
+#vymeny .variants button:first-child{font-weight:700}
+#vymeny .variants button small{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+#vzreview{font-size:14px;color:#405849;border-top:1px solid #dce4dd;margin-top:16px}
+#vzreview p{margin:5px 0 9px}
+#vzreview summary{cursor:pointer;color:#274c38;font-weight:650;padding:10px 0}
+#vzreview .notes{margin:10px 0}
+#vzreview a{text-underline-offset:3px}
+#vzreview details{border-top:1px solid #e1e8e2}
+#vzreview .vz-blue{border-color:var(--viz-series-1)}
+#vzreview .vz-orange{border-color:var(--viz-series-2)}
 #vymeny{scroll-margin-top:12px;--background:#fbfcfa;--foreground:#24372f;--viz-series-1:#3187c5;--viz-series-2:#e58b39;--viz-series-3:#39ad79;--viz-series-4:#b96190;--viz-series-5:#9175c3}
 #vymeny [hidden]{display:none!important}
 #vymeny .seg{gap:6px}
@@ -59,7 +70,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 @media(max-width:900px){.vz-layout{grid-template-columns:minmax(0,1fr);gap:14px}}
 @media(max-width:530px){#vymeny .seg button{padding:7px 9px}#vymeny .variants{font-size:13px}#vzkey{gap:6px 10px}#vymeny .vz-tools{gap:0 10px}}
 @media(pointer:coarse){#vymeny button,#vymeny label{min-height:44px}#vzorbit button{min-width:44px}}
-@media print{#vymeny,.vymeny-jump{display:none!important}}
+@media print{#vymeny,.vz-original{display:none!important}}
 @page{size:210mm 297mm;margin:10mm}
 @page wide{size:297mm 210mm;margin:8mm}
 @media print{body{background:#fff}main{max-width:none;padding:0}.card{box-shadow:none}svg,figure,.note,.fact,.flow div,.tbl tr,.steps li{break-inside:avoid}.card h2{break-after:avoid}
@@ -68,7 +79,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 <meta name="robots" content="noindex,nofollow">
 <script src="./schema.js"></script>
 <script src="./nav.js" defer></script>
-<script src="./stropni-vymeny.js?v=2" defer></script>
+<script src="./stropni-vymeny.js?v=3" defer></script>
 <script src="./navstevy.js" defer></script>
 </head>
 <body>
@@ -77,10 +88,80 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <nav data-nav="stropni-panely"></nav>
 </header>
 <main>
+  <section class="card" id="vymeny" aria-labelledby="vztitle">
+    <div class="eyebrow">Schodiště a krb · studie pro panely šířky 1 160 mm</div>
+    <h2 id="vztitle">Co ponese výměnu u schodiště?</h2>
+    <p class="desc">Hlavní varianta počítá s monolitickým schodištěm a společnou zdí u krbu. Roh před krbem zůstává volný. Uložení nosníku a založení zdí čeká na statické posouzení.</p>
+    <div class="seg variants" role="group" aria-label="Uložení výměny">
+      <button type="button" data-variant="3" aria-pressed="true">Společná zeď · monolit <small> · hlavní</small></button>
+      <button type="button" data-variant="0" aria-pressed="false">P6 a P7 · podesta z panelu</button>
+      <button type="button" data-variant="1" aria-pressed="false">Zeď P7 a panel A08</button>
+      <button type="button" data-variant="2" aria-pressed="false">Jedna přímá výměna</button>
+    </div>
+    <div class="vz-layout">
+      <div>
+        <div class="seg" id="vzviews" role="group" aria-label="Pohled na konstrukci"></div>
+        <div class="vz-stage">
+          <canvas id="vzdraw" role="img" aria-describedby="vzpath vznote">Výměna VM2 nad schodištěm mezi stěnami P6 a P7.</canvas>
+          <div id="vzkey"></div>
+        </div>
+        <div class="seg vz-tools">
+          <span id="vzorbit">
+            <button type="button" data-yaw="-1" aria-label="Otočit doleva">↶</button>
+            <button type="button" data-yaw="1" aria-label="Otočit doprava">↷</button>
+          </span>
+          <label id="vzcase"><input id="vzpanels" type="checkbox"> Krátké panely</label>
+          <label><input id="vzlabels" type="checkbox" checked> Popisky</label>
+          <label id="vzslider" hidden>Rozložení <input id="vzsep" type="range" min="0" max="100" step="1"><output id="vzpercent" for="vzsep"></output></label>
+          <div id="vzbases" role="group" aria-label="Podklad pro polohu pásu" hidden>
+            <label><input type="radio" name="vzbase" value="plan" checked> Výkres D1.1</label>
+            <label><input type="radio" name="vzbase" value="model"> Model podle fotek</label>
+          </div>
+        </div>
+      </div>
+      <div class="vz-info" aria-live="polite">
+        <h3 id="vzhead">Jedna zeď pro podestu i nosník</h3>
+        <p id="vzpath">Podesta a nosník pod panely se opírají o zeď mezi schody a krbem. Druhý konec nosníku leží na zdi u koupelny.</p>
+        <div class="note risk"><strong>Co musí ověřit statik</strong><br><span id="vzcheck">Založení obou zdí, uložení výměny, její přesah a podchodnou výšku.</span></div>
+        <h3 id="vzviewname"></h3>
+        <p id="vznote"></p>
+        <p class="desc" id="vzhint">Model lze otáčet tažením. Zapnutím krátkých panelů uvidíš jejich uložení.</p>
+      </div>
+    </div>
+    <div id="vzreview" hidden>
+      <h3>Stačí deska tloušťky 150 mm?</h3>
+      <p><strong>Přenos sil přes samotnou desku není prokázaný.</strong> Podle informací ze stavby sahá patka i krátký pás až k desce. To je příznivé u krbu. U koupelny je konec zdi celý mimo pás.</p>
+      <div class="notes">
+        <div class="note vz-blue"><strong>U krbu · společná zeď P7</strong>
+          <p>U nosníku vychází nad patkou 180 z 250 mm šířky zdi. Osa zdi je jen 55 mm uvnitř obrysu patky. Odhad polohy z fotografií má přesnost zhruba 100 mm, takže na toto překrytí nelze spoléhat bez zaměření.</p>
+          <p>Dál podél schodů přesahuje konec zdi za hranu patky o 820 mm. <span id="vzseat">Navržené uložení monolitické podesty končí 320 mm za stejnou hranou.</span></p>
+        </div>
+        <div class="note vz-orange"><strong>U koupelny · zeď P6</strong>
+          <p>Od samotné patky k líci zdi je 1 260 mm. Většinu vzdálenosti pokrývá krátký pás. Od jeho konce zbývá podle D1.1 k líci 160 mm a k ose 280 mm. Model podle fotek dává 240 a 360 mm.</p>
+          <p>Jde o kóty v jednom směru. U D1.1 je navíc třeba rozlišit spodní pás šířky 500 mm a bednicí tvárnice široké 300 mm přímo pod deskou.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Co víme o desce a podloží</summary>
+        <p>Řez D1.6 uvádí 150 mm betonu se dvěma sítěmi Ø 4 mm po 150 mm v obou směrech a pod ním 200 mm hutněného štěrku. Provedení obou sítí potvrdil stavebník. Výšku sítí v desce, jejich přesahy, pevnost betonu a vlastnosti zásypu pod zdmi je potřeba ověřit.</p>
+        <p>Jedna síť má v jednom směru přibližně 84 mm² oceli na metr. Horní a dolní síť nelze pro jediný směr ohybu automaticky sečíst. Pro představu, při předpokládané účinné výšce 110 mm vychází běžná dolní mez hlavní výztuže samonosné jednosměrné desky 0,0013 × 1 000 × 110 = 143 mm²/m. Toto srovnání neurčuje únosnost desky podepřené zeminou.</p>
+        <p>Statik musí posoudit roznos reakcí zdivem, ohyb a smyk desky i rozdílné sedání podloží u hrany základů. Původní statické posouzení z roku 2024 tyto dvě nosné zdi na desce neřeší. Ve výkresu D1.1 je vršek patky 80 mm pod spodkem desky. Podle informace ze stavby se ve skutečnosti dotýkají. Rozdíl výšek je jiný údaj než rozdíl délek pásu v půdorysu.</p>
+        <p class="desc">Pro srovnání viz <a href="https://www.concretecentre.com/TCC/media/TCCMediaLibrary/Events/Online%20course/CCIP_Concise_EC2.pdf#page=81">The Concrete Centre · výztuž desek</a> a <a href="https://eurocodes.jrc.ec.europa.eu/sites/default/files/2022-06/02ws-Scarpelli-Worked-example-strip-foundation.pdf">JRC · únosnost a sedání základů</a>.</p>
+      </details>
+      <details id="vzbalance">
+        <summary>Proč se může konec nosníku u koupelny nadzvednout</summary>
+        <p>Pro kontrolu směru sil předpokládáme stejnou sílu na metr šířky od A05, A06 i dobetonovaného pásu A07. Výslednice vychází přibližně 226 mm od osy zdi u krbu směrem k volnému konci, tedy mimo úsek mezi podporami.</p>
+        <p>U prostého nosníku s podporami v osách zdí by na každých 10 kN takto rozloženého zatížení připadlo asi 11,6 kN tlaku u krbu. U koupelny by bylo třeba nosník přidržet silou 1,6 kN směrem dolů. Samotné položení na zeď tuto sílu nezajistí.</p>
+        <p>Jde o ilustraci rovnováhy. Skutečné reakce závisí na hmotnosti jednotlivých dílců, nosníku, způsobu uložení i pořadí montáže. Síly od monolitického schodiště a podesty do společné zdi se musí přičíst zvlášť. <a href="https://engineeringstatics.org/distributed-loads.html">Princip výpočtu reakcí</a></p>
+      </details>
+    </div>
+    <p class="desc vz-foot"><strong>Samostatná studie mimo výkres S-01.</strong> Výška panelu 320 mm a tvar dutin jsou v modelu orientační. Přesný typ, předpětí ani únosnost konkrétních kusů nejsou doložené. A07 značí dobetonovaný pás. Komín neslouží jako podpora. Před realizací musí výrobce panelů a statik ověřit také výřezy, odstup od komína, reakce schodiště a zatížení od krovu. Podle schématu nelze řezat panely ani vyrábět ocelové díly.</p>
+  </section>
+
+  <h2 class="vz-original">Původní kladečský plán S-01 · panely 250 mm</h2>
   <div class="eyebrow">Podklad: statické posouzení Ing. Khol 04/2024 (panely 250 mm, u schodiště HEB 140 nebo U 300, 2× IPE 240 nad otvory 3 m a průjezdem), DSP D1.2, D1.3, D1.6, stránky Výškový řez (varianta A), Krov (rámy R1–R3), výkres prostupů P-01, příručka SPIROLL Prefa Brno a technický list PSP Prefa Praha · rozměry podle zaměřené desky 8,3 × 11,9 m · návrh k poptávce u výrobce, stav 11/2026</div>
   <p class="lead">Projekt a statika říkají jen „předpjaté dutinové panely 250 mm“. Kladečský plán (výkres skladby stropu) a statický výpočet panelů dělá u těchto stropů <strong>výrobce panelů</strong>. Pošle se mu půdorys nosných zdí, otvory, prostupy a zatížení. On rozdělí strop na panely, zvolí jejich vyztužení a vrátí výrobní výkres ke schválení. Tahle stránka je ten podklad, rozpracovaný tak daleko, aby výrobce dostal úplné zadání a na nic se nezapomnělo. Nejdražší chyba je zapomenutý prostup, protože do hotových předpjatých panelů se dodatečně vrtat nesmí. Kótuji v milimetrech, výšky jsou od horního líce hrubé desky jako na stránce <a href="./rez-vyska.html">Výškový řez</a>.</p>
 
-  <a class="vymeny-jump" href="#vymeny">Schodiště a krb · porovnat čtyři varianty ve 3D ↓</a>
   <div class="flow">
     <div><b>1 · Podklady výrobci</b>Tento plán, půdorys 1NP, řez, seznam prostupů a zatížení.<small>poptávka u 2–3 výrobců</small></div>
     <div><b>2 · Výrobní výkres a statika</b>Výrobce vrátí kladečský plán s pozicemi, typy panelů a výřezy.<small>kontrola proti tomuto návrhu, potvrdí statik stavby</small></div>
@@ -89,7 +170,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   </div>
 
   <div class="notice"><strong>Co vyřešit před poptávkou:</strong><ol>
-    <li><strong>Otvor schodiště.</strong> Navrhuji variantu A: tři krátké panely na dvou ocelových výměnách VM1 a VM2, podesta u komína je panel 05. VM1 vzadu leží na stěně P9 mezi komínem a schodištěm, VM2 na stěně P7 u prvního ramene. Obě stěny pak musí být nosné (P9 200 mm, P7 250 mm) a postavené ještě před panely. Varianta B podle statiky DSP (jeden HEB 140 přes celý otvor a monolitická podesta) je popsaná níže.</li>
+    <li><strong>Schodiště ve výkresu S-01.</strong> Výkres a navazující tabulky zachycují původní variantu A se dvěma výměnami a podestou z panelu 05. Pro hlavní studii se společnou zdí a monolitickou podestou je nutné znovu navrhnout dílce u otvoru, nosník i založení. Rozměry a reakce z varianty A na ni nelze přenést.</li>
     <li><strong>Pole nad průjezdem.</strong> Panely tu vedou podél domu, rozpětí 4,3 m, mezi stěnou domu a stěnou technické místnosti. 2× IPE 240 ze statiky DSP tak nesou jen nadezdívku a krov a vychází asi na 50 % s průhybem L/650. Kdyby na nich ležely panely napříč, vyšly by na ~104 % a L/300 a potřebovaly by 2× IPE 300. Stěny k průjezdu se tím stávají nosnými pro strop: nad vchodem ho nese dolní věnec se zesílenou výztuží, překlad SOLBET NS 230 pod ním nese jen sebe. Kontrolní výpočet je v oddílu <a href="#pruchod">Pole nad průjezdem</a>, statik ho potvrdí spolu se stojkami rámů R1–R3, které stojí na panelech. Nad HS a okny kuchyně (3 m) 2× IPE 240 vyhoví.</li>
     <li><strong>Prostupy jen z výroby nebo v betonu na stavbě.</strong> Instalace jsou sdružené do tří míst bez panelů nebo s nejméně namáhaným panelem (oddíl <a href="#svazky">Kudy vedou instalace</a>). V panelech zůstávají tři vývrty v dutinách a jeden výřez. Seznam níže jde výrobci celý, do hotových panelů se nevrtá.</li>
     <li><strong>S panely objednat ucpávky dutin a odvodňovací otvory.</strong> Strop bude několik měsíců bez střechy a voda v dutinách v zimě zamrzá.</li>
@@ -180,54 +261,11 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><table class="tbl" id="tLoads"></table></div>
   </section>
 
-  <section class="card" id="vymeny" aria-labelledby="vztitle">
-    <div class="eyebrow">Prostorová studie · panely šířky 1 160 mm</div>
-    <h2 id="vztitle">Co ponese výměnu u schodiště?</h2>
-    <p class="desc">Roh před krbem zůstává volný. Porovnej, co ponese krátké panely a jak se podesta napojí na schodiště.</p>
-    <div class="seg variants" role="group" aria-label="Uložení výměny">
-      <button type="button" data-variant="0" aria-pressed="true">P6 a P7 · podesta z panelu</button>
-      <button type="button" data-variant="3" aria-pressed="false">Společná zeď · monolit</button>
-      <button type="button" data-variant="1" aria-pressed="false">Zeď P7 a panel A08</button>
-      <button type="button" data-variant="2" aria-pressed="false">Jedna přímá výměna</button>
-    </div>
-    <div class="vz-layout">
-      <div>
-        <div class="seg" id="vzviews" role="group" aria-label="Pohled na konstrukci"></div>
-        <div class="vz-stage">
-          <canvas id="vzdraw" role="img" aria-describedby="vzpath vznote">Výměna VM2 nad schodištěm mezi stěnami P6 a P7.</canvas>
-          <div id="vzkey"></div>
-        </div>
-        <div class="seg vz-tools">
-          <span id="vzorbit">
-            <button type="button" data-yaw="-1" aria-label="Otočit doleva">↶</button>
-            <button type="button" data-yaw="1" aria-label="Otočit doprava">↷</button>
-          </span>
-          <label id="vzcase"><input id="vzpanels" type="checkbox"> Krátké panely</label>
-          <label><input id="vzlabels" type="checkbox" checked> Popisky</label>
-          <label id="vzslider" hidden>Rozložení <input id="vzsep" type="range" min="0" max="100" step="1"><output id="vzpercent" for="vzsep"></output></label>
-          <div id="vzbases" role="group" aria-label="Podklad pro polohu pásu" hidden>
-            <label><input type="radio" name="vzbase" value="plan" checked> Výkres D1.1</label>
-            <label><input type="radio" name="vzbase" value="model"> Model podle fotek</label>
-          </div>
-        </div>
-      </div>
-      <div class="vz-info" aria-live="polite">
-        <h3 id="vzhead">VM2 leží na dvou zdech</h3>
-        <p id="vzpath">Jeden konec nese P6 u koupelny, druhou podporou je P7 u komína. Nosník za ní pokračuje směrem ke krbu.</p>
-        <div class="note risk"><strong>Co musí ověřit statik</strong><br><span id="vzcheck">Založení obou zdí, uložení výměny, její přesah a podchodnou výšku.</span></div>
-        <h3 id="vzviewname"></h3>
-        <p id="vznote"></p>
-        <p class="desc" id="vzhint">Model lze otáčet tažením. Zapnutím krátkých panelů uvidíš jejich uložení.</p>
-      </div>
-    </div>
-    <p class="desc vz-foot"><strong>Samostatná studie mimo výkres S-01.</strong> Výška panelu 320 mm a tvar dutin jsou v modelu orientační. Přesný typ, předpětí ani únosnost konkrétních kusů nejsou doložené. A07 značí dobetonovaný pás. Komín neslouží jako podpora. Před realizací musí výrobce panelů a statik ověřit také výřezy, odstup od komína, reakce schodiště a zatížení od krovu. Podle schématu nelze řezat panely ani vyrábět ocelové díly.</p>
-  </section>
-
   <section class="card">
     <h2>Otvor schodiště · dvě varianty pro panely 250 mm</h2>
     <p class="desc">Schodiště je točité do U s dvěma rameny a podestou nahoře u komína (D1.3, půdorys 2NP). V podkroví potřebuje otvor x 6 245–8 000 u horních stupňů a x 5 215–8 000 nad spodním ramenem, kde musí zůstat podchodná výška. Spodní líc panelů je asi 2,69 m nad hotovou podlahou, takže nad spodním ramenem smí strop končit nejdál asi 0,9 m od prvního stupně.</p>
     <div class="notes">
-      <div class="note"><strong>A · dvě výměny, podesta z panelu (doporučuji, je ve výkrese)</strong><ul>
+      <div class="note"><strong>A · dvě výměny, podesta z panelu (původní výkres S-01)</strong><ul>
         <li>05 vede od zdi na straně příjezdu až k x 6 245 a tvoří podestu. Konec leží na VM1, výřez pro komín je z výroby.</li>
         <li>VM1 (úhelník, rozpětí asi 0,8 m) má vpředu patku na panelu 04 a vzadu leží na stěně P9 mezi komínem a schodištěm. P9 nese odhadem 25 kN návrhově (konec 05 za komínem a horní konec schodiště), proto má 200 mm místo 150: tvárnice SOLBET aspoň P4-500 (ne příčkovky), provázaná s P7, nahoře betonový roznášecí práh pod VM1. Postaví se před montáží panelů, místo ní jde i ocelový sloupek.</li>
         <li>VM2 leží na stěně P7 a vzadu má patku na panelu 08 (rozpětí 1,2 m), k výřezu pro komín je vyložená 0,8 m. Nese konce 06 a 07 i konec pruhu 05, který odřízne výřez pro komín. Panel 05 tak u výřezu nenese žádnou bodovou sílu a odříznutý pruh nevisí jen na betonu v tahu (dutinový panel nemá příčnou výztuž).</li>
