@@ -1,6 +1,6 @@
 /** @OnlyCurrentDoc */
 // Backend of the house website: finance.html (key-protected budget overview), nakup-zdeni.html (encrypted shopping list,
-// opened with the same key) and navstevy.js (anonymous visit log). Bound to the builder's finance spreadsheet, deployed
+// opened with the same key), rohy-zdiva.html (slab and corner measurements, same key) and navstevy.js (anonymous visit log). Bound to the builder's finance spreadsheet, deployed
 // as a web app. No secrets live here: keys are rows of the "Přístupy" sheet, the content key is a script property and
 // the spreadsheet itself stays private.
 //
@@ -15,7 +15,7 @@
 // Změna kódu: vložit nový kód, Uložit, Nasadit → Spravovat nasazení → upravit (tužka) → Verze: Nová verze → Nasadit.
 // URL /exec zůstane stejná.
 // POZOR: tabulka nesmí být sdílená odkazem („Kdokoli s odkazem“) – kdokoli s odkazem by viděl klíče i návštěvy.
-// Listy „Přístupy“ a „Návštěvy“ si skript založí sám. Zrušení odkazu = smazat jeho řádek v listu Přístupy.
+// Listy „Přístupy“, „Návštěvy“ a „Míry“ si skript založí sám. Zrušení odkazu = smazat jeho řádek v listu Přístupy.
 // Návštěvy se přestanou zapisovat po 20 000 řádcích (aby list nezpomaloval tabulku) – staré řádky smaž.
 
 const SHEETS=['Cena','Odhad ceny'];                       // the only sheets the finance action returns
@@ -23,6 +23,10 @@ const KEYS='Přístupy',VISITS='Návštěvy',CONTENT_PROP='OBSAH_KLIC'; // CONTE
 const KEYS_HEAD=['Komu','Klíč','Platí do','Plný přehled','Naposledy otevřeno','Počet otevření'];
 const VISITS_HEAD=['Čas','Kdo','Návštěvník','Stránka','Zařízení','Systém','Prohlížeč','Obrazovka','Jazyk','Časová zóna','Odkud','Doba (s)','ID'];
 const VISIT_FIELDS=['','who','visitor','page','device','os','browser','screen','lang','tz','ref','','id']; // body field per VISITS_HEAD column
+// Measurements of rohy-zdiva.html: the last row is the current state, older rows are its history.
+const MEAS='Míry',MEAS_HEAD=['Čas','Kdo','Verze','Zařízení','Deska (mm)','Položené rohy (mm)','Data','Od'];
+const MEAS_PAIR={w1:'1–2',w2:'4–3',l1:'1–4',l2:'2–3',u1:'1–3',u2:'2–4',l3:'1–8',l4:'2–7',w4:'8–7',u3:'1–7',u4:'2–8',t1:'5–8',t2:'6–7',w3:'5–6',p1:'4–5',p2:'3–6',u5:'5–7',u6:'6–8'};
+const MEAS_JOIN=600000,MEAS_ROWS=500,MEAS_MAX=4000;       // ms for which one device keeps rewriting its row; rows kept; characters of the data
 const SITE='https://hajeklu.github.io/rodinny-dum/finance.html';
 const DAY_CAP=3000,VISITOR_CAP=60,CACHE_TTL=21600,MAX_SECONDS=86400,MIN_KEY=20;
 const MAX_VISIT_ROWS=20000,PENDING_TTL=600;               // hard ceiling of the Návštěvy log; how long a duration waits for its visit
@@ -36,6 +40,8 @@ function doPost(e){
     switch(b.action){
       case 'finance':return json_(finance_(b));
       case 'obsah':return json_(content_(b));
+      case 'miry':return json_(measures_(b));
+      case 'miry-ulozit':return json_(saveMeasures_(b));
       case 'visit':return json_(visit_(b));
       case 'duration':return json_(duration_(b));
       default:return json_({ok:false,error:'action'});
@@ -77,6 +83,47 @@ function content_(b){
   if(!k)return {ok:false,error:'setup'};
   const row=a.v[a.r];
   return {ok:true,who:String(row[a.c[0]]).trim(),owner:row[a.c[3]]===true,contentKey:k.trim()};
+}
+
+// Measurements: any valid key reads them, only a key with "Plný přehled" writes.
+function measures_(b){
+  const a=access_(b);if(!a)return {ok:false,error:'key'};
+  return {ok:true,...lastMeasures_(a.ss,a.tz)};
+}
+
+function lastMeasures_(ss,tz){
+  const sh=ss.getSheetByName(MEAS),none={rev:0,at:'',who:'',data:null};if(!sh||sh.getLastRow()<2)return none;
+  const s=sheet_(ss,MEAS,MEAS_HEAD),v=sh.getRange(sh.getLastRow(),1,1,s.w).getValues()[0],t=v[s.c[0]];
+  let data=null;try{data=JSON.parse(v[s.c[6]])}catch(e){}
+  return {rev:Number(v[s.c[2]])||0,at:isDate_(t)?Utilities.formatDate(t,tz,"yyyy-MM-dd'T'HH:mm:ssXXX"):String(t),who:String(v[s.c[1]]),data};
+}
+
+// b.rev = version the page started from. When somebody saved in between, nothing is written: the page gets the current
+// state back (error 'rev'), merges its own changes into it and sends again.
+function saveMeasures_(b){
+  const a=access_(b);if(!a)return {ok:false,error:'key'};
+  if(a.v[a.r][a.c[3]]!==true)return {ok:false,error:'owner'};
+  const json=b.data&&typeof b.data==='object'?JSON.stringify(b.data):'';
+  if(!json||json.length>MEAS_MAX)return {ok:false,error:'data'};
+  const dev=clean_(b.device,40),list=o=>Object.keys(MEAS_PAIR).filter(k=>o&&Number(o[k])>0).map(k=>MEAS_PAIR[k]+': '+Math.round(Number(o[k]))).join(', ');
+  return locked_(()=>{
+    const cur=lastMeasures_(a.ss,a.tz);
+    if((Number(b.rev)||0)!==cur.rev)return {ok:false,error:'rev',...cur};
+    const {sh,c,w}=sheet_(a.ss,MEAS,MEAS_HEAD),now=new Date(),last=sh.getLastRow(),row=new Array(w).fill('');
+    row[c[0]]=now;row[c[1]]=safe_(String(a.v[a.r][a.c[0]]).trim());row[c[2]]=cur.rev+1;row[c[3]]=safe_(dev);
+    row[c[4]]=list(b.data.slab);row[c[5]]=list(b.data.laid);row[c[6]]=json;
+    // Typing on one device rewrites one row for 10 minutes, so the history has no row per digit. A save that drops some
+    // values (reset, a deleted number) always gets its own row and what was there stays in the history.
+    const old=last>1?sh.getRange(last,1,1,w).getValues()[0]:null,from=old&&isDate_(old[c[7]])?old[c[7]]:null;
+    const count=o=>Object.keys(o&&o.slab||{}).length+Object.keys(o&&o.laid||{}).length;
+    const same=from&&String(old[c[3]]).replace(/^'/,'')===dev&&now-from<MEAS_JOIN&&count(b.data)>=count(cur.data);
+    row[c[7]]=same?from:now;
+    const at=same?last:last+1;
+    if(at>sh.getMaxRows())sh.insertRowsAfter(sh.getMaxRows(),20);
+    sh.getRange(at,1,1,w).setValues([row]);
+    if(at>MEAS_ROWS+1)sh.deleteRows(2,at-MEAS_ROWS-1);
+    return {ok:true,rev:cur.rev+1,at:Utilities.formatDate(now,a.tz,"yyyy-MM-dd'T'HH:mm:ssXXX")};
+  });
 }
 
 function visit_(b){
@@ -272,6 +319,7 @@ const clean_=(v,max)=>String(v==null?'':v).replace(/[\u0000-\u001f\u007f-\u009f\
 const safe_=s=>/^[=+\-@\t]/.test(s)?"'"+s:s;
 // Cache key; hash anything that is not a short plain token (keys are limited to 250 bytes)
 const ck_=(p,s)=>p+(/^[\w.-]{1,100}$/.test(s)?s:Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,s,Utilities.Charset.UTF_8)));
+const isDate_=x=>Object.prototype.toString.call(x)==='[object Date]'&&!isNaN(x.getTime()); // instanceof fails on sheet values
 const norm_=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const col_=i=>{let s='';for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s}; // 0 → A
 const q_=n=>/^[A-Za-z_]\w*$/.test(n)?n:"'"+n.replace(/'/g,"''")+"'";

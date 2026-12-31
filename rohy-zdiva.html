@@ -56,6 +56,9 @@ td{padding:6px;border-top:1px solid #edf0ed;text-align:right}th:first-child,td:f
 .move{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 0;border-top:1px solid #edf0ed}.move:first-of-type{border-top:0}
 .move div{min-width:0}
 ul{margin:4px 0 0;padding-left:20px}li{margin:3px 0}summary{cursor:pointer;font-weight:650;color:#284638;padding:6px 0}
+.sync{padding:7px 8px 7px 14px;margin-bottom:12px;font-size:14px}.syncrow{display:flex;align-items:center;gap:9px;min-height:38px}.syncrow span{flex:1;min-width:0;line-height:1.3}
+.sync button{min-height:38px;padding:6px 12px;font-size:14px}.syncrow i{flex:none;width:11px;height:11px;border-radius:50%;background:#a9b5ac}.syncrow i.ok{background:#3f8f5b}.syncrow i.wait{background:#d9a32b}.syncrow i.bad{background:var(--bad)}
+#syncForm,#syncMore{padding:8px 6px 8px 0}#syncForm label{display:block;margin-bottom:4px;font-weight:600}#syncForm input{flex:1;min-width:180px;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid #b9c8bc;border-radius:8px}#sync p{margin:6px 0 0;flex-basis:100%}
 footer{margin-top:18px;font-size:13px;color:var(--muted)}
 svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 @media(max-width:980px){.work{grid-template-columns:minmax(0,1fr)}.draw{top:0;z-index:5;border-radius:0 0 12px 12px;box-shadow:0 6px 16px #1c33241f}}
@@ -75,6 +78,12 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
   <button role="tab" data-step="2"><i>2</i>Kam patří rohy</button>
   <button role="tab" data-step="3"><i>3</i>Doladit položené</button>
  </div>
+ <div class="card sync" id="sync" hidden>
+  <div class="syncrow"><i id="syncDot"></i><span id="syncText" role="status"></span><button type="button" id="syncBtn"></button></div>
+  <form id="syncForm" hidden><label for="syncKey">Tvůj odkaz s klíčem</label><div class="row"><input id="syncKey" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="pri" type="submit">Připojit</button></div>
+   <p class="small" id="syncNote">V tabulce s rozpočtem je v menu Web domu → Můj odkaz. Stačí jednou na každém zařízení.</p></form>
+  <div id="syncMore" class="row" hidden><button type="button" id="syncLink">Zkopírovat odkaz do telefonu</button><button type="button" id="syncOff">Odpojit tohle zařízení</button><p class="small">Odkaz obsahuje tvůj klíč, který otevírá i finance. Posílej ho jen sobě.</p></div>
+ </div>
  <div class="work">
   <section class="card draw" aria-label="Půdorys desky a zdiva"><svg id="svg" role="img" aria-label="Půdorys desky"></svg>
    <div class="cap"><span id="cap"></span><button id="zoom" type="button"></button></div></section>
@@ -87,7 +96,7 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
     <p class="small" style="margin-top:8px">Všechny míry ber stejně, od vnějších rohů. Piš metry (14,92) nebo milimetry (14920).</p></section>
    <section class="card pad"><h2>Dům</h2><div data-group="dum"></div></section>
    <section class="card pad"><h2>Celá stavba i s průjezdem</h2><div data-group="cela"></div></section>
-   <section class="card pad"><h2>Technická část</h2><div data-group="tech"></div>
+   <section class="card pad"><h2>Průjezd a technická část</h2><div data-group="tech"></div>
     <details><summary>Zpřesnění, nemusíš</summary><div data-group="navic"></div></details></section>
    <details class="card pad"><summary>Jak měřit, aby to sedělo</summary><ul>
     <li>Obě úhlopříčky stejným pásmem a stejně napnuté. Přes průjezd se pásmo prověsí, proto ho podepři nebo pořádně napni.</li>
@@ -113,14 +122,15 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
    <section class="card pad" id="movesCard"><h2>Co posunout</h2><div id="moves"></div></section>
    <section class="card pad"><h2>Kterým rohem už nehýbat</h2><div class="row" id="pins"></div><p class="small" style="margin:8px 0 0">Nic nevybráno: vybere se řešení, při kterém se hýbe nejmíň rohů.</p></section>
    <section class="card pad"><h2>Změř položené rohy domu</h2><p class="small">Od vnějšího rohu tvárnice k vnějšímu rohu, bez XPS. V poli je míra, která má vyjít.</p><div data-group="dum"></div></section>
-   <section class="card pad"><h2>A rohy technické části</h2><div data-group="cela"></div><div data-group="tech"></div><div data-group="techu"></div></section>
+   <section class="card pad"><h2>A průjezd s technickou částí</h2><div data-group="cela"></div><div data-group="tech"></div><div data-group="techu"></div></section>
   </div>
  </div>
  <footer><div class="row"><button type="button" id="share">Zkopírovat odkaz s mírami</button><button type="button" id="reset">Začít znovu</button></div>
-  <p style="margin-top:10px">Míry se pamatují v tomhle prohlížeči. Do jiného telefonu je přeneseš odkazem. Kusy jsou podle <a href="zalozeni-zdiva.html">První řady zdiva</a>, postup zakládání podle <a href="zdeni.html">Průvodce zděním</a>. Výšky desky stránka neřeší, ty patří na nivelaci.</p></footer>
+  <p style="margin-top:10px">Míry si pamatuje tohle zařízení a po připojení se ukládají i na web, do listu Míry v tabulce s rozpočtem. Odkaz s mírami je pro někoho, kdo klíč nemá. Kusy jsou podle <a href="zalozeni-zdiva.html">První řady zdiva</a>, postup zakládání podle <a href="zdeni.html">Průvodce zděním</a>. Výšky desky stránka neřeší, ty patří na nivelaci.</p></footer>
 </main>
 <script src="./prvni-rada.js"></script>
 <script src="./rohy-vypocet.js"></script>
+<script src="./rohy-uloziste.js"></script>
 <script src="./rohy-zdiva.js"></script>
 </body>
 </html>

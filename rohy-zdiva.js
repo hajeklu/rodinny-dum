@@ -2,8 +2,9 @@
 (function(){
 'use strict';
 const R=window.Rohy,RUNS=window.PRVNI_RADA,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
-const DRAWN={W:8300,L:11900,P:4200,T:2400},KEY='hajek-rohy-zdiva',LIMIT=10,TOL=3;   // LIMIT = overhang shown as a problem, TOL = move not worth making
-const GROUPS={dum:['w1','l1','l2','w2','u1','u2'],cela:['l3','l4','w4','u3','u4'],tech:['t1','t2','w3'],navic:['p1','p2','u5','u6'],techu:['u5','u6']};
+// DRAWN = masonry of the drawings, SLAB = what the concrete should be: foundation drawing D1.1, width and passage as measured
+const DRAWN={W:8300,L:11900,P:4200,T:2400},SLAB={W:8300,L:12030,P:4400,T:2600},KEY='hajek-rohy-zdiva',LIMIT=10,TOL=3;   // LIMIT = overhang shown as a problem, TOL = move not worth making
+const GROUPS={dum:['w1','l1','l2','w2','u1','u2'],cela:['l3','l4','w4','u3','u4'],tech:['p1','p2','t1','t2','w3'],navic:['u5','u6'],techu:['u5','u6']};
 const CORE=[...GROUPS.dum,...GROUPS.cela,...GROUPS.tech];
 const NAME={w1:'Přední štít',w2:'Zadní stěna domu u průjezdu',l1:'Bok domu u příjezdu',l2:'Bok domu s HS',u1:'Úhlopříčka domu',u2:'Úhlopříčka domu, druhá',
  l3:'Celý bok u příjezdu',l4:'Celý bok na straně HS',w4:'Úplně zadní stěna',u3:'Velká úhlopříčka',u4:'Velká úhlopříčka, druhá',t1:'Bok technické u příjezdu',t2:'Bok technické na straně HS',
@@ -12,17 +13,19 @@ const CORNER=['přední štít, příjezd','přední štít, HS','dům u průjez
 const SIDE=['k příjezdu','k HS','k HS','k příjezdu','k příjezdu','k HS','k HS','k příjezdu'],
  EDGE_END=['předního štítu','předního štítu','u průjezdu','u průjezdu','u průjezdu','u průjezdu','zadního štítu','zadního štítu'],EDGE_SIDE=['u příjezdu','u HS','u HS','u příjezdu','u příjezdu','u HS','u HS','u příjezdu'];
 const M=Object.fromEntries(R.MEAS.map(m=>[m.id,m])),pair=id=>(M[id].a+1)+'–'+(M[id].b+1);
-const fresh=()=>({v:1,slab:{u1:14900,u2:14920,u3:21000,u4:21060},laid:{},W:DRAWN.W,L:DRAWN.L,T:DRAWN.T,xps:100,over:1,ax:0,as:0,pin:[],step:1,diag:0,real:0});
+const fresh=()=>({v:2,slab:{u1:14900,u2:14920,u3:21000,u4:21060,p1:4200,p2:4200},laid:{},W:DRAWN.W,L:DRAWN.L,T:DRAWN.T,xps:100,over:1,ax:0,as:0,pin:[],step:1,diag:0,real:0});
 
 // ---- state
 let st=fresh(),active=null;
 const clean=o=>{const f=fresh(),n=(v,d,lo,hi)=>Number.isFinite(+v)&&+v>=lo&&+v<=hi?+v:d,ms=q=>Object.fromEntries(Object.entries(q||{}).filter(([k,v])=>M[k]&&+v>500&&+v<40000).map(([k,v])=>[k,+v]));
- return {v:1,slab:ms(o.slab),laid:ms(o.laid),W:n(o.W,f.W,5000,12000),L:n(o.L,f.L,8000,16000),T:n(o.T,f.T,1000,6000),xps:n(o.xps,100,0,400),over:o.over?1:0,
+ return {v:2,slab:ms(o.slab),laid:ms(o.laid),W:n(o.W,f.W,5000,12000),L:n(o.L,f.L,8000,16000),T:n(o.T,f.T,1000,6000),xps:n(o.xps,100,0,400),over:o.over?1:0,
   ax:n(o.ax,0,-1,1),as:n(o.as,0,-1,1),pin:(Array.isArray(o.pin)?o.pin:[]).filter(i=>i>=0&&i<8),step:n(o.step,1,1,3),diag:o.diag?1:0,real:o.real?1:0}};
+const older=o=>{if(o.v===1&&o.slab&&!o.slab.p1&&!o.slab.p2)o.slab.p1=o.slab.p2=4200;return o};   // saved before the passage was measured
 try{const h=location.hash.match(/^#m=(.+)$/),saved=localStorage.getItem(KEY);
- if(h){st=clean(JSON.parse(decodeURIComponent(h[1])));if(saved)localStorage.setItem(KEY+'-zaloha',saved);history.replaceState(null,'',location.pathname+location.search)}
- else if(saved)st=clean(JSON.parse(saved))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ if(h){st=clean(older(JSON.parse(decodeURIComponent(h[1]))));if(saved)localStorage.setItem(KEY+'-zaloha',saved);history.replaceState(null,'',location.pathname+location.search)}
+ else if(saved)st=clean(older(JSON.parse(saved)))}catch(e){}
+let cloud=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(cloud)cloud.changed()};
 
 // ---- text helpers
 const NB='\u00a0',mm=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,NB),m3=v=>(v/1000).toFixed(3).replace('.',','),m2=v=>(v/1000).toFixed(2).replace('.',',');
@@ -37,7 +40,7 @@ function parse(text,expect){   // metres, centimetres or millimetres, whichever 
 // ---- computation
 const off=()=>st.over?st.xps:0;
 function calc(){
- const o=off(),nominal={W:DRAWN.W+2*o,L:DRAWN.L+2*o,P:DRAWN.P-2*o,T:DRAWN.T+2*o};
+ const o=off(),nominal={W:SLAB.W+2*o,L:SLAB.L+2*o,P:SLAB.P-2*o,T:SLAB.T+2*o};
  const slab=R.shape(st.slab,nominal),check=R.crossCheck(st.slab,nominal);
  const conc=R.inset(slab.pts,o),pl=R.place(conc,{W:st.W,L:st.L,T:st.T},{x:st.ax,s:st.as});
  const missing=CORE.filter(k=>!st.slab[k]),house=['w1','l1','l2','w2'].every(k=>slab.sd(k)<15),tech=['l3','l4','w4','t1','t2'].every(k=>slab.sd(k)<15);
@@ -71,7 +74,7 @@ function fields(host,set){
 }
 const expect=(set,id)=>{const d=set==='slab'?C.nominal:C.pl.dims,Q=R.target(d);return R.dist(Q[M[id].a],Q[M[id].b])};
 function swap(p,q){const a=st.slab[p],b=st.slab[q];b?st.slab[p]=b:delete st.slab[p];a?st.slab[q]=a:delete st.slab[q];fill('slab',[p,q])}
-function fill(set,ids){for(const id of ids)document.querySelectorAll(`#${set}-${id}`).forEach(n=>{n.value=st[set][id]?shown(st[set][id]):'';n.closest('.f').dataset.nan=''})}
+function fill(set,ids){for(const id of ids)document.querySelectorAll(`#${set}-${id}`).forEach(n=>{if(n===document.activeElement)return;n.value=st[set][id]?shown(st[set][id]):'';n.closest('.f').dataset.nan=''})}
 const markActive=()=>document.querySelectorAll('.f').forEach(f=>f.classList.toggle('act',f.dataset.id===active));
 
 function hints(){
@@ -96,7 +99,7 @@ function summary1(){
  if(has('u1','u2'))out.push(`<p><strong>Dům:</strong> úhlopříčky se liší o ${mm(Math.abs(st.slab.u1-st.slab.u2))} mm. Zadní stěna je proti přední posunutá do strany ${est}o ${mm(Math.abs(d1))} mm ${dir(d1)}.</p>`);
  if(has('u3','u4'))out.push(`<p><strong>Celá stavba:</strong> úhlopříčky se liší o ${mm(Math.abs(st.slab.u3-st.slab.u4))} mm. Zadní konec je posunutý ${C.tech?'':'asi '}o ${mm(Math.abs(d2))} mm ${dir(d2)}.</p>`);
  const L=(s.dist('l1')+s.dist('l2'))/2-2*o,W=(s.dist('w1')+s.dist('w2'))/2-2*o,P=C.pl.fits.P,f=v=>C.house?mm(v)+' mm':m2(v)+' m';
- out.push(`<p><strong>Beton domu:</strong> ${est}${f(W)} × ${f(L)}. Výkresy počítají s ${mm(DRAWN.W)} × ${mm(DRAWN.L)} mm.</p><p><strong>Mezi deskami (průjezd):</strong> ${C.tech?mm(P)+' mm':'asi '+m2(P)+' m'}, výkresy ${mm(DRAWN.P)} mm.</p>`);
+ out.push(`<p><strong>Beton domu:</strong> ${est}${f(W)} × ${f(L)}. Výkresy počítají s ${mm(DRAWN.W)} × ${mm(DRAWN.L)} mm.</p><p><strong>Průjezd mezi betony:</strong> ${s.sd('p1')<15?mm(P)+' mm':'asi '+m2(P)+' m'}, výkresy ${mm(DRAWN.P)}. <strong>Beton technické:</strong> ${s.sd('t1')<15?mm(C.pl.fits.T)+' mm':'asi '+m2(C.pl.fits.T)+' m'}, výkresy ${mm(DRAWN.T)}.</p>`);
  const bad=C.conflict;
  if(bad.length)out.push('<p><strong>Míry spolu nesedí.</strong> Aspoň jedna z červených je špatně. Z čísel se nepozná která, přeměř je od nejdelší.</p>');
  const n=C.missing[0];
@@ -133,7 +136,7 @@ function render2(){
  if(C.conflict.length)out.push('<p><strong>Míry desky spolu nesedí.</strong> Nejdřív je oprav v kroku 1, jinak rohy vyjdou špatně.</p>');
  if(!sure)out.push(`<p><strong>Zatím jen orientačně.</strong> ${C.house?'U technické části':'Bez délek stran'} může být každé číslo jinde i o několik centimetrů. Zbývá změřit ${C.missing.map(pair).join(', ')}.</p>`);
  out.push(over<.5?`<p>Zdivo ${mm(D.W)} × ${mm(D.L)} stojí celé na betonu.</p>`:`<p>Zdivo ${mm(D.W)} × ${mm(D.L)} přečnívá přes beton nejvíc o <strong>${mm(over)} mm v rohu ${worst[1]+1}</strong>.${over>LIMIT?' To už je hodně, XPS zeď neunese. Zmenši rozměr, nebo se zeptej statika.':''}</p>`);
- const dP=D.P-DRAWN.P;if(Math.abs(dP)>20)out.push(`<p>Průjezd vychází <strong>${mm(D.P)}</strong> místo ${mm(DRAWN.P)} mm. Panely nad průjezdem jsou v poptávce 4 400 mm dlouhé, na průjezd 4 200. Objednej je, až ho přeměříš.</p>`);
+ const dP=D.P-DRAWN.P;if(Math.abs(dP)>20)out.push(`<p>Průjezd vychází <strong>${mm(D.P)}</strong> místo ${mm(DRAWN.P)} mm. S uložením 100 mm na každé straně by panely nad ním měly mít asi ${mm(D.P+200)} mm, v poptávce mají 4 400.</p>`);
  $('sum2').innerHTML=out.join('');$('sum2').className='msg'+(over>LIMIT||C.conflict.length?' bad':!sure||over>=.5||Math.abs(dP)>20?' warn':'');
  const seg=(key,label,slack,opts)=>slack>3?`<p style="margin:0 0 4px">${label} zbývá ${mm(slack)} mm. Zdivo dát:</p><div class="seg" data-key="${key}" style="margin-bottom:10px">${opts.map((o,i)=>`<button type="button" data-v="${i-1}" aria-pressed="${st[key]===i-1}" class="${st[key]===i-1?'on':''}">${o}</button>`).join('')}</div>`:'';
  $('align').innerHTML=seg('as','Na délku domu',pl.slackS,['k štítu','na střed','k průjezdu'])+seg('ax','Na šířku',pl.slackX,['k příjezdu','na střed','k HS']);
@@ -213,7 +216,7 @@ function draw(){
  }
  const anchor=st.step===1?(st.over?xpsD:slabD):Q;
  if(st.step!==2){   // tape lines
-  const set=st.step===1?'slab':'laid',shift={l3:-1,l4:1},far=big?20:9,ids=R.MEAS.map(m=>m.id).filter(id=>!'p1p2u5u6'.includes(id)||id===active||st[set][id]);
+  const set=st.step===1?'slab':'laid',shift={l3:-1,l4:1},far=big?20:9,ids=R.MEAS.map(m=>m.id).filter(id=>!'u5u6'.includes(id)||id===active||st[set][id]);
   for(const id of ids.sort((a,b)=>(a===active)-(b===active))){
    const on=id===active,v=st[set][id],y=(shift[id]||0)*far,a=P(anchor[M[id].a]),b=P(anchor[M[id].b]);a[1]+=y;b[1]+=y;
    if(st.step===3&&!v&&!on)continue;
@@ -253,7 +256,35 @@ $('pins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('zoom').addEventListener('click',()=>{st.real=st.real?0:1;save();draw()});
 $('share').addEventListener('click',async e=>{const u=location.origin+location.pathname+'#m='+encodeURIComponent(JSON.stringify(st)),b=e.currentTarget;
  try{await navigator.clipboard.writeText(u);b.textContent='Zkopírováno';setTimeout(()=>{b.textContent='Zkopírovat odkaz s mírami'},2000)}catch(x){prompt('Odkaz s mírami:',u)}});
-$('reset').addEventListener('click',()=>{if(!confirm('Smazat zadané míry a začít znovu s úhlopříčkami ze zprávy?'))return;st=fresh();for(const s of ['slab','laid'])fill(s,Object.keys(M));$('xps').value=st.xps;go(1,true)});
+$('reset').addEventListener('click',()=>{if(!confirm('Smazat zadané míry a začít znovu s úhlopříčkami ze zprávy?'+(cloud&&cloud.status==='ok'?' Smažou se i na webu, starší stav zůstane v listu Míry.':'')))return;st=fresh();for(const s of ['slab','laid'])fill(s,Object.keys(M));$('xps').value=st.xps;go(1,true)});
 let lastW=0;new ResizeObserver(()=>{const w=$('svg').clientWidth;if(w!==lastW){lastW=w;draw()}}).observe($('svg'));
 go(st.step);
+
+// ---- saving to the house spreadsheet
+(function(){
+ const S=window.RohyUloziste,api=()=>window.DUM_TEST===true||/\.github\.io$/i.test(location.hostname)?window.DUM_API||'':'';
+ const m=/(?:^#|&)k=([^&]+)/.exec(location.hash);if(m)history.replaceState(null,'',location.pathname+location.search);
+ let id='';try{id=localStorage.getItem('hajek-rohy-zarizeni')||Math.random().toString(36).slice(2,6);localStorage.setItem('hajek-rohy-zarizeni',id)}catch(e){}
+ const phone=/iPhone|iPad|Android|Mobi/.test(navigator.userAgent),device=(phone?'telefon':'počítač')+(id?' '+id:'');
+ const when=t=>{const d=new Date(t);if(isNaN(d))return '';const h=d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?' v '+h:' '+d.toLocaleDateString('cs-CZ')+' v '+h};
+ const TEXT={off:['','Míry jsou zatím jen v tomhle zařízení.','Ukládat na web'],wait:['wait','Odesílám na web…',''],busy:['wait','Odesílám na web…',''],ok:['ok','Uloženo na webu','Další zařízení'],
+  offline:['wait','Bez spojení. Míry drží tohle zařízení a odešlou se samy.',''],key:['bad','Klíč neplatí nebo už vypršel. Vlož nový odkaz.','Vložit odkaz'],owner:['bad','Tenhle klíč umí míry jen číst. Vlož svůj odkaz s plným přehledem.','Vložit odkaz'],
+  setup:['wait','Ukládání na web ještě není zapnuté. Míry drží tohle zařízení.','']};
+ let state='off';
+ const show=(s,at)=>{state=s;const [dot,text,btn]=TEXT[s];$('sync').hidden=!api();$('syncDot').className=dot;$('syncText').textContent=text+(s==='ok'?when(at)+'.':'');$('syncBtn').textContent=btn;$('syncBtn').hidden=!btn;
+  if(s==='ok')$('syncForm').hidden=true;else $('syncMore').hidden=true};
+ const set=n=>{st=clean({...n,step:st.step,real:st.real});try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+  for(const s of ['slab','laid'])fill(s,Object.keys(M));if(document.activeElement!==$('xps'))$('xps').value=st.xps;update()};
+ $('syncBtn').addEventListener('click',()=>{const p=$(state==='ok'?'syncMore':'syncForm');p.hidden=!p.hidden;if(!p.hidden&&p.id==='syncForm')$('syncKey').focus()});
+ $('syncForm').addEventListener('submit',e=>{e.preventDefault();const ok=cloud.connect($('syncKey').value);$('syncNote').textContent=ok?'Připojuji…':'Tohle není celý odkaz ani klíč.';if(ok)$('syncKey').value=''});
+ $('syncOff').addEventListener('click',()=>cloud.disconnect());
+ $('syncLink').addEventListener('click',async e=>{const b=e.currentTarget,u=cloud.link(location.origin+location.pathname);try{await navigator.clipboard.writeText(u);b.textContent='Zkopírováno';setTimeout(()=>{b.textContent='Zkopírovat odkaz do telefonu'},2000)}catch(x){prompt('Odkaz do telefonu:',u)}});
+ // navstevy.js (deferred) knows the address of the web app, so wait for it
+ addEventListener('DOMContentLoaded',()=>{
+  let store=null;try{store=localStorage}catch(e){}
+  cloud=S.start({api,store,fresh:()=>clean(fresh()),get:()=>st,set,show,device});
+  if(m)cloud.connect(m[0]);else cloud.pull();
+  addEventListener('online',()=>cloud.pull());addEventListener('pagehide',()=>cloud.leave());
+  document.addEventListener('visibilitychange',()=>document.visibilityState==='hidden'?cloud.leave():cloud.pull())});
+})();
 })();
