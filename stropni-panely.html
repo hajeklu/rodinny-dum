@@ -30,7 +30,7 @@ svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid #e2
 footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#738078;font-size:12px}
 @media(max-width:760px){.notes,.verdict,.dgrid,.flow{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl{font-size:12px}.tbl th,.tbl td{padding:7px 6px}header{align-items:flex-start}}
 .vymeny-jump{display:inline-block;margin:0 0 10px;font-weight:650;text-underline-offset:4px}
-#vymeny{scroll-margin-top:12px;--background:#fbfcfa;--foreground:#24372f;--viz-series-1:#3187c5;--viz-series-2:#e58b39;--viz-series-3:#39ad79;--viz-series-4:#b96190}
+#vymeny{scroll-margin-top:12px;--background:#fbfcfa;--foreground:#24372f;--viz-series-1:#3187c5;--viz-series-2:#e58b39;--viz-series-3:#39ad79;--viz-series-4:#b96190;--viz-series-5:#9175c3}
 #vymeny [hidden]{display:none!important}
 #vymeny .seg{gap:6px}
 #vymeny .variants{font-size:14px;font-weight:600;margin:12px 0 16px}
@@ -68,7 +68,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 <meta name="robots" content="noindex,nofollow">
 <script src="./schema.js"></script>
 <script src="./nav.js" defer></script>
-<script src="./stropni-vymeny.js" defer></script>
+<script src="./stropni-vymeny.js?v=2" defer></script>
 <script src="./navstevy.js" defer></script>
 </head>
 <body>
@@ -80,7 +80,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <div class="eyebrow">Podklad: statické posouzení Ing. Khol 04/2024 (panely 250 mm, u schodiště HEB 140 nebo U 300, 2× IPE 240 nad otvory 3 m a průjezdem), DSP D1.2, D1.3, D1.6, stránky Výškový řez (varianta A), Krov (rámy R1–R3), výkres prostupů P-01, příručka SPIROLL Prefa Brno a technický list PSP Prefa Praha · rozměry podle zaměřené desky 8,3 × 11,9 m · návrh k poptávce u výrobce, stav 11/2026</div>
   <p class="lead">Projekt a statika říkají jen „předpjaté dutinové panely 250 mm“. Kladečský plán (výkres skladby stropu) a statický výpočet panelů dělá u těchto stropů <strong>výrobce panelů</strong>. Pošle se mu půdorys nosných zdí, otvory, prostupy a zatížení. On rozdělí strop na panely, zvolí jejich vyztužení a vrátí výrobní výkres ke schválení. Tahle stránka je ten podklad, rozpracovaný tak daleko, aby výrobce dostal úplné zadání a na nic se nezapomnělo. Nejdražší chyba je zapomenutý prostup, protože do hotových předpjatých panelů se dodatečně vrtat nesmí. Kótuji v milimetrech, výšky jsou od horního líce hrubé desky jako na stránce <a href="./rez-vyska.html">Výškový řez</a>.</p>
 
-  <a class="vymeny-jump" href="#vymeny">Schodiště a krb · porovnat tři možnosti uložení výměn ve 3D ↓</a>
+  <a class="vymeny-jump" href="#vymeny">Schodiště a krb · porovnat čtyři varianty ve 3D ↓</a>
   <div class="flow">
     <div><b>1 · Podklady výrobci</b>Tento plán, půdorys 1NP, řez, seznam prostupů a zatížení.<small>poptávka u 2–3 výrobců</small></div>
     <div><b>2 · Výrobní výkres a statika</b>Výrobce vrátí kladečský plán s pozicemi, typy panelů a výřezy.<small>kontrola proti tomuto návrhu, potvrdí statik stavby</small></div>
@@ -183,9 +183,10 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <section class="card" id="vymeny" aria-labelledby="vztitle">
     <div class="eyebrow">Prostorová studie · panely šířky 1 160 mm</div>
     <h2 id="vztitle">Co ponese výměnu u schodiště?</h2>
-    <p class="desc">Ve všech třech variantách zůstává roh před krbem volný. Přepnutím varianty se změní podpory a způsob uložení krátkých panelů.</p>
+    <p class="desc">Roh před krbem zůstává volný. Porovnej, co ponese krátké panely a jak se podesta napojí na schodiště.</p>
     <div class="seg variants" role="group" aria-label="Uložení výměny">
-      <button type="button" data-variant="0" aria-pressed="true">Dvě zdi P6 a P7</button>
+      <button type="button" data-variant="0" aria-pressed="true">P6 a P7 · podesta z panelu</button>
+      <button type="button" data-variant="3" aria-pressed="false">Společná zeď · monolit</button>
       <button type="button" data-variant="1" aria-pressed="false">Zeď P7 a panel A08</button>
       <button type="button" data-variant="2" aria-pressed="false">Jedna přímá výměna</button>
     </div>

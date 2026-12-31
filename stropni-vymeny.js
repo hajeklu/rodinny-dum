@@ -4,10 +4,13 @@
 const root=document.getElementById('vymeny'), $=id=>root.querySelector('#vz'+id), c=$('draw'),g=c.getContext('2d'),d=document.createElement('canvas'),dc=d.getContext('2d',{alpha:true}), PI=Math.PI, sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),rows=(sel)=>Array.from(root.querySelectorAll(sel));
 let w=0,h=0,mode=0,sep=50,yaw=-.5,el=.25,drag=null,quick=false,raf=0,labels=true,showPanels=false,variant=0,asModel=false,pal;
 
-// 0 až 4 dvě zdi, 5 až 8 pohledy na závěsy, 9 detail přímé výměny.
+// 0 až 4 dvě zdi, 5 až 8 pohledy na závěsy, 9 přímá výměna, 10–11 monolit.
 const preset=[[-.36,.218,62],[-.44,.125,0],[0,0,0],[0,PI/2,0],[0,PI/2,0],
- [PI+.39,.74,90],[PI-.44,.54,78],[PI+.42,.56,70],[0,PI/2,0],[PI-.36,.28,60]];
-const flat=()=>mode===8 || (mode>=2 && mode<=4);
+ [PI+.39,.74,90],[PI-.44,.54,78],[PI+.42,.56,70],[0,PI/2,0],[PI-.36,.28,60],[-.62,.92,72]];
+const flat=()=>mode===8 || mode===11 || (mode>=2 && mode<=4);
+// Čelo A05 s výřezem začíná na s = 5150, celé čelo na s = 4445.
+const beamStart=()=>variant===3?4445:5150;
+const beamReach=()=>variant===3?'1 505 mm':'800 mm';
 // D1.1 oproti FOOTING v index.html. Ani jedna varianta není zaměřením.
 const footingStrip=()=>asModel?{end:7150,x:5180}:{end:7230,x:5150};
 const mix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f)),rgb=a=>'rgb('+a.join(',')+')';
@@ -19,7 +22,7 @@ function color(s){
 function theme(){
  const bg=color('var(--background)'),fg=color('var(--foreground)'),p=(i)=>color('var(--viz-series-'+i+')');
  const dark=bg[0]+bg[1]+bg[2]<380,light=dark?fg:bg,shade=dark?bg:fg;
- pal={bg,fg,shade,light,dark,wall:p(1),steel:p(2),tie:p(3),found:p(4),timber:mix(mix(p(2),shade,.25),light,.57),gray:mix(shade,light,.72),concrete:mix(shade,light,.88),slab:mix(mix(p(1),shade,.32),light,.77),dim:mix(fg,bg,.22),call:mix(p(2),fg,.42)};
+ pal={bg,fg,shade,light,dark,wall:p(1),steel:p(2),tie:p(3),found:p(4),mono:p(5),timber:mix(mix(p(2),shade,.25),light,.57),gray:mix(shade,light,.72),concrete:mix(shade,light,.88),slab:mix(mix(p(1),shade,.32),light,.77),dim:mix(fg,bg,.22),call:mix(p(2),fg,.42)};
 }
 let shapes,marks;
 function shape(P,faces,col){shapes.push([P,faces,col])}
@@ -56,7 +59,8 @@ function duct(s,x0,x1,z,col,notch=false){
 }
 let pr,sc;
 function model(){
- const {wall,steel,tie,gray,concrete,slab,shade,light,timber}=pal,
+ const {wall,steel,tie,gray,concrete,slab,shade,light,timber,mono}=pal,
+  cast=variant===3,open=mode===10,
   room=mode===1,all=mode===0||mode===5,plan=mode===8,dark=mix(shade,gray,.09),tile=mix(shade,light,.32),
   show=showPanels||room||plan,base=2925,level=base+(room||plan?0:sep*(mode===5?16:mode===0?10:12)),
   long=mix(gray,light,.37),ash=mix(timber,gray,.42);
@@ -74,11 +78,11 @@ function model(){
   box(a,b,5270,end,2640,2855,room?gray:crown)
  }
  function beam(){
-  const web=mix(tie,shade,.22);
-  box(5150,7600,5108,5228,2640,2665,tie)
-  box(5150,7600,5155,5181,2665,2830,web)
-  box(5150,7600,5108,5228,2830,2855,tie)
-  box(5150,7230,5115,5215,2855,2925,mix(tie,light,.49))
+  const web=mix(tie,shade,.22),s=beamStart();
+  box(s,7600,5108,5228,2640,2665,tie)
+  box(s,7600,5155,5181,2665,2830,web)
+  box(s,7600,5108,5228,2830,2855,tie)
+  box(s,7230,5115,5215,2855,2925,mix(tie,light,.49))
  }
  function chimney(z,top){
   const casing=mix(timber,shade,.39);
@@ -125,25 +129,41 @@ function model(){
  function stairs(){
   const a=room?mix(concrete,light,.58):mix(concrete,shade,.026)
   box(5570,6200,6750,6850,240,1380,a)
-  const riser=room?mix(timber,shade,.21):gray
+  const riser=room?mix(timber,shade,.21):cast?mix(mono,shade,.12):gray;
+  const surface=cast&&!room?mix(mono,light,.33):timber;
+  // U monolitu jsou oba běhy i podesta zakresleny bez podlahových vrstev.
+  const rise=cast?(base+320-240)/18:3155/18;
   for(let j=0;j<6;j++){
-    const z=240+3155*(j+1)/18,x=5250+j*1600/6;
+    const z=240+rise*(j+1),x=5250+j*1600/6;
     box(6202,7382,x,x+1600/6,Math.max(240,z-285),z-31,riser)
-    box(6202,7386,x-16,x+1600/6,z-31,z,mix(timber,light,j%2*.07))
+    box(6202,7386,x-16,x+1600/6,z-31,z,mix(surface,light,j%2*.07))
   }
   function tread(pts,j){
-   const z=240+3155*j/18;poly(pts,z-282,z-30,riser);poly(pts,z-30,z,timber)
+   const z=240+rise*j;poly(pts,z-282,z-30,riser);poly(pts,z-30,z,surface)
   }
   for(let j=0;j<4;j++){
    let a=j*PI/8,b=a+PI/8,v=u=>{let k=Math.min(1190/Math.max(cos(u),.0001),1150/Math.max(sin(u),.0001));return[6200+k*cos(u),6850+k*sin(u)]};
    tread([[6200,6850],v(a),...(j===1?[[7390,8000]]:[]),v(b)],j+7);
   }
   for(let j=0;j<2;j++){let s=6200-j*315;tread([[s-315,6850],[s,6850],[s,8000],[s-315,8000]],11+j)}
+  if(cast){
+   // Zpáteční rameno podle půdorysu 2. NP. Poslední stupeň navazuje na podestu.
+   const edge=u=>{
+    const k=Math.min(1120/Math.max(sin(u),.0001),1150/Math.max(cos(u),.0001));
+    return [5570-k*sin(u),6850+k*cos(u)];
+   };
+   for(let j=0;j<4;j++)tread([[5570,6850],edge(j*PI/8),...(j===1?[[4450,8000]]:[]),edge((j+1)*PI/8)],13+j);
+   for(let j=0;j<2;j++){
+    const x=6850-j*300;
+    tread([[4450,x-300],[5570,x-300],[5570,x],[4450,x]],17+j);
+   }
+   return;
+  }
   const P=[[5250,236],[6850,1288],[6850,1040],[5250,0]];
   shape([...P.map(q=>[7290,...q]),...P.map(q=>[7384,...q])],faces,mix(gray,shade,.3))
  }
 
- if(variant){
+ if(variant===1||variant===2){
   const first=mode===6,second=mode===7,unit=mix(wall,light,.52),cap=mix(wall,shade,.17);
   function wallUnit(is7){
    const low=room?0:all?1400:1810;
@@ -298,37 +318,66 @@ function model(){
   }
   return;
  }
- box(3790,7910,4480,8070,-150,0,gray)
- box(3790,7910,4480,8070,0,240,mix(concrete,shade,.09))
- if(room)for(let i=0;i<19;i++)box(3790,7910,4480+190*i,Math.min(4480+190*(i+1)-1,8070),237,241,mix(timber,light,.41+.03*(i%3)))
- box(3850,5200,4900,6100,241,253,mix(gray,shade,.35))
- hearth();stairs();support(false);support(true);beam();
- box(5200,5950,6050,6250,240,2878,mix(concrete,light,.27))
+ if(!open){
+  box(3790,7910,4480,8070,-150,0,gray)
+  box(3790,7910,4480,8070,0,240,mix(concrete,shade,.09))
+  if(room)for(let i=0;i<19;i++)box(3790,7910,4480+190*i,Math.min(4480+190*(i+1)-1,8070),237,241,mix(timber,light,.41+.03*(i%3)))
+  box(3850,5200,4900,6100,241,253,mix(gray,shade,.35))
+  hearth();
+  box(5200,5950,6050,6250,240,2878,mix(concrete,light,.27))
+ }
+ stairs();support(false);support(true);beam();
+ if(cast){
+  // Podesta je součástí ramene. V místě komína zůstává volný prostup.
+  const fill=room?concrete:mono;
+  box(4445,5150,5228,6250,3045,3245,fill);
+  box(5150,5650,5700,6250,3045,3245,fill);
+  box(5650,6075,5228,6250,3045,3245,fill);
+  // Schématické napojení na korunu P7 za uložením VM2.
+  box(5950,6200,5270,6250,2855,3045,room?gray:mix(wall,shade,.18));
+ }
  if(room)box(7630,7910,5170,5320,240,2860,mix(concrete,light,.51))
- chimney(2890,show?3480:3270);
+ chimney(open?1920:2890,cast?3590:show?3480:3270);
  if(show){
   const near=room?4580:4400;
-  duct(4445,near,6245,level,slab,true)
+  duct(4445,near,cast?5215:6245,level,slab,!cast)
   duct(5650,near,5215,level,slab)
   box(5605,5650,near,5215,level,level+320,long)
   box(6810,7245,near,5215,level,level+320,ash)
-  duct(7245,near,room?7040:8100,base,long)
-  box(3790,4435,near,6810,base,base+320,long)
-  const c1=mix(gray,shade,.32)
-  box(4438,5635,6145,6255,2878,2925,c1)
-  box(4438,5635,6245,6258,2925,3210,c1)
-  box(4436,4444,6130,6255,2880,base+323,c1)
-  box(4290,4444,6130,6255,base+320,base+349,c1)
-  if(!room)tag(7820,near,base+180,'Panel A08',-1,gray)
+  if(!open){
+   duct(7245,near,room?7040:8100,base,long)
+   box(3790,4435,near,6810,base,base+320,long)
+   if(!room)tag(7820,near,base+180,'Panel A08',-1,gray)
+  }
+  if(!cast){
+   const c1=mix(gray,shade,.32)
+   box(4438,5635,6145,6255,2878,2925,c1)
+   box(4438,5635,6245,6258,2925,3210,c1)
+   box(4436,4444,6130,6255,2880,base+323,c1)
+   box(4290,4444,6130,6255,base+320,base+349,c1)
+  }
  }
- tag(7510,5100,1460,room?'P6':'P6 · 240 mm',-1,steel)
- tag(6075,5100,1460,room?'P7':'P7 · 250 mm',1,wall)
- tag(6660,5148,2740,'VM2',-1,tie)
+ if(open){
+  tag(7510,5100,1420,'Zeď u|koupelny',-1,steel);
+  tag(6030,5120,2140,'Společná|zeď',-1,wall);
+  tag(4830,5900,3245,'Podesta',1,mono);
+  tag(5380,5460,3590,'Komín',1,gray,1);
+  tag(4950,7030,2770,'Schody',1,mono,1);
+  tag(6730,5110,2720,'Nosník',-1,tie);
+  if(show){
+   tag(4820,4830,level+320,'A05',1,slab);
+   tag(6280,4750,level+320,'A06',-1,slab,1);
+  }
+  return;
+ }
+ tag(7510,5100,1460,cast?'Zeď u|koupelny':room?'P6':'P6 · 240 mm',-1,steel)
+ tag(6075,5100,1460,cast?'Společná|zeď':room?'P7':'P7 · 250 mm',1,wall)
+ tag(6660,5148,2740,cast?'Nosník':'VM2',-1,tie)
  tag(6760,5240,400,'Schody',-1,timber)
  tag(4270,5224,905,'Rohový krb',1,gray)
  if(all){
   tag(7470,5100,2510,'ŽB věnec',-1,steel,1)
-  tag(5470,5155,2750,'Přesah|800 mm',1,tie,1)
+  tag(cast?4670:5470,5155,2750,'Přesah|'+beamReach(),1,tie,1)
   if(!show)tag(5460,5270,3100,'Komín',1,gray,1)
  }else{
   tag(5320,5231,488,'Čištění|komína',1,gray,1)
@@ -338,9 +387,12 @@ function model(){
 // Rovnoběžné promítání a vykreslení ploch s hloubkovou pamětí.
 function render(){
  raf=0;if(!w||!h)return;
- if(mode>=2&&mode<=4){
+ if(mode===11||(mode>=2&&mode<=4)){
   c.width=w*2;c.height=h*2;c.style.height=h+'px';g.setTransform(2,0,0,2,0,0);
-  if(mode===2)cut();else drawPlan();return
+  if(mode===11)directPlan();
+  else if(mode===2)cut();
+  else drawPlan();
+  return;
  }
  model();
  const plan=mode===8,small=w<540,ratio=quick?1:2;
@@ -461,8 +513,47 @@ function dim(a,b,y,lab,size=12,tint=pal.dim){
  for(let x of [a,b])segment([[x-3,y+3],[x+3,y-3]],tint,1.2)
  text(lab,(a+b)/2,y-11,'center',size,pal.fg,true)
 }
+// Průmět čel do přízemí. Šrafy jsou místa střetu, nikoli navržené zdivo.
+function directPlan(){
+ const {wall,steel,mono,slab,fg,bg,gray,found}=pal;
+ const small=w<490,fs=small?11.5:13,k=Math.min((w-22)/3830,(h-86)/2690);
+ const X=s=>w/2+(6015-s)*k,Y=x=>h/2+(5445-x)*k;
+ const line=mix(fg,bg,.55),risk=mix(found,fg,.26);
+ const area=(s,t,x,y,c)=>rec(X(t),Y(y),X(s)-X(t),Y(x)-Y(y),c,line);
+ const tag=(s,x,label)=>{if(labels)text(label,X(s),Y(x),'center',fs,fg,true)};
+ area(7390,7630,5100,6750,mix(steel,bg,.22));
+ area(5950,6200,5100,6750,mix(wall,bg,.22));
+ area(6200,7390,5250,6750,mix(mono,bg,.68));
+ for(let i=1;i<=5;i++)segment([[X(6200),Y(5250+i*267)],[X(7390),Y(5250+i*267)]],line);
+ area(4200,5950,5250,6250,mix(gray,bg,.18));
+ area(5200,5600,5270,5650,bg);
+ area(4445,5605,4100,5215,slab);
+ area(5650,6810,4100,5215,slab);
+ area(6810,7245,4100,5215,mix(gray,bg,.38));
+ const axis=Y(5215),depth=clamp(170*k,16,30);
+ function conflict(s,t){
+  const left=X(t),right=X(s),top=axis-depth/2;
+  rec(left,top,right-left,depth,mix(found,bg,.79),risk);
+  for(let x=left;x<right-depth/2;x+=8)segment([[x,top+depth],[x+depth/2,top]],risk,1);
+ }
+ conflict(6200,7390);
+ conflict(4445,5605);
+ segment([[X(5105),Y(5244)-depth*.5],[X(5705),Y(5244)-depth*.5]],fg,4);
+ segment([[X(7245),axis],[X(4445),axis]],fg,1.1,[5,4]);
+ tag(7510,6180,'P6');tag(6075,6180,'P7');
+ tag(6795,6250,small?'Schody':'První rameno');
+ tag(6770,5640,'Nástup');
+ tag(4670,5860,'Krb');
+ tag(5400,6020,'Dvířka');
+ segment([[X(5400),Y(5820)],[X(5400),Y(5244)-depth*.5]],fg,1);
+ tag(5025,4570,'A05');tag(6230,4570,'A06');tag(7027,4570,'A07');
+ if(labels){
+  text('Pohled do přízemí',w/2,Y(6750)-22,'center',fs,fg);
+  text('Čela panelů nad jídelnou',w/2,Y(4100)+20,'center',fs,fg);
+ }
+}
 function drawPlan(){
- const foundations=mode===4,small=w<490,fs=small?11.5:13,eo=foundations?8270:8150,from=foundations?4690:4050,
+ const foundations=mode===4,cast=variant===3,small=w<490,fs=small?11.5:13,eo=foundations?8270:8150,from=foundations?4690:4050,
   scale=Math.min((w-26)/(eo-from),(h-88)/(foundations?3600:3060)),
   x=s=>w/2+((from+eo)*.5-s)*scale,y=v=>24+(h-88-(foundations?3600:3060)*scale)/2+((foundations?8400:8150)-v)*scale,
   {wall:A,steel:B,tie:G,fg,bg,shade,light,gray,timber,found}=pal,edge=mix(fg,bg,.64),
@@ -483,12 +574,13 @@ function drawPlan(){
   fill(5200,5600,5270,5650,mix(gray,light,.12));
   fill(5570,6200,6750,6850,gray)
   fill(7630,8150,5170,5320,gray)
-  fill(6200,7390,5250,8000,mix(timber,light,.35));
-  fill(5570,6200,6850,8000,mix(timber,light,.35));
+  const steps=cast?mix(pal.mono,light,.57):mix(timber,light,.35);
+  fill(6200,7390,5250,8000,steps);
+  fill(5570,6200,6850,8000,steps);
   for(let i=1;i<=6;i++)line(6200,5250+1600*i/6,7390,5250+1600*i/6);
   for(let [s,p] of [[7390,7343],[7350,8000],[6676,8000],[6200,8000]])line(6200,6850,s,p)
   for(let s of [5570,5885])line(s,6850,s,8000)
-  fill(4445,5570,6250,8000,mix(timber,light,.35));
+  fill(4445,5570,6250,8000,steps);
   line(4445,6550,5570,6550);line(4445,6850,5570,6850);
   for(let [s,p] of [[4445,7314],[4450,8000],[5094,8000]])line(5570,6850,s,p)
   line(4200,5828,4200,5250,pal.steel,[],3.2);line(4200,5250,4508,5250,pal.steel,[],3.2)
@@ -497,12 +589,22 @@ function drawPlan(){
  fill(7390,7630,5100,8000,mix(B,light,.2))
  fill(7390,7630,5100,5320,mix(B,shade,.16))
  if(!foundations){
-  fill(5150,7600,5108,5228,G)
+  if(cast){
+   const pad=mix(pal.mono,light,.19);
+   fill(4445,5150,5228,6250,pad,pad);
+   fill(5150,5650,5700,6250,pad,pad);
+   fill(5650,6075,5228,6250,pad,pad);
+   fill(5150,5650,5228,5700,bg);
+   fill(5200,5600,5270,5650,gray);
+   line(5950,5270,5950,6250,mix(A,shade,.55),[4,3],1.6);
+  }
+  fill(beamStart(),7600,5108,5228,G)
   line(7245,4800,7245,8090,pal.dim,[5,4],1.3);
  }
  for(let s of [6075,7510])mark(x(s),y(5168),mix(G,shade,.53))
+ if(cast&&!foundations)mark(x(6010),y(5760),mix(A,shade,.53));
  if(!labels)return;
- note(6075,6225,'P7');note(7510,6540,'P6');
+ note(6075,cast&&!foundations?6475:6225,'P7');note(7510,6540,'P6');
  if(foundations){
   const {end,x:x0}=footingStrip();
   note(5524,5580,small?'Patka':'Patka komína')
@@ -519,14 +621,15 @@ function drawPlan(){
   }
  }else{
   note(6795,6040,small?'Schody':'První rameno')
-  note(4680,5770,'Krb')
+  if(cast)note(4890,5990,'Podesta');
+  else note(4680,5770,'Krb');
   note(5400,5460,small?'K':'Komín',small?11:12);
-  if(!small){note(7870,6010,'Koupelna');note(5665,6135,'P9',12)}
+  if(!small){note(7870,6010,'Koupelna');if(!cast)note(5665,6135,'P9',12)}
   text('A08',x(7520),y(8000)-12,'center',fs,fg,true);
   const yy=y(5100)+25;
-  for(let s of [6200,7390,5950,5150])segment([[x(s),y(5100)],[x(s),yy+4]],edge,1,[3,3]);
+  for(let s of [6200,7390,5950,beamStart()])segment([[x(s),y(5100)],[x(s),yy+4]],edge,1,[3,3]);
   dim(x(7390),x(6200),yy,'1 190 mm',fs);
-  dim(x(5950),x(5150),yy,'800 mm',fs);
+  dim(x(5950),x(beamStart()),yy,beamReach(),fs);
   text('Od jídelny',w/2,yy+21,'center',fs,pal.dim);
  }
 }
@@ -573,7 +676,7 @@ function alternativePlan(){
 }
 
 function cut(){
- const narrow=w<460,fs=narrow?11.5:13,scale=(w-32)/3040,X=s=>16+(8190-s)*scale,
+ const cast=variant===3,start=beamStart(),narrow=w<460,fs=narrow?11.5:13,scale=(w-32)/(8190-start),X=s=>16+(8190-s)*scale,
   {fg,bg,light,shade,wall,steel,tie,gray}=pal,edge=mix(fg,bg,.57),
   bottom=h-56,top=narrow?58:60,slabH=narrow?34:53,sill=top+slabH,
   b=sill+(narrow?13:18),end=b+(narrow?24:40),crown=end+(narrow?17:24),
@@ -591,13 +694,13 @@ function cut(){
  support(7390,7630,steel,'P6','240 mm')
  support(5950,6200,wall,'P7','250 mm')
  band(7245,8190,top,slabH,gray)
- for(let [s,t] of [[6810,7245],[5650,6810],[5150,5605]])band(s,t,top,slabH,mix(gray,light,.38))
- band(5150,7230,sill,b-sill,mix(tie,light,.58))
- band(5150,7600,b,end-b,mix(tie,shade,.09));
- band(5150,7600,b,4,tie);
- band(5150,7600,end-4,4,tie);
+ for(let [s,t] of [[6810,7245],[5650,6810],[start,5605]])band(s,t,top,slabH,mix(gray,light,.38))
+ band(start,7230,sill,b-sill,mix(tie,light,.58))
+ band(start,7600,b,end-b,mix(tie,shade,.09));
+ band(start,7600,b,4,tie);
+ band(start,7600,end-4,4,tie);
  if(!labels)return;
- for(let [v,n] of [[7760,'A08'],[7027,'A07'],[6230,'A06'],[5375,'A05']])text(n,X(v),top+slabH*.51,'center',fs,fg,true);
+ for(let [v,n] of [[7760,'A08'],[7027,'A07'],[6230,'A06'],[(start+5605)/2,'A05']])text(n,X(v),top+slabH*.51,'center',fs,fg,true);
  const m=(X(7390)+X(6200))/2;
  text('VM2',m,(b+end)*.5,'center',fs,fg,true)
  for(let s of [7245,7390])segment([[X(s),top-6],[X(s),s===7390?end:sill]],pal.dim,.7,[3,3]);
@@ -609,8 +712,14 @@ function cut(){
  segment([[lx,gy],[X(8000),gy],[X(8000),end+35]],pal.dim);
  mark(lx,gy,pal.fg);
  text('Mezera',X(8000),end+47,'center',fs,fg,true);
- for(let s of [5950,5150])segment([[X(s),end+1],[X(s),crown+26]],edge,1,[3,3])
- dim(X(5950),X(5150),crown+22,'800 mm',fs);
+ for(let s of [5950,start])segment([[X(s),end+1],[X(s),crown+26]],edge,1,[3,3])
+ dim(X(5950),X(start),crown+22,beamReach(),fs);
+ if(cast){
+  segment([[X(5150),b],[X(5150),end]],shade,1.4,[4,3]);
+  segment([[X(5150),end],[X(5150),crown+4]],edge,1,[3,3]);
+  segment([[X(5150),crown+27],[X(5150),crown+54],[X(5950),crown+54]],edge,1,[3,3]);
+  text('Dříve 800 mm',X(5198),crown+66,'center',fs,pal.dim,true);
+ }
  for(let s of [7390,6200])segment([[X(s),bottom+21],[X(s),bottom+32]],edge,1,[3,3]);
  dim(X(7390),X(6200),bottom+32,'1 190 mm',fs)
  text(narrow?'Komín →':'Ke komínu →',X(5540),bottom-6,'center',fs,pal.dim)
@@ -623,8 +732,8 @@ function redraw(low=false){
 const variants=[
  {
   views:[0,1,2,3,4],
-  head:'VM2 leží na dvou zdech',
-  path:'Zelená výměna VM2 spočívá na železobetonových prazích P6 u koupelny a P7 u komína. Pod panelem A08 jen prochází. Druhá výměna VM1 u podesty stále počítá s A04 a zdí P9.',
+  head:'Podesta je součástí panelu A05',
+  path:'Zelený nosník VM2 spočívá na železobetonových prazích P6 u koupelny a P7 mezi schody a krbem. Pod panelem A08 jen prochází. Druhá výměna VM1 u podesty se opírá o A04 a krátkou zeď P9 za komínem.',
   check:'Založení P6 a P7, únosnost desky a prahů, přesah VM2 o 800 mm za P7, podchodnou výšku a uložení VM1. Krátký základový pás podle obou podkladů končí před P6.'
  },
  {
@@ -638,6 +747,12 @@ const variants=[
   head:'Oba konce nesou panely',
   path:'Jedna přímá výměna překlenuje otvor od A04 k A08. Krátké panely A05 a A06 končí před komínem ve stejné linii. Podestu kolem komína by tvořila samostatná železobetonová konstrukce.',
   check:'Únosnost obou krajních panelů pro soustředěné reakce, vliv rámu R1 na A04 a návrh obou závěsů. Zvlášť je potřeba vyřešit podestu, její podpory a návaznost na schodiště.'
+ },
+ {
+  views:[10,0,1,3,2,11,4],
+  head:'Jedna zeď pro podestu i nosník',
+  path:'Na modré zdi mezi schody a krbem (P7) leží podesta se schody. Na předním konci téže zdi leží zelený nosník pod panely. Jeho druhou podporou je zeď u koupelny (P6). Krátká zeď za komínem (P9) tu podestu nenese.',
+  check:'Když nosník dosáhne pod celé čelo A05, přesah za lícem zdi se prodlouží z 800 na 1 505 mm. Je třeba ověřit síly na obou podporách včetně možného nadzvednutí u koupelny, napojení a stabilitu podesty s otvorem i založení obou zdí.'
  }
 ];
 const views=[
@@ -650,12 +765,14 @@ const views=[
  ['Detail VM1','Podesta na VM1','Jeden konec výměny je zavěšený na A04, druhý leží na železobetonovém prahu zdi P9. Výřez u komína je zatím jen prostorový návrh.'],
  ['Detail VM2','Závěs na A08','Na straně koupelny je patka závěsu nad A08. Na opačné straně přesahuje VM2 o 800 mm za líc P7 směrem ke komínu.'],
  ['Půdorys','Pohled shora','Kroužky označují podpory výměn. Přerušovaně je vyznačen půdorys P7 a P9. Jídelna je dole stejně jako v půdorysu dvou zdí.'],
- ['Detail závěsů','Dvě krajní patky','Patky nad A04 a A08 přenášejí zatížení do okrajů panelů. Rozložením dílů je vidět sedlo pod čely A05 a A06. Podesta je v detailu skrytá.']
+ ['Detail závěsů','Dvě krajní patky','Patky nad A04 a A08 přenášejí zatížení do okrajů panelů. Rozložením dílů je vidět sedlo pod čely A05 a A06. Podesta je v detailu skrytá.'],
+ ['Schody a podesta','Co se zjednoduší','Panely A05 a A06 končí před komínem v jedné linii. Odpadá výřez v A05 i druhá výměna VM1. Fialově je schodiště s podestou betonovanou kolem komína. Krb a dlouhé panely jsou pro přehlednost skryté.'],
+ ['Přímo na zeď?','Kam by vyšla příčná zeď?','Čárkovaná čára ukazuje čela panelů nad přízemím. Souvislá zeď pod nimi by zavřela nástup na schody. Kratší zeď jen pod A05 by zasáhla před čisticí dvířka komína. Přímé uložení by vyžadovalo změnu dispozice nebo polohy čisticího otvoru.']
 ];
 function size(){
  w=Math.round(c.getBoundingClientRect().width);
  const height=mode===2?clamp(w*.55+60,298,390):
-  mode===3||mode===4?clamp(w*.79+78,319,520):
+  mode===3||mode===4||mode===11?clamp(w*.79+78,319,520):
   mode===8?clamp(w*.57+70,238,505):clamp(w*.61+54,260,512);
  h=Math.round(height);
  c.style.height=h+'px';
@@ -677,8 +794,16 @@ function sync(){
  $('head').textContent=v.head;
  $('path').textContent=v.path;
  $('check').textContent=v.check;
- const [,title,description]=views[mode];
- let note=description;
+ let [,title,note]=views[mode];
+ if(variant===3&&mode===3){
+  title='Dvě uložení na stejné zdi';
+  note='Na modré zdi P7 jsou dva body. Přední označuje uložení nosníku, zadní ukazuje, kde se o zeď opírá podesta. Zeď vede podél schodů. Příčná zeď pod celou řadou panelů by zavřela nástup na schody.';
+ }
+ if(variant===3&&mode===2){
+  title='Proč vychází delší přesah?';
+  note='V této variantě končí A05 o 1 030 mm dřív než u podesty z panelu. Celé čelo pak vychází nad jediný nosník. Čárkovaně je původní konec nosníku. K okraji panelu chybí dalších 705 mm.';
+ }
+ if(variant===3&&mode===1)note='Sloup před rohovým sklem tu není. Zeď mezi krbem a schodištěm přebírá u čela nosník a dál za ním podestu. Přístup k čisticím dvířkům komína musí zůstat volný.';
  if(mode===4){
   const {end}=footingStrip();
   note=(asModel?'V modelu podle fotek':'Ve výkresu D1.1')+' končí pás '+(7390-end)+' mm před lícem P6 a '+(7510-end)+' mm před její osou. Polohy konce pásu se liší o 80 mm. Ani jeden podklad nenahrazuje zaměření.';
@@ -688,14 +813,22 @@ function sync(){
  $('viewname').textContent=title;
  $('note').textContent=note;
  c.setAttribute('aria-label',v.head+' · '+title);
- $('hint').textContent=mode===4?'Přepnutím podkladu porovnáš výkres s polohou odvozenou z fotografií.':
+ $('hint').textContent=mode===11?'Šrafy označují místa střetu. Poloha čisticích dvířek je převzatá ze studie krbu.':
+  mode===4?'Přepnutím podkladu porovnáš výkres s polohou odvozenou z fotografií.':
   mode===1||mode===3||mode===8?'Přepni variantu a porovnej stejný pohled.':
   flat()?'Kóty jsou v milimetrech.':canToggle&&showPanels?'Tažením otáčej. Při rozložení 0 % jsou panely usazené.':
   canToggle?'Tažením otáčej. Zapni krátké panely a posuvníkem je usaď na výměnu.':'Tažením změníš úhel pohledu.';
  const items=variant===2?[[3,'Přímá výměna'],[1,'P9 pod podestou']]:
   variant===1?[[2,'VM1'],[3,'VM2'],[1,'P7 a P9']]:
   [[2,'P6 · 240 mm'],[1,'P7 · 250 mm'],mode===4?[4,asModel?'Model podle fotek':'Základy D1.1']:[3,'VM2']];
- if(mode===1)items.splice(0,items.length,[3,variant===2?'Přímá výměna':'VM2 nad nástupem']);
+ if(variant===3){
+  items[0]=[2,'P6 · koupelna'];
+  items[1]=[1,'P7 · společná zeď'];
+  if(mode!==4)items[2]=[3,'VM2 · nosník'];
+  if(mode===3||mode===10||mode===0)items.push([5,'Schody a podesta']);
+ }
+ if(mode===1)items.splice(0,items.length,[3,variant===2?'Přímá výměna':'Nosník nad nástupem']);
+ if(mode===11)items.splice(2,1,[4,'Střet se zdí']);
  if(mode===6)items.splice(0,items.length,[2,'VM1'],[1,'P9 · 200 mm']);
  if(mode===7)items.splice(0,items.length,[3,'VM2'],[1,'P7 · 250 mm']);
  if(variant===2&&(mode===8||mode===9))items.pop();
@@ -709,24 +842,25 @@ function sync(){
 }
 function selectView(next){
  mode=next;
- [yaw,el,sep]=preset[mode];
+ if(preset[mode])[yaw,el,sep]=preset[mode];
  sync();
 }
 function choose(next){
  variant=next;
  const options=variants[variant].views;
- showPanels=variant!==0;
+ showPanels=variant===1||variant===2;
  $('views').replaceChildren(...options.map(i=>{
   const button=document.createElement('button');
   button.type='button';
   button.dataset.view=i;
-  button.textContent=views[i][0];
+  button.textContent=variant===3&&i===0?'S krbem':views[i][0];
   button.onclick=()=>selectView(i);
   return button;
  }));
  // Při porovnávání ponechat interiér nebo půdorys ve stejné orientaci.
  if(mode===1) sync();
- else if(mode===3||mode===8) selectView(variant===0?3:8);
+ else if(mode===3||mode===8) selectView(options.includes(3)?3:8);
+ else if((mode===2||mode===4)&&options.includes(mode))selectView(mode);
  else selectView(options[0]);
 }
 for(const a of rows('[data-variant]'))a.onclick=()=>choose(+a.dataset.variant);
@@ -749,6 +883,6 @@ c.onpointermove=e=>{
 };
 c.onlostpointercapture=()=>{drag=null;redraw()};
 theme();
-choose(0);
+choose(new URLSearchParams(location.search).get('varianta')==='monolit'?3:0);
 new ResizeObserver(()=>{if(Math.round(c.getBoundingClientRect().width)!==w)size()}).observe(c.parentElement);
 })();
