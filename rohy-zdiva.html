@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohy první řady · Dům Hájek</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{font:15.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26352f;background:#f1f4f0;
+ --muted:#5f7066;--green:#254d3a;--line:#d8dfd9;--soft:#eef4ef;--act:#c0532f;--meas:#147b98;--bad:#b8371b}
+*{box-sizing:border-box}body{margin:0}a{color:#24533d}[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px clamp(14px,4vw,46px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#64766b}
+h1{font-size:clamp(23px,3.4vw,34px);line-height:1.15;margin:4px 0;color:#1f332a}header p{margin:0;color:var(--muted);font-size:14px;max-width:640px}
+main{max-width:1420px;margin:0 auto;padding:14px clamp(10px,2.6vw,34px) 60px}
+button{font:inherit;cursor:pointer;border:1px solid #cad6cc;background:#fff;color:#284638;border-radius:9px;padding:9px 13px;min-height:44px}
+button:hover{background:var(--soft)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7fb3c4;outline-offset:1px}
+button.on,button.pri{background:var(--green);border-color:var(--green);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.steps button{display:flex;gap:10px;align-items:center;text-align:left;line-height:1.2;font-weight:650}
+.steps i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e4ece5;color:#284638;font-size:14px}
+.steps .on i{background:#fff}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;align-items:start}
+.card{background:#fff;border:1px solid #dbe2dc;border-radius:12px}
+.draw{position:sticky;top:10px;overflow:hidden}
+.draw svg{display:block;width:100%;touch-action:manipulation}
+.cap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid #e6ebe6;font-size:13px;color:var(--muted)}
+.cap button{min-height:36px;padding:5px 10px;font-size:13px;flex:none}
+.side{display:grid;gap:14px;min-width:0}.pad{padding:14px 16px}
+h2{font-size:18px;margin:0 0 8px;color:#1f332a}h3{font-size:15.5px;margin:0 0 6px;color:#1f332a}
+p{margin:0 0 8px}.small{font-size:13.5px;color:var(--muted)}
+.msg{border-radius:10px;padding:11px 13px;border:1px solid #cfe0d3;background:#eaf4ec}.msg p:last-child{margin:0}
+.msg.warn{background:#fff8e8;border-color:#ead6a7;color:#58451b}.msg.bad{background:#fff1eb;border-color:#e6b9a8;color:#6d3a2b}
+.msg .row{margin-top:8px}.row{display:flex;gap:8px;flex-wrap:wrap}
+.f{display:grid;grid-template-columns:44px minmax(0,1fr) 132px;gap:0 10px;align-items:center;padding:7px 0;border-top:1px solid #edf0ed}
+.f:first-of-type{border-top:0}
+.f label{display:contents;cursor:pointer}.chip{font-weight:700;font-size:13px;background:#e4ece5;border-radius:7px;text-align:center;padding:4px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f.act .chip{background:var(--act);color:#fff}
+.f input,.dim input,.opt input{font:inherit;font-size:17px;width:100%;min-height:44px;padding:6px 10px;border:1px solid #b9c8bc;border-radius:8px;text-align:right;font-variant-numeric:tabular-nums;background:#fff;color:inherit}
+.f input::placeholder{color:#76857b}
+.f .h{grid-column:2/4;font-size:13px;color:var(--muted);min-height:0;text-align:right;line-height:1.35}.f .h:empty{display:none}
+.f.no input{border-color:var(--bad);background:#fff6f2}.f.no .h{color:var(--bad);font-weight:600}
+.swap{min-height:38px;padding:5px 11px;font-size:13.5px;margin:2px 0 8px}
+.opt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.seg{display:inline-flex;border:1px solid #cad6cc;border-radius:9px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-left:1px solid #cad6cc;padding:8px 11px}.seg button:first-child{border-left:0}
+.opt input{width:84px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right;padding:4px 6px}
+td{padding:6px;border-top:1px solid #edf0ed;text-align:right}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+.dim input{width:96px}
+.corners{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.corner{border:1px solid #dfe6e0;border-radius:10px;padding:10px 12px}.corner h3{display:flex;gap:8px;align-items:center;margin-bottom:2px}
+.no8{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.corner svg{display:block;width:100%;max-width:210px;margin:4px auto}
+.corner dl{margin:4px 0 0;display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13.5px}.corner dt{color:var(--muted)}.corner dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.over{color:var(--bad)}
+.move{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:11px 0;border-top:1px solid #edf0ed}.move:first-of-type{border-top:0}
+.move div{min-width:0}
+ul{margin:4px 0 0;padding-left:20px}li{margin:3px 0}summary{cursor:pointer;font-weight:650;color:#284638;padding:6px 0}
+footer{margin-top:18px;font-size:13px;color:var(--muted)}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(max-width:980px){.work{grid-template-columns:minmax(0,1fr)}.draw{top:0;z-index:5;border-radius:0 0 12px 12px;box-shadow:0 6px 16px #1c33241f}}
+@media(max-width:560px){header p{display:none}header{padding:10px 14px}.steps{gap:6px}.steps button{flex-direction:column;gap:3px;padding:7px 4px;font-size:13px;text-align:center}.pad{padding:12px}.cap{padding:5px 10px;font-size:12.5px}.f{grid-template-columns:42px minmax(0,1fr) 118px}}
+</style>
+<script src="./nav.js" defer></script>
+<script src="./navstevy.js" defer></script>
+</head>
+<body>
+<header>
+ <div><div class="brand">Krásný Les · rodinný dům Hájek</div><h1>Rohy první řady</h1><p>Zadej míry desky, stránka na ni posadí přesně pravoúhlé zdivo a řekne, kam patří rohové tvárnice.</p></div>
+ <nav data-nav="rohy-zdiva"></nav>
+</header>
+<main>
+ <div class="steps" role="tablist" aria-label="Postup">
+  <button role="tab" data-step="1"><i>1</i>Změřit desku</button>
+  <button role="tab" data-step="2"><i>2</i>Kam patří rohy</button>
+  <button role="tab" data-step="3"><i>3</i>Doladit položené</button>
+ </div>
+ <div class="work">
+  <section class="card draw" aria-label="Půdorys desky a zdiva"><svg id="svg" role="img" aria-label="Půdorys desky"></svg>
+   <div class="cap"><span id="cap"></span><button id="zoom" type="button"></button></div></section>
+
+  <div class="side" data-panel="1">
+   <div class="msg warn" id="diagAsk"><p><strong>Úhlopříčky 14,90 / 14,92 a 21,00 / 21,06 jsou z tvé zprávy, ale nevím, která je která.</strong> Teď počítám, že delší jsou obě od rohu 2 (roh u FIX a HS).</p><div class="row"><button type="button" id="diagYes">Sedí to tak</button><button type="button" id="diagNo">Naopak, prohodit obě</button></div></div>
+   <div class="msg" id="sum1" aria-live="polite"></div>
+   <section class="card pad"><h2>Od čeho do čeho měříš</h2>
+    <div class="opt"><span class="seg" id="over"><button type="button" data-v="1">přes XPS</button><button type="button" data-v="0">jen beton</button></span><label class="opt">tloušťka XPS <input id="xps" inputmode="numeric"> mm</label></div>
+    <p class="small" style="margin-top:8px">Všechny míry ber stejně, od vnějších rohů. Piš metry (14,92) nebo milimetry (14920).</p></section>
+   <section class="card pad"><h2>Dům</h2><div data-group="dum"></div></section>
+   <section class="card pad"><h2>Celá stavba i s průjezdem</h2><div data-group="cela"></div></section>
+   <section class="card pad"><h2>Technická část</h2><div data-group="tech"></div>
+    <details><summary>Zpřesnění, nemusíš</summary><div data-group="navic"></div></details></section>
+   <details class="card pad"><summary>Jak měřit, aby to sedělo</summary><ul>
+    <li>Obě úhlopříčky stejným pásmem a stejně napnuté. Přes průjezd se pásmo prověsí, proto ho podepři nebo pořádně napni.</li>
+    <li>Pod XPS je lepidlo a jeho rohy nebývají přesné. Pár milimetrů v úhlopříčce může být jen izolace. Když roh není čistý, změř beton a přepni na „jen beton“.</li>
+    <li>Ulomený nebo zaoblený roh: přilož ke každé hraně lať a měř od místa, kde by se protnuly.</li></ul></details>
+   <button class="pri" type="button" data-go="2">Dál: kam patří rohy</button>
+  </div>
+
+  <div class="side" data-panel="2" hidden>
+   <div class="msg" id="sum2" aria-live="polite"></div>
+   <section class="card pad"><h2>Rozměr zdiva</h2>
+    <table class="dim"><thead><tr><th></th><th>výkres</th><th>vejde se</th><th>zdít</th></tr></thead><tbody id="dims"></tbody></table>
+    <div class="row" style="margin-top:10px"><button type="button" id="asDrawn">Podle výkresů</button><button type="button" id="asSlab">Do kraje desky</button></div>
+    <div id="align" style="margin-top:12px"></div></section>
+   <section class="card pad"><h2>Kde má být roh zdiva</h2><p class="small">Měří se od hrany desky k vnějšímu líci tvárnice. Červeně je přesah přes beton.</p><div class="corners" id="corners"></div></section>
+   <section class="card pad"><h2>Míry, které musí vyjít</h2><p class="small">Natáhni šňůry po líci zdí a přeměř je dřív, než dáš první maltu.</p><table id="check"></table></section>
+   <section class="card pad"><h2>Dořezy v první řadě</h2><div id="cuts"></div></section>
+   <button class="pri" type="button" data-go="3">Dál: rohy leží, doladit je</button>
+  </div>
+
+  <div class="side" data-panel="3" hidden>
+   <div class="msg" id="sum3" aria-live="polite"></div>
+   <section class="card pad" id="movesCard"><h2>Co posunout</h2><div id="moves"></div></section>
+   <section class="card pad"><h2>Kterým rohem už nehýbat</h2><div class="row" id="pins"></div><p class="small" style="margin:8px 0 0">Nic nevybráno: vybere se řešení, při kterém se hýbe nejmíň rohů.</p></section>
+   <section class="card pad"><h2>Změř položené rohy domu</h2><p class="small">Od vnějšího rohu tvárnice k vnějšímu rohu, bez XPS. V poli je míra, která má vyjít.</p><div data-group="dum"></div></section>
+   <section class="card pad"><h2>A rohy technické části</h2><div data-group="cela"></div><div data-group="tech"></div><div data-group="techu"></div></section>
+  </div>
+ </div>
+ <footer><div class="row"><button type="button" id="share">Zkopírovat odkaz s mírami</button><button type="button" id="reset">Začít znovu</button></div>
+  <p style="margin-top:10px">Míry se pamatují v tomhle prohlížeči. Do jiného telefonu je přeneseš odkazem. Kusy jsou podle <a href="zalozeni-zdiva.html">První řady zdiva</a>, postup zakládání podle <a href="zdeni.html">Průvodce zděním</a>. Výšky desky stránka neřeší, ty patří na nivelaci.</p></footer>
+</main>
+<script src="./prvni-rada.js"></script>
+<script src="./rohy-vypocet.js"></script>
+<script src="./rohy-zdiva.js"></script>
+</body>
+</html>
