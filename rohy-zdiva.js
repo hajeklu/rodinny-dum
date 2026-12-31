@@ -98,8 +98,8 @@ function summary1(){
  const d1=drift(3,2,1,0),d2=drift(7,6,1,0),has=(a,b)=>st.slab[a]&&st.slab[b];
  if(has('u1','u2'))out.push(`<p><strong>Dům:</strong> úhlopříčky se liší o ${mm(Math.abs(st.slab.u1-st.slab.u2))} mm. Zadní stěna je proti přední posunutá do strany ${est}o ${mm(Math.abs(d1))} mm ${dir(d1)}.</p>`);
  if(has('u3','u4'))out.push(`<p><strong>Celá stavba:</strong> úhlopříčky se liší o ${mm(Math.abs(st.slab.u3-st.slab.u4))} mm. Zadní konec je posunutý ${C.tech?'':'asi '}o ${mm(Math.abs(d2))} mm ${dir(d2)}.</p>`);
- const L=(s.dist('l1')+s.dist('l2'))/2-2*o,W=(s.dist('w1')+s.dist('w2'))/2-2*o,P=C.pl.fits.P,f=v=>C.house?mm(v)+' mm':m2(v)+' m';
- out.push(`<p><strong>Beton domu:</strong> ${est}${f(W)} × ${f(L)}. Výkresy počítají s ${mm(DRAWN.W)} × ${mm(DRAWN.L)} mm.</p><p><strong>Průjezd mezi betony:</strong> ${s.sd('p1')<15?mm(P)+' mm':'asi '+m2(P)+' m'}, výkresy ${mm(DRAWN.P)}. <strong>Beton technické:</strong> ${s.sd('t1')<15?mm(C.pl.fits.T)+' mm':'asi '+m2(C.pl.fits.T)+' m'}, výkresy ${mm(DRAWN.T)}.</p>`);
+ const L=(s.dist('l1')+s.dist('l2'))/2-2*o,W=(s.dist('w1')+s.dist('w2'))/2-2*o,P=(s.dist('p1')+s.dist('p2'))/2+2*o,T=(s.dist('t1')+s.dist('t2'))/2-2*o,f=v=>C.house?mm(v)+' mm':m2(v)+' m';
+ out.push(`<p><strong>Beton domu:</strong> ${est}${f(W)} × ${f(L)}. Výkresy počítají s ${mm(DRAWN.W)} × ${mm(DRAWN.L)} mm.</p><p><strong>Průjezd mezi betony:</strong> ${s.sd('p1')<15?mm(P)+' mm':'asi '+m2(P)+' m'}, výkresy ${mm(DRAWN.P)}. <strong>Beton technické:</strong> ${s.sd('t1')<15?mm(T)+' mm':'asi '+m2(T)+' m'}, výkresy ${mm(DRAWN.T)}.</p>`);
  const bad=C.conflict;
  if(bad.length)out.push('<p><strong>Míry spolu nesedí.</strong> Aspoň jedna z červených je špatně. Z čísel se nepozná která, přeměř je od nejdelší.</p>');
  const n=C.missing[0];
