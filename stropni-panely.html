@@ -29,6 +29,37 @@ svg{display:block;width:100%;height:auto;background:#fbfcfa;border:1px solid #e2
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 4px}.flow div{background:#f3f6f2;border-radius:10px;padding:11px 13px;font-size:13px;color:#4f5f55;position:relative}.flow b{display:block;color:#264b39;margin-bottom:2px}.flow small{display:block;margin-top:4px;color:#7a877f;font-size:11.5px}
 footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#738078;font-size:12px}
 @media(max-width:760px){.notes,.verdict,.dgrid,.flow{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl{font-size:12px}.tbl th,.tbl td{padding:7px 6px}header{align-items:flex-start}}
+.vymeny-jump{display:inline-block;margin:0 0 10px;font-weight:650;text-underline-offset:4px}
+#vymeny{scroll-margin-top:12px;--background:#fbfcfa;--foreground:#24372f;--viz-series-1:#3187c5;--viz-series-2:#e58b39;--viz-series-3:#39ad79;--viz-series-4:#b96190}
+#vymeny [hidden]{display:none!important}
+#vymeny .seg{gap:6px}
+#vymeny .variants{font-size:14px;font-weight:600;margin:12px 0 16px}
+.vz-layout{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(255px,1fr);gap:20px;align-items:start}
+.vz-stage{background:var(--background);border:1px solid #dce4dd;border-radius:10px;overflow:hidden}
+#vzdraw{display:block;width:100%;height:460px;cursor:grab;touch-action:pan-y}
+#vzdraw:active{cursor:grabbing}
+#vzdraw.static{cursor:default;touch-action:auto}
+#vzkey,.vz-tools,#vzorbit,#vzbases{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+#vzkey{font-size:12px;justify-content:center;padding:10px 6px;color:#405849}
+#vzkey span,.vz-tools label,#vzbases label{display:inline-flex;align-items:center;gap:6px}
+#vzkey i{width:12px;height:12px;border-radius:3px}
+#vymeny .vz-tools{margin:8px 0 0;gap:4px 15px}
+#vzorbit{gap:5px}
+#vzorbit button{font-size:19px;line-height:1;padding:7px 10px}
+#vymeny input{accent-color:#264b39;margin:0}
+#vymeny input[type=range]{width:clamp(78px,11vw,154px)}
+#vymeny output{min-width:42px;font-variant-numeric:tabular-nums}
+#vzbases{padding:8px 0 0;font-size:13px}
+.vz-info{font-size:14px;color:#475c50}
+#vymeny .vz-info h3{margin:0 0 5px}
+.vz-info p{margin:0 0 15px}
+#vymeny .vz-info .note{margin-bottom:14px}
+#vymeny .vz-info .desc{margin:0}
+#vymeny .vz-foot{border-top:1px solid #e1e8e2;padding-top:12px;margin:14px 0 0;color:#526359}
+@media(max-width:900px){.vz-layout{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:530px){#vymeny .seg button{padding:7px 9px}#vymeny .variants{font-size:13px}#vzkey{gap:6px 10px}#vymeny .vz-tools{gap:0 10px}}
+@media(pointer:coarse){#vymeny button,#vymeny label{min-height:44px}#vzorbit button{min-width:44px}}
+@media print{#vymeny,.vymeny-jump{display:none!important}}
 @page{size:210mm 297mm;margin:10mm}
 @page wide{size:297mm 210mm;margin:8mm}
 @media print{body{background:#fff}main{max-width:none;padding:0}.card{box-shadow:none}svg,figure,.note,.fact,.flow div,.tbl tr,.steps li{break-inside:avoid}.card h2{break-after:avoid}
@@ -37,6 +68,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
 <meta name="robots" content="noindex,nofollow">
 <script src="./schema.js"></script>
 <script src="./nav.js" defer></script>
+<script src="./stropni-vymeny.js" defer></script>
 <script src="./navstevy.js" defer></script>
 </head>
 <body>
@@ -48,6 +80,7 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
   <div class="eyebrow">Podklad: statické posouzení Ing. Khol 04/2024 (panely 250 mm, u schodiště HEB 140 nebo U 300, 2× IPE 240 nad otvory 3 m a průjezdem), DSP D1.2, D1.3, D1.6, stránky Výškový řez (varianta A), Krov (rámy R1–R3), výkres prostupů P-01, příručka SPIROLL Prefa Brno a technický list PSP Prefa Praha · rozměry podle zaměřené desky 8,3 × 11,9 m · návrh k poptávce u výrobce, stav 11/2026</div>
   <p class="lead">Projekt a statika říkají jen „předpjaté dutinové panely 250 mm“. Kladečský plán (výkres skladby stropu) a statický výpočet panelů dělá u těchto stropů <strong>výrobce panelů</strong>. Pošle se mu půdorys nosných zdí, otvory, prostupy a zatížení. On rozdělí strop na panely, zvolí jejich vyztužení a vrátí výrobní výkres ke schválení. Tahle stránka je ten podklad, rozpracovaný tak daleko, aby výrobce dostal úplné zadání a na nic se nezapomnělo. Nejdražší chyba je zapomenutý prostup, protože do hotových předpjatých panelů se dodatečně vrtat nesmí. Kótuji v milimetrech, výšky jsou od horního líce hrubé desky jako na stránce <a href="./rez-vyska.html">Výškový řez</a>.</p>
 
+  <a class="vymeny-jump" href="#vymeny">Schodiště a krb · porovnat tři možnosti uložení výměn ve 3D ↓</a>
   <div class="flow">
     <div><b>1 · Podklady výrobci</b>Tento plán, půdorys 1NP, řez, seznam prostupů a zatížení.<small>poptávka u 2–3 výrobců</small></div>
     <div><b>2 · Výrobní výkres a statika</b>Výrobce vrátí kladečský plán s pozicemi, typy panelů a výřezy.<small>kontrola proti tomuto návrhu, potvrdí statik stavby</small></div>
@@ -147,15 +180,57 @@ footer{margin:24px 0 6px;padding-top:14px;border-top:1px solid #d8dfd9;color:#73
     <div class="wrap"><table class="tbl" id="tLoads"></table></div>
   </section>
 
+  <section class="card" id="vymeny" aria-labelledby="vztitle">
+    <div class="eyebrow">Prostorová studie · panely šířky 1 160 mm</div>
+    <h2 id="vztitle">Co ponese výměnu u schodiště?</h2>
+    <p class="desc">Ve všech třech variantách zůstává roh před krbem volný. Přepnutím varianty se změní podpory a způsob uložení krátkých panelů.</p>
+    <div class="seg variants" role="group" aria-label="Uložení výměny">
+      <button type="button" data-variant="0" aria-pressed="true">Dvě zdi P6 a P7</button>
+      <button type="button" data-variant="1" aria-pressed="false">Zeď P7 a panel A08</button>
+      <button type="button" data-variant="2" aria-pressed="false">Jedna přímá výměna</button>
+    </div>
+    <div class="vz-layout">
+      <div>
+        <div class="seg" id="vzviews" role="group" aria-label="Pohled na konstrukci"></div>
+        <div class="vz-stage">
+          <canvas id="vzdraw" role="img" aria-describedby="vzpath vznote">Výměna VM2 nad schodištěm mezi stěnami P6 a P7.</canvas>
+          <div id="vzkey"></div>
+        </div>
+        <div class="seg vz-tools">
+          <span id="vzorbit">
+            <button type="button" data-yaw="-1" aria-label="Otočit doleva">↶</button>
+            <button type="button" data-yaw="1" aria-label="Otočit doprava">↷</button>
+          </span>
+          <label id="vzcase"><input id="vzpanels" type="checkbox"> Krátké panely</label>
+          <label><input id="vzlabels" type="checkbox" checked> Popisky</label>
+          <label id="vzslider" hidden>Rozložení <input id="vzsep" type="range" min="0" max="100" step="1"><output id="vzpercent" for="vzsep"></output></label>
+          <div id="vzbases" role="group" aria-label="Podklad pro polohu pásu" hidden>
+            <label><input type="radio" name="vzbase" value="plan" checked> Výkres D1.1</label>
+            <label><input type="radio" name="vzbase" value="model"> Model podle fotek</label>
+          </div>
+        </div>
+      </div>
+      <div class="vz-info" aria-live="polite">
+        <h3 id="vzhead">VM2 leží na dvou zdech</h3>
+        <p id="vzpath">Jeden konec nese P6 u koupelny, druhou podporou je P7 u komína. Nosník za ní pokračuje směrem ke krbu.</p>
+        <div class="note risk"><strong>Co musí ověřit statik</strong><br><span id="vzcheck">Založení obou zdí, uložení výměny, její přesah a podchodnou výšku.</span></div>
+        <h3 id="vzviewname"></h3>
+        <p id="vznote"></p>
+        <p class="desc" id="vzhint">Model lze otáčet tažením. Zapnutím krátkých panelů uvidíš jejich uložení.</p>
+      </div>
+    </div>
+    <p class="desc vz-foot"><strong>Samostatná studie mimo výkres S-01.</strong> Výška panelu 320 mm a tvar dutin jsou v modelu orientační. Přesný typ, předpětí ani únosnost konkrétních kusů nejsou doložené. A07 značí dobetonovaný pás. Komín neslouží jako podpora. Před realizací musí výrobce panelů a statik ověřit také výřezy, odstup od komína, reakce schodiště a zatížení od krovu. Podle schématu nelze řezat panely ani vyrábět ocelové díly.</p>
+  </section>
+
   <section class="card">
-    <h2>Otvor schodiště · dvě varianty</h2>
+    <h2>Otvor schodiště · dvě varianty pro panely 250 mm</h2>
     <p class="desc">Schodiště je točité do U s dvěma rameny a podestou nahoře u komína (D1.3, půdorys 2NP). V podkroví potřebuje otvor x 6 245–8 000 u horních stupňů a x 5 215–8 000 nad spodním ramenem, kde musí zůstat podchodná výška. Spodní líc panelů je asi 2,69 m nad hotovou podlahou, takže nad spodním ramenem smí strop končit nejdál asi 0,9 m od prvního stupně.</p>
     <div class="notes">
       <div class="note"><strong>A · dvě výměny, podesta z panelu (doporučuji, je ve výkrese)</strong><ul>
         <li>05 vede od zdi na straně příjezdu až k x 6 245 a tvoří podestu. Konec leží na VM1, výřez pro komín je z výroby.</li>
         <li>VM1 (úhelník, rozpětí asi 0,8 m) má vpředu patku na panelu 04 a vzadu leží na stěně P9 mezi komínem a schodištěm. P9 nese odhadem 25 kN návrhově (konec 05 za komínem a horní konec schodiště), proto má 200 mm místo 150: tvárnice SOLBET aspoň P4-500 (ne příčkovky), provázaná s P7, nahoře betonový roznášecí práh pod VM1. Postaví se před montáží panelů, místo ní jde i ocelový sloupek.</li>
         <li>VM2 leží na stěně P7 a vzadu má patku na panelu 08 (rozpětí 1,2 m), k výřezu pro komín je vyložená 0,8 m. Nese konce 06 a 07 i konec pruhu 05, který odřízne výřez pro komín. Panel 05 tak u výřezu nenese žádnou bodovou sílu a odříznutý pruh nevisí jen na betonu v tahu (dutinový panel nemá příčnou výztuž).</li>
-        <li>P7 nese odhadem 50 kN návrhově, proto je nosná jako P9: 250 mm, SOLBET aspoň P4-500, provázaná s P9, nahoře betonový práh pod VM2. Je o 150 mm delší k chodbě (konec x 5 100, 150 mm před prvním stupněm), aby VM2 ležela na ní. Její konec stojí na patce komína a pásu schodiště z D1.1, síla jde rovnou do základu.</li>
+        <li>P7 nese odhadem 50 kN návrhově. Studie počítá se zdí 250 mm z tvárnic SOLBET aspoň P4-500, provázanou s P9, nahoře s betonovým prahem pod VM2. Je o 150 mm delší k chodbě (konec x 5 100, 150 mm před prvním stupněm), aby VM2 ležela na ní. Konec P7 vychází v půdorysu u styku patky komína a pásu schodiště z D1.1. Skutečné založení i přenos sil musí ověřit statik.</li>
         <li>Kolem schodiště jsou na stavbě jen betonové prahy na P9 a P7, výměny běžně dodá výrobce. Montáž: 04, VM1, 08, VM2, 05, 06, 07.</li></ul></div>
       <div class="note"><strong>B · jeden nosník přes celý otvor (statika DSP)</strong><ul>
         <li>05, 06 a 07 jsou stejně dlouhé (5 040) a končí na jednom nosníku x 5 215 přes celých 2 800. Statika DSP píše HEB 140 pod konci panelů nebo konce vložené do U 300 s horní pásnicí na sousedních panelech.</li>
